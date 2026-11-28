@@ -61,3 +61,6 @@ apps/spa/playwright-report/
 
 # repository checkouts for gauntlet prompts that name a `repo` (run.ts)
 gauntlet/.cache/
+
+# the OpenAI plugin directory upload, built by `pnpm plugin:zip`
+squinch-openai.zip

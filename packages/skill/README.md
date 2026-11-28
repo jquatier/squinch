@@ -88,6 +88,16 @@ plugin manifests with everything else. The same test asserts the two
 agree on name, version and description, and core's guardrails assert both
 marketplaces still resolve here.
 
+OpenAI's plugin directory, one listing for ChatGPT and Codex, reads the same
+root `plugin.json`: its listing (name, subtitle, category, the same
+description and links as the Claude listing, and `assets/icon.png`) lives
+under `extensions.com.openai`, which other Agent Plugins clients ignore. That block
+also sets `requires_local_executor`, because the skill runs the squinch CLI on
+the user's machine, which makes the listing Desktop only. The upload is a ZIP
+of this directory without `.claude-plugin/`, built from the committed tree by
+`pnpm plugin:zip`, and `skill.test.ts` holds the listing to the directory's
+limits.
+
 This directory is what a plugin install copies, so it holds nothing else: no
 `package.json`, no tests, no source. Anthropic's plugin directory refuses a
 folder with scripts or build files in it, and `skill.test.ts` keeps it that way.

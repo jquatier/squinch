@@ -493,6 +493,57 @@ describe("the plugin manifest", () => {
     expect([a.name, a.version, a.description]).toEqual([b.name, b.version, b.description]);
   });
 
+  it("the OpenAI listing stays inside the directory's limits", () => {
+    // OpenAI's plugin directory (one listing for ChatGPT and Codex) reads its
+    // settings from extensions.com.openai in the root plugin.json, and its
+    // upload checks reject a package over these limits — the numbers are the
+    // final-submission ones from developers.openai.com/plugins/deploy/
+    // submission-errors, which are tighter than its package-validation ones.
+    // The skill runs the squinch CLI on the user's machine, so the plugin is
+    // Desktop only (deploy/desktop-only): without requires_local_executor it
+    // would be offered where nothing can run it.
+    const plugin = portable();
+    const openai = plugin.extensions?.["com.openai"];
+    expect(openai?.requires_local_executor).toBe(true);
+    const ui = openai.interface;
+    const oneLine = (s: unknown) => typeof s === "string" && s.trim() !== "" && !/[\r\n]/.test(s);
+    for (const [key, max] of [["displayName", 30], ["shortDescription", 30], ["developerName", 80]] as const) {
+      expect(oneLine(ui[key]), `${key} must be one non-empty line`).toBe(true);
+      expect(ui[key].length, `${key} is over ${max} characters`).toBeLessThanOrEqual(max);
+    }
+    // The long description is the plugin description, word for word, as in
+    // the Claude listing: one text to keep true, not two.
+    expect(ui.longDescription).toBe(plugin.description);
+    expect(ui.longDescription.length).toBeLessThanOrEqual(4000);
+    expect(["Productivity", "Creativity", "Developer Tools", "Business & Operations",
+      "Data & Analytics", "Communication", "Education & Research", "Security", "Finance",
+      "Healthcare", "Travel", "Entertainment", "Other"]).toContain(ui.category);
+    for (const key of ["websiteURL", "supportURL", "privacyPolicyURL"]) {
+      expect(ui[key], `${key} must be HTTPS`).toMatch(/^https:\/\/[^\s@]+$/);
+      expect(ui[key].length).toBeLessThanOrEqual(1024);
+    }
+    // The privacy and support links say the same thing in both directories.
+    expect([ui.privacyPolicyURL, ui.supportURL]).toEqual([claude().privacyPolicyUrl, claude().supportUrl]);
+    // Icons: a ./ path to a file in the package, square PNG, 48–4096 px, 5 MiB.
+    // Not under .claude-plugin/, which the OpenAI ZIP leaves out.
+    for (const key of ["logo", "composerIcon"]) {
+      expect(ui[key], `${key} must be a ./ path outside .claude-plugin`).toMatch(/^\.\/(?!\.claude-plugin\/)[^.][\w./-]*\.png$/);
+      const png = readFileSync(join(pkg, ui[key]));
+      expect(png.subarray(1, 4).toString("latin1"), `${key} is not a PNG`).toBe("PNG");
+      const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+      expect(w, `${key} must be square`).toBe(h);
+      expect(w).toBeGreaterThanOrEqual(48);
+      expect(w).toBeLessThanOrEqual(4096);
+      expect(png.length).toBeLessThanOrEqual(5 * 1024 * 1024);
+    }
+    // Package-level limits the same upload checks apply.
+    expect(plugin.description.length).toBeLessThanOrEqual(1024);
+    expect(plugin.keywords.length).toBeLessThanOrEqual(25);
+    const skillDescription = /^description: (.*)$/m.exec(SKILL)?.[1] ?? "";
+    expect(skillDescription.length).toBeLessThanOrEqual(1024);
+    expect(`${plugin.name}:squinch`.length).toBeLessThanOrEqual(64);
+  });
+
   it("the plugin directory holds only what the plugin directory accepts", () => {
     // Anthropic's plugin directory takes Markdown, text, JSON, YAML and raster
     // images from an unverified publisher, and refuses the rest: scripts and

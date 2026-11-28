@@ -11,7 +11,8 @@
     "build": "pnpm -r build",
     "prepare": "husky",
     "set-version": "node scripts/version.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "plugin:zip": "git archive --format=zip -o squinch-openai.zip HEAD:packages/skill -- . \":(exclude).claude-plugin\""
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
