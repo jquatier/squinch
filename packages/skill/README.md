@@ -90,7 +90,7 @@ marketplaces still resolve here.
 
 OpenAI's plugin directory, one listing for ChatGPT and Codex, reads the same
 root `plugin.json`: its listing (name, subtitle, category, the same
-description and links as the Claude listing, and `assets/icon.png`) lives
+description and links as the Claude listing, and the listing icon) lives
 under `extensions.com.openai`, which other Agent Plugins clients ignore. That block
 also sets `requires_local_executor`, because the skill runs the squinch CLI on
 the user's machine, which makes the listing Desktop only. The upload is a ZIP

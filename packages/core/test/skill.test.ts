@@ -571,6 +571,27 @@ describe("the plugin manifest", () => {
       .toEqual([".claude-plugin/icon.png", ".claude-plugin/plugin.json"]);
   });
 
+  it("no text file in the plugin names an image it ships", () => {
+    // Anthropic's plugin directory lets images through without reading them
+    // as code, so it refuses any Markdown or text that names one by path
+    // (UNREAD_ASSET_REFERENCED: a shell pointed at the file could run its
+    // bytes). It refused this README once for a line naming the OpenAI icon.
+    // The manifests are the exception: the listings must point at their icons.
+    const files = (function walk(d: string): string[] {
+      return readdirSync(d).flatMap((e) => {
+        const p = join(d, e);
+        if (e === "node_modules") return [];
+        return statSync(p).isDirectory() ? walk(p) : [relative(pkg, p).split(sep).join("/")];
+      });
+    })(pkg);
+    const images = files.filter((f) => !/\.(md|json)$/.test(f));
+    const offenders = files.filter((f) => /\.md$/.test(f)).flatMap((f) => {
+      const text = readFileSync(join(pkg, f), "utf8");
+      return images.filter((img) => text.includes(img)).map((img) => `${f} names ${img}`);
+    });
+    expect(offenders).toEqual([]);
+  });
+
   it("the skill's directory name matches its frontmatter name", () => {
     // The Agent Skills spec keys discovery on the directory: <dir>/SKILL.md
     // where <dir> is the skill's name. A rename of either half strands the
