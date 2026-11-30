@@ -1,21 +1,46 @@
-# Dependabot reads the pnpm workspace from the root: one manifest here covers
-# every package under packages/, apps/ and gauntlet. Updates are grouped so a
-# week's worth of bumps is two pull requests rather than forty — one for the
-# minor and patch moves that should be safe to take together, one for majors,
-# which each deserve their own reading. Every action is pinned to a commit
-# SHA with its tag alongside, and Dependabot moves both together.
+# Security fixes arrive as soon as an advisory names something we use, batched
+# into one pull request per ecosystem. Everything else is a monthly catch-up:
+# one PR for npm minor and patch moves, and each npm major on its own, since a
+# major deserves its own reading and one break should not hold the rest back.
+# A version must be a week old before Dependabot proposes it, the same idea as
+# pnpm's minimumReleaseAge, given more room.
+#
+# @types/vscode is left alone: it has to stay at or below engines.vscode, or
+# `vsce package` refuses to build the extension, and only release.yml packages,
+# so CI would not notice. Raise the two together by hand.
+#
+# Actions are pinned to a commit SHA with the tag alongside, and Dependabot
+# moves both together. The composite actions under .github/actions run in
+# other people's repositories, so they are watched as well as the workflows.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "@types/vscode"
     groups:
-      minor-and-patch:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-and-patch:
+        applies-to: version-updates
         update-types: [minor, patch]
-      major:
-        update-types: [major]
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
