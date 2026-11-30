@@ -31,10 +31,12 @@ const ICONS: { file: string; size: number; bg?: string; why: string }[] = [
   // itself, so this one is opaque and square-cornered
   { file: "apps/spa/public/apple-touch-icon.png", size: 180, bg: DARK, why: "iOS home screen" },
   // the marketplace and the Extensions view draw it on their own light or dark
-  // ground; the mark's grey reads on both
+  // ground; the mark's grey reads on both, so this one stays transparent
   { file: "packages/vscode/icon.png", size: 256, why: "VS Code extension (VSIX)" },
-  { file: "packages/skill/.claude-plugin/icon.png", size: 1024, why: "Claude plugin directory listing" },
-  { file: "packages/skill/assets/icon.png", size: 512, why: "Agent Plugins logo + composerIcon" },
+  // the plugin listings tile their icons themselves; on a light page the grey
+  // grid and wires fade and the S floats, so these are opaque like iOS's
+  { file: "packages/skill/.claude-plugin/icon.png", size: 1024, bg: DARK, why: "Claude plugin directory listing" },
+  { file: "packages/skill/assets/icon.png", size: 512, bg: DARK, why: "Agent Plugins logo + composerIcon" },
 ];
 
 /** The mark filling a `size` square, on `bg` if given. brand.test.ts builds

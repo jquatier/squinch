@@ -129,8 +129,9 @@ mark, rendered from it by `scripts/brand-icons.mts`:
 `apps/spa/public/apple-touch-icon.png` (180px, opaque on `#0B0C10`),
 `packages/vscode/icon.png` (a VSIX needs one, 256px),
 `packages/skill/.claude-plugin/icon.png` (the Claude plugin directory's listing
-icon, 1024px) and `packages/skill/assets/icon.png` (the Agent Plugins logo,
-512px), each the whole mark edge to edge. They are asserted rather than trusted:
+icon, 1024px, opaque on `#0B0C10`) and `packages/skill/assets/icon.png` (the
+Agent Plugins logo, 512px, opaque on `#0B0C10`), each the whole mark edge to
+edge. They are asserted rather than trusted:
 `packages/cli/test/brand.test.ts` renders the same framing and demands pixel
 equality, so its `RASTERS` and the script's `ICONS` must agree. Four
 byte-identical copies of the mark used to live in

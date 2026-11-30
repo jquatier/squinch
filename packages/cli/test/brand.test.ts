@@ -75,8 +75,8 @@ describe("brand", () => {
   const RASTERS: [name: string, file: string, size: number, bg?: string][] = [
     ["the site's apple-touch-icon", "apps/spa/public/apple-touch-icon.png", 180, "#0B0C10"],
     ["the VS Code extension's icon", "packages/vscode/icon.png", 256],
-    ["the Claude plugin directory's icon", "packages/skill/.claude-plugin/icon.png", 1024],
-    ["the Agent Plugins icon", "packages/skill/assets/icon.png", 512],
+    ["the Claude plugin directory's icon", "packages/skill/.claude-plugin/icon.png", 1024, "#0B0C10"],
+    ["the Agent Plugins icon", "packages/skill/assets/icon.png", 512, "#0B0C10"],
   ];
 
   it.each(RASTERS)("%s is docs/assets/mark-architecture.svg at its size", (_, file, SIZE, BG) => {
