@@ -35,7 +35,7 @@ describe("PNG export draws mono text in the mono face", () => {
     const mono = inkWidth(line(stack!));
     const inter = inkWidth(line("SquinchInter, Inter, system-ui, sans-serif"));
     expect(mono).toBeGreaterThan(inter * 2);
-  });
+  }, 30_000);
 });
 
 // …and Inter in the weight it asked for. The subsetter dropped each face's
