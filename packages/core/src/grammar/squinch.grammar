@@ -85,7 +85,12 @@ IconRef { Ident "/" Ident }
 // `handler -> db #sensitive` twice in one file, having been given positional
 // tags on nodes the round before — the generalisation is the obvious one, and
 // refusing it here would make the rule "positional tags, except on edges".
-EdgeStmt { Path Arrow PathList String? (AttrBlock | Tag)* }
+// `(Arrow PathList)*`: edges do not chain — a `flow` does — but agents write
+// `a -> b -> c -> d -> e` for a pipeline, and as garbage it sent the parser's
+// recovery into a brace-less attr block that swallowed the next line: four
+// "`fields` on an edge" errors, a lost view, and the one true error sixth
+// (round 36). Parsed, it is a statement the model refuses in one error.
+EdgeStmt { Path Arrow PathList (Arrow PathList)* String? (AttrBlock | Tag)* }
 PathList { Path ("," Path)* }
 Path { Ident ("." Ident)* }
 
@@ -132,9 +137,12 @@ ViewBody { "{" list<viewStmt> "}" }
 viewStmt {
   TitleStmt | ThemeStmt | ScopeStmt | OnlyStmt | IncludeStmt | ExcludeStmt |
   DetailStmt | ExpandStmt | PreviewStmt | ContextStmt | HighlightStmt | ColorStmt | ShowStmt |
-  NoteStmt | LegendStmt | TitleBlockStmt | LayoutBlock
+  NoteStmt | LegendStmt | TitleBlockStmt | AboutStmt | LayoutBlock
 }
 TitleStmt { kw<"title"> String }
+// `about` — prose set in the header, under the title: what the view shows and
+// why, for the reader (SPEC §5). Usually a block string.
+AboutStmt { kw<"about"> String }
 ThemeStmt { kw<"theme"> Ident }
 ScopeStmt { kw<"scope"> Path }
 OnlyStmt { kw<"only"> TargetList }
@@ -158,7 +166,14 @@ HighlightStmt { kw<"highlight"> Tag (","? Tag)* }
 // ordinary Attr — different production, no collision.)
 ColorStmt { kw<"color"> Tag Ident }
 ShowStmt { kw<"show"> (kw<"descriptions"> | kw<"flow"> Ident) }
-LegendStmt { kw<"legend"> (kw<"auto"> | kw<"off">) }
+// legend { -> "Request"  #money: "Payment path" } — the author's key, one
+// line per entry. A key is never followed by anything but an optional colon
+// and label, so the attr separators work here, nothing between entries
+// included. `auto`, `off`, a bare `legend` and a missing label all parse on
+// purpose: each is a diagnostic with a fix (model/build.ts), not a syntax error.
+LegendStmt { kw<"legend"> (LegendBlock | kw<"auto"> | kw<"off">)? }
+LegendBlock { "{" as* (LegendItem as*)* "}" }
+LegendItem { (Arrow | Ident | Tag) ":"? String? }
 TitleBlockStmt { kw<"titleblock"> AttrBlock }
 NoteStmt { kw<"note"> NoteAnchor String AttrBlock? }
 NoteAnchor { RelPos Path | kw<"on"> Path Arrow Path | Corner }
@@ -186,9 +201,10 @@ PlaceStmt { kw<"place"> Path RelPos Path }
 AlignStmt { kw<"align"> Path (","? Path)+ }
 // channel a, b, c -> db  — several edges share one trunk into the target
 ChannelStmt { kw<"channel"> PathList Arrow Path }
+// `from` and `to` in either order (SPEC §8: `{ routemod }`); one of each at most, which the model checks
 RouteStmt {
   kw<"route"> Path Arrow Path String?
-  (kw<"from"> Side)? (kw<"to"> Side)?
+  (kw<"from"> Side | kw<"to"> Side)*
 }
 RelPos { kw<"right-of"> | kw<"left-of"> | kw<"above"> | kw<"below"> }
 Side { kw<"north"> | kw<"south"> | kw<"east"> | kw<"west"> }
@@ -201,7 +217,10 @@ Side { kw<"north"> | kw<"south"> | kw<"east"> | kw<"west"> }
   Comment { "//" ![\n]* }
   // hyphen must be followed by alnum so `a->b` tokenizes as Ident Arrow Ident
   Ident { $[a-zA-Z_] ($[a-zA-Z0-9_] | "-" $[a-zA-Z0-9_])* }
-  String { '"' !["\n]* '"' }
+  // A block string runs over lines between triple quotes — prose for a view's
+  // `about` or a long note — and may hold a quote or two, never three. The
+  // one-line form is unchanged; `unquote` (model/source.ts) strips either.
+  String { '"""' (!["] | '"' !["] | '""' !["])* '"""' | '"' !["\n]* '"' }
   Number { $[0-9]+ ("." $[0-9]+)? }
   Tag { "#" $[a-zA-Z0-9_-]+ }
   Arrow { "->" | "~>" | "<->" | "--" }

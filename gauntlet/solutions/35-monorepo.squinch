@@ -1,121 +1,129 @@
 pack aws
-pack logos
 
-person customer "Customer"
-person staff "Staff"
+person customer "Customer" { description: "Shops via web and mobile" }
+person staff "Staff" { description: "Runs the store and reads dashboards" }
 
-storefront = logos/nextjs "Storefront" { subtitle: "Next.js" }
-admin      = logos/react "Admin" { subtitle: "React" }
-mobile     = logos/react "Mobile App" { subtitle: "React Native" }
-gateway    = logos/kong "API Gateway" { subtitle: "Kong" }
-kafka      = logos/kafka "Kafka" { subtitle: "Event cluster" }
+system apps "Apps" {
+  description: "Client applications in apps/"
+  preview: [storefront admin mobile]
+  storefront = logos/nextjs "Storefront" { subtitle: "Next.js · customers" }
+  admin      = logos/react  "Admin"      { subtitle: "React · staff" }
+  mobile     = sys/mobile   "Mobile"     { subtitle: "React Native · customers" }
+}
 
-stripe    = logos/stripe "Stripe" external
-avalara   = box "Avalara" external
-carriers  = box "Carrier APIs" external
-sendgrid  = box "SendGrid" external
-firebase  = box "Firebase" external
+gateway = logos/kong "API Gateway" { subtitle: "Kong · infra/gateway" }
+bus = logos/kafka "Kafka" datastore { subtitle: "Event cluster" }
 
 system identity "Identity" {
   description: "Accounts, sessions and MFA"
   preview: [accounts sessions mfa]
-  accounts = sys/users "accounts-api" { description: "User accounts" }
-  sessions = sys/key-round "sessions-api" { description: "Session checks" }
-  mfa      = sys/shield-check "mfa-worker" { description: "Multi-factor worker" }
-  pg    = logos/postgresql "Postgres" datastore
-  redis = logos/redis "Redis" datastore
+  accounts = sys/api    "Accounts API" { subtitle: "accounts-api" }
+  sessions = sys/api    "Sessions API" { subtitle: "sessions-api" }
+  mfa      = sys/worker "MFA Worker"   { subtitle: "mfa-worker" }
+  db    = logos/postgres "Postgres" datastore
+  cache = logos/redis    "Redis" datastore
 }
 
 system catalog "Catalog" {
   description: "Products, media and search"
   preview: [products media search]
-  products = sys/package-check "products-api" { description: "Product data" }
-  media    = aws/s3 "media-api" { subtitle: "S3" }
-  search   = logos/elasticsearch "search-api" { subtitle: "Elasticsearch" }
-  indexer  = sys/cog "indexer" { subtitle: "worker" }
-  indexer -> search "updates index"
-  indexer -> products "reads"
+  products = sys/api "Products API" { subtitle: "products-api" }
+  media    = sys/api "Media API"    { subtitle: "media-api" }
+  search   = sys/api "Search API"   { subtitle: "search-api" }
+  indexer  = sys/worker "Indexer"   { subtitle: "worker" }
+  files = aws/s3 "S3" datastore
+  index = logos/elasticsearch "Elasticsearch" datastore
+  media -> files
+  search -> index
+  indexer -> search "keeps in step with products"
 }
 
 system commerce "Commerce" {
   description: "Cart, checkout, orders and payments"
   preview: [checkout orders payments]
-  cart     = sys/shopping-cart "cart-api"
-  checkout = sys/credit-card "checkout-api"
-  orders   = sys/receipt-text "orders-api"
-  payments = sys/wallet "payments-api"
-  tax      = sys/receipt-text "tax-api"
-  cartdb   = logos/redis "Redis" datastore
-  ordersdb = logos/postgresql "Postgres" datastore
-  paydb    = logos/postgresql "Postgres" datastore
+  cart     = sys/api "Cart API"     { subtitle: "cart-api" }
+  checkout = sys/api "Checkout API" { subtitle: "checkout-api" }
+  orders   = sys/api "Orders API"   { subtitle: "orders-api" }
+  payments = sys/api "Payments API" { subtitle: "payments-api" }
+  tax      = sys/api "Tax API"      { subtitle: "tax-api" }
+  cartdb   = logos/redis    "Cart Redis"      datastore
+  ordersdb = logos/postgres "Orders Postgres" datastore
+  paydb    = logos/postgres "Payments Postgres" datastore
+  stripe  = logos/stripe "Stripe" external
+  avalara = box "Avalara" external
   checkout -> cart, tax, payments, orders
   cart -> cartdb
   orders -> ordersdb
   payments -> paydb
+  payments -> stripe
+  tax -> avalara
 }
 
 system fulfilment "Fulfilment" {
   description: "Warehouse, shipping and returns"
   preview: [warehouse shipping returns]
-  warehouse = sys/warehouse "warehouse-api"
-  shipping  = sys/truck "shipping-api"
-  returns   = sys/package-check "returns-api"
-  label     = sys/barcode "label-worker" { subtitle: "worker" }
-  whdb      = logos/postgresql "Postgres" datastore
-  retdb     = logos/postgresql "Postgres" datastore
+  warehouse = sys/api "Warehouse API" { subtitle: "warehouse-api" }
+  shipping  = sys/api "Shipping API"  { subtitle: "shipping-api" }
+  returns   = sys/api "Returns API"   { subtitle: "returns-api" }
+  label     = sys/worker "Label Worker" { subtitle: "label-worker" }
+  whdb  = logos/postgres "Warehouse Postgres" datastore
+  retdb = logos/postgres "Returns Postgres" datastore
+  carriers = box "Carrier APIs" external
   warehouse -> whdb
   returns -> retdb
+  shipping -> carriers
 }
 
 system engagement "Engagement" {
   description: "Email, push and campaigns"
   preview: [email push campaigns]
-  email     = sys/webhook "email-worker" { subtitle: "worker" }
-  push      = sys/smartphone "push-worker" { subtitle: "worker" }
-  campaigns = sys/radio-tower "campaigns-api"
-  campdb    = logos/postgresql "Postgres" datastore
+  email     = sys/worker "Email Worker" { subtitle: "email-worker" }
+  push      = sys/worker "Push Worker"  { subtitle: "push-worker" }
+  campaigns = sys/api    "Campaigns API" { subtitle: "campaigns-api" }
+  campdb = logos/postgres "Campaigns Postgres" datastore
+  sendgrid = box "SendGrid" external
+  firebase = logos/firebase "Firebase" external
   campaigns -> campdb
+  email -> sendgrid
+  push -> firebase
 }
 
 system analytics "Analytics" {
   description: "Event collection, warehouse and dashboards"
-  preview: [collector warehouse metabase]
-  collector = sys/activity "events-collector"
-  warehouse = logos/snowflake "Snowflake" datastore
-  dbt       = sys/clock "dbt job" { subtitle: "nightly" }
-  metabase  = sys/chart-line "Metabase" { subtitle: "dashboards" }
+  preview: [collector warehouse dashboards]
+  collector = sys/api "Events Collector" { subtitle: "events-collector" }
+  warehouse = logos/snowflake "Snowflake Warehouse" datastore
+  dbt       = sys/scheduler "dbt Job" { subtitle: "nightly" }
+  dashboards = logos/metabase "Metabase" { subtitle: "dashboards" }
   collector -> warehouse
   dbt -> warehouse
-  metabase -> warehouse
+  dashboards -> warehouse
 }
 
-customer -> storefront, mobile
-staff -> admin
-staff -> analytics.metabase "views dashboards"
-storefront -> gateway
-admin -> gateway
-mobile -> gateway
+customer -> apps.storefront
+customer -> apps.mobile
+staff -> apps.admin
+staff -> analytics.dashboards "views dashboards"
+
+apps.storefront -> gateway
+apps.admin -> gateway
+apps.mobile -> gateway
 gateway -> identity.sessions "checks every request"
 
 commerce.orders -> fulfilment.warehouse
-commerce.payments -> stripe
-commerce.tax -> avalara
-fulfilment.shipping -> carriers
-engagement.email -> sendgrid
-engagement.push -> firebase
 
-identity.accounts ~> kafka "publishes"
-commerce.orders ~> kafka "publishes"
-commerce.payments ~> kafka "publishes"
-fulfilment.returns ~> kafka "publishes"
-kafka ~> catalog.indexer "consumes"
-kafka ~> fulfilment.label "consumes"
-kafka ~> engagement.email "consumes"
-kafka ~> engagement.push "consumes"
-kafka ~> analytics.collector "consumes"
+commerce.orders ~> bus "publishes"
+commerce.payments ~> bus "publishes"
+fulfilment.returns ~> bus "publishes"
+identity.accounts ~> bus "publishes"
+bus ~> catalog.indexer
+bus ~> fulfilment.label
+bus ~> engagement.email
+bus ~> engagement.push
+bus ~> analytics.collector
 
 view landscape {
-  title "Monorepo landscape"
+  title "System Landscape"
   include *
   preview *
 }

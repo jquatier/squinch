@@ -1,11 +1,12 @@
 {
   "name": "squinch",
   "owner": { "name": "Jacob Quatier", "url": "https://github.com/jquatier" },
+  "description": "Squinch: a skill for AI coding agents that draws clean, professional architecture diagrams as code — real cloud icons, zoom into any system, SVG, PNG or HTML export.",
   "plugins": [
     {
       "name": "squinch",
       "source": "./packages/skill",
-      "description": "Turns your coding agent into an architecture diagrammer: describe a system in plain language and it writes, checks and renders a clean, professional diagram — AWS, Azure, Google Cloud and Kubernetes estates, landscapes you can zoom into at every altitude, numbered request flows — with real vendor icons, exported as SVG, PNG or interactive HTML. Requires the squinch CLI (npx squinch)."
+      "description": "Turns your coding agent into an architecture diagrammer: describe a system in plain language and it writes, checks and renders the diagram — AWS, Azure, Google Cloud and Kubernetes estates, landscapes you can zoom into at every altitude, numbered request flows — with real vendor icons, exported as SVG, PNG or interactive HTML. Requires the squinch CLI (npx squinch)."
     }
   ]
 }

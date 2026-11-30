@@ -1,27 +1,32 @@
 pack aws
 
-api    = aws/api-gateway "API Gateway"
-cart   = aws/lambda "Cart"
-pay    = aws/lambda "Payment"
-db     = aws/dynamodb "DynamoDB" datastore
-queue  = aws/sqs "Fulfilment Queue"
-worker = aws/lambda "Fulfilment Worker"
+gw     = aws/api-gateway "API Gateway"
+cart   = aws/lambda "Cart" { subtitle: "Lambda" }
+pay    = aws/lambda "Payment" { subtitle: "Lambda" }
+orders = aws/dynamodb "DynamoDB" datastore
+queue  = aws/sqs "SQS Queue"
+worker = box "Fulfilment Worker"
 
-api -> cart
+gw -> cart
 cart -> pay
-pay -> db "writes"
+pay -> orders "writes"
 pay ~> queue "publishes"
 queue ~> worker "drains"
 
-flow checkout "Checkout journey" {
-  api -> cart -> pay -> db
+flow checkout "Checkout" {
+  gw -> cart
+  cart -> pay
+  pay -> orders
   pay ~> queue
   queue ~> worker
 }
 
-view landscape {
-  title "Checkout Path"
+view checkout {
+  title "Checkout Flow"
   include *
   show flow checkout
-  legend auto
+  legend {
+    -> "Synchronous call"
+    ~> "Asynchronous message"
+  }
 }

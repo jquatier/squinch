@@ -1,35 +1,29 @@
 system orders "Orders" {
   description: "Takes and tracks customer orders"
   preview: [api workflow store]
-  api      = sys/webhook  "Orders API" { subtitle: "entry point" }
-  workflow = sys/workflow "Order Workflow" { subtitle: "order lifecycle" }
-  validate = sys/shield-check "Validation"
+  api      = sys/api "Orders API" { subtitle: "Entry point" }
+  workflow = sys/workflow "Order Workflow" { subtitle: "Order lifecycle" }
   store    = sys/database "Orders Store" datastore
   events   = sys/radio-tower "Order Events"
-  api -> validate
   api -> workflow
   workflow -> store
-  workflow ~> events "order changes"
+  workflow ~> events
 }
 
 system inventory "Inventory" {
-  description: "Tracks stock levels and reservations"
-  preview: [api reservations stock]
-  api          = sys/webhook "Inventory API"
-  reservations = sys/package-check "Reservations"
-  stock        = sys/database "Stock Store" datastore
-  api -> reservations
-  reservations -> stock
+  description: "Tracks stock levels"
+  preview: [api stock]
+  api   = sys/api "Inventory API"
+  stock = sys/database "Stock Store" datastore
+  api -> stock
 }
 
 system notifications "Notifications" {
-  description: "Tells customers about order updates"
-  preview: [consumer composer sender]
-  consumer = sys/radio-tower "Event Consumer"
-  composer = sys/file "Message Composer"
-  sender   = sys/send "Sender"
-  consumer -> composer
-  composer -> sender
+  description: "Tells customers about their orders"
+  preview: [consumer sender]
+  consumer = sys/worker "Event Consumer"
+  sender   = sys/notification "Sender"
+  consumer -> sender
 }
 
 orders.workflow -> inventory.api "reserve stock"
@@ -42,6 +36,5 @@ view landscape {
 }
 
 view orders {
-  title "Orders, inside"
-  scope orders
+  title "How Orders Is Put Together"
 }

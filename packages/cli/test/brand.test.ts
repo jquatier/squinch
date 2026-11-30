@@ -1,21 +1,24 @@
 // The brand mark is drawn once, in docs/assets/mark.svg, and everything else
 // that shows it is derived from that file. Most of those derivations are
 // structural and cannot drift: the site's favicon is copied at build time by
-// apps/spa/scripts/sync-media.ts, and the layered mark reads its paths *and*
-// its gradient stops out of mark.svg when scripts/mark-stack.mts regenerates
-// docs/assets/mark-stack.svg.
+// apps/spa/scripts/sync-media.ts, and the layered and architecture marks read
+// its paths *and* its gradient stops out of mark.svg when
+// scripts/mark-stack.mts and scripts/mark-architecture.mts regenerate
+// docs/assets/mark-stack.svg and docs/assets/mark-architecture.svg.
 //
-// packages/vscode/icon.png is the exception. A VSIX needs a raster icon, so it
-// is a committed PNG with no build step and nothing to re-run — which makes it
-// the one copy that can silently fall behind a recolour. It nearly did: the
-// mark's ramp was very nearly changed to the cooler indigo of the retired
-// logo-dark.png, which would have left the extension wearing the old colours
-// with no test to say so.
+// The rasters are the exception. The site's apple-touch-icon, a VSIX
+// (packages/vscode/icon.png) and both plugin listings
+// (packages/skill/.claude-plugin/icon.png and packages/skill/assets/icon.png)
+// each need a PNG, and each is a committed file that can silently fall behind
+// the vector it was made from. It nearly happened once: the mark's ramp was
+// very nearly changed to the cooler indigo of the retired logo-dark.png, which
+// would have left the extension wearing the old colours with no test to say so.
 //
-// So assert it here rather than remember it. This lives in the CLI's suite
-// because the CLI owns the rasteriser (src/raster.ts) that can render the SVG
-// to compare against; readme.test.ts sets the precedent for repo-wide content
-// guards riding along in this package.
+// So scripts/brand-icons.mts renders all four from
+// docs/assets/mark-architecture.svg, and this asserts each one is exactly that
+// render. This lives in the CLI's suite because the CLI owns the rasteriser
+// (src/raster.ts) that can render the SVG to compare against; readme.test.ts
+// sets the precedent for repo-wide content guards riding along in this package.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -50,17 +53,38 @@ const pixelsOfPng = (file: string, size: number) => {
   );
 };
 
-describe("brand", () => {
-  // Two rasterisations and a 256x256 pixel walk. Fast once the font book is out
-  // of the way (well under a second locally), but this carries an explicit
-  // timeout rather than riding the 5s default: a shared runner having a bad
-  // minute should not be able to turn a brand guard into a red build.
-  it("the VS Code extension's icon is docs/assets/mark.svg at 256px", () => {
-    const SIZE = 256;
-    const mark = pixelsOf(readFileSync(join(root, "docs/assets/mark.svg"), "utf8"), SIZE);
-    const icon = pixelsOfPng(join(root, "packages/vscode/icon.png"), SIZE);
+/** The mark filling a `size` square, on `bg` if given — the string
+ *  scripts/brand-icons.mts renders. The mark is nested
+ *  whole as an inner `<svg>` that keeps its own viewBox, so its artwork is
+ *  untouched and only the frame around it is new. */
+const framed = (mark: string, size: number, bg?: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
+  (bg ? `<rect width="${size}" height="${size}" fill="${bg}"/>` : "") +
+  mark
+    .replace(/^<\?xml[^>]*\?>\s*/, "")
+    .replace("<svg ", `<svg width="${size}" height="${size}" `) +
+  `</svg>`;
 
-    expect([icon.w, icon.h], "icon.png is not 256x256").toEqual([mark.w, mark.h]);
+describe("brand", () => {
+  // Rasterise the mark and walk every pixel against the committed PNG. Fast
+  // once the font book is out of the way (well under a second locally, the
+  // 1024px one included), but these carry an explicit timeout rather than
+  // riding the 5s default: a shared runner having a bad minute should not be
+  // able to turn a brand guard into a red build.
+  // Must match ICONS in scripts/brand-icons.mts.
+  const RASTERS: [name: string, file: string, size: number, bg?: string][] = [
+    ["the site's apple-touch-icon", "apps/spa/public/apple-touch-icon.png", 180, "#0B0C10"],
+    ["the VS Code extension's icon", "packages/vscode/icon.png", 256],
+    ["the Claude plugin directory's icon", "packages/skill/.claude-plugin/icon.png", 1024, "#0B0C10"],
+    ["the Agent Plugins icon", "packages/skill/assets/icon.png", 512, "#0B0C10"],
+  ];
+
+  it.each(RASTERS)("%s is docs/assets/mark-architecture.svg at its size", (_, file, SIZE, BG) => {
+    const svg = framed(readFileSync(join(root, "docs/assets/mark-architecture.svg"), "utf8"), SIZE, BG);
+    const mark = pixelsOf(svg, SIZE);
+    const icon = pixelsOfPng(join(root, file), SIZE);
+
+    expect([icon.w, icon.h], `${file} is not ${SIZE}x${SIZE}`).toEqual([mark.w, mark.h]);
 
     let worst = 0;
     let at = -1;
@@ -76,8 +100,8 @@ describe("brand", () => {
     // not that the two renderers disagree.
     expect(
       worst,
-      `icon.png differs from mark.svg (worst channel delta ${worst} at byte ${at}, ` +
-        `pixel ${Math.floor(at / 4)}). Regenerate it from docs/assets/mark.svg at 256px.`,
+      `${file} differs from mark-architecture.svg (worst channel delta ${worst} at byte ${at}, ` +
+        `pixel ${Math.floor(at / 4)}). Regenerate it with \`npx tsx scripts/brand-icons.mts\`.`,
     ).toBe(0);
   }, 30_000);
 });

@@ -1,6 +1,6 @@
 {
   "name": "@squinch/pack-azure",
-  "version": "0.19.0",
+  "version": "0.24.0",
   "license": "SEE LICENSE IN NOTICE",
   "repository": {
     "type": "git",
@@ -16,6 +16,18 @@
   },
   "type": "module",
   "description": "Azure architecture icons packaged for Squinch. Icon assets are Microsoft's, redistributed verbatim under Microsoft's icon terms \u2014 see NOTICE.",
+  "keywords": [
+    "azure",
+    "azure-icons",
+    "azure-architecture-icons",
+    "microsoft-azure",
+    "architecture-icons",
+    "architecture-diagram",
+    "cloud-icons",
+    "svg-icons",
+    "icons",
+    "squinch"
+  ],
   "files": [
     "pack.json",
     "icons",

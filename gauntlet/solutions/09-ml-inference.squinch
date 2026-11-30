@@ -5,14 +5,14 @@ gw     = aws/api-gateway "API Gateway"
 fn     = aws/lambda "Front-end Lambda"
 ep     = aws/sagemaker "SageMaker Endpoint"
 fs     = aws/dynamodb "Feature Store" datastore
-batch  = sys/clock "Nightly Retraining Job" { subtitle: "batch" }
-data   = aws/s3 "Training Data" datastore
+train  = aws/s3 "Training Data" datastore
+batch  = sys/workflow "Nightly Batch Job" { subtitle: "Retrains the model" }
 
 client -> gw "request"
 gw -> fn
-fn -> ep "predict"
+fn -> ep "inference"
 fn -> fs "features"
-batch -> data "reads"
+batch -> train "reads"
 batch ~> ep "retrains model"
 
 view landscape {

@@ -1,12 +1,16 @@
-gw     = sys/webhook "API Gateway"
-auth   = sys/key-round "Auth Service"
-ledger = logos/postgres "Ledger" datastore { subtitle: "Postgres" }
-worker = sys/cog "Settlement Worker" { subtitle: "Nightly batch" }
+gw     = sys/api "API Gateway"
+auth   = sys/lock "Auth Service"
+ledger = logos/postgres "Ledger" datastore {
+  subtitle: "Postgres"
+}
+worker = sys/worker "Settlement Worker" {
+  subtitle: "Overnight batches"
+}
 bank   = box "Bank" external
 
 gw -> auth
 gw -> ledger
-worker -> ledger
+worker -> ledger "reads"
 worker ~> bank "overnight batch"
 
 view landscape {
@@ -14,7 +18,7 @@ view landscape {
   include *
   titleblock {
     version: "2.1"
-    owner: payments-team
+    owner: "Payments team"
     date: "2026 Q4"
   }
 }

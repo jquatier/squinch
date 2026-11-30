@@ -1,7 +1,8 @@
 // `Positioned`: a view with a place for everything — what layout produces,
 // what the renderer draws and what `checkLayout` holds to the invariants.
 import type { VNode } from "../view/resolve.js";
-import type { Side, Hue, ZoneKind, ZoneLabelPos } from "../model/types.js";
+import type { SetProse } from "../prose.js";
+import type { Side, Hue, ZoneKind, ZoneLabelPos, LegendKey } from "../model/types.js";
 
 export interface PNode extends VNode {
   x: number; y: number; w: number; h: number;
@@ -41,6 +42,9 @@ export interface PEdge {
   tags: string[];
   color?: Hue;
   heads: "one" | "both" | "none";
+  /** Relationship marks to draw in place of the head, one per end — absent
+   *  where the view's lines are straight (no stub to draw them on). */
+  marks?: { from: import("../model/types.js").EdgeMark; to: import("../model/types.js").EdgeMark };
   points: { x: number; y: number }[];
   /** The room the layout reserved for this edge's label, on the wire. The pill
    *  is drawn exactly here — no search, no fallback, no way to collide: the
@@ -51,6 +55,17 @@ export interface PEdge {
    *  (docs/notes/wrap.md). */
   via?: "bus";
 }
+/** How a legend entry's swatch is drawn — theme-free, so the light and dark
+ *  renders of one layout carry the same structure (`--adaptive` merges them
+ *  positionally). The renderer picks every colour. */
+export type LegendSwatch =
+  | { kind: "arrow"; arrow: "->" | "~>" | "<->" | "--"; style?: "dashed" | "dotted" }
+  | { kind: "aggregated" }
+  | { kind: "external" }
+  | { kind: "context" }
+  | { kind: "tag"; hue: Hue };
+export interface PLegendEntry { key: LegendKey; label: string; swatch: LegendSwatch }
+
 export interface Positioned {
   name: string;
   width: number; height: number;
@@ -77,5 +92,9 @@ export interface Positioned {
    *  stands in room the layout kept beside that node; one anchored to an edge,
    *  beside the wire. Text lines are pre-wrapped (font-derived, theme-free);
    *  style/colour stay the renderer's. */
-  notes?: { i: number; x: number; y: number; w: number; h: number; lines: string[]; leader?: { x1: number; y1: number; x2: number; y2: number } }[];
+  notes?: { i: number; x: number; y: number; w: number; h: number; prose: SetProse; leader?: { x1: number; y1: number; x2: number; y2: number } }[];
+  /** The view's legend: the entries it wrote that this drawing has marks
+   *  for, in written order (`view/legend.ts`). `auto` is the retired
+   *  `legend auto`. Absent when the view has no legend. */
+  legend?: { auto: true } | { entries: PLegendEntry[] };
 }

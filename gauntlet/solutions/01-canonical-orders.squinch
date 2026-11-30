@@ -1,27 +1,31 @@
 pack aws
 
-system api_stack "Orders API" {
+system api "Orders API" {
   gw     = aws/api-gateway "API Gateway"
   create = aws/lambda "Create Handler"
   get    = aws/lambda "Get Handler"
   search = aws/lambda "Search Handler"
   db     = aws/dynamodb "DynamoDB Table" datastore
   files  = aws/s3 "S3 Bucket" datastore
-  idx    = aws/opensearch "OpenSearch Index" datastore
-  sync   = aws/lambda "Index Sync"
+  index  = aws/opensearch "OpenSearch Index" datastore
+  sync   = aws/lambda "Index Sync" {
+    subtitle: "Stream listener"
+  }
 
   gw -> create, get, search
   create -> db
   create -> files
   get -> db
-  search -> idx
+  get -> files
+  search -> index
   db ~> sync "DynamoDB stream"
-  sync -> idx "updates index"
+  sync -> index "updates"
+
+  layout {
+    rows [gw] [create get search] [db files index] [sync]
+  }
 }
 
-view api_stack {
+view api {
   title "Lambda API"
-  layout {
-    rows [gw] [create get search] [db files idx] [sync]
-  }
 }

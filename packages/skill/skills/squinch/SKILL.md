@@ -195,6 +195,7 @@ system shop "Order Service" {         // systems/containers nest arbitrarily
                                       // see "Platforms with no icon pack" below
   }
   legacy = box             "Old Billing" external   // `box` = no icon
+  stripe = logos/stripe    "Stripe" external        // a third party keeps its mark
   // kinds: `external` (not ours — draws a hatched surface, and also goes on a
   // whole system: `system stripe "Stripe" external { … }`) and `datastore`
   // (holds state — a note to the reader and to `squinch diff`; your icon
@@ -289,6 +290,31 @@ it is expanded. A table at the top level needs `preview <table>`; the
 landscape and collapsed cards never change. `preview: none` keeps a table
 plain inside an expanded system.
 
+Relationships — when the request or the schema states how many rows take
+part, say it on the edge between the two tables with `from:` and `to:`, one
+word per end, both ends or neither. They draw as crow's-foot marks at the
+wire's ends, where both tables are drawn.
+
+```squinch
+orders      -> customers "customer_id" { from: many         to: one }          // many orders, one customer
+orders      -> coupons   "coupon_id"   { from: many         to: zero-or-one }  // the key is nullable
+order_items -> orders    "order_id"    { from: one-or-many  to: exactly-one }  // the request states both
+products    -- tags                    { from: many         to: many }
+```
+
+`from:` counts the rows of the table the edge starts at, `to:` those of the
+table it ends at. Six words: `one` and `many` say nothing about optionality;
+`exactly-one`, `zero-or-one`, `one-or-many` and `zero-or-many` state it. Write
+`one` or `many` unless the request or the schema states optionality. A
+nullable key is the usual reason for `zero-or-one`. "At least one" is almost
+never in a schema: write `one-or-many` only when the request says it. Put
+marks on an edge only when the request or the schema gives the cardinality; a
+tables request that states none draws none. Many-to-many is a direct `--`
+edge, or a join table with two edges, as the source has it — never invent a
+join table. The marks are the whole statement: keep the label for the key
+column, not for "1:N". The edge is a plain `->` or `--` between two tables —
+no `style:`, no `animate:`, not a service or a person.
+
 Edge motion — `~>` edges animate on their own (dashes drift toward the target,
 off under `prefers-reduced-motion`). Opt out with `{ animate: false }`, or pick
 a variant: `reverse` (acks flowing back), `slow`/`fast` (cadence), `packets`
@@ -315,10 +341,17 @@ or a `system` gets a spine down its left edge, an edge its stroke and head, a
 zone its outline. Use it to say *these belong together* or *this is the path*
 without dimming everything else the way `highlight` does. The stronger form is
 the view statement `color #tag red`, which colours every visible thing carrying
-the tag, one tag per line — it wins over an element's own `color:`, and with
-`legend auto` each coloured tag earns a legend entry. Colour is annotation:
-async stays dashed, context stays muted, so a greyscale print loses only the
-emphasis.
+the tag, one tag per line — it wins over an element's own `color:`. Colour is
+annotation: async stays dashed, context stays muted, so a greyscale print loses
+only the emphasis.
+
+A legend says what the marks mean, in your words — write one when the request
+asks for it or when colour carries meaning: `legend { #pci "Card data in scope"
+-> "Request"  ~> "Event" }`. Keys are `-> ~> <-> -- aggregated external context`
+and any tag the view colours; every key needs a label. A view shows only the
+entries it draws, so one block can go in every view. A legend keys colours: an
+element's own `color:` is never keyed, and a `highlight #tag` needs no key (it
+dims the rest) — to key a tag, colour it. There is no `legend auto`.
 
 Zones mark deployment boundaries: `zone id "Label" kind { contains a, b.c }`,
 kinds `account | region | vpc | subnet | network | cloud | onprem | custom`.
@@ -380,9 +413,20 @@ view shop {                 // name matching a system = that system's view
                             // one tag per line; wins over an element's own color:
   note right-of db "Single-table design; see ADR-42"
   note top-right "Audit scope: Q3" { style: warning }
+  // context for the reader: prose under the title, the drawing below it
+  about """
+    The checkout path **as it runs today**.
+
+    - Writes are synchronous — see `ADR-42`
+    - Runbook: [checkout on-call](https://runbooks.example.com/checkout)
+  """
   context off               // drop the muted neighbour cards this view earned
                             // (default is `context auto`)
-  legend auto               // footer key of the styles actually used
+  legend {                  // what the marks mean — only those this view draws
+    #pci "Card data in scope"
+    ->   "Request"
+    ~>   "Event"
+  }
   titleblock {                // a meta chip under the title. version/commit/
     subtitle: "Landscape view" // date are reserved — their values stand alone,
     version: "2026-07"         // and `commit` sets in mono. Any other key
@@ -391,6 +435,14 @@ view shop {                 // name matching a system = that system's view
   }
 }
 ```
+
+Prose — `about` and notes — takes `**bold**`, `` `code` ``,
+`[text](https://…)`, `- ` bullets and a blank line between paragraphs; a
+`"""` block string spans lines. Nothing else formats (no `#`, no `*italic*`).
+A note is a callout on one thing; anything longer — what the view shows, what
+is changing, where the runbook is — goes in `about`. Never edit a rendered SVG
+or PNG to add text: `render --check` then reports it stale on every run. Say it
+in the source.
 
 When the reader wants **everything on one page** — every container open to
 leaf depth, no clicking around — declare a full-detail view with `expand *`
@@ -669,23 +721,27 @@ Six packs, and the ids you'll reach for in each:
   `k8s/pvc` · `k8s/hpa` · `k8s/job` · `k8s/cronjob` · `k8s/crd` · `k8s/node` ·
   `k8s/etcd` · `k8s/control-plane` · `k8s/api` · `k8s/sched` · `k8s/kubelet`.
   `logos/kubernetes` when the cluster is one box in a wider estate.
-- **`logos/`** — 147 product marks plated in their brand colour, the non-cloud
+- **`logos/`** — 283 product marks plated in their brand colour, the non-cloud
   half of a stack: `logos/postgres` · `logos/mysql` · `logos/mongodb` ·
   `logos/redis` · `logos/kafka` · `logos/rabbitmq` · `logos/elasticsearch` ·
-  `logos/docker` · `logos/terraform` · `logos/nginx` · `logos/github` ·
-  `logos/gitlab` · `logos/grafana` · `logos/prometheus` · `logos/datadog` ·
-  `logos/sentry` · `logos/stripe` · `logos/snowflake` · `logos/cloudflare` ·
-  `logos/vercel` · `logos/react` · `logos/python` · `logos/go` · `logos/rust`.
-  Slack, Twilio, Salesforce, Heroku, gRPC and dbt have no mark upstream — use
-  `box` or the label.
-- **`sys/`** — 195 generic Lucide icons for what no vendor draws, and it needs
-  no `pack` statement. Ids are Lucide's own names, so a word you would say
-  (`process`, `analytics`, `device`, `web`) is usually *not* one — pick from
+  `logos/firebase` · `logos/docker` · `logos/terraform` · `logos/pulumi` ·
+  `logos/nginx` · `logos/github` · `logos/gitlab` · `logos/grafana` ·
+  `logos/prometheus` · `logos/datadog` · `logos/sentry` · `logos/keycloak` ·
+  `logos/stripe` · `logos/snowflake` · `logos/cloudflare` · `logos/vercel` ·
+  `logos/linux` · `logos/anthropic` · `logos/pytorch` · `logos/react` ·
+  `logos/python` · `logos/go` · `logos/rust`; `squinch icons search` finds
+  the rest. Slack, Twilio, Salesforce, Heroku, gRPC and dbt have no mark
+  upstream — use `box` or the label.
+- **`sys/`** — 200 generic Lucide icons for what no vendor draws, and it needs
+  no `pack` statement. Ids are Lucide's own names, and the words you would say
+  are aliases (`api`, `worker`, `process`, `analytics`, `device`, `mobile`,
+  `web`, `notification`, `scheduler`, `scanner`, `ml`) — or pick from
   these: compute `server` `container` `cpu` `code` `app-window` `terminal`
   `cog` `webhook` `workflow`; hardware `laptop` `monitor` `smartphone`
   `hard-drive` `printer`; network `network` `router` `wifi` `radio-tower`
-  `globe` `share-2`; security `lock` `key-round` `shield` `shield-check`;
-  data `database` `folder` `search` `archive` `table` `file`; places `factory`
+  `globe` `cloud` `share-2`; security `lock` `key-round` `shield` `shield-check`;
+  data `database` `folder` `search` `archive` `table` `file` `upload`
+  `download`; places `factory`
   `warehouse` `building-2` `house` `earth`; process and observability `clock`
   `timer` `repeat` `activity` `gauge` `chart-line` `siren` `bug`; commerce
   `shopping-cart` `credit-card` `wallet` `receipt-text` `truck`

@@ -1,16 +1,17 @@
-exchange = box "Exchange" external { subtitle: "price stream source" }
-feed     = sys/radio-tower "Feed Handler" { subtitle: "ingest + normalise" }
-pricing  = sys/gauge "Pricing Engine"
-ui       = sys/app-window "Trading UI"
-risk     = sys/shield-check "Risk Service"
-batch    = sys/clock "Reconciliation Batch" { subtitle: "overnight" }
+exchange = box "Exchange" external
 clearing = box "Clearing House" external
 
-exchange ~> feed "price stream" { tags: #continuous; animate: packets }
-feed ~> pricing "ticks" { tags: #continuous; animate: packets }
-pricing ~> ui "tick subscription" { tags: #continuous; animate: packets }
-batch -> clearing "nightly: reconcile fills" { tags: #nightly; style: dotted }
-risk -> pricing "poll every few seconds: health" { tags: #poll; animate: pulse }
+feed    = sys/radio-tower "Feed Handler" { subtitle: "ingest · normalise" }
+pricing = sys/gauge "Pricing Engine"
+ui      = sys/monitor "Trading UI"
+risk    = sys/shield-check "Risk Service"
+recon   = sys/clock "Fills Reconciliation" { subtitle: "overnight batch" }
+
+exchange ~> feed "price stream" { tags: #continuous }
+feed ~> pricing "ticks" { tags: #continuous }
+pricing ~> ui "tick subscription" { tags: #continuous }
+recon -> clearing "reconcile day's fills" { tags: #nightly, style: dotted }
+risk -> pricing "health poll, every few secs" { tags: #poll, animate: pulse }
 
 view landscape {
   title "Market Data Path"
@@ -18,6 +19,12 @@ view landscape {
   color #continuous blue
   color #nightly amber
   color #poll violet
-  legend auto
-  layout { rows [exchange batch] [feed clearing] [pricing risk] [ui] }
+  legend {
+    #continuous "Continuous stream"
+    #nightly "Nightly batch"
+    #poll "Periodic poll"
+  }
+  layout {
+    rows [exchange recon] [feed clearing] [pricing] [ui risk]
+  }
 }

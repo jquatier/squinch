@@ -28,11 +28,10 @@ gw -> checkout.api
 gw -> identity.api
 
 view landscape {
-  title "System Landscape"
+  title "Microservices Landscape"
   include *
 }
 
 view checkout {
   title "Checkout Service"
-  scope checkout
 }

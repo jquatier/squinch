@@ -2,19 +2,23 @@ pack aws
 
 partner = box "Partner System" external
 
-gw  = aws/api-gateway "Public API Gateway"
-sfn = aws/step-functions "Request Workflow"
-validate = aws/lambda "Validation"
-billing  = aws/lambda "Billing"
-db = aws/aurora "Aurora" datastore
+system platform "Our Platform" {
+  gw         = aws/api-gateway "Public API"
+  workflow   = aws/step-functions "Request Workflow"
+  validate   = aws/lambda "Validation"
+  billing    = aws/lambda "Billing"
+  db         = aws/aurora "Aurora" datastore
 
-partner -> gw "calls API"
-gw -> sfn "starts workflow"
-sfn -> validate
-sfn -> billing
-billing -> db "writes"
+  gw -> workflow
+  workflow -> validate
+  workflow -> billing
+  billing -> db "writes"
+}
+
+partner -> platform.gw "calls"
 
 view landscape {
-  title "Partner B2B Flow"
+  title "Partner B2B Integration"
   include *
+  expand platform
 }

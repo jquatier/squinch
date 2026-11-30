@@ -6,20 +6,208 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
-## Unreleased
+## 0.24.0 — 2026-11-25
 
-- **A new layout engine, written for Squinch.** ELK is gone, and so is the `elkjs` dependency. One engine now places every node and draws every wire, where there used to be ELK plus three routers of our own. **Every view redraws**, so run `--sync` after upgrading.
-- What the pictures gain: fewer crossings (73 → 22 across the 259 views this repo owns), fewer bends (1,174 → 705), no jog too short to draw as a corner, and nothing almost-aligned — every node's centre line sits on one 8px grid. A node whose edges fan out stands over the middle of them.
-- Every edge ends on the node it names, also inside an expanded container or a zone. A wire no longer stops at a container's wall.
-- Things that were errors or warnings now just draw: an edge running back up between declared rows (the "hint conflict … runs upward" errors are gone, in a view and in a container's own `layout { }`); a `rows` band with an unlisted node on a path between its members (the band is kept); two members of an expanded container sharing a row with an edge between them; `rows`/`cols`/`place` between the members of one zone, which may also name the zone by its id.
-- `wrap N` folds any row wider than N, in the view and in every container it opens, and a container's own `layout { wrap N }` follows it wherever it is opened. It used to fold one chain or one fan-out and warn on everything else. The only warning left is "`wrap N` has no effect — no row here is wider than N".
-- `align` and `cols` hold exactly, inside containers too. `route … from/to` is honoured on edges that span rows; where a side cannot be used `check` says "could not use the side it asks for here". New warning: "`a` → `b` is not drawn — one end is inside the other".
-- A note beside a node keeps its place inside that node's container or zone; a note on an edge stands beside its wire.
-- Layout is about ten times faster (the same 259 views: 2.5 s → 0.25 s), and core's install is smaller by ELK.
-- An edge label is crossed by no wire but its own: it moves along its wire to a clear place, and where there is none its neighbours make room.
-- `align` or `cols` naming two nodes that sit on the same row leaves them side by side and warns that they "cannot share an axis"; side by side is `rows`. No combination of hints can draw two nodes on top of each other.
-- Known rough edges: a few very dense diagrams draw more crossings than before; `route … from/to` does not yet pick the side nearer the edge's destination; canvases are a little tighter, so a note pinned to a corner sits closer to the content.
-- Re-run `squinch skill` to teach agents: the layout section and the cookbook drop the guidance that only worked around the old engine. `docs/notes/layout-engine.md` records why the engine was replaced and how the new one works.
+**Icons for most of a modern stack.** The `logos` pack nearly doubles, from 147 product marks to 283, so the things architecture diagrams name and squinch used to draw as a plain box now have their mark: model providers and AI tooling, operating systems and hypervisors, infrastructure as code, identity, network gear, data and observability tools. The new [assistant example](https://github.com/jquatier/squinch/blob/main/examples/assistant/assistant.squinch) draws a support assistant on a language model almost entirely with them.
+
+![A support assistant on a language model: retrieval over the help centre, a gateway that picks a model per request, and an evaluation loop that feeds the next fine-tune.](https://github.com/jquatier/squinch/blob/v0.24.0/examples/assistant/assistant.assistant.light.svg?raw=true)
+
+No diagram in this repo redraws. One of yours does if it uses `logos/netlify`, `logos/python` or `logos/elixir`, whose marks changed upstream (below); run `squinch render --sync` after upgrading if you do. Re-run `squinch skill` so your agents know the new marks and words.
+
+### Product marks
+
+- **136 new marks**, all from Simple Icons (CC0), the source the pack already uses:
+  - AI and ML: Anthropic, Mistral, Hugging Face, LangChain, Ollama, PyTorch, TensorFlow, Jupyter, MLflow, Ray, Qdrant, Milvus.
+  - Operating systems and virtualization: Linux, Ubuntu, Debian, Red Hat, Alpine, Android, iOS, macOS, VMware, Proxmox, Nutanix, OpenStack.
+  - Data: Firebase, Couchbase, ScyllaDB, TiDB, Timescale, Vitess, Neon, Airbyte, Trino, Presto, Superset, Metabase, PostHog.
+  - Platform: Pulumi, OpenTofu, Packer, Chef, Puppet, Rancher, Nomad, Dapr, k3s, Fly.io, Hetzner, Alibaba Cloud, Cloudflare Workers.
+  - Security and network: Keycloak, Tailscale, WireGuard, Fortinet, Palo Alto Networks, HAProxy, F5, Juniper, Cilium, Linkerd.
+  - Also observability, CI/CD and SaaS: Dynatrace, Fluentd, Thanos, Snyk, Tekton, Harbor, Notion, Figma, Zendesk, SAP, and more.
+- **Five new search categories**: AI, Security, Network, Operating system and Workflow. `squinch icons search` groups the marks by role.
+- **25 more short names**: `couchdb`, `superset`, `rhel`, `alpine`, `cpp`, `bash`, `wasm`, `hf`, `tofu`, `artifactory` and others, alongside the upstream ids.
+- **Three existing marks changed upstream.** Netlify has new artwork, and its plate is now black rather than teal. Python has new artwork. Elixir's plate is a lighter purple.
+
+### Generic icons and the words you would use
+
+- **`sys/api`, `sys/worker`, `sys/process`, `sys/device`, `sys/web` and 16 more now resolve**, to the icon each word means:
+  - `api` draws braces, `worker` a cog, `process` a workflow;
+  - `analytics` and `chart` a bar chart, `device` and `mobile` a phone;
+  - `scheduler` a calendar clock, `ml` and `ai` a circuit brain.
+
+  These were the words agents guessed most. `sys/api` alone failed 15 times in our agent test runs, and `check` suggested `sys/ads`.
+- **Four of those were retired in July and are back:** `api`, `worker`, `mobile` and `scheduler`. They had been left unresolvable on purpose when the generic set moved to Lucide. Each now draws what its name says; the other retired names still fail `check`.
+- **Five new icons**: `upload`, `download`, `cloud`, `scan-barcode` and `briefcase-conveyor-belt`, for 200 in all.
+- **Cloud packs answer to a few more names:** `aws/aws` draws the AWS mark, and Azure accepts `synapse`, `power-bi`, `devops`, `pipelines` and `blob-storage`.
+
+### Agents
+
+- The skill names a few of the new marks and lists the words that now work in `sys/`. It also shows a third party keeping its mark: `logos/stripe "Stripe" external`. Agents had drawn Stripe as a plain box twenty times.
+- Gauntlet round 40, run on the new packs: 41 of 42 from the round, 32 of 42 clean on the first `check`, and the committed corpus scores 42 of 42.
+  - No agent hit an unknown icon in 213 calls.
+  - The monorepo prompt now draws Firebase and Metabase with their marks.
+  - Stripe never appears as a box.
+
+## 0.23.0 — 2026-11-25
+
+**Legends say what you mean.** A legend is now a list of what the marks mean, written by you: `legend { -> "Request"  ~> "Event"  #money "Payment path" }`. Squinch draws each swatch from the picture and shows the entries the view draws. The old `legend auto` labelled things for you, as `sync`, `async`, a zone's kind or a tag's name, and a legend is a claim about meaning that only the author can make.
+
+![Legends say what you mean.](https://github.com/jquatier/squinch/blob/v0.23.0/lookbook/out/16-legend-titleblock.pay.light.svg?raw=true)
+
+Every view with a legend redraws. A view that still says `legend auto` renders with no legend, and `check` warns, naming the keys that view draws: write a line for each, then run `squinch render --sync`. A note at the bottom of a view with a title block may also sit lower (below). Re-run `squinch skill` so your agents write the new block.
+
+### Legends
+
+- **One line per mark: a key and what it means.** Keys are the four arrows (`->` `~>` `<->` `--`), `aggregated`, `external`, `context`, and any tag the view colours. The colon is optional (`#money: "Payment path"`), and entries may share a line. Every key needs a label; none is written for you.
+- **A view shows the entries it draws**, in the order written, and leaves the rest out without a word, so one block can go in every view of a diagram. The lookbook's legend case does exactly that across its two views.
+- **Each swatch is the mark itself**: the arrow's own dash and heads in the theme's colour, the ×n pill, a hatched card for external, a dashed card for context. An arrow whose edges are all dotted gets a dotted sample.
+- **A tag is keyed by its colour.** `#money "Payment path"` draws a chip in the hue the view's `color #money` line gives it. An element's own `color:` is never keyed, and a `highlight` needs no key: a legend keys colours.
+- **One band under the drawing, and no wordmark.** It wraps at the canvas width and widens the canvas only for an entry wider than the drawing, where the old legend stretched it: the lookbook's coloured-by-tag view was drawn 549 px wide for a 304 px diagram and is now drawn 304 px wide.
+- **Zones and flows are not keys.** Their chips and badges name them. A flow's name now belongs in the view's `title`; the flows case moved it there.
+- **`check` catches the mistakes**, each with its fix: an unknown key with the one it meant (`sync` → `->`, `merged` → `aggregated`) and the full list, a missing label, a key written twice, an empty block, a second `legend` in one view (silently ignored before), and a tag no view colours. `legend off` warns that there is nothing to turn off.
+- The editor completes keys and coloured tags inside `legend { }`.
+
+![A legend keyed by tag colour, in a drawing no wider than itself.](https://github.com/jquatier/squinch/blob/v0.23.0/lookbook/out/36-colors.lens.light.svg?raw=true)
+
+### Fixed
+
+- **Notes no longer dodge an empty strip.** A note at the bottom of a view with a title block or legend was placed clear of a footer band nothing was drawn in, so it sat higher than the node it describes. It now stands level with it; the lookbook's about-and-notes case redraws.
+
+### Agents
+
+- The skill teaches the legend block: write one when the request asks for it or when colour carries meaning, key colours and never a highlight, and there is no `legend auto`.
+- Gauntlet rounds 37 to 39 ran on the new legend. Round 39 scored 41 of 42, 30 of 42 clean on the first `check`, and the committed corpus scores 42 of 42. No legend diagnostic fired in it: eight agents wrote a legend and every one checked clean, and the prompt that asks for one drew it in one call. The earlier two rounds each had an agent key a tag its view only highlighted, which is why the error and the skill now say a highlight needs no key.
+
+### Also in this release
+
+- The landing page opens on a new clip: a prompt in, a diagram out, a zoom through the system into its database, then a run through what else the corpus draws.
+- The skill's plugin is ready for the Claude Code plugin directory, with a listing icon and a marketplace description.
+
+## 0.22.0 — 2026-11-22
+
+**Prose on the page.** A view can now carry a paragraph or two of context under its title: what the view shows, what is about to change, where the runbook is. Until now there was nowhere to put it. The header held a title and one subtitle line, a note stopped at three lines, and `**bold**` was drawn with its asterisks, so agents edited the rendered SVG instead and `render --check` failed on every run after.
+
+![Prose on the page.](https://github.com/jquatier/squinch/blob/v0.22.0/lookbook/out/45-about-and-notes.checkout.light.svg?raw=true)
+
+No diagram in this repo redraws, and neither does a plain note. A view that asks for a `route` side may now draw it differently, because the side carries further (below). Run `render --check` if you use them. PNG exports redraw, with their titles in the right weight. Re-run `squinch skill` so your agents learn `about` and the new `route` rules.
+
+### About and formatted notes
+
+- **`about` on a view** sets prose in the header under the title, and the drawing moves down to make room. One per view.
+- **`"""` block strings** span lines and are dedented, anywhere a string goes. Prose keeps the line breaks; one-line text reads them as spaces.
+- **One small set of formatting**, the same for `about` and notes: paragraphs, `- ` bullets, `**bold**`, `` `code` `` and `[text](https://…)` links. Anything else is drawn as typed and `check` warns, and so does a link that is not http or https.
+- **Notes are drawn whole.** A note grows to fit what it says rather than stopping at a third line with an ellipsis. Past six lines, `check` points at `about`.
+- The lookbook has a new [About and notes case](https://github.com/jquatier/squinch/blob/main/lookbook/cases/45-about-and-notes.squinch), and the editor and the playground highlight the new strings.
+
+### Route sides
+
+- **A side carries through every wall around the node.** `route shop.api -> audit from east` now leaves API by its east side and leaves Shop by its east wall too, through zones as well. Before, it turned down inside Shop and came out of the bottom, with nothing said. A row-mate in the way no longer stops it: the edge goes over or under the row.
+- **A side takes any number of edges.** The "that wall already carries a wire" refusal is gone. Edges asked out of one side are ordered so that none crosses another.
+- **A wire asked out of the top or bottom goes round the nearer side.** It always turned east, so `from north` toward something to the west went round the far side of the box and back across its other wires.
+- **A refused side says why**, naming the node, the side and the cause, with a fix line that writes the change. A `route` that names no edge in the view writes the spelling the view needs: the card while it is collapsed, the node inside once it is open.
+- **`from` and `to` may be on separate lines** and in either order. Two lines asking one end for different sides are an error.
+- The new [payments example](https://github.com/jquatier/squinch/blob/main/examples/payments/payments.squinch) uses route sides across three clouds. It draws with every icon pack and has no crossings.
+
+![Card payments across three clouds — and every icon pack in one picture.](https://github.com/jquatier/squinch/blob/v0.22.0/examples/payments/payments.platform.light.svg?raw=true)
+
+### Fixed
+
+- **PNG text is drawn in the weight it asks for.** Every PNG title and other medium or semibold text was drawn in the regular weight, because the bundled font files lost the family name resvg matches on. SVGs were never affected and do not change.
+- **`route a -> b to east` turns the right end.** A lone `to` was applied to the edge's source.
+- **A chain of hops gets one error.** `a -> b -> c -> d -> e` sent the parser into four unrelated errors with the real one sixth. It is now one error listing each hop to write.
+- **`view db { title "Schema"  scope shop.db }`** got a bare syntax error. It now says `scope` starts a second statement and writes the line with a `;`.
+
+### Agents
+
+- The skill teaches `about`, the formatting, and to say things in the source, never in the rendered file.
+- Gauntlet round 36, the first with `about`: 41 of 42 from the round, 31 of 42 clean on the first `check`, and the committed corpus scores 42 of 42. The new context prompt, which asks for a section above the diagram without naming the feature, was clean in one call.
+
+### Also in this release
+
+- Wide diagrams order about 10% faster, with byte-identical pictures.
+
+## 0.21.0 — 2026-11-18
+
+**Relationships between tables.** An edge between two tables can now say how many rows take part at each end, and it draws as crow's-foot marks in place of the arrowhead.
+
+```squinch
+orders      -> customers "customer_id" { from: many         to: one }
+orders      -> coupons   "coupon_id"   { from: many         to: zero-or-one }  // the key is nullable
+order_items -> orders    "order_id"    { from: one-or-many  to: exactly-one }
+products    -- tags                    { from: many         to: many }
+```
+
+![A database of six tables with crow's-foot marks on the edges between them](https://github.com/jquatier/squinch/blob/v0.21.0/lookbook/out/44-relationships.schema.light.svg?raw=true)
+
+No existing diagram redraws. Re-run `squinch skill` so your agents learn the new attributes.
+
+### Relationship marks
+
+- **Two attributes, six words.** `from:` counts the rows of the table the edge starts at, `to:` those of the table it ends at. `one` and `many` say nothing about optionality; `exactly-one`, `zero-or-one`, `one-or-many` and `zero-or-many` state it. Write the plain words unless your schema says more.
+- **Both ends or neither**, between two tables, on a plain `->` or `--` edge. Anything else is a check error that writes the line to use.
+- **Drawn where both tables are.** In a view where the tables are inside a collapsed card, their edges and marks are inside it too. An edge with either end lifted draws as an ordinary arrow.
+- **Nothing is inferred.** The marks are what you wrote. `check` warns when they contradict the column the label names: the ends look swapped, or a `nullable` key is marked as required.
+- **Labels keep clear of the marks**, and a table with more relationships on one wall than it can hold apart gets a warning that names it. In a view that flows rightward that starts at five on one side.
+- **A changed mark is structural** in `squinch diff`.
+- The lookbook has a new [Relationships case](https://github.com/jquatier/squinch/blob/main/lookbook/cases/44-relationships.squinch) with all six marks.
+
+### Fixed
+
+- **A self-edge warns once, on its own line.** It used to warn once per view, at the view's line, including views that never showed the node. For a table, the warning now says to state the self-reference on the row: `manager_id uuid fk ref employees`.
+
+### Agents
+
+- The skill teaches the marks: plain `one` / `many` unless optionality is stated, a nullable key for `zero-or-one`, and marks only when the request or the schema gives the cardinality.
+- Gauntlet round 35: 39 of 40 from the round, and the committed corpus scores 41 of 41. The new schema prompt put every mark on the right end, and a tables prompt with nothing said between its tables drew none.
+
+## 0.20.0 — 2026-11-16
+
+**Squinch has a layout engine of its own.** Until now every diagram was laid out by ELK, a general-purpose graph library, with three routers of ours bolted on for the things it could not draw. This release replaces all of it with one engine written for architecture diagrams, and nothing else. `elkjs` is gone and no dependency took its place.
+
+**Every view redraws**, so run `--sync` after upgrading, and re-run `squinch skill` so your agents learn the simpler rules.
+
+### Better pictures
+
+- **A third of the crossings.** Across the 259 views this repo owned at the switch: crossings 73 → 22, bends 1,174 → 705.
+- **Balanced by default.** A node whose edges fan out stands over the middle of them, and a stage that branches stands between its two successors. Symmetry wins over a straight wire, every time.
+- **Nothing almost-aligned.** Every node's centre sits on one 8px grid, so two nodes are on a line or a clear step apart. No jog is too short to draw as a corner.
+- **Every edge ends on the node it names**, inside expanded containers and zones too. A wire no longer stops at a container's wall and leaves you to guess which box it meant.
+- **Labels stay readable.** An edge label is crossed by no wire but its own: it moves along its wire to a clear place, and where there is none its neighbours make room.
+- **Notes keep their place.** A note beside a node stays inside that node's container or zone; a note on an edge stands beside its wire. The engine reserves the room, so nothing has to dodge.
+
+### Much faster
+
+- **Layout is about ten times faster.** The same corpus: 2.5 s → 0.25 s; the median view went from 8 ms to under 1 ms, and no view got slower.
+- The 200-node benchmark (layout and render) went from 65.8 ms to 13.6 ms on the reference machine.
+- `@squinch/core` installs smaller by the whole of ELK, and the playground loads less.
+
+### Fewer things to get wrong
+
+Several errors and warnings existed only because the old engine could not draw what you asked for. They are gone, and the diagram is simply drawn:
+
+- **An edge running back up your `rows`** — a retry, a feedback loop, a monitor. The "hint conflict … runs upward" error is gone, in a view and in a container's own `layout { }`.
+- **A `rows` band is kept whole**, whatever unlisted node lies between its members.
+- **Two members of an expanded container may share a row** with an edge between them.
+- **Hints reach inside zones.** `rows`, `cols` and `place` arrange a zone's members, and may name a zone by its id to arrange the zones themselves.
+- **`wrap N` folds any row wider than N**, in the view and in every container it opens, and a container's own `layout { wrap N }` follows it wherever it is opened. It used to fold one chain or one fan-out and warn on everything else.
+- **`align` and `cols` hold exactly**, inside containers too.
+- **`route … from/to` is honoured** on edges that span rows, and `check` says so where a side cannot be used.
+
+What `check` still tells you, because it is still true: two nodes on the same row "cannot share an axis" (side by side is `rows`), a `wrap` that folds nothing, a `channel` that is not fully visible. No combination of hints can draw two nodes on top of each other.
+
+### Also in this release
+
+- **Attributes on one line need nothing between them.** `{ tags: #poll  animate: pulse }` parses; comma, semicolon and newline still work.
+- **An unknown icon id that is a word, not a typo, gets real answers.** `sys/download` now says ``closest: `sys/hard-drive-download` `` where it used to say only "run a search".
+- The lookbook's `align`, `rows`/`cols`, `route` and `wrap` cases are reworked so each shows its feature on the new engine, and `rows` gains a view with a retry running back up the pinned rows.
+- Gauntlet round 34, the first on the new engine: 39/39, 28 of 39 clean on the first `check`, and no agent hit a layout error.
+
+### Known rough edges
+
+- A few very dense diagrams draw more crossings than before.
+- `route … from/to` takes the side you ask for, not the side nearer the edge's destination.
+- Canvases are a little tighter, so a note pinned to a corner sits closer to the content.
+
+`docs/notes/layout-engine.md` records why the engine was replaced, how the new one works, and every decision behind it.
 
 ## 0.19.0 — 2026-11-11
 

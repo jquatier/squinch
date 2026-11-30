@@ -1,9 +1,9 @@
-req      = box "Request Service"
-policy   = box "Policy Engine"
-approver = box "Approver Service"
+request  = sys/server   "Request Service"
+policy   = sys/cog      "Policy Engine"
+approver = sys/server   "Approver Service"
 audit    = sys/database "Audit Log" datastore
 
-req -> policy "hands off"
+request -> policy "hands off"
 policy -> approver "calls"
 approver -> audit "writes"
 
@@ -11,6 +11,6 @@ view landscape {
   title "Approval Chain"
   include *
   layout {
-    rows [req] [policy audit] [approver]
+    rows [request] [policy audit] [approver]
   }
 }

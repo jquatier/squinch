@@ -1,6 +1,6 @@
 {
   "name": "@squinch/pack-aws",
-  "version": "0.19.0",
+  "version": "0.24.0",
   "license": "SEE LICENSE IN NOTICE",
   "repository": {
     "type": "git",
@@ -16,6 +16,18 @@
   },
   "type": "module",
   "description": "AWS Architecture Icons packaged for Squinch. Icon assets are Amazon's, redistributed verbatim under CC-BY-ND 2.0 \u2014 see NOTICE.",
+  "keywords": [
+    "aws",
+    "aws-icons",
+    "aws-architecture-icons",
+    "amazon-web-services",
+    "architecture-icons",
+    "architecture-diagram",
+    "cloud-icons",
+    "svg-icons",
+    "icons",
+    "squinch"
+  ],
   "files": [
     "pack.json",
     "icons",
