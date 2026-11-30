@@ -28,7 +28,7 @@
 //     ones are centred on the S edge they face (the midpoints of the ranges
 //     above); the stack keeps i = 9, where it lined up in the chosen draft.
 //   * Behind it all, the lattice itself is drawn as a grid filling a square
-//     (no rounded corners, no tile — the mark is transparent): every lattice
+//     centred on the S (no rounded corners, no tile — the mark is transparent): every lattice
 //     line faintly, and the six that run along the S's own strokes
 //     (i = 6, 11, 15, 19 and j = 6, 19) a little stronger. It is grey rather
 //     than white so it reads on a light page as well as a dark one.
@@ -112,13 +112,19 @@ if (gradients.length !== 2) throw new Error(`expected 2 gradients in docs/assets
 // namespaced, so this mark can be inlined beside mark.svg or mark-stack.svg
 const ns = (id: string) => id.replace(/^sq-/, "sqa-");
 
-// ── the viewBox: the grid's square, centred on the frame's extent ─────────
+// ── the viewBox: the grid's square, centred on the S ───────────────────────
+// mark.svg's own viewBox is the S's bounding box squared up about its centre,
+// so its centre is the S's; the square shares it, and the frame (which hangs
+// lower than the S, its nodes below the S's lower arms) has to fit inside.
+const [vx, vy, vw, vh] = src.match(/viewBox="([^"]+)"/)![1].trim().split(/\s+/).map(Number);
+const cx = vx + vw / 2, cy = vy + vh / 2;
+const SQ = { x0: cx - GRID_SIDE / 2, y0: cy - GRID_SIDE / 2, x1: cx + GRID_SIDE / 2, y1: cy + GRID_SIDE / 2 };
 const xs: number[] = [], ys: number[] = [];
 for (const [x, y] of [...WIRES.flat(), ...NODES.flatMap((d) => d.corners)]) xs.push(x), ys.push(y);
 for (const [x, y] of DOTS) xs.push(x - DOT.rx, x + DOT.rx), ys.push(y - DOT.ry, y + DOT.ry);
-const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-const SQ = { x0: cx - GRID_SIDE / 2, y0: cy - GRID_SIDE / 2, x1: cx + GRID_SIDE / 2, y1: cy + GRID_SIDE / 2 };
-if (Math.max(...xs) > SQ.x1 || Math.max(...ys) > SQ.y1) throw new Error("the frame does not fit the grid square");
+if (Math.min(...xs) < SQ.x0 || Math.max(...xs) > SQ.x1 || Math.min(...ys) < SQ.y0 || Math.max(...ys) > SQ.y1)
+  throw new Error("the frame does not fit the grid square");
+console.log(`frame margin in the square: left ${n(Math.min(...xs) - SQ.x0)} right ${n(SQ.x1 - Math.max(...xs))} top ${n(Math.min(...ys) - SQ.y0)} bottom ${n(SQ.y1 - Math.max(...ys))}`);
 const VIEW = `${n(SQ.x0)} ${n(SQ.y0)} ${GRID_SIDE} ${GRID_SIDE}`;
 
 /** Lattice line i = k (or j = k) clipped to the square, or null if it misses. */
