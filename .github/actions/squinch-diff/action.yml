@@ -28,7 +28,7 @@ runs:
     # Pinned to a commit SHA with the tag alongside, as ci.yml does: this
     # action runs in other people's repositories, where a moved tag would
     # reach further than it does here.
-    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
       with:
         node-version: 22
         # This action runs in someone else's repo and only needs `npx`, never a
@@ -61,7 +61,7 @@ runs:
         } >> "$GITHUB_OUTPUT"
     - name: Comment on the pull request
       if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
-      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         # The report quotes diagram labels verbatim (packages/core/src/diff),
         # so it is the PR author's text. Read it from the environment rather
