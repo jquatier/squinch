@@ -53,16 +53,16 @@ const pixelsOfPng = (file: string, size: number) => {
   );
 };
 
-/** The mark centred in a `size` square, `pad` px in from every side, on `bg`
- *  if given — the string scripts/brand-icons.mts renders. The mark is nested
+/** The mark filling a `size` square, on `bg` if given — the string
+ *  scripts/brand-icons.mts renders. The mark is nested
  *  whole as an inner `<svg>` that keeps its own viewBox, so its artwork is
  *  untouched and only the frame around it is new. */
-const framed = (mark: string, size: number, pad: number, bg?: string) =>
+const framed = (mark: string, size: number, bg?: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
   (bg ? `<rect width="${size}" height="${size}" fill="${bg}"/>` : "") +
   mark
     .replace(/^<\?xml[^>]*\?>\s*/, "")
-    .replace("<svg ", `<svg x="${pad}" y="${pad}" width="${size - 2 * pad}" height="${size - 2 * pad}" `) +
+    .replace("<svg ", `<svg width="${size}" height="${size}" `) +
   `</svg>`;
 
 describe("brand", () => {
@@ -72,15 +72,15 @@ describe("brand", () => {
   // riding the 5s default: a shared runner having a bad minute should not be
   // able to turn a brand guard into a red build.
   // Must match ICONS in scripts/brand-icons.mts.
-  const RASTERS: [name: string, file: string, size: number, pad: number, bg?: string][] = [
-    ["the site's apple-touch-icon", "apps/spa/public/apple-touch-icon.png", 180, 18, "#0B0C10"],
-    ["the VS Code extension's icon", "packages/vscode/icon.png", 256, 0],
-    ["the Claude plugin directory's icon", "packages/skill/.claude-plugin/icon.png", 1024, 96],
-    ["the Agent Plugins icon", "packages/skill/assets/icon.png", 512, 48],
+  const RASTERS: [name: string, file: string, size: number, bg?: string][] = [
+    ["the site's apple-touch-icon", "apps/spa/public/apple-touch-icon.png", 180, "#0B0C10"],
+    ["the VS Code extension's icon", "packages/vscode/icon.png", 256],
+    ["the Claude plugin directory's icon", "packages/skill/.claude-plugin/icon.png", 1024],
+    ["the Agent Plugins icon", "packages/skill/assets/icon.png", 512],
   ];
 
-  it.each(RASTERS)("%s is docs/assets/mark-architecture.svg at its size", (_, file, SIZE, PAD, BG) => {
-    const svg = framed(readFileSync(join(root, "docs/assets/mark-architecture.svg"), "utf8"), SIZE, PAD, BG);
+  it.each(RASTERS)("%s is docs/assets/mark-architecture.svg at its size", (_, file, SIZE, BG) => {
+    const svg = framed(readFileSync(join(root, "docs/assets/mark-architecture.svg"), "utf8"), SIZE, BG);
     const mark = pixelsOf(svg, SIZE);
     const icon = pixelsOfPng(join(root, file), SIZE);
 
