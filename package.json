@@ -15,7 +15,7 @@
     "plugin:zip": "git archive --format=zip -o squinch-openai.zip HEAD:packages/skill -- . \":(exclude).claude-plugin\""
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.6",
     "husky": "^9.1.7"
   }
 }
