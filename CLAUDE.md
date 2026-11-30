@@ -118,15 +118,22 @@ are real files there. Anything absolute must be anchored to
 
 **The brand mark is drawn once**, in `docs/assets/mark.svg`, and nothing else
 holds a second copy of it. The site's `favicon.svg` is that file, copied at
-build time, and does double duty as tab icon and page logo. `mark-stack.svg` —
-the layered mark, for wherever the logo runs large — is *generated* from it by
-`scripts/mark-stack.mts`, lifting its paths **and** its gradient stops, so a
-recolour propagates by re-running rather than by remembering. The copies that
-cannot be derived are the two rasters — `packages/vscode/icon.png` (a VSIX
-needs one, 256px) and `packages/skill/.claude-plugin/icon.png` (the plugin
-directory's listing icon, 1024px with the mark inset 96px) — so they are asserted instead:
-`packages/cli/test/brand.test.ts` rasterises the SVG at each size and demands
-pixel equality. Four byte-identical copies of the mark used to live in
+build time, and does double duty as tab icon and page logo. Two marks are
+*generated* from it, each lifting its paths **and** its gradient stops, so a
+recolour propagates by re-running rather than by remembering:
+`mark-stack.svg` — the layered mark, for wherever the logo runs large — by
+`scripts/mark-stack.mts`, and `mark-architecture.svg` — the S framed as a small
+wire diagram, transparent — by `scripts/mark-architecture.mts`. The copies that
+cannot be vectors are the four rasters, and all four wear the architecture
+mark, rendered from it by `scripts/brand-icons.mts`:
+`apps/spa/public/apple-touch-icon.png` (180px, opaque on `#0B0C10`),
+`packages/vscode/icon.png` (a VSIX needs one, 256px),
+`packages/skill/.claude-plugin/icon.png` (the Claude plugin directory's listing
+icon, 1024px, inset 96px) and `packages/skill/assets/icon.png` (the Agent
+Plugins logo, 512px, inset 48px). They are asserted rather than trusted:
+`packages/cli/test/brand.test.ts` renders the same framing and demands pixel
+equality, so its `RASTERS` and the script's `ICONS` must agree. Four
+byte-identical copies of the mark used to live in
 the tree, which was four chances for the brand to drift; two of them disagreed
 with the vector for three weeks.
 `packages/core` — the engine (see below).
@@ -669,6 +676,11 @@ in `layout-engine-spike.md`; `coplanar.md`, `wrap.md`, `edge-labels.md` and
 - `npx tsx scripts/mark-stack.mts` — regenerate the layered mark from
   `docs/assets/mark.svg`. Maintainer-only; its header records the measurements
   the shape was reconstructed from.
+- `npx tsx scripts/mark-architecture.mts`, then `npx tsx scripts/brand-icons.mts`
+  — regenerate the architecture mark from `docs/assets/mark.svg`, then the four
+  raster icons from it (the brand test fails until both are re-run after a
+  change to either). Maintainer-only; the first one's header records the
+  lattice the frame is placed on.
 - `npx tsx scripts/og.mts` — regenerate `apps/spa/public/og.png`, the social
   card: the landing's h1 lockup (`.hero-brand`) at three times the size — the
   layered mark lifted from `mark-stack.svg` beside the wordmark in the bundled
