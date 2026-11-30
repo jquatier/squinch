@@ -2,6 +2,7 @@
 # into one pull request per ecosystem. Everything else is a monthly catch-up:
 # one PR for npm minor and patch moves, and each npm major on its own, since a
 # major deserves its own reading and one break should not hold the rest back.
+# The language client and server are the exception and move as a pair.
 # A version must be a week old before Dependabot proposes it, the same idea as
 # pnpm's minimumReleaseAge, given more room.
 #
@@ -26,6 +27,11 @@ updates:
       npm-security:
         applies-to: security-updates
         patterns: ["*"]
+      # The language client and server speak one protocol version: the
+      # extension needs both on the same major, so they move together.
+      vscode-languageserver:
+        applies-to: version-updates
+        patterns: [vscode-languageclient, vscode-languageserver]
       npm-minor-and-patch:
         applies-to: version-updates
         update-types: [minor, patch]
