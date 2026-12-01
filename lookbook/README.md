@@ -591,3 +591,21 @@ Source: [`cases/45-about-and-notes.squinch`](cases/45-about-and-notes.squinch)
 | light | dark |
 |---|---|
 | ![](out/45-about-and-notes.checkout.light.svg) | ![](out/45-about-and-notes.checkout.dark.svg) |
+
+## Backgrounds
+
+A background: one line at the top of the file, beside `theme`, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card. Cards stay opaque, an opened frame takes a tint the background shows through, and labels on a wire cut the wire instead of sitting on a plate. A view cannot set its own, so both views here stand on the same one.
+
+Source: [`cases/46-backgrounds.squinch`](cases/46-backgrounds.squinch)
+
+**`landscape`**
+
+| light | dark |
+|---|---|
+| ![](out/46-backgrounds.landscape.light.svg) | ![](out/46-backgrounds.landscape.dark.svg) |
+
+**`opened`**
+
+| light | dark |
+|---|---|
+| ![](out/46-backgrounds.opened.light.svg) | ![](out/46-backgrounds.opened.dark.svg) |

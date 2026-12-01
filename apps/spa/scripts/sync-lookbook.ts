@@ -114,6 +114,8 @@ const REPRESENTATIVE: Record<string, string> = {
   "34-view-axes": "audit",
   // the case's first view is the landscape that draws no fields, on purpose
   "43-fields": "database",
+  // the opened view is the one wide enough for the background to read
+  "46-backgrounds": "opened",
 };
 const representative = (c: Case): Shot =>
   c.shots.find((s) => s.view === REPRESENTATIVE[c.slug]) ?? c.shots[0];

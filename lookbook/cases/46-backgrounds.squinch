@@ -1,0 +1,66 @@
+// A background: one line at the top of the file, beside `theme`, picks one of
+// the named set and draws it behind every view in place of the flat canvas.
+// It never means anything and never changes a card. Cards stay opaque, an
+// opened frame takes a tint the background shows through, and labels on a
+// wire cut the wire instead of sitting on a plate. A view cannot set its own,
+// so both views here stand on the same one.
+background flare
+
+person photographer "Photographer"
+person viewer "Viewer"
+
+system ingest "Ingest" {
+  description: "Takes the upload, keeps the original"
+  icon: sys/upload
+
+  upload = sys/upload "Upload API"
+  originals = sys/bucket "Originals" datastore
+
+  upload -> originals "store"
+}
+
+system pipeline "Processing" {
+  description: "Every image, through every step"
+  icon: sys/image
+
+  jobs = sys/inbox "Jobs"
+  resize = sys/image "Resize" { subtitle: "5 sizes · WebP" }
+  moderate = sys/scan-face "Moderation"
+  tag = sys/vision "Auto-tag"
+
+  jobs ~> resize
+  jobs ~> moderate
+  jobs ~> tag
+}
+
+system library "Library" {
+  description: "What a gallery is served from"
+  icon: sys/database-search
+
+  renditions = sys/bucket "Renditions" datastore
+  index = sys/database-search "Search index" datastore
+  api = sys/server "Gallery API"
+
+  api -> renditions "fetch"
+  api -> index "query"
+}
+
+cdn = sys/cdn "CDN" external
+
+photographer -> ingest.upload "upload"
+ingest.originals ~> pipeline.jobs "new image"
+pipeline.resize -> library.renditions "sizes"
+pipeline.moderate -> library.index "verdict"
+pipeline.tag -> library.index "labels"
+viewer -> cdn "browse"
+cdn -> library.api "miss"
+
+view landscape {
+  title "Image processing"
+  include *
+}
+
+view opened {
+  title "An image, from upload to gallery"
+  expand *
+}
