@@ -423,3 +423,60 @@ export const nightside: BackgroundSpec = {
     p.add(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R * (1 + 0.0015))}" fill="none" stroke="url(#${lg})" stroke-width="0.9"/>`);
   },
 };
+
+// Afterglow and Twilight came from a round of sunsets: the sky just after
+// the sun has gone, with the glow it left behind and no disc.
+
+/** A sky in bands: stops as [offset, light colour, dark colour]; the last
+ *  band is the ground's flat colour too. */
+function sky(p: Painter, stops: readonly (readonly [number, string, string])[]): void {
+  const [, l, d] = stops[stops.length - 1];
+  p.base = p.L(l, d);
+  p.vgrad(stops.map(([o, a, b]) => [o, p.L(a, b), 1] as [number, string, number]));
+}
+
+export const afterglow: BackgroundSpec = {
+  name: "afterglow", label: "Afterglow", group: GROUP, kind: "pitch",
+  blurb: "Just after the sun has gone: the sky banded indigo, rose and amber down to the foot of the diagram, warmest where it set, the first stars out above.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    sky(p, [[0, "#E3E4F0", "#090A1A"], [0.4, "#E9E2EE", "#160F2E"], [0.7, "#F3DDE6", "#2C1238"], [0.9, "#F8E2D8", "#421632"], [1, "#FAE8D4", "#56202C"]]);
+    p.glow(W * 0.4, H, S * 0.9, ORANGE, p.L(0.18, 0.18), 0.3);
+    p.glow(W * 0.4, H, S * 0.4, AMBER, p.L(0.22, 0.2), 0.3);
+    stars(p, 223, 90, (q) => { const y = q.range(0, H * 0.4); return [q.range(0, W), y, q.range(0.15, 0.55) * (1 - y / (H * 0.4))]; });
+  },
+};
+
+export const twilight: BackgroundSpec = {
+  name: "twilight", label: "Twilight", group: GROUP, kind: "pitch",
+  blurb: "Horizon just after sunset: the sun gone, its glow still burning amber and rose on the luminous horizon line, indigo deepening overhead, the floor grid catching the last of it.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    const o = 0.6, hy = H * o, cx = W * 0.5;
+    sky(p, [[0, "#E3E4F0", "#090A1A"], [o * 0.5, "#E9E2EE", "#160F2E"], [o * 0.8, "#F2DDE6", "#2A1238"], [o - 0.02, "#F7E1DA", "#3E1632"],
+      [o, "#F9E6D6", "#48182E"], [o + 0.0005, "#E9E4EE", "#120C1E"], [1, "#ECE7EE", "#07060E"]]);
+    // the glow the sun left on the horizon, in layers
+    const k = 1.3;
+    p.glow(cx, hy, S * 1.0, MAGENTA, p.L(0.1, 0.13) * k, 0.2);
+    p.glow(cx, hy, S * 0.6, ORANGE, p.L(0.18, 0.18) * k, 0.22);
+    p.glow(cx, hy, S * 0.28, AMBER, p.L(0.24, 0.2) * k, 0.26);
+    p.glow(cx, hy, S * 0.09, p.L("#FFFFFF", "#FFE2C0"), p.L(0.35, 0.22) * k, 0.3);
+    p.vgrad([[o, "#000000", 0], [1, "#000000", p.L(0, 0.22)]]);
+    // a fine line, brightest where the sun went down, over a soft bloom
+    const lc = p.L("#E8566E", "#FFD2A8"), la = p.L(0.85, 0.95);
+    const lg = lin(p, 0, 0, W, 0, [[0, lc, 0], [0.2, lc, la * 0.25], [0.5, lc, la], [0.8, lc, la * 0.25], [1, lc, 0]]);
+    p.glow(cx, hy, W * 0.6, lc, la * 0.35, 0.012);
+    p.add(`<rect y="${n1(hy - 0.6)}" width="${W}" height="1.2" fill="url(#${lg})"/>`);
+    // Horizon's floor grid: rays from the vanishing point, rungs closing up
+    // toward the horizon, fading in below it
+    const d: string[] = [];
+    for (let i = -24; i <= 24; i++) {
+      const xb = cx + i * 96;
+      d.push(`M${n1(cx + i * 6)} ${n1(hy)}L${n1(cx + (xb - cx) * 2.2)} ${n1(hy + (H - hy) * 2.2)}`);
+    }
+    for (let j = 1; hy + 5 * j * j <= H; j++) d.push(`M0 ${n1(hy + 5 * j * j)}H${W}`);
+    const gc = p.L("#C8587E", "#E87A8E"), ga = p.L(0.26, 0.28);
+    const fg = lin(p, 0, 0, 0, H, [[o, gc, 0], [o + 0.02, gc, 0.25 * ga], [o + (1 - o) * 0.5, gc, 0.8 * ga], [1, gc, ga]]);
+    p.add(`<path d="${d.join("")}" fill="none" stroke="url(#${fg})" stroke-width="0.72"/>`);
+  },
+};
