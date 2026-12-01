@@ -47,7 +47,7 @@ describe("the background set", () => {
     // set in this order under these headings. The first grouping followed the
     // order the set was designed in and opened with a group called "Earlier".
     const groups = [...new Set(BACKGROUNDS.map((b) => b.group))];
-    expect(groups).toEqual(["Squinch brand", "Light and colour", "Sky and space", "Grids and paper", "Line work", "Pattern and texture"]);
+    expect(groups).toEqual(["Squinch", "Light and colour", "Sky and space", "Grids and paper", "Line work", "Pattern and texture"]);
     // no group is split: its members are consecutive
     expect(BACKGROUNDS.map((b) => b.group).filter((g, i, a) => g !== a[i - 1])).toEqual(groups);
     expect(BACKGROUNDS[0].name).toBe("mark");

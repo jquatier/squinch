@@ -30,7 +30,7 @@ export interface Background extends BackgroundSpec {
  * modules under `set/` are split by how a ground is drawn, not by this.
  */
 const GROUPS: readonly (readonly [group: string, specs: readonly BackgroundSpec[]])[] = [
-  ["Squinch brand", [mark, prism, arches, watermark]],
+  ["Squinch", [mark, prism, arches, watermark]],
   ["Light and colour", [tide, halo, studio, frost, spectrum, flare, bokeh]],
   ["Sky and space", [dusk, afterglow, twilight, horizon, aurora, orbit, nebula, ecliptic]],
   ["Grids and paper", [grid, blueprint, field, paper, iso, hex]],

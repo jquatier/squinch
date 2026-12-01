@@ -32,7 +32,7 @@ composed for the canvas.
 
 ## The set
 
-### Squinch brand
+### Squinch
 
 | Name | Looks like |
 |---|---|
