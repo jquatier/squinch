@@ -1,0 +1,100 @@
+// The background registry: named grounds drawn behind a diagram in place of
+// the flat canvas. A file opts in with `background <name>`; unset, nothing
+// here runs and the render is byte-identical to one made before backgrounds
+// existed. `docs/notes/backgrounds.md` has the design and the rules.
+import type { Theme } from "../themes/index.js";
+import { hash8, lightness } from "./num.js";
+import { Painter } from "./paint.js";
+import type { BackgroundSpec } from "./types.js";
+import { grid, mark, tide } from "./set/early.js";
+import { watermark } from "./set/brand.js";
+
+export type { BackgroundSpec } from "./types.js";
+
+/** Every background, in the order a picker lists them. */
+export const BACKGROUNDS: readonly BackgroundSpec[] = [mark, tide, grid, watermark];
+
+/** The value that turns a file-level background off for one view. */
+export const NO_BACKGROUND = "none";
+
+/** What a host needs to list the set: everything but the drawing. */
+export interface BackgroundInfo {
+  name: string;
+  label: string;
+  group: string;
+  kind: "pitch" | "field";
+  blurb: string;
+}
+
+export function backgroundList(): BackgroundInfo[] {
+  return BACKGROUNDS.map(({ name, label, group, kind, blurb }) => ({ name, label, group, kind, blurb }));
+}
+
+export function backgroundNames(): string[] {
+  return BACKGROUNDS.map((b) => b.name);
+}
+
+export function findBackground(name: string): BackgroundSpec | undefined {
+  return BACKGROUNDS.find((b) => b.name === name);
+}
+
+/** A background drawn for one canvas and one theme. */
+export interface Ground {
+  name: string;
+  /** id-bearing definitions: gradients, masks, patterns, filters */
+  defs: string;
+  /** the ground itself, a `<g>` covering the whole canvas */
+  layer: string;
+  /** the fill a depth-0 container frame takes over this ground */
+  frame: string;
+  /** the colour the ground settles to at its edges */
+  edge: string;
+}
+
+const isDark = (t: Theme) => lightness(t.canvas) < 0.5;
+
+function painter(spec: BackgroundSpec, w: number, h: number, t: Theme): Painter {
+  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt);
+  spec.draw(p);
+  p.finish();
+  return p;
+}
+
+/** Colour-bearing attribute values, blanked: what is left is the shape of
+ *  the markup, which a light and a dark render of one background share. */
+const shapeOf = (s: string) => s.replace(/\b(fill|stroke|stop-color|color|flood-color)="[^"]*"/g, '$1=""');
+
+/**
+ * Draw a background over a `w`×`h` canvas.
+ *
+ * Ids are named after the markup's shape (`sq-bg-<name>-<hash>-…`), so a
+ * light and a dark render of the same canvas agree on every id (the adaptive
+ * merge needs that), and two views of different sizes in one HTML document
+ * can never claim one id for two bodies. `scope` is the document scope a
+ * multi-palette export appends to theme-dependent defs.
+ */
+export function paintBackground(name: string, w: number, h: number, t: Theme, scope = ""): Ground {
+  const spec = findBackground(name);
+  if (!spec) throw new Error(`unknown background \`${name}\``);
+  const p = painter(spec, w, h, t);
+  const defs = p.defs.join("");
+  const layers = p.layers.join("");
+  const prefix = `sq-bg-${spec.name}-${hash8(shapeOf(defs + layers))}-`;
+  const named = (s: string) => s.replace(/@B([a-z]+\d+)/g, (_, k: string) => `${prefix}${k}${scope}`);
+  return {
+    name: spec.name,
+    defs: named(defs),
+    layer: `<g data-kind="background" data-background="${spec.name}">${named(layers)}</g>`,
+    frame: p.frameColor(),
+    edge: p.edge(),
+  };
+}
+
+/** The colours a host needs before it has a canvas: what frames take, and
+ *  what to fill around the diagram. Size-independent by construction. */
+export function backgroundSurfaces(name: string, t: Theme): { frame: string; edge: string } {
+  const spec = findBackground(name);
+  if (!spec) throw new Error(`unknown background \`${name}\``);
+  const p = painter(spec, 64, 64, t);
+  return { frame: p.frameColor(), edge: p.edge() };
+}

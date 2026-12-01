@@ -1,0 +1,213 @@
+// Backgrounds (`src/backgrounds/`, docs/notes/backgrounds.md): named grounds
+// drawn behind a diagram. What is held here, mechanically:
+//
+// - the set is well-formed: names are identifiers, labels and groups exist;
+// - every background renders valid SVG in both themes, deterministically,
+//   pairs into one adaptive file, and shares one document in the HTML export;
+// - a light and a dark ground differ only in colour, so their ids agree;
+// - each ground fits its size budget, and a field keeps what it had when the
+//   canvas grows;
+// - the language: `background` at file and view level, `none`, unknown
+//   names, a second line, two files disagreeing;
+// - a render with no background is untouched (the goldens hold that).
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import {
+  backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
+} from "../src/index.js";
+import { BACKGROUNDS, paintBackground } from "../src/backgrounds/index.js";
+import { MARK } from "../src/backgrounds/mark.generated.js";
+import { validateSVG } from "../src/render/validate.js";
+import { liftMark } from "../scripts/gen-backgrounds-mark.js";
+
+const root = new URL("../../../", import.meta.url);
+const FIXTURE = readFileSync(new URL("examples/payments/payments.squinch", root), "utf8");
+const NAMES = BACKGROUNDS.map((b) => b.name);
+const shape = (s: string) => s.replace(/\b(fill|stroke|stop-color|color|flood-color)="[^"]*"/g, '$1=""');
+
+describe("the background set", () => {
+  it("names are identifiers, unique, with a label, group and blurb", () => {
+    expect(new Set(NAMES).size).toBe(NAMES.length);
+    for (const b of backgroundList()) {
+      expect(b.name, b.name).toMatch(/^[a-z][a-z0-9-]*$/);
+      expect(b.name).not.toBe("none");
+      expect(b.label.length, b.name).toBeGreaterThan(0);
+      expect(b.group.length, b.name).toBeGreaterThan(0);
+      expect(b.blurb.length, b.name).toBeGreaterThan(20);
+    }
+  });
+
+  it("draws the mark from docs/assets/mark.svg, not a copy of its own", () => {
+    // The brand mark is drawn once (CLAUDE.md). The generated module is a
+    // lift of it; re-run scripts/gen-backgrounds-mark.ts after a change.
+    const fresh = liftMark(readFileSync(new URL("docs/assets/mark.svg", root), "utf8"));
+    expect(JSON.parse(JSON.stringify(MARK))).toEqual(fresh);
+  });
+});
+
+describe.each(NAMES)("background %s", (name) => {
+  it("renders valid SVG in both themes, deterministically", async () => {
+    for (const theme of ["light", "dark"]) {
+      const a = await render(FIXTURE, { theme, background: name });
+      expect(a.ok, `${name}/${theme}`).toBe(true);
+      expect(a.background).toBe(name);
+      expect(validateSVG(a.svg!).ok, `${name}/${theme}`).toBe(true);
+      expect(a.svg).toContain(`data-background="${name}"`);
+      const b = await render(FIXTURE, { theme, background: name });
+      expect(b.svg).toBe(a.svg);
+    }
+  });
+
+  it("differs between light and dark only in colour", () => {
+    const l = paintBackground(name, 1448, 1040, themes.light);
+    const d = paintBackground(name, 1448, 1040, themes.dark);
+    expect(shape(d.defs + d.layer)).toBe(shape(l.defs + l.layer));
+  });
+
+  it("pairs into one adaptive file", async () => {
+    const r = await render(FIXTURE, { adaptive: true, background: name });
+    expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
+    expect(validateSVG(r.svg!).ok).toBe(true);
+  });
+
+  it("stays within its size budget", () => {
+    // ~10 KB gzipped at the reference canvas, so a background never costs
+    // more than the diagram it sits under.
+    for (const t of [themes.light, themes.dark]) {
+      const g = paintBackground(name, 1448, 1040, t);
+      const gz = gzipSync(g.defs + g.layer).length;
+      expect(gz, `${name}: ${gz} bytes gzipped`).toBeLessThan(10 * 1024);
+    }
+  });
+
+  it("draws at the smallest and the largest canvases", () => {
+    for (const [w, h] of [[64, 64], [384, 470], [4000, 2500]]) {
+      const g = paintBackground(name, w, h, themes.dark);
+      expect(validateSVG(`<svg xmlns="http://www.w3.org/2000/svg"><defs>${g.defs}</defs>${g.layer}</svg>`).ok).toBe(true);
+    }
+  });
+});
+
+describe("fields keep what they had when the canvas grows", () => {
+  const fields = BACKGROUNDS.filter((b) => b.kind === "field").map((b) => b.name);
+  it.each(fields)("%s", (name) => {
+    // Only the size-dependent attributes (the canvas-sized rects, and the
+    // centre, radius and transform of the vignette and the top lift) may
+    // move; the texture does not.
+    const strip = (s: string) =>
+      s.replace(/sq-bg-[a-z-]+-[0-9a-f]{8}-/g, "")
+        .replace(/ (width|height|cx|cy|r)="-?[\d.]+"/g, "")
+        .replace(/ gradientTransform="[^"]*"/g, "");
+    const a = paintBackground(name, 1448, 1040, themes.light);
+    const b = paintBackground(name, 1456, 1048, themes.light);
+    expect(strip(b.defs + b.layer)).toBe(strip(a.defs + a.layer));
+  });
+});
+
+describe("goldens", () => {
+  // A fingerprint per background and theme of a whole render, so a change to
+  // a ground is a reviewed change. UPDATE_GOLDEN=1 to rebless, after looking.
+  const file = new URL("golden/backgrounds.json", import.meta.url);
+  it("match", async () => {
+    const got: Record<string, string> = {};
+    for (const name of NAMES)
+      for (const theme of ["light", "dark"]) {
+        const r = await render(FIXTURE, { theme, background: name });
+        got[`${name}.${theme}`] = createHash("sha256").update(r.svg!).digest("hex");
+      }
+    if (process.env.UPDATE_GOLDEN || !existsSync(file)) {
+      writeFileSync(file, JSON.stringify(got, null, 2) + "\n");
+      return;
+    }
+    expect(got).toEqual(JSON.parse(readFileSync(file, "utf8")));
+  });
+});
+
+describe("rendering over a background", () => {
+  it("leaves a render with no background as it was", async () => {
+    const plain = await render(FIXTURE, { theme: "dark" });
+    const none = await render(FIXTURE, { theme: "dark", background: "none" });
+    expect(none.svg).toBe(plain.svg);
+    expect(plain.svg).not.toContain("sq-bg-");
+    expect(none.background).toBeUndefined();
+  });
+
+  it("cuts the wires under zone chips instead of painting the canvas over them", async () => {
+    const r = await render(FIXTURE, { theme: "light", background: "mark" });
+    expect(r.svg).toMatch(/<mask id="sq-knock-[0-9a-f]{8}"/);
+    expect(r.svg).toMatch(/<g mask="url\(#sq-knock-/);
+    // no canvas-coloured slab is left behind
+    expect(r.svg).not.toContain(`fill="${themes.light.canvas}"/>`.replace("/>", "") + ` rx="4"`);
+  });
+
+  it("puts an opaque patch under faded cards, so they do not read as glass", async () => {
+    const src = `system a "A" { x = sys/server "X" }\nsystem b "B" { y = sys/server "Y" }\na.x -> b.y\nview a { scope a }`;
+    const r = await render(src, { theme: "dark", background: "tide" });
+    expect(r.ok).toBe(true);
+    // the context card for b
+    expect(r.svg).toMatch(new RegExp(`<rect x="[\\d.]+" y="[\\d.]+" width="[\\d.]+" height="[\\d.]+" rx="8" fill="${themes.dark.canvas}"/>\\n<g data-path="b" data-kind="context-card" opacity="0.75">`));
+  });
+
+  it("shares one HTML document across views and both palettes", async () => {
+    const r = await exportHTML([{ name: "payments.squinch", src: FIXTURE }], { background: "watermark" });
+    expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
+    expect(r.html).toContain(`--sq-canvas:${backgroundSurfaces("watermark", themes.dark).edge}`);
+  });
+
+  it("gives a host the edge colour to fill around the diagram", () => {
+    for (const name of NAMES)
+      for (const t of [themes.light, themes.dark])
+        expect(backgroundSurfaces(name, t).edge).toMatch(/^#[0-9A-F]{6}$/);
+  });
+});
+
+describe("the background statement", () => {
+  const diag = (src: string | { name: string; src: string }[]) => {
+    const files = typeof src === "string" ? [{ name: "a.squinch", src }] : src;
+    return buildProject(files).diagnostics.filter((d) => d.severity === "error");
+  };
+  const SYS = `system s "S" { a = sys/server "A" }\n`;
+
+  it("sets the file's background, which a view may override or turn off", async () => {
+    const src = `background mark\n${SYS}view s { title "S" }\nview t { scope s\n background none }\nview u { scope s\n background tide }`;
+    expect(diag(src)).toEqual([]);
+    expect((await renderProject([{ name: "a", src }], { view: "s" })).background).toBe("mark");
+    expect((await renderProject([{ name: "a", src }], { view: "t" })).background).toBeUndefined();
+    expect((await renderProject([{ name: "a", src }], { view: "u" })).background).toBe("tide");
+    // the caller's choice wins over both
+    expect((await renderProject([{ name: "a", src }], { view: "u", background: "grid" })).background).toBe("grid");
+  });
+
+  it("refuses an unknown name with a did-you-mean", async () => {
+    const [d] = diag(`background marc\n${SYS}`);
+    expect(d.message).toBe("unknown background `marc`");
+    expect(d.fix).toContain("`mark`");
+    const r = await render(SYS, { background: "tyde" });
+    expect(r.ok).toBe(false);
+    expect(r.diagnostics.at(-1)!.fix).toContain("`tide`");
+  });
+
+  it("refuses a second line in one file or one view", () => {
+    expect(diag(`background mark\nbackground tide\n${SYS}`)[0].message).toBe("this file already sets a `background`");
+    expect(diag(`${SYS}view s { background mark\n background tide }`)[0].message).toBe("view `s` already sets a `background`");
+  });
+
+  it("refuses two files that disagree, naming the first", () => {
+    const [d] = diag([
+      { name: "a.squinch", src: `background mark\n${SYS}` },
+      { name: "b.squinch", src: `background tide\n` },
+    ]);
+    expect(d.message).toBe("`background tide` disagrees with `background mark` in a.squinch");
+    expect(diag([
+      { name: "a.squinch", src: `background mark\n${SYS}` },
+      { name: "b.squinch", src: `background mark\n` },
+    ])).toEqual([]);
+  });
+
+  it("is still an identifier everywhere else", () => {
+    // `background` is a keyword by @extend, like `theme`: a node may be called it
+    expect(diag(`system background "B" { a = sys/server "A" }`)).toEqual([]);
+  });
+});

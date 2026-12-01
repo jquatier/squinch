@@ -13,6 +13,7 @@ import { allPackNames, iconIds, iconMeta, iconExists, packExists, iconTitle } fr
 import { packInfo } from "./packs/registry.js";
 import { diffModels, formatDiff, formatDiffMarkdown } from "./diff/diff.js";
 import { suggest } from "./model/suggest.js";
+import { backgroundNames, findBackground, NO_BACKGROUND } from "./backgrounds/index.js";
 import type { BuildResult, Diagnostic, Loc, SModel, SView } from "./model/types.js";
 import { navViews, type NavView } from "./view/navigate.js";
 
@@ -206,6 +207,9 @@ export type * from "./model/types.js";
 // the one colour vocabulary, for editors that complete it and tests that sweep it
 export { HUES, LEGEND_KEYS } from "./model/types.js";
 export { hueOf } from "./themes/index.js";
+// the background set, for hosts that list it (the playground picker) and fill
+// around a diagram with its edge colour
+export { backgroundList, backgroundSurfaces, NO_BACKGROUND, type BackgroundInfo } from "./backgrounds/index.js";
 export type { Positioned } from "./layout/layout.js";
 export type { Theme } from "./themes/index.js";
 
@@ -218,6 +222,10 @@ export interface RenderResult {
    *  has nothing to draw — so it is the real length of the story, and the bound
    *  a viewer should step to. */
   flow?: { label: string; steps: number };
+  /** The background the render drew, after the option, the view and the
+   *  file were resolved; absent when it drew none. `backgroundSurfaces`
+   *  gives its edge colour for a host to fill around the diagram. */
+  background?: string;
 }
 
 /** Views a source declares, with the container each one scopes to (zoom targets). */
@@ -239,6 +247,9 @@ export async function render(
     adaptive?: boolean;
     /** Stamp the root with `data-squinch` — see `RenderOpts.toolVersion`. */
     toolVersion?: string;
+    /** A named background (`backgroundList()`), or `none`; overrides the
+     *  file's own `background`. */
+    background?: string;
   } = {},
 ): Promise<RenderResult> {
   return renderProject([{ name: "input", src }], opts);
@@ -263,6 +274,9 @@ export async function renderProject(
     defsScope?: string;
     /** Stamp the root with `data-squinch` — see `RenderOpts.toolVersion`. */
     toolVersion?: string;
+    /** A named background (`backgroundList()`), or `none`; overrides the
+     *  view's and the file's own `background`. */
+    background?: string;
   } = {},
 ): Promise<RenderResult> {
   // Normalized here as well as inside buildProject: this is a public entry
@@ -330,6 +344,24 @@ export async function renderProject(
       ok: false,
     };
 
+  // The background, like the theme: the caller's choice, then the view's,
+  // then the file's. `none` at any level turns it off from there down.
+  const bgName = opts.background ?? view.background ?? built.model.fileBackground;
+  const background = bgName && bgName !== NO_BACKGROUND ? bgName : undefined;
+  if (background && !findBackground(background)) {
+    const names = backgroundNames();
+    const m = suggest(background, names);
+    return {
+      diagnostics: [...diagnostics, {
+        severity: "error",
+        message: `unknown background \`${background}\``,
+        fix: (m ? `did you mean \`${m}\`? ` : "") + `available: ${names.join(", ")}, or ${NO_BACKGROUND}`,
+        loc: view.loc,
+      }],
+      ok: false,
+    };
+  }
+
   const { positioned, diagnostics: layoutDiags } = await layoutView(built.model, view, theme.font);
   diagnostics.push(...layoutDiags.map(stampFile(built.model, view)));
   if (diagnostics.some((d) => d.severity === "error")) return { diagnostics, ok: false };
@@ -356,6 +388,7 @@ export async function renderProject(
       collectDefs: opts.collectDefs,
       defsScope: opts.defsScope,
       toolVersion: opts.toolVersion,
+      background,
     });
 
   let svg = draw(theme);
@@ -378,5 +411,5 @@ export async function renderProject(
     svg = mergeAdaptive(svg, draw(pair));
   }
 
-  return { svg, diagnostics, ok: true, ...(flow ? { flow } : {}) };
+  return { svg, diagnostics, ok: true, ...(flow ? { flow } : {}), ...(background ? { background } : {}) };
 }

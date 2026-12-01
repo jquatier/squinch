@@ -444,6 +444,12 @@ is changing, where the runbook is — goes in `about`. Never edit a rendered SVG
 or PNG to add text: `render --check` then reports it stale on every run. Say it
 in the source.
 
+A diagram draws on a flat canvas. Only when the user asks for a backdrop, set
+`background <name>` once at the top of the file, beside `theme`; a view may
+override it, and `background none` turns it off for that view. An unknown name
+is an error that lists the set. It is a ground, never content: nothing on it
+means anything.
+
 When the reader wants **everything on one page** — every container open to
 leaf depth, no clicking around — declare a full-detail view with `expand *`
 (declare it after the landscape so the breadcrumb keeps pointing home). It

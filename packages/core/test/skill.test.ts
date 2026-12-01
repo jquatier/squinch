@@ -367,6 +367,11 @@ describe("the skill — diagnostic coverage", () => {
     "legend off` does nothing — a view has no legend unless it writes one",
     "needs a label — what does it mean in this view?",
     "this `legend { }` is empty",
+    // `background` (2026-12): an unknown name lists the set with a
+    // did-you-mean; the rest write the line to keep or the name to give.
+    "unknown background", "background` needs a background name",
+    "already sets a `background", "this file already sets a `background",
+    "background", "disagrees with `background",
   ]);
 
   it("every diagnostic that needs a technique is in the cookbook", () => {

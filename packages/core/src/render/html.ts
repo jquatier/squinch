@@ -28,6 +28,7 @@ import { fontFaceCSS, allFaces } from "./svg.js";
 import { RUNTIME_JS } from "./html/runtime.generated.js";
 import type { Diagnostic } from "../model/types.js";
 import { navViews, type NavView } from "../view/navigate.js";
+import { backgroundSurfaces, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
 
 export interface HTMLExportOpts {
   /** Which view opens. Default: the first declared one. */
@@ -55,6 +56,11 @@ export interface HTMLExportOpts {
    *  the shared-defs design exists to avoid, and a body lifted out of this
    *  file is not a `render -o` artifact anyway. See `RenderOpts.toolVersion`. */
   toolVersion?: string;
+  /** A named background for every view, or `none`. Default: the file's
+   *  `background`. Like the theme, it is the document's rather than each
+   *  view's — a view's own `background` is overridden here, so switching
+   *  views never swaps the ground under the reader. */
+  background?: string;
 }
 
 export interface HTMLExportResult {
@@ -146,6 +152,10 @@ export async function exportHTML(
         manifest: EMPTY,
       };
 
+  // the document's background, resolved once like its theme
+  const bgName = opts.background ?? built.model.fileBackground;
+  const background = bgName && bgName !== NO_BACKGROUND && findBackground(bgName) ? bgName : undefined;
+
   const defs = new Map<string, string>();
   const bodies = new Map<string, string>();
   const flows: Record<string, number> = {};
@@ -157,6 +167,9 @@ export async function exportHTML(
       // the one theme-dependent def (`sq-hatch`) needs a distinct id per
       // palette, or a dark view would draw with the light texture
       defsScope: `-${th}`,
+      // passed whatever it is, so an unknown name fails here as it does in
+      // `render`, and `none` overrides a view's own
+      background: bgName ?? NO_BACKGROUND,
       ...(flowStep === undefined ? {} : { flowStep }),
     });
     diagnostics.push(...r.diagnostics.filter((d) => d.severity === "error"));
@@ -199,6 +212,7 @@ export async function exportHTML(
     views: list,
     flows,
     toolVersion: opts.toolVersion,
+    background,
   });
 
   return {
@@ -226,11 +240,12 @@ function document(a: {
   views: NavView[];
   flows: Record<string, number>;
   toolVersion?: string;
+  background?: string;
 }): string {
   // chrome colours come from the same theme tokens the diagram draws with, so
   // the frame around a dark diagram is dark (DESIGN §10)
   const vars = (t: Theme, sel: string) =>
-    `${sel}{--sq-canvas:${t.canvas};--sq-ink:${t.ink};--sq-muted:${t.muted};--sq-border:${t.border};--sq-surface:${t.surface}}`;
+    `${sel}{--sq-canvas:${a.background ? backgroundSurfaces(a.background, t).edge : t.canvas};--sq-ink:${t.ink};--sq-muted:${t.muted};--sq-border:${t.border};--sq-surface:${t.surface}}`;
   const themeVars = a.palette
     .map((t, i) => vars(t, i === 0 ? ":root,:root[data-theme=\"" + t.name + "\"]" : `:root[data-theme="${t.name}"]`))
     .join("");

@@ -38,6 +38,7 @@ import { normalizeFiles, unquote } from "./source.js";
 import { parseProse } from "../prose.js";
 import { noteBox, NOTE_LINES } from "../layout/sizes.js";
 import { themes } from "../themes/index.js";
+import { backgroundNames, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
 import type {
   ArrowKind, BuildResult, Diagnostic, Hue, Loc, RelPos, SContainer, SEdge, SField, SModel, SNode, SNote, SView, Side, SFlow, SZone, ZoneKind, ZoneLabelPos,
 } from "./types.js";
@@ -222,6 +223,20 @@ export function buildProject(input: ProjectFile[]): BuildResult {
    * with "1 file(s) OK" and then failed the very next `render`. For a tool
    * whose loop is check-then-render, check has to be the authority.
    */
+  /** A background name is static too, and checked here for the same reason
+   *  as a theme: so `check` catches the typo, not the first render. */
+  const checkBackground = (ctx: Ctx, at: SyntaxNode, name: string) => {
+    if (name === NO_BACKGROUND || findBackground(name)) return;
+    const names = backgroundNames();
+    const s = suggest(name, [...names, NO_BACKGROUND]);
+    error(ctx, at, `unknown background \`${name}\``,
+      s ? `did you mean \`${s}\`?` : `backgrounds: ${names.join(" | ")} | ${NO_BACKGROUND}`);
+  };
+  // Which file set the project's background, so a second file disagreeing
+  // can be told where the first one is. Theme is last-file-wins; a
+  // background is not, because two files asking for two grounds is a
+  // contradiction the check should name rather than settle by file order.
+  let fileBackgroundIn: string | undefined;
   const checkTheme = (ctx: Ctx, at: SyntaxNode, name: string) => {
     if (name in themes) return;
     const s = suggest(name, Object.keys(themes));
@@ -515,7 +530,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       // Whitespace cannot be the separator: after a label, a word may be a
       // kind (`datastore`) as well as the next statement.
       const STATEMENTS = new Set([
-        "title", "theme", "scope", "only", "include", "exclude", "detail", "expand", "preview", "context",
+        "title", "theme", "background", "scope", "only", "include", "exclude", "detail", "expand", "preview", "context",
         "highlight", "color", "show", "legend", "titleblock", "about", "note", "layout",
         "direction", "lines", "density", "rows", "cols", "place", "align", "route", "channel", "wrap",
         "pack", "person", "system", "container", "zone", "flow", "view",
@@ -1042,6 +1057,19 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       model.fileTheme = ctx.text(ftIdent);
       checkTheme(ctx, ftIdent, model.fileTheme);
     }
+    const [fb, ...fbMore] = top.getChildren("FileBackground");
+    const fbIdent = fb?.getChild("Ident");
+    if (fb && !fbIdent) error(ctx, fb, "`background` needs a background name", `background ${backgroundNames()[0]}`);
+    else if (fbIdent) {
+      const name = ctx.text(fbIdent);
+      checkBackground(ctx, fbIdent, name);
+      if (model.fileBackground !== undefined && model.fileBackground !== name)
+        error(ctx, fb, `\`background ${name}\` disagrees with \`background ${model.fileBackground}\` in ${fileBackgroundIn}`,
+          "a project has one background — keep one of the two lines, or set it per view inside `view { }`");
+      else { model.fileBackground = name; fileBackgroundIn = ctx.name; }
+    }
+    for (const m of fbMore)
+      error(ctx, m, "this file already sets a `background`", "keep one `background` line");
     // `person id "Label"` is `id = person "Label"` with the words in the
     // other order (SPEC §3), so it goes through the same declaration: the
     // `person` keyword is a direct child of both shapes, there is no icon ref,
@@ -1926,6 +1954,15 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       view.theme = ctx.text(themeIdent);
       checkTheme(ctx, themeIdent, view.theme);
     }
+    const [bg, ...bgMore] = body.getChildren("BackgroundStmt");
+    const bgIdent = bg?.getChild("Ident");
+    if (bg && !bgIdent) error(ctx, bg, "`background` needs a background name", `background ${backgroundNames()[0]}`);
+    else if (bgIdent) {
+      view.background = ctx.text(bgIdent);
+      checkBackground(ctx, bgIdent, view.background);
+    }
+    for (const m of bgMore)
+      error(ctx, m, `view \`${view.name}\` already sets a \`background\``, "keep one `background` line");
     const inScope = view.scope ?? "";
 
     // `only` is the view's filter — the *which* axis, where `scope` is *where*.
