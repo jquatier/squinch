@@ -6,9 +6,11 @@ the agent a real repository. An agent, armed with only
 must produce a clean diagram for each. **v1 ships at ≥ 16/20 with zero human
 layout fixes** (the original ≥ 8/10 bar, at the current prompt count).
 
-> **Current standing: the committed corpus scores 42/42 on the deep scorer; the
-> latest round itself — the first with `about` and formatted prose — scored
-> 41/42, with 31 of 42 answered in one `check` call.** The
+> **Current standing: the committed corpus scores 43/43 on the deep scorer; the
+> latest full round itself — the first with `about` and formatted prose — scored
+> 41/42, with 31 of 42 answered in one `check` call. Prompt 43 (a backdrop asked
+> for by feel) has had one solo run so far: the agent opened
+> `references/backgrounds.md` and picked `orbit`.** The
 > solutions those agents wrote are committed in `solutions/` and re-scored by CI
 > on every push, so the claim is inspectable rather than asserted.
 >

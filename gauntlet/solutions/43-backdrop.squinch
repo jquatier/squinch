@@ -1,0 +1,22 @@
+background orbit
+
+sats    = sys/satellite-dish "Satellites"
+ground  = sys/radio-tower "Ground Station"
+kafka   = logos/apachekafka "Telemetry Topic" { subtitle: "Kafka" }
+flink   = logos/apacheflink "Aggregation Job" { subtitle: "Flink" }
+ch      = logos/clickhouse "ClickHouse" datastore
+grafana = logos/grafana "Mission Dashboard" { subtitle: "Grafana" }
+person ops "Mission Control"
+
+sats -> ground "downlink"
+ground ~> kafka "readings"
+kafka ~> flink "consumes"
+flink -> ch "aggregates"
+grafana -> ch "reads"
+ops -> grafana
+
+view landscape {
+  title "Satellite Telemetry Pipeline"
+  include *
+  layout { direction right }
+}

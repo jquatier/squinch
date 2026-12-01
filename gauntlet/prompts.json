@@ -895,5 +895,20 @@
         "\\[[^\\]\\n]+\\]\\(https://runbooks\\.example\\.com/orders/?\\)"
       ]
     }
+  },
+  {
+    "id": "43-backdrop",
+    "prompt": "Draw our satellite telemetry pipeline for a launch keynote slide: satellites downlink readings to a ground station, which streams them into a Kafka topic; a Flink job consumes the topic and writes aggregates to ClickHouse, and a Grafana dashboard reads from ClickHouse for mission control. The keynote's theme is space, so set the diagram on a starry night-sky backdrop.",
+    "expect": {
+      "minNodes": 5,
+      "minAsync": 1,
+      "background": [
+        "orbit",
+        "nebula",
+        "ecliptic",
+        "aurora",
+        "constellation"
+      ]
+    }
   }
 ]

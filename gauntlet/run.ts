@@ -312,7 +312,7 @@ const ESCAPES = [/\/Users\//, /~\//, /\.\.\//, /github\/squinch/];
  *  recorded per prompt: a cookbook nobody reads is lookup material that should
  *  be back in the body, and the split's whole claim is that the body carries
  *  the common case alone. */
-const REFERENCES = ["cookbook", "icons"];
+const REFERENCES = ["backgrounds", "cookbook", "icons"];
 /** The serialized inputs of every tool call on one stream-json line — an
  *  assistant turn's `tool_use` blocks — and nothing else on it. */
 function toolInputs(line: string): string[] {

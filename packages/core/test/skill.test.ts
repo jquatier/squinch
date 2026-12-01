@@ -18,7 +18,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative, sep } from "node:path";
-import { buildModel, iconExists, packExists } from "../src/index.js";
+import { backgroundList, buildModel, iconExists, packExists } from "../src/index.js";
 
 // The skill lives in packages/skill, which is the plugin directory itself and
 // so holds nothing but what a plugin may ship (the last describe below says
@@ -405,8 +405,8 @@ describe("the skill directory", () => {
   // The body points at the references and nothing else does: a reference
   // file no pointer names is unreachable to an agent that reads SKILL.md
   // first, and a pointer to a file that is not there sends it hunting.
-  it("has the two reference files the split made", () => {
-    expect(REFERENCES).toEqual(["references/cookbook.md", "references/icons.md"]);
+  it("has the reference files: the two the split made, and the backgrounds", () => {
+    expect(REFERENCES).toEqual(["references/backgrounds.md", "references/cookbook.md", "references/icons.md"]);
   });
 
   it("SKILL.md names every reference file, and names no file that is missing", () => {
@@ -419,6 +419,7 @@ describe("the skill directory", () => {
     // states, not browsed. Each pointer sits in a sentence with its trigger.
     expect(SKILL).toMatch(/not\s+self-explanatory, open `references\/cookbook\.md`/);
     expect(SKILL).toMatch(/Read `references\/icons\.md` when you need an icon id outside the AWS basics/);
+    expect(SKILL).toMatch(/Read `references\/backgrounds\.md` when you need to pick one/);
   });
 
   it("each reference file opens with a title, a when-to-read line and a table of contents", () => {
@@ -605,3 +606,29 @@ describe("the plugin manifest", () => {
     expect(name).toBe("squinch");
   });
 });
+
+describe("the skill — backgrounds", () => {
+  // The list is written by hand (a few words each, not the picker's blurbs),
+  // so it is checked against the set: a background added, dropped or renamed
+  // without the list fails here, not in an agent's `check`.
+  const FILE = FILES["references/backgrounds.md"];
+  const sets = FILE.slice(FILE.indexOf("\n## The set"));
+  it("lists every background once, in the picker's groups and order", () => {
+    const listed: [string, string][] = [];
+    let group = "";
+    for (const line of sets.split("\n")) {
+      const h = /^### (.+)$/.exec(line);
+      if (h) group = h[1];
+      const row = /^\| `([a-z-]+)` \|/.exec(line);
+      if (row) listed.push([group, row[1]]);
+    }
+    expect(listed).toEqual(backgroundList().map((b) => [b.group, b.name]));
+  });
+  it("names only real backgrounds in its advice", () => {
+    const names = new Set(backgroundList().map((b) => b.name));
+    const advice = FILE.slice(0, FILE.indexOf("\n## The set"));
+    const bad = [...advice.matchAll(/`([a-z-]+)`/g)].map((m) => m[1]).filter((n) => n !== "background" && !names.has(n));
+    expect(bad).toEqual([]);
+  });
+});
+
