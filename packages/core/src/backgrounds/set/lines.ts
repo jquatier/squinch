@@ -280,3 +280,52 @@ export const circuit: BackgroundSpec = {
     );
   },
 };
+
+export const traces: BackgroundSpec = {
+  name: "traces", label: "Traces", group: GROUP, kind: "pitch",
+  blurb: "Fine circuit traces running in from the top-left and bottom-right corners, turning at forty-five degrees and ending in small pads, fading out before they reach the diagram.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    const [top, bot] = p.L(["#E3E6EE", "#E6E7EE"], ["#070912", "#0B0C16"]);
+    p.base = bot;
+    p.vgrad([[0, top, 1], [1, bot, 1]]);
+    const c = p.L("#4F6A9A", "#6FD8FF");
+    const r = rng(921);
+    /** A polyline as one move and whole-pixel relative steps. */
+    const rel = (pts: Pt[]) => {
+      let px = Math.round(pts[0][0]), py = Math.round(pts[0][1]), d = `M${px} ${py}l`;
+      for (let i = 1; i < pts.length; i++) {
+        const x = Math.round(pts[i][0]), y = Math.round(pts[i][1]);
+        d += `${i > 1 ? " " : ""}${x - px} ${y - py}`;
+        px = x; py = y;
+      }
+      return d;
+    };
+    // traces from the corner at (x0, y0), heading in along (sx, sy)
+    const corner = (x0: number, y0: number, sx: number, sy: number) => {
+      const g = p.id("lt");
+      const stops = [[0, p.L(0.45, 0.32)], [0.6, p.L(0.18, 0.12)], [1, 0]] as const;
+      p.defs.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${n1(x0)}" y1="${n1(y0)}" x2="${n1(x0 + sx * S * 0.5)}" y2="${n1(y0 + sy * S * 0.5)}">` +
+        stops.map(([o, a]) => `<stop offset="${o}" stop-color="${rgba(c, a)}"/>`).join("") + `</linearGradient>`);
+      let d = "", pads = "";
+      for (let i = 0; i < 14; i++) {
+        // in from one edge or the other, then a 45° jog, then straight on
+        const along = r.next() < 0.5;
+        const o = S * (0.02 + i * 0.016 + r.range(0, 0.006));
+        let x = along ? x0 + sx * o : x0, y = along ? y0 : y0 + sy * o;
+        const L1 = S * r.range(0.04, 0.16), L2 = S * r.range(0.03, 0.1), L3 = S * r.range(0.02, 0.12);
+        const pts: Pt[] = [[x, y]];
+        if (along) { y += sy * L1; pts.push([x, y]); x += sx * L2; y += sy * L2; pts.push([x, y]); y += sy * L3; }
+        else { x += sx * L1; pts.push([x, y]); x += sx * L2; y += sy * L2; pts.push([x, y]); x += sx * L3; }
+        pts.push([x, y]);
+        d += rel(pts);
+        pads += `<circle cx="${Math.round(x)}" cy="${Math.round(y)}" r="${n1(S * 0.0028)}"/>`;
+      }
+      p.add(`<path d="${d}" fill="none" stroke="url(#${g})" stroke-width="1.1"/><g fill="none" stroke="url(#${g})" stroke-width="1.1">${pads}</g>`);
+    };
+    corner(0, 0, 1, 1);
+    corner(W, H, -1, -1);
+    p.glow(0, 0, S * 0.4, p.L("#B8C8E8", CYAN), p.L(0.25, 0.05));
+    p.glow(W, H, S * 0.4, p.L("#D8C0E8", VIOLET), p.L(0.25, 0.06));
+  },
+};

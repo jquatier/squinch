@@ -570,7 +570,7 @@ a filter. The same two nodes, both ways:
 embedded diagram follows the reader's OS without you picking a side.
 
 Behind either theme you can set a backdrop: `background aurora` at the top of
-a file, beside `theme`, picks one of 35 named grounds (soft light, line work,
+a file, beside `theme`, picks one of 37 named grounds (soft light, line work,
 dots, the Squinch mark, camo), and a view may override it or say
 `background none`. They come out the same on every platform, work in light,
 dark and `--adaptive`, and never carry meaning: cards stay opaque on top. The

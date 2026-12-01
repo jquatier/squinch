@@ -480,3 +480,28 @@ export const twilight: BackgroundSpec = {
     p.add(`<path d="${d.join("")}" fill="none" stroke="url(#${fg})" stroke-width="0.72"/>`);
   },
 };
+
+export const ecliptic: BackgroundSpec = {
+  name: "ecliptic", label: "Ecliptic", group: GROUP, kind: "pitch",
+  blurb: "Faint orbits sweeping out of the bottom-left corner from a warm glow just out of view, a few with a point of light on them. A solar system as a diagram of itself.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    sky(p, [[0, "#E2E4EC", "#06070D"], [1, "#E6E7EB", "#0C0D15"]]);
+    // the sun just out of view past the corner, and its glow
+    const cx = -S * 0.06, cy = H + S * 0.05;
+    p.glow(cx, cy, S * 0.55, AMBER, p.L(0.16, 0.14), 0.8);
+    p.glow(cx, cy, S * 0.18, p.L("#FFE2B8", "#FFE9C8"), p.L(0.4, 0.3));
+    // orbits as soft rings, flattened as if seen aslant, fainter going out
+    const oc = p.L("#6C7390", "#B4BCDD");
+    const r = rng(811);
+    let rings = "";
+    for (const [f, a] of [[0.24, 0.26], [0.38, 0.22], [0.55, 0.19], [0.76, 0.16], [1.02, 0.13], [1.32, 0.1]] as const)
+      rings += p.ring(cx, cy, S * f, S * f * 0.46, oc, a * p.L(1.3, 1.2), 1);
+    p.add(rings);
+    // a planet on three of them
+    for (const f of [0.38, 0.76, 1.02]) {
+      const t = (r.range(18, 70) * PI) / 180, x = cx + S * f * cos(t), y = cy - S * f * 0.46 * sin(t);
+      p.glow(x, y, S * 0.012, p.L("#7E86A8", "#DDE4FF"), p.L(0.6, 0.7));
+    }
+  },
+};
