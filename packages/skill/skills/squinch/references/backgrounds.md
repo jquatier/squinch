@@ -38,7 +38,6 @@ composed for the canvas.
 |---|---|
 | `mark` | The Squinch mark's two colours glowing in opposite corners, violet and cyan |
 | `prism` | All four mark colours, one per corner; the loudest |
-| `arches` | Nested quarter-arches in two corners, the squinch itself |
 | `watermark` | The Squinch mark, large and faint, in the bottom-right corner |
 
 ### Light and colour
@@ -84,6 +83,7 @@ composed for the canvas.
 | `contour` | Violet topographic contour lines |
 | `flow` | Fine violet-to-cyan lines sweeping up from a corner |
 | `ripple` | Rings spreading from the title corner over a faint violet wash |
+| `arches` | Nested quarter-arches in two corners, the squinch itself |
 | `circuit` | Faint cyan circuit-board traces across the ground |
 | `traces` | Circuit traces running in from two corners only |
 | `globe` | A cyan wireframe globe rising from a corner |
