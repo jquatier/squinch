@@ -146,5 +146,11 @@ body {
    the one that gives — everything after it (theme, Share, Export) must stay
    on screen. */
 @media (max-width: 767px) {
-  .pg-group select { max-width: 12.5rem; }
+  /* "Gives" has to reach all the way down: a flex item will not go below its
+     content's width unless told it may, and neither the group nor the select
+     was. So the picker held 250px, and from 360px down it pushed into the
+     wordmark (clipped to "squincl" at 344) and at 320 made the page wider
+     than the screen. The wordmark is the part that must not shrink. */
+  .pg-group { min-width: 0; }
+  .pg-group select { max-width: 12.5rem; min-width: 0; flex: 0 1 auto; }
 }

@@ -422,7 +422,7 @@ export function App() {
       <h1 className="sr-only">Squinch — playground</h1>
       <header className="flex flex-none items-center gap-3.5 border-b border-[var(--line)] bg-[var(--pane)] px-4 py-2.5 max-md:gap-2 max-md:px-3">
         <a
-          className="flex items-center gap-2 text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--fg)]"
+          className="flex shrink-0 items-center gap-2 text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--fg)]"
           href={import.meta.env.BASE_URL}
           title="Squinch — back to the site"
         >
@@ -433,7 +433,7 @@ export function App() {
 
         {/* one control for which example you're on: the arrows live inside it
             rather than flanking a bare select */}
-        <div className="ml-1.5 flex items-center gap-1.5">
+        <div className="ml-1.5 flex min-w-0 items-center gap-1.5">
           <div className="pg-group">
             <button onClick={() => stepExample(-1)} title="Previous example" aria-label="Previous example">
               ‹
