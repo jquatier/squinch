@@ -948,7 +948,7 @@ adaptive file is a light render carrying a dark override, so `--adaptive
 --theme dark` is a check error naming the themes that do pair.
 
 A **background** is a named ground drawn behind the diagram in place of the
-flat canvas: `background aurora`, from a curated set of 37 (an unknown name is
+flat canvas: `background aurora`, from a curated set of 36 (an unknown name is
 an error that suggests the nearest one or lists the set; the playground has a
 picker).
 Like `theme`, it is set once per project and a view may override it;

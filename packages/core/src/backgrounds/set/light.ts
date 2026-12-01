@@ -223,31 +223,32 @@ function rad(p: Painter, cx: number, cy: number, r: number, stops: readonly (rea
 
 export const orbit: BackgroundSpec = {
   name: "orbit", label: "Orbit", group: GROUP, kind: "pitch",
-  blurb: "The curve of a planet along the foot of the diagram, seen from orbit: a thin bright line of atmosphere, a sunrise breaking on its left, stars above.",
+  blurb: "The curve of a planet along the foot of the diagram, seen from orbit: a thin bright line of atmosphere, a sunrise breaking on its left, stars above. In light, a dawn sky of lilac and peach.",
   draw(p: Painter) {
     const { W, H, S } = p;
-    p.base = p.L("#E2E4EA", "#0A0C14");
-    p.vgrad([[0, p.L("#DCE1EC", "#05070E"), 1], [0.7, p.L("#E3E5EA", "#0B0E18"), 1], [1, p.L("#E1E5EE", "#101626"), 1]]);
+    // light is dawn: a sky blushing lilac to peach over a blue-grey planet
+    p.base = p.L("#CBD4E6", "#0A0C14");
+    p.vgrad([[0, p.L("#EFECF6", "#05070E"), 1], [0.7, p.L("#F4EAEE", "#0B0E18"), 1], [1, p.L("#F7E8E4", "#101626"), 1]]);
     stars(p, 71, 120, (r) => { const y = r.range(0, H * 0.8); return [r.range(0, W), y, r.range(0.15, 0.6) * (1 - y / (H * 0.8))]; });
     const R = S * 1.7, cx = W * 0.56, cy = H * 0.9 + R;
     const Rm = R * 1.1, o = R / Rm;
-    const body = p.L("#D3D9E4", "#04060B");
-    const air = p.L("#2F63D6", "#7CC4FF");
+    const body = p.L("#CDD6E8", "#04060B"), deep = p.L("#C2CCE1", "#04060B");
+    const air = p.L("#5A8BE6", "#7CC4FF");
     // the planet, its lit rim and the air over it, in one gradient
     const g = rad(p, cx, cy, Rm, [
-      [0, body, 1], [o - 0.05, body, 1], [o - 0.012, mix(body, air, p.L(0.08, 0.1)), 1], [o - 0.002, mix(body, air, p.L(0.3, 0.45)), 1],
-      [o, air, p.L(0.7, 0.85)], [o + 0.0025, CYAN, p.L(0.3, 0.4)], [o + 0.012, BLUE, p.L(0.13, 0.16)],
-      [o + 0.035, VIOLET, p.L(0.05, 0.06)], [o + 0.07, VIOLET, 0],
+      [0, deep, 1], [o - 0.05, body, 1], [o - 0.012, mix(body, air, p.L(0.12, 0.1)), 1], [o - 0.002, mix(body, air, p.L(0.35, 0.45)), 1],
+      [o, air, p.L(0.6, 0.85)], [o + 0.0025, p.L(mix(air, "#FFFFFF", 0.35), CYAN), p.L(0.48, 0.4)], [o + 0.012, p.L(mix(air, "#FFFFFF", 0.5), BLUE), p.L(0.21, 0.16)],
+      [o + 0.035, VIOLET, p.L(0.08, 0.06)], [o + 0.07, VIOLET, 0],
     ]);
     p.add(p.boxed(`url(#${g})`, cx, cy, Rm, Rm));
     // the sun, just breaking over the limb
     const sx = W * 0.16, sy = cy - Math.sqrt(R * R - (sx - cx) * (sx - cx));
-    p.glow(sx, sy, S * 0.55, BLUE, p.L(0.08, 0.12), 0.45);
-    p.glow(sx, sy, S * 0.22, CYAN, p.L(0.16, 0.22), 0.4);
-    p.glow(sx, sy, S * 0.9, p.L("#FFFFFF", "#CFE6FF"), p.L(0.5, 0.5), 0.006);
-    p.glow(sx, sy, S * 0.05, "#FFFFFF", p.L(0.8, 0.9));
+    p.glow(sx, sy, S * 0.55, p.L("#FFAA7A", BLUE), p.L(0.3, 0.12), 0.45);
+    p.glow(sx, sy, S * 0.22, p.L("#FFAA7A", CYAN), p.L(0.48, 0.22), 0.4);
+    p.glow(sx, sy, S * 0.9, p.L("#FFFFFF", "#CFE6FF"), p.L(0.6, 0.5), 0.006);
+    p.glow(sx, sy, S * 0.05, "#FFFFFF", p.L(0.9, 0.9));
     // the limb itself, crisp, brightest toward the sun
-    const lg = lin(p, 0, 0, W, 0, [[0, "#FFFFFF", p.L(0.5, 0.75)], [sx / W, "#FFFFFF", p.L(0.95, 1)], [0.55, air, p.L(0.6, 0.6)], [1, air, p.L(0.25, 0.2)]]);
+    const lg = lin(p, 0, 0, W, 0, [[0, "#FFFFFF", p.L(0.5, 0.75)], [sx / W, "#FFFFFF", p.L(1, 1)], [0.55, air, p.L(0.6, 0.6)], [1, air, p.L(0.3, 0.2)]]);
     p.add(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" fill="none" stroke="url(#${lg})" stroke-width="1.1"/>`);
   },
 };
@@ -375,54 +376,7 @@ export const bokeh: BackgroundSpec = {
   },
 };
 
-// Nightside came from a third round, the night side of a planet beside Orbit.
-const RED = "#FF4D5E";
 const ORANGE = "#FF8A3D";
-
-export const nightside: BackgroundSpec = {
-  name: "nightside", label: "Nightside", group: GROUP, kind: "pitch",
-  blurb: "The night side of a planet along the foot of the diagram: its cities scattered in warm lights, a thin green line of airglow at the limb, stars above.",
-  draw(p: Painter) {
-    const { W, H, S } = p;
-    p.base = p.L("#E2E4EA", "#0A0B12");
-    p.vgrad([[0, p.L("#DDE1EA", "#06070D"), 1], [1, p.L("#E3E5EA", "#0C0F18"), 1]]);
-    stars(p, 111, 150, (q) => { const y = q.range(0, H * 0.82); return [q.range(0, W), y, q.range(0.15, 0.6) * (1 - y / (H * 0.82))]; });
-    const R = S * 1.6, cx = W * 0.62, cy = H * 0.85 + R;
-    const Rm = R * 1.06, o = R / Rm;
-    const body = p.L("#D4D8E2", "#04050A");
-    const g = rad(p, cx, cy, Rm, [
-      [0, body, 1], [o - 0.002, body, 1], [o, "#6CFFB0", p.L(0.35, 0.5)], [o + 0.003, "#2FD98A", p.L(0.18, 0.22)],
-      [o + 0.009, RED, p.L(0.05, 0.07)], [o + 0.02, VIOLET, p.L(0.03, 0.04)], [o + 0.04, VIOLET, 0],
-    ]);
-    p.add(p.boxed(`url(#${g})`, cx, cy, Rm, Rm));
-    // cities: specks clustered by noise on the visible cap, thinning toward
-    // the limb, where they crowd as the surface turns away
-    const r = rng(113);
-    let s = "";
-    for (let i = 0; i < 2600 && s.length < 16000; i++) {
-      const x = r.range(0, W), top = cy - Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx)));
-      if (top > H) continue;
-      const y = r.range(top + 2, H);
-      const v = noise(x, y * 2.2, S * 0.05, 7);
-      if (v < 0.52) continue;
-      const a = Math.min(1, (v - 0.5) * 3) * r.range(0.3, 1) * Math.min(1, (y - top) / (S * 0.02));
-      if (a < 0.08) continue;
-      s += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r.range(0.6, 1.4).toFixed(2)}" fill-opacity="${a.toFixed(2)}"/>`;
-    }
-    p.add(`<g fill="${p.L("#B9802E", "#FFC46B")}">${s}</g>`);
-    // the haze of light over the biggest cities
-    for (let i = 0, n = 0; i < 400 && n < 16; i++) {
-      const x = r.range(0, W), top = cy - Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx)));
-      if (top > H - S * 0.01) continue;
-      const y = r.range(top + S * 0.01, H);
-      if (noise(x, y * 2.2, S * 0.05, 7) < 0.66) continue;
-      p.glow(x, y, S * r.range(0.02, 0.045), p.L(ORANGE, AMBER), p.L(0.1, 0.16), 0.4);
-      n++;
-    }
-    const lg = lin(p, 0, 0, W, 0, [[0, "#6CFFB0", p.L(0.2, 0.25)], [0.6, "#6CFFB0", p.L(0.6, 0.75)], [1, "#6CFFB0", p.L(0.25, 0.3)]]);
-    p.add(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R * (1 + 0.0015))}" fill="none" stroke="url(#${lg})" stroke-width="0.9"/>`);
-  },
-};
 
 // Afterglow and Twilight came from a round of sunsets: the sky just after
 // the sun has gone, with the glow it left behind and no disc.

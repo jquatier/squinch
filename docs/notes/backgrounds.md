@@ -41,7 +41,7 @@ sheet of real diagrams: 31 candidates in the end, of which 28 shipped:
 Rays and Halftone were cut there, and Signature after seeing it on real
 diagrams. Orbit, Nebula and Flare came after, drawn straight in TypeScript
 to sit beside Aurora and Horizon, picked from eleven candidates on the same
-kind of sheet, Bokeh from a second round of eight, Nightside from a third, Afterglow and Twilight from two rounds of sunsets, and Ecliptic and Traces from two rounds of themed grounds. The prototype is the visual reference, not the code
+kind of sheet, Bokeh from a second round of eight, Nightside from a third (since dropped), Afterglow and Twilight from two rounds of sunsets, and Ecliptic and Traces from two rounds of themed grounds. The prototype is the visual reference, not the code
 reference. Ported grounds were checked against its renders by eye and by mean
 colour over regions, never byte for byte, because the port changed the
 numerics on purpose.
