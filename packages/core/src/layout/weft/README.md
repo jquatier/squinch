@@ -125,7 +125,9 @@ cannot point down runs up instead (`constraints`); network simplex
   (`stepAside`) or, failing that, steps twice (`twice`): `lay.ts`; and where
   neither can, the channel is stacked once more for any order that keeps
   every stub off every other (`stack(…, true)`);
-- same-rank neighbours straight across the gutter: `gutter.ts`; round under
+- same-rank neighbours straight across the gutter: `gutter.ts` — where two
+  containers' wires trade levels there (both ends fixed, so nothing can step
+  aside), one steps twice through a level of its own; round under
   the row otherwise: `sheet.ts` (`Flat.straight`), drawn in `drawFlat`;
 - to a side wall, straight if last in the row, else by the quieter channel:
   `sideWay` in `sheet.ts` — from the box's north or south wall, or, asked for
