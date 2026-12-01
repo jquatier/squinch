@@ -173,6 +173,16 @@ describe("rendering over a background", () => {
     expect(r.html).toContain(`--sq-canvas:${backgroundSurfaces("watermark", themes.dark).edge}`);
   });
 
+  it("sets zone chips on a canvas plate, so a bright ground can't wash out the label", async () => {
+    for (const theme of ["light", "dark"] as const) {
+      const svg = (await render(FIXTURE, { theme, background: "flare" })).svg!;
+      const chips = [...svg.matchAll(/<g data-kind="zone-chip"[^>]*>([\s\S]*?)<\/g>/g)];
+      expect(chips.length).toBeGreaterThan(0);
+      for (const [, body] of chips)
+        expect(body.startsWith("<rect ") && body.slice(0, body.indexOf(">")).includes(`fill="${themes[theme].canvas}"`)).toBe(true);
+    }
+  });
+
   it("leaves the ground out for a host that paints it behind", async () => {
     const full = await render(FIXTURE, { theme: "light", background: "mark" });
     const behind = await render(FIXTURE, { theme: "light", background: "mark", backgroundBehind: true });

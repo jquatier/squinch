@@ -1373,7 +1373,13 @@ function chipMarkup(c: Positioned["chips"][number], p: Positioned, rc: RC, t: Th
   // must sit over reads as deliberately interrupted, never collided-with
   const haloRect = { x: c.x - 3, y: c.y - 3, w: c.w + 6, h: c.h + 6 };
   if (rc.ground) rc.ground.knock.push(haloRect);
-  const halo = rc.ground ? "" : `<rect x="${haloRect.x}" y="${haloRect.y}" width="${haloRect.w}" height="${haloRect.h}" rx="4" fill="${t.canvas}"/>`;
+  // Over a ground the wires are cut instead (`knock`), but the chip keeps a
+  // canvas plate of its own size: its beds are faint tints, and over a bright
+  // patch of the ground (a still one the camera pans across, above all) the
+  // label would fade into it. A plate 3px proud would read as a dark ring.
+  const halo = rc.ground
+    ? `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="3" fill="${t.canvas}"/>`
+    : `<rect x="${haloRect.x}" y="${haloRect.y}" width="${haloRect.w}" height="${haloRect.h}" rx="4" fill="${t.canvas}"/>`;
   // Border only, and drawn last: the segment beds are painted underneath it,
   // so a filled chip rect here would erase them. The halo above already lays
   // the canvas knockout this sits on.

@@ -71,7 +71,9 @@ What survived the rounds, and why:
   patch first, so 0.75 and 0.35 still read as faded rather than as glass. Where
   the flat canvas painted itself over a wire (zone chips, a frame title the
   wire passes behind) a ground would show a grey slab, so the wires are masked
-  there instead, with one mask for the whole body.
+  there instead, with one mask for the whole body. A zone chip still gets a
+  canvas plate its own size, since its beds are faint tints and its label
+  would fade over a bright patch of ground.
 
 ## A still ground behind a moving camera
 
@@ -98,7 +100,9 @@ from scratch at every dive.
 
 What it costs: the contrast gate checks text where the payments example puts
 it, but a still ground lets any label pass over any part of it while panning,
-including a pitch's bright centre in dark.
+including a pitch's bright centre in dark. Edge labels sit on pills and card
+text on cards; the zone chip was the one label on bare ground, so it now has a
+plate. A diagram's title and subtitle are still on bare ground.
 
 ## Making it fast
 
