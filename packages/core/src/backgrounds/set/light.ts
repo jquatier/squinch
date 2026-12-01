@@ -374,3 +374,52 @@ export const bokeh: BackgroundSpec = {
     for (const [c, s] of [...by].sort((a, b) => a[0] - b[0])) p.add(`<g fill="url(#${g[c]})">${s}</g>`);
   },
 };
+
+// Nightside came from a third round, the night side of a planet beside Orbit.
+const RED = "#FF4D5E";
+const ORANGE = "#FF8A3D";
+
+export const nightside: BackgroundSpec = {
+  name: "nightside", label: "Nightside", group: GROUP, kind: "pitch",
+  blurb: "The night side of a planet along the foot of the diagram: its cities scattered in warm lights, a thin green line of airglow at the limb, stars above.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    p.base = p.L("#E2E4EA", "#0A0B12");
+    p.vgrad([[0, p.L("#DDE1EA", "#06070D"), 1], [1, p.L("#E3E5EA", "#0C0F18"), 1]]);
+    stars(p, 111, 150, (q) => { const y = q.range(0, H * 0.82); return [q.range(0, W), y, q.range(0.15, 0.6) * (1 - y / (H * 0.82))]; });
+    const R = S * 1.6, cx = W * 0.62, cy = H * 0.85 + R;
+    const Rm = R * 1.06, o = R / Rm;
+    const body = p.L("#D4D8E2", "#04050A");
+    const g = rad(p, cx, cy, Rm, [
+      [0, body, 1], [o - 0.002, body, 1], [o, "#6CFFB0", p.L(0.35, 0.5)], [o + 0.003, "#2FD98A", p.L(0.18, 0.22)],
+      [o + 0.009, RED, p.L(0.05, 0.07)], [o + 0.02, VIOLET, p.L(0.03, 0.04)], [o + 0.04, VIOLET, 0],
+    ]);
+    p.add(p.boxed(`url(#${g})`, cx, cy, Rm, Rm));
+    // cities: specks clustered by noise on the visible cap, thinning toward
+    // the limb, where they crowd as the surface turns away
+    const r = rng(113);
+    let s = "";
+    for (let i = 0; i < 2600 && s.length < 16000; i++) {
+      const x = r.range(0, W), top = cy - Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx)));
+      if (top > H) continue;
+      const y = r.range(top + 2, H);
+      const v = noise(x, y * 2.2, S * 0.05, 7);
+      if (v < 0.52) continue;
+      const a = Math.min(1, (v - 0.5) * 3) * r.range(0.3, 1) * Math.min(1, (y - top) / (S * 0.02));
+      if (a < 0.08) continue;
+      s += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r.range(0.6, 1.4).toFixed(2)}" fill-opacity="${a.toFixed(2)}"/>`;
+    }
+    p.add(`<g fill="${p.L("#B9802E", "#FFC46B")}">${s}</g>`);
+    // the haze of light over the biggest cities
+    for (let i = 0, n = 0; i < 400 && n < 16; i++) {
+      const x = r.range(0, W), top = cy - Math.sqrt(Math.max(0, R * R - (x - cx) * (x - cx)));
+      if (top > H - S * 0.01) continue;
+      const y = r.range(top + S * 0.01, H);
+      if (noise(x, y * 2.2, S * 0.05, 7) < 0.66) continue;
+      p.glow(x, y, S * r.range(0.02, 0.045), p.L(ORANGE, AMBER), p.L(0.1, 0.16), 0.4);
+      n++;
+    }
+    const lg = lin(p, 0, 0, W, 0, [[0, "#6CFFB0", p.L(0.2, 0.25)], [0.6, "#6CFFB0", p.L(0.6, 0.75)], [1, "#6CFFB0", p.L(0.25, 0.3)]]);
+    p.add(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R * (1 + 0.0015))}" fill="none" stroke="url(#${lg})" stroke-width="0.9"/>`);
+  },
+};

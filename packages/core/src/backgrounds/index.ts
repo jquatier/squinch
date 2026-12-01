@@ -7,7 +7,7 @@ import { hash8, lightness } from "./num.js";
 import { Painter } from "./paint.js";
 import type { BackgroundSpec } from "./types.js";
 import { blueprint, dusk, field, grid, halo, mark, paper, prism, ripple, tide } from "./set/early.js";
-import { aurora, bokeh, flare, frost, horizon, nebula, orbit, spectrum, studio } from "./set/light.js";
+import { aurora, bokeh, flare, frost, horizon, nebula, nightside, orbit, spectrum, studio } from "./set/light.js";
 import { arches, circuit, contour, flow, hex, iso } from "./set/lines.js";
 import { constellation, facets, globe, pixels } from "./set/shapes.js";
 import { watermark } from "./set/brand.js";
@@ -18,7 +18,7 @@ export type { BackgroundSpec } from "./types.js";
 /** Every background, in the order a picker lists them. */
 export const BACKGROUNDS: readonly BackgroundSpec[] = [
   mark, halo, dusk, tide, grid, blueprint, paper, prism, ripple, field,
-  aurora, frost, studio, horizon, spectrum, orbit, nebula, flare, bokeh,
+  aurora, frost, studio, horizon, spectrum, orbit, nebula, flare, bokeh, nightside,
   contour, iso, hex, flow, arches, circuit,
   constellation, facets, globe, pixels,
   watermark,
