@@ -124,8 +124,8 @@
     "@squinch/pack-gcp": "workspace:*",
     "@squinch/pack-logos": "workspace:*",
     "@squinch/pack-sys": "workspace:*",
-    "vscode-languageclient": "^9.0.1",
-    "vscode-languageserver": "^9.0.1",
+    "vscode-languageclient": "^11.0.1",
+    "vscode-languageserver": "^11.0.1",
     "vscode-languageserver-textdocument": "^1.0.16"
   },
   "devDependencies": {
