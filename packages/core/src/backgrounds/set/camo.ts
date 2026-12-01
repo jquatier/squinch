@@ -1,11 +1,11 @@
 // Camo: digital camouflage, as dots and as micro-pixels.
 // Ported from the prototype (gen.py); see `docs/notes/backgrounds.md`.
 //
-// Both are drawn on one square tile that repeats, so their size is fixed
+// Both are drawn on one square tile that repeats, so their file size is fixed
 // whatever the canvas (the prototype drew every cell of the canvas, up to
-// 60 KB gzipped). The noise wraps at the tile's edge, so the seam does not
+// 60 KB gzipped). Dot camo scales its tile down on a small canvas. The noise wraps at the tile's edge, so the seam does not
 // show; the octave sizes are chosen to divide the tile for that reason.
-import { cell, rgba } from "../num.js";
+import { cell, n4, rgba } from "../num.js";
 import type { Painter } from "../paint.js";
 import { rects } from "../path.js";
 import type { BackgroundSpec } from "../types.js";
@@ -98,8 +98,13 @@ export const dotCamo: BackgroundSpec = {
       );
       tile += `<rect width="${T}" height="${T}" fill="url(#${dot})" clip-path="url(#${clip})"/>`;
     });
+    // The dots and patches are sized for the reference canvas. A small
+    // diagram is shown larger, so at full size they would read as a coarse
+    // screen with a few stray clusters; they shrink with the canvas instead,
+    // as the glows of a pitch do, down to half size.
+    const k = Math.min(1, Math.max(0.5, p.S / 1448));
     const t = p.id("dt");
-    p.defs.push(`<pattern id="${t}" patternUnits="userSpaceOnUse" width="${T}" height="${T}">${tile}</pattern>`);
+    p.defs.push(`<pattern id="${t}" patternUnits="userSpaceOnUse" width="${T}" height="${T}"${k < 1 ? ` patternTransform="scale(${n4(k)})"` : ""}>${tile}</pattern>`);
     p.add(`<rect width="${W}" height="${H}" fill="url(#${t})"/>`);
     // Quiet in the middle, full at the edges. The prototype shrank each dot
     // toward the middle; the ground laid back over them, opaque in the middle

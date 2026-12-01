@@ -93,6 +93,10 @@ worked, in rough order of what it saved:
   opacity per quarter arc; Horizon's grid fades through a stroke gradient in
   user space; Dot camo's vignette is an overlay of the base colour drawn on
   top. Each replaced a canvas-wide mask.
+- **A fixed pattern shrinks with the canvas.** A small diagram is shown
+  larger than a big one, so Dot camo's 8px halftone read as a coarse screen
+  with stray clusters there. Its tile is scaled by the canvas size, down to
+  half, the way a pitch sizes its glows.
 - **When a blur is the look, box it.** Aurora's curtains are blurred, and are
   the one ground that keeps a filter: each curtain has its own blur, with the
   filter region fitted to the curtain (`filterUnits="userSpaceOnUse"`), and its
