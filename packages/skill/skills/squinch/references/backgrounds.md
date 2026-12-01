@@ -3,7 +3,7 @@
 Open this when the user asks for a backdrop, by name or by feel ("something
 dark and techy", "on brand", "quiet"), to pick the `background` name. Every
 background works in both themes, keeps text readable, and never changes a
-card: it is a ground, not content. Unset, the diagram draws on the flat canvas,
+card: it sits behind the diagram and is not content. Unset, the diagram draws on the flat canvas,
 which is the right answer unless they asked.
 
 ## Contents
@@ -84,7 +84,7 @@ composed for the canvas.
 | `flow` | Fine violet-to-cyan lines sweeping up from a corner |
 | `ripple` | Rings spreading from the title corner over a faint violet wash |
 | `arches` | Nested quarter-arches in two corners, the squinch itself |
-| `circuit` | Faint cyan circuit-board traces across the ground |
+| `circuit` | Faint cyan circuit-board traces across the background |
 | `traces` | Circuit traces running in from two corners only |
 | `globe` | A cyan wireframe globe rising from a corner |
 | `constellation` | A sparse star map of points and links |

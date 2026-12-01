@@ -932,7 +932,7 @@ pack aws                     // resolved from the registered packs (@squinch/pac
 pack corp from "./icons"     // local: directory with pack.json + svgs
 
 theme light                  // file-level default; views override. Unset: dark
-background aurora            // the ground behind every view; no view sets its own. Unset: none
+background aurora            // the background behind every view; no view sets its own. Unset: none
 expose api, db               // [v2] this file's public surface for importers
 ```
 
@@ -946,14 +946,14 @@ defaults to `light`, because `dark` is the counterpart, not a base: an
 adaptive file is a light render carrying a dark override, so `--adaptive
 --theme dark` is a check error naming the themes that do pair.
 
-A **background** is a named ground drawn behind the diagram in place of the
+A **background** is a named design drawn behind the diagram in place of the
 flat canvas: `background aurora`, from a curated set of 36 (an unknown name is
 an error that suggests the nearest one or lists the set; the playground has a
 picker).
 A project has one background, drawn behind every view. Unlike `theme`, a view
 does not set its own: `background` inside a `view { }` is a check error that
 says to move the line to the top of the file. (It was allowed at first, and
-the interactive export, which paints one ground behind all its views, then
+the interactive export, which paints one background behind all its views, then
 could not show what a render of one view showed.) Two files naming different
 backgrounds is a check error, as is a second `background` line in one file.
 There is no `background none` in a source — no line is none, and writing it is

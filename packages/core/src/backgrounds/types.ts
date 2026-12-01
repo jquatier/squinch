@@ -10,14 +10,14 @@ export interface BackgroundSpec {
    *  `field`: a texture that tiles from the canvas origin, so a canvas that
    *  grows keeps everything it had and only adds at the new edge. */
   kind: "pitch" | "field";
-  /** How a depth-0 container frame is filled over this ground. Unset, a
-   *  faint tint the ground shows through, which suits a glow. `veil`: a
-   *  mostly opaque sheet in the theme's own recession, for a ground with line
+  /** How a depth-0 container frame is filled over this background. Unset, a
+   *  faint tint the background shows through, which suits a glow. `veil`: a
+   *  mostly opaque sheet in the theme's own recession, for a background with line
    *  work that would otherwise run through the frame's contents. `{ veil }`:
-   *  the same sheet in the ground's colour (light, dark), for a ground that
+   *  the same sheet in the background's colour (light, dark), for a background that
    *  replaces the canvas colour — the theme's grey on Blueprint's blue reads
    *  as a slab. Declared here rather than set while drawing, so the renderer
-   *  can style frames without drawing a ground to ask it. */
+   *  can style frames without drawing a background to ask it. */
   frame?: "veil" | { veil: readonly [light: string, dark: string] };
   /** one sentence, for docs and the picker's tooltip */
   blurb: string;

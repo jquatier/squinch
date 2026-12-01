@@ -2,10 +2,10 @@
 // checked in markup: validity, determinism, size, the language. Two promises
 // need the rasteriser, which lives here:
 //
-// - text stays readable: a ground never takes secondary text on the canvas,
+// - text stays readable: a background never takes secondary text on the canvas,
 //   or in a frame, under WCAG AA (4.5:1);
 // - a PNG stays quick: the prototype's blurs cost seconds in resvg, and a
-//   ground that reintroduced one would only show as a slow export.
+//   background that reintroduced one would only show as a slow export.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -32,7 +32,7 @@ describe("text on a background", () => {
   // Where the fixture's text sits, and what lies under it, from the render
   // without a background: a pixel the text changes is text (grown by a pixel
   // for its antialiased edge), and the pixel without text says whether it is
-  // bare canvas or the inside of a frame. Those are the places a ground shows
+  // bare canvas or the inside of a frame. Those are the places a background shows
   // through behind words; everywhere else text sits on an opaque card.
   const plan = async (t: Theme) => {
     const svg = await svgOf(t.name);
@@ -59,10 +59,10 @@ describe("text on a background", () => {
     return { W, H, under, text: grown };
   };
 
-  /** The ground's mean colour round each pixel of class `k`, over the pixels
+  /** The background's mean colour round each pixel of class `k`, over the pixels
    *  of that class within `r` (a glyph's height): what text there reads
    *  against, without the lines and dots a glyph is far larger than. */
-  const groundUnder = (px: Uint8Array, under: Uint8Array, k: number, W: number, H: number, r: number) => {
+  const backgroundUnder = (px: Uint8Array, under: Uint8Array, k: number, W: number, H: number, r: number) => {
     const sum = (v: (i: number) => number) => {
       const S = new Float64Array((W + 1) * (H + 1));
       for (let y = 0; y < H; y++)
@@ -88,7 +88,7 @@ describe("text on a background", () => {
     for (const bg of NAMES) {
       const px = rasterize(hideText(await svgOf(t.name, bg)), { width: WIDTH }).pixels;
       for (const k of [1, 2]) {
-        const at = groundUnder(px, under, k, W, H, 3);
+        const at = backgroundUnder(px, under, k, W, H, 3);
         let worst = Infinity;
         for (let y = 0; y < H; y++)
           for (let x = 0; x < W; x++)
@@ -106,7 +106,7 @@ describe("rasterizing a background", () => {
     // side is the best of three, taken in turn, so a busy moment elsewhere
     // in the suite lands on both. The ceiling is loose: it is there to catch
     // a blur over the canvas (the prototype's Frost was 190x), not to hold
-    // a ground to a few percent. Aurora's curtains are blurred, by design,
+    // a background to a few percent. Aurora's curtains are blurred, by design,
     // and pay for it. One theme is enough: the two differ only in colour,
     // which resvg paints at the same cost.
     const CEILING: Record<string, number> = { aurora: 5 };

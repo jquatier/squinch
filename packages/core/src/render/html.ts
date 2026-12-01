@@ -57,7 +57,7 @@ export interface HTMLExportOpts {
    *  file is not a `render -o` artifact anyway. See `RenderOpts.toolVersion`. */
   toolVersion?: string;
   /** A named background for every view, or `none`. Default: the file's
-   *  `background`. One ground for the document, as in the language: no view
+   *  `background`. One background for the document, as in the language: no view
    *  has its own, so switching views never swaps it under the reader. */
   background?: string;
 }
@@ -246,7 +246,7 @@ function document(a: {
 }): string {
   // chrome colours come from the same theme tokens the diagram draws with, so
   // the frame around a dark diagram is dark (DESIGN §10)
-  // Over a background, each palette also carries the ground itself, painted
+  // Over a background, each palette also carries the background itself, painted
   // once for a wide window and once for a tall one (`BACKDROP_CUTS`).
   const bd = (t: Theme) => a.background
     ? `;--sq-bd-l:${backdropURL(a.background, "wide", t, `-bd-${t.name}`)};--sq-bd-p:${backdropURL(a.background, "tall", t, `-bd-${t.name}`)}`
@@ -320,10 +320,10 @@ function document(a: {
 }
 
 // The background stays still while the camera moves. Each view's SVG is
-// drawn without its ground (`backgroundBehind`), and the document paints one
-// ground behind the stage instead, fixed to the window: zoom and dive move the
+// drawn without its background (`backgroundBehind`), and the document paints one
+// background behind the stage instead, fixed to the window: zoom and dive move the
 // diagram over it, the way a camera moves over a stage, rather than scaling it
-// and redrawing it for every view. The ground is a CSS background on
+// and redrawing it for every view. The background is a CSS background on
 // `body::before` — not an <svg> element, because every <svg> in this file is a
 // diagram body or the sprite — painted once for a wide window and once for a
 // tall one and laid out like CSS `cover`, so a pitch keeps its horizon or its

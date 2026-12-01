@@ -1,18 +1,18 @@
-// Backgrounds (`src/backgrounds/`, docs/notes/backgrounds.md): named grounds
+// Backgrounds (`src/backgrounds/`, docs/notes/backgrounds.md): named backgrounds
 // drawn behind a diagram. What is held here, mechanically:
 //
 // - the set is well-formed: names are identifiers, labels and groups exist;
 // - every background renders valid SVG in both themes, deterministically,
 //   pairs into one adaptive file, and shares one document in the HTML export;
-// - a light and a dark ground differ only in colour, so their ids agree;
-// - each ground fits its size budget, and a field keeps what it had when the
+// - a light and a dark background differ only in colour, so their ids agree;
+// - each background fits its size budget, and a field keeps what it had when the
 //   canvas grows;
 // - the language: `background` once for the project and refused in a view,
 //   `none` refused in a source, unknown names, a second line, two files
 //   disagreeing;
 // - a render with no background is untouched (the goldens hold that);
-// - a host that paints the ground behind the diagram (the interactive export)
-//   gets SVGs without it and one still ground for the window.
+// - a host that paints the background behind the diagram (the interactive export)
+//   gets SVGs without it and one still background for the window.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
@@ -42,7 +42,7 @@ describe("the background set", () => {
     }
   });
 
-  it("is grouped by what a ground looks like, each group in one run", () => {
+  it("is grouped by what a background looks like, each group in one run", () => {
     // The picker, the editor's setting and the skill's reference all list the
     // set in this order under these headings. The first grouping followed the
     // order the set was designed in and opened with a group called "Earlier".
@@ -55,7 +55,7 @@ describe("the background set", () => {
 
   it("is the size the README says", () => {
     const readme = readFileSync(new URL("README.md", root), "utf8");
-    expect(readme).toMatch(new RegExp(`picks one of ${NAMES.length} named grounds`));
+    expect(readme).toMatch(new RegExp(`picks one of ${NAMES.length} named backgrounds`));
   });
 
   it("draws the mark from docs/assets/mark.svg, not a copy of its own", () => {
@@ -102,11 +102,11 @@ describe.each(NAMES)("background %s", (name) => {
   });
 
   it("keeps what it adds to an interactive export under a ceiling", () => {
-    // The export embeds the ground four times: a wide and a tall cut, in each
-    // palette. The budget above looks at one ground at one size, so nothing
+    // The export embeds the background four times: a wide and a tall cut, in each
+    // palette. The budget above looks at one background at one size, so nothing
     // looked at this, which is what a reader actually downloads. The ceiling
     // is where the heaviest stood when it was set (Nebula, 393 KB; most are
-    // under 60) — a record of today, so a ground that grows past it is a
+    // under 60) — a record of today, so a background that grows past it is a
     // decision rather than an accident.
     let bytes = 0;
     for (const t of [themes.light, themes.dark])
@@ -172,7 +172,7 @@ describe("fields keep what they had when the canvas grows", () => {
 
 describe("goldens", () => {
   // A fingerprint per background and theme of a whole render, so a change to
-  // a ground is a reviewed change. UPDATE_GOLDEN=1 to rebless, after looking.
+  // a background is a reviewed change. UPDATE_GOLDEN=1 to rebless, after looking.
   const file = new URL("golden/backgrounds.json", import.meta.url);
   it("match", async () => {
     const got: Record<string, string> = {};
@@ -217,14 +217,14 @@ describe("rendering over a background", () => {
   it("shares one HTML document across views and both palettes", async () => {
     const r = await exportHTML([{ name: "payments.squinch", src: FIXTURE }], { background: "watermark" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
-    // The chrome keeps the theme's own canvas colour. It took the ground's
-    // edge colour while each view carried its ground and the window showed
+    // The chrome keeps the theme's own canvas colour. It took the background's
+    // edge colour while each view carried its background and the window showed
     // bars round it; the still backdrop covers the window, and nothing but
     // one nav button could be seen to change.
     expect(r.html).toContain(`--sq-canvas:${themes.dark.canvas}`);
   });
 
-  it("sets zone chips on a canvas plate, so a bright ground can't wash out the label", async () => {
+  it("sets zone chips on a canvas plate, so a bright background can't wash out the label", async () => {
     for (const theme of ["light", "dark"] as const) {
       const svg = (await render(FIXTURE, { theme, background: "flare" })).svg!;
       const chips = [...svg.matchAll(/<g data-kind="zone-chip"[^>]*>([\s\S]*?)<\/g>/g)];
@@ -234,7 +234,7 @@ describe("rendering over a background", () => {
     }
   });
 
-  it("leaves the ground out for a host that paints it behind", async () => {
+  it("leaves the background out for a host that paints it behind", async () => {
     const full = await render(FIXTURE, { theme: "light", background: "mark" });
     const behind = await render(FIXTURE, { theme: "light", background: "mark", backgroundBehind: true });
     expect(behind.ok).toBe(true);
@@ -242,7 +242,7 @@ describe("rendering over a background", () => {
     expect(validateSVG(behind.svg!).ok).toBe(true);
     expect(behind.svg).not.toContain('data-kind="background"');
     expect(behind.svg).not.toContain("sq-bg-");
-    // still styled for the ground: the wires are cut, not painted over
+    // still styled for the background: the wires are cut, not painted over
     expect(behind.svg).toMatch(/<g mask="url\(#sq-knock-/);
     expect(behind.svg!.length).toBeLessThan(full.svg!.length);
     // and with no background it changes nothing
@@ -250,11 +250,11 @@ describe("rendering over a background", () => {
     expect((await render(FIXTURE, { theme: "dark", backgroundBehind: true })).svg).toBe(plain.svg);
   });
 
-  it("keeps the ground still behind the camera in the HTML export", async () => {
+  it("keeps the background still behind the camera in the HTML export", async () => {
     const files = [{ name: "payments.squinch", src: FIXTURE }];
     const r = await exportHTML(files, { background: "horizon" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
-    // no view carries its own ground: one is painted behind the stage
+    // no view carries its own background: one is painted behind the stage
     expect(r.html).not.toContain('data-kind="background"');
     expect(r.html).toContain("body::before{");
     expect(r.html).toContain("@media (orientation:portrait)");
@@ -268,7 +268,7 @@ describe("rendering over a background", () => {
   });
 
   it("fills frames by what the background declares, without drawing it", () => {
-    // tint unless the spec says veil; a coloured veil for a coloured ground
+    // tint unless the spec says veil; a coloured veil for a coloured background
     expect(frameFill("aurora", themes.dark)).toBe("#FFFFFF08");
     expect(frameFill("aurora", themes.light)).toBe("#0000000B");
     expect(frameFill("contour", themes.dark)).toBe(`${themes.dark.surfaceAlt}C7`);
@@ -297,8 +297,8 @@ describe("the background statement", () => {
   });
 
   it("refuses a background inside a view, saying where the line goes", () => {
-    // It was allowed for a week: a view could override the file's ground or
-    // turn it off. The interactive export paints one ground behind every
+    // It was allowed for a week: a view could override the file's background or
+    // turn it off. The interactive export paints one background behind every
     // view, so it could not show what a render of that view showed.
     const [moved] = diag(`${SYS}view s { background tide }`);
     expect(moved.message).toBe("`background` is set once for the whole project, not per view");

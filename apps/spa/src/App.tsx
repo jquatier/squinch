@@ -72,7 +72,7 @@ export function App() {
   /** the background the last-good render drew, which the stage continues */
   const [lastBg, setLastBg] = useState<string>();
   /** what the last-good render was asked for, so an export can draw the same
-   *  picture again with its ground in it — see `standalone` */
+   *  picture again with its background in it — see `standalone` */
   const lastAsk = useRef<{ source: string; opts: Parameters<typeof compile>[1] } | undefined>(undefined);
   const [copied, setCopied] = useState<string>();
   // Phones open on the canvas: the editor is a 520px desktop pane, and on a
@@ -161,7 +161,7 @@ export function App() {
     let stale = false;
     const t0 = performance.now();
     const opts = { view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg) };
-    // the stage paints the ground itself, still behind the moving camera
+    // the stage paints the background itself, still behind the moving camera
     compile(debounced, { ...opts, backgroundBehind: true }).then((next) => {
       if (stale) return;
       setPreview(next);
@@ -185,8 +185,8 @@ export function App() {
 
   const shown = preview.svg ?? lastGood;
   const shownBg = preview.svg ? preview.background : lastBg;
-  // The ground the stage keeps still behind the camera, so panning, zooming
-  // and diving move the diagram over it rather than the ground with the
+  // The background the stage keeps still behind the camera, so panning, zooming
+  // and diving move the diagram over it rather than the background with the
   // diagram. The interactive export's own image (`backdropURL`), in the cut
   // the stage asks for: only that one is painted, and the other when the
   // stage changes shape — painting both cost a pick of Contour 40ms for a
@@ -278,8 +278,8 @@ export function App() {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }, [activeView, theme]);
 
-  /** The SVG a download carries. The preview leaves its ground to the stage,
-   *  so over a background the file is rendered again with the ground in it —
+  /** The SVG a download carries. The preview leaves its background to the stage,
+   *  so over a background the file is rendered again with it in —
    *  from what the picture on screen was asked for, not from the buffer, which
    *  may not build right now: a download is of what you can see. */
   const standalone = useCallback(async (): Promise<string | undefined> => {

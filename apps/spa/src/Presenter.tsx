@@ -54,7 +54,7 @@ export function Presenter({
   const [barHidden, setBarHidden] = useState(false);
   const idleTimer = useRef<number | undefined>(undefined);
   // The background's name, for a moment after G changes it: a deck has no
-  // picker on screen, and a ground nobody can name is hard to ask for again.
+  // picker on screen, and a background nobody can name is hard to ask for again.
   // Shown from the key press and hidden by a timer only that press starts:
   // the label itself can change more than once on the way to settling (Auto
   // names the file's background a render later), and a timer tied to the

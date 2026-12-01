@@ -101,7 +101,7 @@ export interface RenderOpts {
   /** With `background`: the host paints that background itself, behind the
    *  diagram, and keeps it still while the camera moves (the interactive
    *  export and the playground). Frames, wires and cards are styled for the
-   *  ground exactly as before, but no ground is drawn, so the canvas is
+   *  background exactly as before, but no background is drawn, so the canvas is
    *  transparent. Static output never sets it: an SVG or PNG on its own has
    *  nothing behind it to show. */
   backgroundBehind?: boolean;
@@ -158,7 +158,7 @@ const surfaceGradient = (t: Theme, id: string) =>
   `<stop offset="0" stop-color="${t.surfaceHi}"/><stop offset="1" stop-color="${t.surfaceLo}"/>` +
   `</linearGradient>`;
 /** The actor tile over a background: translucent, so it picks up the
- *  ground's colour like glass instead of sitting on it as a grey slab. Its own
+ *  background's colour like glass instead of sitting on it as a grey slab. Its own
  *  id, because a document can hold a view with a background and one without. */
 const ACTOR_GLASS = "sq-actor-glass";
 const actorGlass = (id: string, dark: boolean) =>
@@ -216,8 +216,8 @@ interface RC {
    *  places — zone chips, crossed frame titles — where the wires under them
    *  are cut away. Over a flat canvas those places paint the canvas colour on
    *  top of the wire; over a background that would be a grey slab, so the
-   *  wires are masked instead and the ground shows through. */
-  ground?: { name: string; frame: string; knock: Rect[]; dark: boolean };
+   *  wires are masked instead and the background shows through. */
+  background?: { name: string; frame: string; knock: Rect[]; dark: boolean };
   /** Faces this render actually drew with, beyond the two body weights every
    *  render carries. An emitter that reaches for a display weight or the mono
    *  face registers it here (`face()`), and only then is it embedded — a
@@ -598,9 +598,9 @@ function title(n: PNode, x: number, y: number, lines: string[], fill: string, rc
 /** Under a node drawn faded (dimmed, or a context card), an opaque patch of
  *  the canvas — only over a background. A faded card over a flat canvas
  *  reads as a card fading into the page; over a background the same opacity
- *  lets the ground show *through* it, and the card reads as glass. */
+ *  lets the background show *through* it, and the card reads as glass. */
 function underlay(n: PNode, rc: RC, r: number, L: string[]) {
-  if (rc.ground) L.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${r}" fill="${rc.t.canvas}"/>`);
+  if (rc.background) L.push(`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${r}" fill="${rc.t.canvas}"/>`);
 }
 
 function leaf(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
@@ -1372,12 +1372,12 @@ function chipMarkup(c: Positioned["chips"][number], p: Positioned, rc: RC, t: Th
   // halo first: a canvas knockout 3px proud of the chip, so any edge the chip
   // must sit over reads as deliberately interrupted, never collided-with
   const haloRect = { x: c.x - 3, y: c.y - 3, w: c.w + 6, h: c.h + 6 };
-  if (rc.ground) rc.ground.knock.push(haloRect);
-  // Over a ground the wires are cut instead (`knock`), but the chip keeps a
+  if (rc.background) rc.background.knock.push(haloRect);
+  // Over a background the wires are cut instead (`knock`), but the chip keeps a
   // canvas plate of its own size: its beds are faint tints, and over a bright
-  // patch of the ground (a still one the camera pans across, above all) the
+  // patch of the background (a still one the camera pans across, above all) the
   // label would fade into it. A plate 3px proud would read as a dark ring.
-  const halo = rc.ground
+  const halo = rc.background
     ? `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="3" fill="${t.canvas}"/>`
     : `<rect x="${haloRect.x}" y="${haloRect.y}" width="${haloRect.w}" height="${haloRect.h}" rx="4" fill="${t.canvas}"/>`;
   // Border only, and drawn last: the segment beds are painted underneath it,
@@ -1598,7 +1598,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   };
   if (opts.background) {
     const dark = lightness(t.canvas) < 0.5;
-    rc.ground = { name: opts.background, frame: frameFill(opts.background, t), knock: [], dark };
+    rc.background = { name: opts.background, frame: frameFill(opts.background, t), knock: [], dark };
     rc.actorGrad = `${ACTOR_GLASS}${opts.defsScope ?? ""}`;
   }
   const hl = opts.highlight ?? [];
@@ -1683,11 +1683,11 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       const tw = Math.round(measure(f.label, rc.fx(13), "500", rc.fam));
       const hx = f.icon ? cx - 4 : tx - 4, hy = f.icon ? cy - 3 : ty - 16;
       const hw = tx + tw + 4 - hx, hh = f.icon ? FRAME_CHIP + 6 : 23;
-      // Over a background the wire is cut away instead (see `RC.ground`), and
+      // Over a background the wire is cut away instead (see `RC.background`), and
       // the halo puts back the frame's own tint over the cut.
-      if (rc.ground) rc.ground.knock.push({ x: hx, y: hy, w: hw, h: hh });
+      if (rc.background) rc.background.knock.push({ x: hx, y: hy, w: hw, h: hh });
       out.push(
-        `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="4" fill="${rc.ground ? rc.ground.frame : t.surfaceAlt}"/>`,
+        `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="4" fill="${rc.background ? rc.background.frame : t.surfaceAlt}"/>`,
       );
     }
     if (f.icon) {
@@ -1710,7 +1710,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   // the recession must say "opened" once rather than encode depth as darkness
   // — the zones rule, applied to frames (docs/notes/full-detail.md).
   for (const f of [...p.frames].sort((a, b) => a.depth - b.depth)) {
-    const fill = f.depth === 0 ? (rc.ground ? rc.ground.frame : t.surfaceAlt) : "none";
+    const fill = f.depth === 0 ? (rc.background ? rc.background.frame : t.surfaceAlt) : "none";
     // data-depth only past depth 0: every existing render has only depth-0
     // frames, and the determinism contract keeps those byte-identical
     const depthAttr = f.depth > 0 ? ` data-depth="${f.depth}"` : "";
@@ -1826,7 +1826,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   }
   // the marks, over every wire: one per drawn end, in the order the ends were first met
   for (const m of markedEnds.values()) body.push(m.svg);
-  // zones, frames and wires end here: the layers a knockout cuts (`RC.ground`)
+  // zones, frames and wires end here: the layers a knockout cuts (`RC.background`)
   const underEnd = body.length;
 
   for (const n of p.nodes) {
@@ -1941,8 +1941,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     // Unshifted so the band's ground lands under its entries, and the whole of
     // chrome lands over the body.
     chrome.unshift(
-      // over a background the band is the ground itself, under its hairline
-      (rc.ground ? "" : `<rect x="0" y="${bandY}" width="${width}" height="${bandH}" fill="${t.canvas}"/>`) +
+      // over a background the band is the background itself, under its hairline
+      (rc.background ? "" : `<rect x="0" y="${bandY}" width="${width}" height="${bandH}" fill="${t.canvas}"/>`) +
       `<line x1="0" y1="${bandY}" x2="${width}" y2="${bandY}" stroke="${t.border}" stroke-width="1"/>` +
       lg.markup,
     );
@@ -2034,20 +2034,20 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       );
     }
   }
-  if (rc.ground) {
+  if (rc.background) {
     // Painted behind by the host (`backgroundBehind`), the canvas stays clear.
     if (!opts.backgroundBehind) {
-      const g = paintBackground(rc.ground.name, width, height, t, opts.defsScope ?? "");
-      // One def per ground, keyed by its own hashed id, so the HTML export's
+      const g = paintBackground(rc.background.name, width, height, t, opts.defsScope ?? "");
+      // One def per background, keyed by its own hashed id, so the HTML export's
       // shared map takes it like any other definition.
       const d = def(rc, `sq-bg-${hash8(g.defs)}`, g.defs);
       if (d) L.push(`<defs>${d}</defs>`);
       L.push(g.layer);
     }
-    if (rc.ground.knock.length) {
+    if (rc.background.knock.length) {
       // the cut, in the body's own coordinates (it is translated below)
       const ox = -padX, oy = -(padY + headerH);
-      const holes = rc.ground.knock.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="#000000"/>`).join("");
+      const holes = rc.background.knock.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="4" fill="#000000"/>`).join("");
       const shape = `<rect x="${ox}" y="${oy}" width="${width}" height="${height}" fill="#FFFFFF"/>${holes}`;
       const id = `sq-knock-${hash8(shape)}${opts.defsScope ?? ""}`;
       const m = def(rc, id, `<mask id="${id}" maskUnits="userSpaceOnUse" x="${ox}" y="${oy}" width="${width}" height="${height}">${shape}</mask>`);
@@ -2068,7 +2068,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
   if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
   if (p.nodes.some((n) => n.kind === "person"))
-    inline.push(def(rc, rc.actorGrad, rc.ground ? actorGlass(rc.actorGrad, rc.ground.dark) : actorGradient(rc.t, rc.actorGrad)));
+    inline.push(def(rc, rc.actorGrad, rc.background ? actorGlass(rc.actorGrad, rc.background.dark) : actorGradient(rc.t, rc.actorGrad)));
   if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
     inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
   if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));

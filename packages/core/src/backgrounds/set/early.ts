@@ -141,7 +141,7 @@ export const ripple: BackgroundSpec = {
     // The rings fade out with distance from the corner. A radial mask did
     // that, but the mask is concentric with the rings, so each ring takes one
     // value of it: its opacity. And only a ring's quarter on the canvas is
-    // drawn. That takes it from the slowest ground to rasterize to one of
+    // drawn. That takes it from the slowest background to rasterize to one of
     // the quicker.
     const R = D * 0.75;
     let rings = "";

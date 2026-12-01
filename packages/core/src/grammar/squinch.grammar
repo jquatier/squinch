@@ -28,7 +28,7 @@ kw<term> { @extend[@name={term}]<Ident, term> }
 
 PackStmt { kw<"pack"> Ident (kw<"from"> String)? }
 FileTheme { kw<"theme"> Ident }
-// A named ground drawn behind the diagram (`backgrounds/index.ts`): set once
+// A named background drawn behind the diagram (`backgrounds/index.ts`): set once
 // for the file, beside `theme`. Unlike `theme` it is the project's alone: no
 // view sets its own (see `BackgroundStmt`).
 FileBackground { kw<"background"> Ident }

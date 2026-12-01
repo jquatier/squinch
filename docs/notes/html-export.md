@@ -148,10 +148,10 @@ and most of `Stage.tsx` disappears:
   `--no-flow-steps` drops them: `examples/microservices` is 230 KB with the
   five-hop story and 151 KB without.
 
-## The ground holds still
+## The background holds still
 
-With a background, no view carries its own ground: each body is rendered with
-`backgroundBehind`, and the ground is painted once per palette as a fixed
+With a background, no view carries its own: each body is rendered with
+`backgroundBehind`, and the background is painted once per palette as a fixed
 `body::before`, so the camera moves the diagram over it (backgrounds.md has the
 detail). It is CSS rather than an `<svg>` so the count of bodies stays exact.
 

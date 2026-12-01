@@ -205,7 +205,7 @@ export class Painter {
    *  (Paper's tooth). Opt-in, and cheap: the noise fills one 256px tile that
    *  repeats, so its cost does not grow with the canvas. It is zero-mean —
    *  lighter and darker grains in equal measure, each gain set from the
-   *  ground's own lightness — so it adds texture without shifting the tone.
+   *  background's own lightness — so it adds texture without shifting the tone.
    *  `a` is a strength in the prototype's units (0.04 faint, 0.1 heavy). The
    *  theme reaches it only through the two flood colours, which the adaptive
    *  merge treats as colour. */

@@ -48,7 +48,7 @@ export async function compile(
   source: string,
   opts: {
     view?: string; theme: string; flowStep?: number; adaptive?: boolean; background?: string;
-    /** leave the ground out: the stage paints it behind, still while the camera moves */
+    /** leave the background out: the stage paints it behind, still while the camera moves */
     backgroundBehind?: boolean;
   },
 ): Promise<Preview> {

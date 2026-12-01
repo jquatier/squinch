@@ -238,7 +238,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   };
   // Which file set the project's background, so a second file disagreeing
   // can be told where the first one is. Theme is last-file-wins; a
-  // background is not, because two files asking for two grounds is a
+  // background is not, because two files asking for two backgrounds is a
   // contradiction the check should name rather than settle by file order.
   let fileBackgroundIn: string | undefined;
   const checkTheme = (ctx: Ctx, at: SyntaxNode, name: string) => {
@@ -1958,7 +1958,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       view.theme = ctx.text(themeIdent);
       checkTheme(ctx, themeIdent, view.theme);
     }
-    // A background is the project's, never a view's: one ground under every
+    // A background is the project's, never a view's: one background under every
     // view, so moving between them never swaps it and the interactive export
     // (which paints it once, behind them all) shows what each render shows.
     // The statement is parsed so this can say where the line goes.

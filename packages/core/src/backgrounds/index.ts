@@ -1,4 +1,4 @@
-// The background registry: named grounds drawn behind a diagram in place of
+// The background registry: named backgrounds drawn behind a diagram in place of
 // the flat canvas. A file opts in with `background <name>`; unset, nothing
 // here runs and the render is byte-identical to one made before backgrounds
 // existed. `docs/notes/backgrounds.md` has the design and the rules.
@@ -23,11 +23,11 @@ export interface Background extends BackgroundSpec {
 }
 
 /**
- * The picker's groups, and the order within each. Grouped by what a ground
+ * The picker's groups, and the order within each. Grouped by what a background
  * looks like, which is how one is chosen — the first grouping followed the
  * order the set was designed in, and its first group was called "Earlier".
  * Stated here and nowhere else: a spec does not know its group, and the
- * modules under `set/` are split by how a ground is drawn, not by this.
+ * modules under `set/` are split by how a background is drawn, not by this.
  */
 const GROUPS: readonly (readonly [group: string, specs: readonly BackgroundSpec[]])[] = [
   ["Squinch", [mark, prism, watermark]],
@@ -83,11 +83,11 @@ export function unknownBackground(name: string, orNone = false): { message: stri
 }
 
 /** A background drawn for one canvas and one theme. */
-export interface Ground {
+export interface PaintedBackground {
   name: string;
   /** id-bearing definitions: gradients, masks, patterns, filters */
   defs: string;
-  /** the ground itself, a `<g>` covering the whole canvas */
+  /** the background itself, a `<g>` covering the whole canvas */
   layer: string;
 }
 
@@ -113,7 +113,7 @@ const shapeOf = (s: string) => s.replace(/\b(fill|stroke|stop-color|color|flood-
  * can never claim one id for two bodies. `scope` is the document scope a
  * multi-palette export appends to theme-dependent defs.
  */
-export function paintBackground(name: string, w: number, h: number, t: Theme, scope = ""): Ground {
+export function paintBackground(name: string, w: number, h: number, t: Theme, scope = ""): PaintedBackground {
   const spec = findBackground(name);
   if (!spec) throw new Error(`unknown background \`${name}\``);
   const p = painter(spec, w, h, t);
@@ -149,7 +149,7 @@ export type BackdropCut = keyof typeof BACKDROP_CUTS;
 
 /** `backdropSVG` for one cut, as a CSS `url("data:…")` — what a host sets as
  *  a background image. The interactive export and the playground both paint
- *  their still ground with this, which is what makes one a preview of the
+ *  their still background with this, which is what makes one a preview of the
  *  other. Percent-encoded rather than base64: it is a third smaller, and the
  *  export's only `<svg>` elements stay the diagram bodies and the sprite. */
 export function backdropURL(name: string, cut: BackdropCut, t: Theme, scope = ""): string {
