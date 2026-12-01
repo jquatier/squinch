@@ -13,7 +13,7 @@ import { allPackNames, iconIds, iconMeta, iconExists, packExists, iconTitle } fr
 import { packInfo } from "./packs/registry.js";
 import { diffModels, formatDiff, formatDiffMarkdown } from "./diff/diff.js";
 import { suggest } from "./model/suggest.js";
-import { backgroundNames, findBackground, NO_BACKGROUND } from "./backgrounds/index.js";
+import { findBackground, NO_BACKGROUND, unknownBackground } from "./backgrounds/index.js";
 import type { BuildResult, Diagnostic, Loc, SModel, SView } from "./model/types.js";
 import { navViews, type NavView } from "./view/navigate.js";
 
@@ -209,7 +209,10 @@ export { HUES, LEGEND_KEYS } from "./model/types.js";
 export { hueOf } from "./themes/index.js";
 // the background set, for hosts that list it (the playground picker) and fill
 // around a diagram with its edge colour
-export { backdropSVG, backgroundList, backgroundSurfaces, NO_BACKGROUND, type BackgroundInfo } from "./backgrounds/index.js";
+export {
+  backdropSVG, backdropURL, BACKDROP_CUTS, backgroundList, backgroundSurfaces, NO_BACKGROUND,
+  type BackdropCut, type BackgroundInfo,
+} from "./backgrounds/index.js";
 export type { Positioned } from "./layout/layout.js";
 export type { Theme } from "./themes/index.js";
 
@@ -354,19 +357,12 @@ export async function renderProject(
   // its own. `none` from the caller turns the file's off.
   const bgName = opts.background ?? built.model.fileBackground;
   const background = bgName && bgName !== NO_BACKGROUND ? bgName : undefined;
-  if (background && !findBackground(background)) {
-    const names = backgroundNames();
-    const m = suggest(background, names);
+  if (background && !findBackground(background))
+    // a file's own line was checked by the build; this is a host's option
     return {
-      diagnostics: [...diagnostics, {
-        severity: "error",
-        message: `unknown background \`${background}\``,
-        fix: (m ? `did you mean \`${m}\`? ` : "") + `available: ${names.join(", ")}, or ${NO_BACKGROUND}`,
-        loc: view.loc,
-      }],
+      diagnostics: [...diagnostics, { severity: "error", ...unknownBackground(background, true), loc: view.loc }],
       ok: false,
     };
-  }
 
   const { positioned, diagnostics: layoutDiags } = await layoutView(built.model, view, theme.font);
   diagnostics.push(...layoutDiags.map(stampFile(built.model, view)));

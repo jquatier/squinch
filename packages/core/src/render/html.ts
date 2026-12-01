@@ -28,7 +28,7 @@ import { fontFaceCSS, allFaces } from "./svg.js";
 import { RUNTIME_JS } from "./html/runtime.generated.js";
 import type { Diagnostic } from "../model/types.js";
 import { navViews, type NavView } from "../view/navigate.js";
-import { backdropSVG, backgroundSurfaces, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
+import { backdropURL, backgroundSurfaces, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
 
 export interface HTMLExportOpts {
   /** Which view opens. Default: the first declared one. */
@@ -170,7 +170,7 @@ export async function exportHTML(
       // `render`
       background: bgName ?? NO_BACKGROUND,
       // the document paints the background once, behind the camera, so it
-      // stays still while a reader zooms and dives (see BACKDROP)
+      // stays still while a reader zooms and dives (see BACKDROP_CSS)
       backgroundBehind: true,
       ...(flowStep === undefined ? {} : { flowStep }),
     });
@@ -247,9 +247,9 @@ function document(a: {
   // chrome colours come from the same theme tokens the diagram draws with, so
   // the frame around a dark diagram is dark (DESIGN §10)
   // Over a background, each palette also carries the ground itself, painted
-  // once for a wide window and once for a tall one (BACKDROP).
+  // once for a wide window and once for a tall one (`BACKDROP_CUTS`).
   const bd = (t: Theme) => a.background
-    ? `;--sq-bd-l:${backdropURL(a.background, BACKDROP.wide, t)};--sq-bd-p:${backdropURL(a.background, BACKDROP.tall, t)}`
+    ? `;--sq-bd-l:${backdropURL(a.background, "wide", t, `-bd-${t.name}`)};--sq-bd-p:${backdropURL(a.background, "tall", t, `-bd-${t.name}`)}`
     : "";
   const vars = (t: Theme, sel: string) =>
     `${sel}{--sq-canvas:${a.background ? backgroundSurfaces(a.background, t).edge : t.canvas};--sq-ink:${t.ink};--sq-muted:${t.muted};--sq-border:${t.border};--sq-surface:${t.surface}${bd(t)}}`;
@@ -329,11 +329,6 @@ function document(a: {
 // tall one and laid out like CSS `cover`, so a pitch keeps its horizon or its
 // planet whatever the window's shape. It is plain CSS, so a reader without
 // script sees it too.
-const BACKDROP = { wide: { w: 1600, h: 1000 }, tall: { w: 1000, h: 1600 } };
-
-const backdropURL = (name: string, box: { w: number; h: number }, t: Theme): string =>
-  `url("data:image/svg+xml,${backdropSVG(name, box.w, box.h, t, `-bd-${t.name}`).replace(/[%#"<>\n]/g, encodeURIComponent)}")`;
-
 const BACKDROP_CSS =
   "body::before{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;" +
   "background:var(--sq-bd-l) center/cover no-repeat}" +

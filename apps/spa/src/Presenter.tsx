@@ -5,7 +5,7 @@
 // forward walks the views; clicking a card zooms in and the deck follows you
 // there, so a question from the room doesn't cost you your place.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Stage, type Box, type Intent } from "./Stage";
+import { Stage, type Box, type Intent, type StageProps } from "./Stage";
 import type { ViewBar as Bar } from "@squinch/core/browser";
 import type { ViewRef } from "./squinch";
 import { ViewBar, ViewBarHandle } from "./ViewBar";
@@ -35,7 +35,7 @@ export interface PresenterProps {
   /** the colour the background settles to at its edges */
   ground?: string;
   /** the background, kept still behind the camera — see `Stage` */
-  backdrop?: { wide: string; tall: string };
+  backdrop?: StageProps["backdrop"];
   onExit(): void;
 }
 

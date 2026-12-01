@@ -3,6 +3,7 @@
 // here runs and the render is byte-identical to one made before backgrounds
 // existed. `docs/notes/backgrounds.md` has the design and the rules.
 import type { Theme } from "../themes/index.js";
+import { suggest } from "../model/suggest.js";
 import { hash8, lightness } from "./num.js";
 import { Painter } from "./paint.js";
 import type { BackgroundSpec } from "./types.js";
@@ -48,6 +49,22 @@ export function backgroundNames(): string[] {
 
 export function findBackground(name: string): BackgroundSpec | undefined {
   return BACKGROUNDS.find((b) => b.name === name);
+}
+
+/**
+ * The diagnostic for a name that is not in the set, worded once for every
+ * place that can meet one: `check` on a file's `background` line, and `render`
+ * on a name a host passed. The nearest name when there is one, the whole set
+ * when there is not. `orNone` adds `none` to what may be given, which is true
+ * of a host's option and not of a source (there, no line is none).
+ */
+export function unknownBackground(name: string, orNone = false): { message: string; fix: string } {
+  const names = orNone ? [...backgroundNames(), NO_BACKGROUND] : backgroundNames();
+  const s = suggest(name, names);
+  return {
+    message: `unknown background \`${name}\``,
+    fix: s ? `did you mean \`${s}\`?` : `backgrounds: ${names.join(" | ")}`,
+  };
 }
 
 /** A background drawn for one canvas and one theme. */
@@ -113,6 +130,22 @@ export function backdropSVG(name: string, w: number, h: number, t: Theme, scope 
   const g = paintBackground(name, W, H, t, scope);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ` +
     `preserveAspectRatio="xMidYMid slice">${g.defs ? `<defs>${g.defs}</defs>` : ""}${g.layer}</svg>`;
+}
+
+/** The two sizes a still backdrop is painted at: one for a window wider than
+ *  it is tall, one for the other. A host shows the cut nearer its window's
+ *  shape and lets it cover, so a pitch keeps its horizon or its planet. */
+export const BACKDROP_CUTS = { wide: { w: 1600, h: 1000 }, tall: { w: 1000, h: 1600 } } as const;
+export type BackdropCut = keyof typeof BACKDROP_CUTS;
+
+/** `backdropSVG` for one cut, as a CSS `url("data:…")` — what a host sets as
+ *  a background image. The interactive export and the playground both paint
+ *  their still ground with this, which is what makes one a preview of the
+ *  other. Percent-encoded rather than base64: it is a third smaller, and the
+ *  export's only `<svg>` elements stay the diagram bodies and the sprite. */
+export function backdropURL(name: string, cut: BackdropCut, t: Theme, scope = ""): string {
+  const { w, h } = BACKDROP_CUTS[cut];
+  return `url("data:image/svg+xml,${backdropSVG(name, w, h, t, scope).replace(/[%#"<>\n]/g, encodeURIComponent)}")`;
 }
 
 /** The colours a host needs before it has a canvas: what frames take, and

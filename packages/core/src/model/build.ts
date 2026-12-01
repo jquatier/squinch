@@ -38,7 +38,7 @@ import { normalizeFiles, unquote } from "./source.js";
 import { parseProse } from "../prose.js";
 import { noteBox, NOTE_LINES } from "../layout/sizes.js";
 import { themes } from "../themes/index.js";
-import { backgroundNames, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
+import { backgroundNames, findBackground, NO_BACKGROUND, unknownBackground } from "../backgrounds/index.js";
 import type {
   ArrowKind, BuildResult, Diagnostic, Hue, Loc, RelPos, SContainer, SEdge, SField, SModel, SNode, SNote, SView, Side, SFlow, SZone, ZoneKind, ZoneLabelPos,
 } from "./types.js";
@@ -233,10 +233,8 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     if (name === NO_BACKGROUND)
       return error(ctx, at, "`background none` sets nothing — a file with no `background` line already draws on the flat canvas",
         "delete this line");
-    const names = backgroundNames();
-    const s = suggest(name, names);
-    error(ctx, at, `unknown background \`${name}\``,
-      s ? `did you mean \`${s}\`?` : `backgrounds: ${names.join(" | ")}`);
+    const d = unknownBackground(name);
+    error(ctx, at, d.message, d.fix);
   };
   // Which file set the project's background, so a second file disagreeing
   // can be told where the first one is. Theme is last-file-wins; a

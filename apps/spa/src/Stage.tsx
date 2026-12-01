@@ -24,13 +24,14 @@ import {
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 
 export type { Box } from "@squinch/core/browser";
 import {
-  type Box, type CameraHandle, type CamPad,
+  type BackdropCut, type Box, type CameraHandle, type CamPad,
   DIVE, KEY_PAN, ZOOM_STEP, attachCamera, cameraKey, diveTransforms,
 } from "@squinch/core/browser";
 // stays local: the playground compiles per view and never hoists shared defs,
@@ -108,9 +109,9 @@ export interface StageProps {
    *  around it continues the ground instead of framing it in the plain canvas */
   ground?: string;
   /** the background itself, painted behind the camera so it stays still while
-   *  the diagram pans, zooms and dives: CSS images cut wide and tall, the one
-   *  nearer the stage's shape drawn to cover it */
-  backdrop?: { wide: string; tall: string };
+   *  the diagram pans, zooms and dives: a CSS image for the cut asked for,
+   *  wide or tall, whichever is nearer the stage's shape, drawn to cover it */
+  backdrop?: (cut: BackdropCut) => string;
 }
 
 export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
@@ -118,15 +119,20 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
   ref,
 ) {
   const viewport = useRef<HTMLElement>(null);
-  // which cut of the backdrop fits: tall once the stage is taller than wide
-  const [tall, setTall] = useState(false);
-  useEffect(() => {
+  // Which cut of the backdrop fits: tall once the stage is taller than wide.
+  // Unknown until the stage is measured, which a layout effect does before
+  // the first paint, so no cut is painted only to be replaced.
+  const [cut, setCut] = useState<BackdropCut>();
+  useLayoutEffect(() => {
     const el = viewport.current;
     if (!el || !backdrop) return;
-    const ro = new ResizeObserver(() => setTall(el.clientHeight > el.clientWidth));
+    const measure = () => setCut(el.clientHeight > el.clientWidth ? "tall" : "wide");
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, [backdrop]);
+  const backdropImage = useMemo(() => (backdrop && cut ? backdrop(cut) : undefined), [backdrop, cut]);
   const cameraRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -367,8 +373,8 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
                 // re-applied on a theme change resets the size, position and
                 // repeat below, which did not change and are not written again
                 backgroundColor: ground,
-                ...(backdrop && {
-                  backgroundImage: tall ? backdrop.tall : backdrop.wide,
+                ...(backdropImage && {
+                  backgroundImage: backdropImage,
                   backgroundPosition: "center",
                   backgroundSize: "cover",
                   backgroundRepeat: "no-repeat",

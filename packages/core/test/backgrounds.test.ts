@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  backdropSVG, backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
+  backdropSVG, backdropURL, backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
 } from "../src/index.js";
 import { BACKGROUNDS, paintBackground } from "../src/backgrounds/index.js";
 import { MARK } from "../src/backgrounds/mark.generated.js";
@@ -88,6 +88,19 @@ describe.each(NAMES)("background %s", (name) => {
       const gz = gzipSync(g.defs + g.layer).length;
       expect(gz, `${name}: ${gz} bytes gzipped`).toBeLessThan(10 * 1024);
     }
+  });
+
+  it("keeps what it adds to an interactive export under a ceiling", () => {
+    // The export embeds the ground four times: a wide and a tall cut, in each
+    // palette. The budget above looks at one ground at one size, so nothing
+    // looked at this, which is what a reader actually downloads. The ceiling
+    // is where the heaviest stood when it was set (Nebula, 393 KB; most are
+    // under 60) — a record of today, so a ground that grows past it is a
+    // decision rather than an accident.
+    let bytes = 0;
+    for (const t of [themes.light, themes.dark])
+      for (const cut of ["wide", "tall"] as const) bytes += backdropURL(name, cut, t, `-bd-${t.name}`).length;
+    expect(bytes, `${name}: ${Math.round(bytes / 1024)} KB in an export`).toBeLessThan(420 * 1024);
   });
 
   it("paints a still backdrop for a wide and a tall window, deterministically", () => {

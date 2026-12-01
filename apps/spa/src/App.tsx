@@ -14,7 +14,7 @@ import { ZOOM_STEP } from "@squinch/core/browser";
 import { compile, ensureRenderable, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
 import {
   themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar,
-  backdropSVG, backgroundList, backgroundSurfaces,
+  backdropURL, backgroundList, backgroundSurfaces, type BackdropCut,
 } from "@squinch/core/browser";
 import { EXAMPLES } from "./examples";
 
@@ -184,15 +184,17 @@ export function App() {
     () => (shownBg && themes[theme] ? backgroundSurfaces(shownBg, themes[theme]).edge : undefined),
     [shownBg, theme],
   );
-  // The ground the stage keeps still behind the camera, a wide and a tall cut
-  // (the interactive export's sizes), so panning, zooming and diving move the
-  // diagram over it rather than the ground with the diagram.
+  // The ground the stage keeps still behind the camera, so panning, zooming
+  // and diving move the diagram over it rather than the ground with the
+  // diagram. The interactive export's own image (`backdropURL`), in the cut
+  // the stage asks for: only that one is painted, and the other when the
+  // stage changes shape — painting both cost a pick of Contour 40ms for a
+  // picture nobody saw.
   const backdrop = useMemo(() => {
     const t = themes[theme];
     if (!shownBg || !t) return undefined;
-    const url = (w: number, h: number) =>
-      `url("data:image/svg+xml,${backdropSVG(shownBg, w, h, t, "-bd").replace(/[%#"<>\n]/g, encodeURIComponent)}")`;
-    return { wide: url(1600, 1000), tall: url(1000, 1600) };
+    const painted: Partial<Record<BackdropCut, string>> = {};
+    return (cut: BackdropCut) => (painted[cut] ??= backdropURL(shownBg, cut, t, "-bd"));
   }, [shownBg, theme]);
   // what the picker reads: auto says which background the file chose
   const bgLabel =

@@ -157,19 +157,19 @@ const surfaceGradient = (t: Theme, id: string) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">` +
   `<stop offset="0" stop-color="${t.surfaceHi}"/><stop offset="1" stop-color="${t.surfaceLo}"/>` +
   `</linearGradient>`;
-/** The actor tile is filled rather than outlined, so its ramp sits a step
- *  darker than a card's — the fill *is* the shape, and at surface tones it
- *  would disappear into the canvas. */
 /** The actor tile over a background: translucent, so it picks up the
  *  ground's colour like glass instead of sitting on it as a grey slab. Its own
  *  id, because a document can hold a view with a background and one without. */
 const ACTOR_GLASS = "sq-actor-glass";
-const actorGlass = (t: Theme, id: string, dark: boolean) =>
+const actorGlass = (id: string, dark: boolean) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">` +
   (dark
     ? `<stop offset="0" stop-color="#FFFFFF1C"/><stop offset="1" stop-color="#FFFFFF12"/>`
     : `<stop offset="0" stop-color="#00000012"/><stop offset="1" stop-color="#0000001F"/>`) +
   `</linearGradient>`;
+/** The actor tile is filled rather than outlined, so its ramp sits a step
+ *  darker than a card's — the fill *is* the shape, and at surface tones it
+ *  would disappear into the canvas. */
 const actorGradient = (t: Theme, id: string) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">` +
   `<stop offset="0" stop-color="${t.actorHi}"/><stop offset="1" stop-color="${t.actorLo}"/>` +
@@ -2069,7 +2069,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
   if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
   if (p.nodes.some((n) => n.kind === "person"))
-    inline.push(def(rc, rc.actorGrad, rc.ground ? actorGlass(rc.t, rc.actorGrad, rc.ground.dark) : actorGradient(rc.t, rc.actorGrad)));
+    inline.push(def(rc, rc.actorGrad, rc.ground ? actorGlass(rc.actorGrad, rc.ground.dark) : actorGradient(rc.t, rc.actorGrad)));
   if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
     inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
   if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));
