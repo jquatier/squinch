@@ -53,9 +53,14 @@ export const facets: BackgroundSpec = {
     const s = 130;
     const nx = Math.floor(W / s) + 3, ny = Math.floor(H / s) + 3;
     const P: Pt[] = [];
+    // The last row and column are held at or past the canvas's edge: jitter
+    // can pull them up to 0.38 of a cell inward, and where the canvas ends
+    // late in a cell that left a wedge along the edge no facet covered.
     for (let j = 0; j < ny; j++)
-      for (let i = 0; i < nx; i++)
-        P.push([(i - 1) * s + r.range(-0.38, 0.38) * s, (j - 1) * s + r.range(-0.38, 0.38) * s]);
+      for (let i = 0; i < nx; i++) {
+        const x = (i - 1) * s + r.range(-0.38, 0.38) * s, y = (j - 1) * s + r.range(-0.38, 0.38) * s;
+        P.push([i === nx - 1 ? Math.max(x, W + 1) : x, j === ny - 1 ? Math.max(y, H + 1) : y]);
+      }
     const at = (i: number, j: number) => P[j * nx + i];
     const tint = p.L("#D6D1F2", "#1E1B2E");
     let out = "";

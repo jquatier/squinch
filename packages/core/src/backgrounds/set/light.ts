@@ -284,7 +284,12 @@ export const nebula: BackgroundSpec = {
     // stars, thickest in the clouds
     stars(p, 59, 280, (q) => {
       const x = q.range(0, W), y = q.range(0, H);
-      const near = Math.max(1 - Math.sqrt((x / W - 0.86) ** 2 + (y / H - 0.12) ** 2) / 0.5, 1 - Math.sqrt((x / W - 0.12) ** 2 + (y / H - 0.94) ** 2) / 0.45, 0);
+      // squares written out: `**` is `Math.pow`, which num.ts keeps out of the render path
+      const from = (ax: number, ay: number) => {
+        const dx = x / W - ax, dy = y / H - ay;
+        return Math.sqrt(dx * dx + dy * dy);
+      };
+      const near = Math.max(1 - from(0.86, 0.12) / 0.5, 1 - from(0.12, 0.94) / 0.45, 0);
       return [x, y, q.range(0.1, 0.65) * (0.25 + 0.75 * near)];
     });
     // a few bright stars, with spikes

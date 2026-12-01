@@ -57,15 +57,18 @@ export function Presenter({
   const idleTimer = useRef<number | undefined>(undefined);
   // The background's name, for a moment after G changes it: a deck has no
   // picker on screen, and a ground nobody can name is hard to ask for again.
-  const [toast, setToast] = useState<string>();
-  const asked = useRef(false);
-  useEffect(() => {
-    if (!asked.current) return;
-    asked.current = false;
-    setToast(background);
-    const id = setTimeout(() => setToast(undefined), 1400);
-    return () => clearTimeout(id);
-  }, [background]);
+  // Shown from the key press and hidden by a timer only that press starts:
+  // the label itself can change more than once on the way to settling (Auto
+  // names the file's background a render later), and a timer tied to the
+  // label was cancelled by the second change and never set again.
+  const [toast, setToast] = useState(false);
+  const toastTimer = useRef<number | undefined>(undefined);
+  const showToast = useCallback(() => {
+    setToast(true);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(false), 1400);
+  }, []);
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   // One key does both jobs, in the order a narrator needs them: walk the
   // current view's flow to its end, and only then move to the next view. Going
@@ -118,14 +121,14 @@ export function Presenter({
       if (k === "f" || k === "F") return toggleFullscreen();
       if (k === "t" || k === "T") return onCycleTheme();
       if (k === "g" || k === "G") {
-        asked.current = true;
+        showToast();
         return onCycleBackground(e.shiftKey ? -1 : 1);
       }
       if (k === "b" || k === "B") return setBarHidden((h) => !h);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [step, upView, onExit, onNavigate, views, bar.home, toggleFullscreen, onCycleTheme, onCycleBackground]);
+  }, [step, upView, onExit, onNavigate, views, bar.home, toggleFullscreen, onCycleTheme, onCycleBackground, showToast]);
 
   // The chrome earns its place only while you're moving; after that it's in the
   // way of the diagram, which is the whole point of the mode.
@@ -174,7 +177,7 @@ export function Presenter({
           role="status"
           className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[12px] text-[var(--fg)] shadow-sm"
         >
-          {toast}
+          {background}
         </div>
       )}
 

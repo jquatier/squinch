@@ -107,6 +107,28 @@ describe.each(NAMES)("background %s", (name) => {
   });
 });
 
+describe("facets", () => {
+  // It paints no base under its triangles, so they have to reach every edge.
+  // They did not: jitter pulled the last row and column inward, and a canvas
+  // ending late in a 130px cell (1400 wide, 760 tall) showed wedges of nothing.
+  it("covers the whole canvas, at sizes that end anywhere in a cell", () => {
+    const inside = (px: number, py: number, t: number[]) => {
+      const side = (i: number, j: number) => (t[j] - t[i]) * (py - t[i + 1]) - (t[j + 1] - t[i + 1]) * (px - t[i]);
+      const a = side(0, 2), b = side(2, 4), c = side(4, 0);
+      return (a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0);
+    };
+    for (const [w, h] of [[1448, 1040], [1400, 900], [1000, 760], [640, 480], [1290, 1160], [1600, 1000], [1000, 1600]]) {
+      const tris = [...paintBackground("facets", w, h, themes.dark).layer.matchAll(/points="([^"]*)"/g)]
+        .map((m) => m[1].split(/[ ,]/).map(Number));
+      const edge: [number, number][] = [];
+      for (let x = 0.5; x < w; x += 3) edge.push([x, 0.5], [x, h - 0.5]);
+      for (let y = 0.5; y < h; y += 3) edge.push([0.5, y], [w - 0.5, y]);
+      const bare = edge.filter(([x, y]) => !tris.some((t) => inside(x, y, t)));
+      expect(bare, `${w}x${h}`).toEqual([]);
+    }
+  });
+});
+
 describe("fields keep what they had when the canvas grows", () => {
   const fields = BACKGROUNDS.filter((b) => b.kind === "field").map((b) => b.name);
   it.each(fields)("%s", (name) => {

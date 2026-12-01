@@ -362,7 +362,11 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         style={
           ground
             ? {
-                background: ground,
+                // the colour alone, never the `background` shorthand: React
+                // rewrites only the keys that changed, and a shorthand
+                // re-applied on a theme change resets the size, position and
+                // repeat below, which did not change and are not written again
+                backgroundColor: ground,
                 ...(backdrop && {
                   backgroundImage: tall ? backdrop.tall : backdrop.wide,
                   backgroundPosition: "center",

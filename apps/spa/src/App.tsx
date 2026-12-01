@@ -52,10 +52,14 @@ export function App() {
     () => readShare(location.hash).source ?? localStorage.getItem(STORAGE_KEY) ?? EXAMPLES[0].source,
   );
   // A share link's background wins over this browser's last pick, so the
-  // reader sees what the sender saw.
-  const [bg, setBg] = useState(
-    () => knownBg(readShare(location.hash).background) ?? knownBg(localStorage.getItem(BG_KEY)) ?? "auto",
-  );
+  // reader sees what the sender saw. A link with no `bg` says so too: the
+  // sender was on Auto, the file's own background, and this browser's last
+  // pick must not be laid over their diagram.
+  const [bg, setBg] = useState(() => {
+    const shared = readShare(location.hash);
+    if (shared.source !== undefined) return knownBg(shared.background) ?? "auto";
+    return knownBg(localStorage.getItem(BG_KEY)) ?? "auto";
+  });
   const [theme, setTheme] = useState<Theme>(
     // first visit follows the OS; an explicit choice (cycleTheme persists it)
     // wins forever after
@@ -67,6 +71,9 @@ export function App() {
   const [lastGood, setLastGood] = useState<string>();
   /** the background the last-good render drew, which the stage continues */
   const [lastBg, setLastBg] = useState<string>();
+  /** what the last-good render was asked for, so an export can draw the same
+   *  picture again with its ground in it — see `standalone` */
+  const lastAsk = useRef<{ source: string; opts: Parameters<typeof compile>[1] } | undefined>(undefined);
   const [copied, setCopied] = useState<string>();
   // Phones open on the canvas: the editor is a 520px desktop pane, and on a
   // 390px screen it was the only thing you saw. It is one tap away.
@@ -148,16 +155,15 @@ export function App() {
   useEffect(() => {
     let stale = false;
     const t0 = performance.now();
-    compile(debounced, {
-      view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg),
-      // the stage paints the ground itself, still behind the moving camera
-      backgroundBehind: true,
-    }).then((next) => {
+    const opts = { view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg) };
+    // the stage paints the ground itself, still behind the moving camera
+    compile(debounced, { ...opts, backgroundBehind: true }).then((next) => {
       if (stale) return;
       setPreview(next);
       // last-good preview: never blank the canvas while typing
       if (next.svg) {
         setLastGood(next.svg);
+        lastAsk.current = { source: debounced, opts };
         setLastBg(next.background);
         setRenderMs(Math.max(1, Math.round(performance.now() - t0)));
       }
@@ -274,14 +280,14 @@ export function App() {
   }, [activeView, theme]);
 
   /** The SVG a download carries. The preview leaves its ground to the stage,
-   *  so over a background the file is rendered again with the ground in it. */
+   *  so over a background the file is rendered again with the ground in it —
+   *  from what the picture on screen was asked for, not from the buffer, which
+   *  may not build right now: a download is of what you can see. */
   const standalone = useCallback(async (): Promise<string | undefined> => {
-    if (!shownBg) return shown;
-    const r = await compile(debounced, {
-      view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg),
-    });
-    return r.svg;
-  }, [shown, shownBg, debounced, view, theme, presenting, flowStep, debouncedBg]);
+    const ask = lastAsk.current;
+    if (!shownBg || !ask) return shown;
+    return (await compile(ask.source, ask.opts)).svg;
+  }, [shown, shownBg]);
 
   const download = useCallback(async () => {
     if (!shown) return;
@@ -576,7 +582,7 @@ export function App() {
           onPick={onPick}
           onBlank={upView ? () => navigate(upView) : undefined}
           ground={ground}
-        backdrop={backdrop}
+          backdrop={backdrop}
         >
           {/* Everything over the stage is a floating translucent pill inset
               14/16px from the edges (design handoff §4). */}

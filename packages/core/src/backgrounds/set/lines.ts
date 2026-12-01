@@ -8,62 +8,87 @@ import type { BackgroundSpec } from "../types.js";
 const GROUP = "Line work";
 
 /** Marching squares over a lattice of heights: the line where `z` crosses
- *  `lv`, as joined polylines. */
+ *  `lv`, as joined polylines.
+ *
+ *  This runs once per level over the whole lattice (33 levels, a cell every
+ *  8px), and was most of what made Contour the slowest background by an order
+ *  of magnitude. So it allocates nothing for a cell the line misses and two
+ *  points for one it crosses, and the joining works on numbers alone: an end
+ *  is keyed by one number, ends that meet share a slot, and a slot's ends are
+ *  a linked list in typed arrays. A line grown backward is collected and
+ *  reversed rather than unshifted point by point. */
 function contours(Z: Float64Array, nx: number, ny: number, xs: (i: number) => number, ys: (j: number) => number, lv: number): Pt[][] {
-  const at = (i: number, j: number) => Z[j * nx + i];
-  const segs: [Pt, Pt][] = [];
-  const lerp = (a: Pt, b: Pt, va: number, vb: number): Pt => {
+  // a segment k runs from end 2k to end 2k+1
+  const pts: Pt[] = [];
+  const cross = (ax: number, ay: number, bx: number, by: number, va: number, vb: number) => {
     const t = va === vb ? 0.5 : (lv - va) / (vb - va);
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    pts.push([ax + (bx - ax) * t, ay + (by - ay) * t]);
   };
-  for (let j = 0; j < ny - 1; j++)
+  for (let j = 0; j < ny - 1; j++) {
+    const y0 = ys(j), y1 = ys(j + 1), row = j * nx, below = row + nx;
     for (let i = 0; i < nx - 1; i++) {
-      const tl = at(i, j), tr = at(i + 1, j), br = at(i + 1, j + 1), bl = at(i, j + 1);
+      const tl = Z[row + i], tr = Z[row + i + 1], br = Z[below + i + 1], bl = Z[below + i];
       const c = (tl > lv ? 8 : 0) | (tr > lv ? 4 : 0) | (br > lv ? 2 : 0) | (bl > lv ? 1 : 0);
       if (c === 0 || c === 15) continue;
-      const x0 = xs(i), x1 = xs(i + 1), y0 = ys(j), y1 = ys(j + 1);
-      const top = lerp([x0, y0], [x1, y0], tl, tr);
-      const right = lerp([x1, y0], [x1, y1], tr, br);
-      const bot = lerp([x0, y1], [x1, y1], bl, br);
-      const left = lerp([x0, y0], [x0, y1], tl, bl);
-      const T: Record<number, [Pt, Pt][]> = {
-        1: [[left, bot]], 2: [[bot, right]], 3: [[left, right]], 4: [[top, right]],
-        5: [[left, top], [bot, right]], 6: [[top, bot]], 7: [[left, top]], 8: [[left, top]],
-        9: [[top, bot]], 10: [[left, bot], [top, right]], 11: [[top, right]], 12: [[left, right]],
-        13: [[bot, right]], 14: [[left, bot]],
-      };
-      segs.push(...T[c]);
-    }
-  // join the segments end to end into polylines
-  const key = (q: Pt) => `${Math.round(q[0] * 100)},${Math.round(q[1] * 100)}`;
-  const ends = new Map<string, number[]>();
-  segs.forEach(([a, b], k) => {
-    for (const q of [a, b]) {
-      const s = key(q);
-      const l = ends.get(s);
-      if (l) l.push(k);
-      else ends.set(s, [k]);
-    }
-  });
-  const used = new Uint8Array(segs.length);
-  const lines: Pt[][] = [];
-  for (let k = 0; k < segs.length; k++) {
-    if (used[k]) continue;
-    used[k] = 1;
-    const line: Pt[] = [segs[k][0], segs[k][1]];
-    for (const fwd of [true, false]) {
-      for (;;) {
-        const end = fwd ? line[line.length - 1] : line[0];
-        const next = (ends.get(key(end)) ?? []).find((n) => !used[n]);
-        if (next === undefined) break;
-        used[next] = 1;
-        const [a, b] = segs[next];
-        const q = key(a) === key(end) ? b : a;
-        if (fwd) line.push(q);
-        else line.unshift(q);
+      const x0 = xs(i), x1 = xs(i + 1);
+      // the four sides' crossings, each made only where its case draws it
+      // (top: x0,y0→x1,y0 · right: x1,y0→x1,y1 · bottom: x0,y1→x1,y1 · left: x0,y0→x0,y1)
+      const L = c === 1 || c === 14 || c === 3 || c === 12 || c === 7 || c === 8 || c === 5 || c === 10;
+      if (L) cross(x0, y0, x0, y1, tl, bl);
+      switch (c) {
+        case 1: case 14: cross(x0, y1, x1, y1, bl, br); break;
+        case 3: case 12: cross(x1, y0, x1, y1, tr, br); break;
+        case 7: case 8: cross(x0, y0, x1, y0, tl, tr); break;
+        case 2: case 13: cross(x0, y1, x1, y1, bl, br); cross(x1, y0, x1, y1, tr, br); break;
+        case 4: case 11: cross(x0, y0, x1, y0, tl, tr); cross(x1, y0, x1, y1, tr, br); break;
+        case 6: case 9: cross(x0, y0, x1, y0, tl, tr); cross(x0, y1, x1, y1, bl, br); break;
+        // a saddle: two segments
+        case 5: cross(x0, y0, x1, y0, tl, tr); cross(x0, y1, x1, y1, bl, br); cross(x1, y0, x1, y1, tr, br); break;
+        case 10: cross(x0, y1, x1, y1, bl, br); cross(x0, y0, x1, y0, tl, tr); cross(x1, y0, x1, y1, tr, br); break;
       }
     }
-    lines.push(line);
+  }
+  // Join the segments end to end. Two ends meet when they agree to a
+  // hundredth of a pixel; the ends that meet at one place are a list, in the
+  // order the scan made them.
+  const m = pts.length, n = m >> 1;
+  const slotOf = new Int32Array(m), next = new Int32Array(m).fill(-1);
+  const head: number[] = [], tail: number[] = [];
+  const slots = new Map<number, number>();
+  for (let e = 0; e < m; e++) {
+    const q = pts[e];
+    const key = (Math.round(q[0] * 100) + 0x4000000) * 0x4000000 + Math.round(q[1] * 100) + 0x2000000;
+    let s = slots.get(key);
+    if (s === undefined) {
+      slots.set(key, (s = head.length));
+      head.push(e);
+      tail.push(e);
+    } else {
+      next[tail[s]] = e;
+      tail[s] = e;
+    }
+    slotOf[e] = s;
+  }
+  const used = new Uint8Array(n);
+  /** Walk on from end `e`, appending each point reached. */
+  const grow = (e: number, into: Pt[]) => {
+    for (;;) {
+      let f = head[slotOf[e]];
+      while (f !== -1 && used[f >> 1]) f = next[f];
+      if (f === -1) return;
+      used[f >> 1] = 1;
+      e = f ^ 1;
+      into.push(pts[e]);
+    }
+  };
+  const lines: Pt[][] = [];
+  for (let k = 0; k < n; k++) {
+    if (used[k]) continue;
+    used[k] = 1;
+    const fwd: Pt[] = [pts[2 * k], pts[2 * k + 1]], back: Pt[] = [];
+    grow(2 * k + 1, fwd);
+    grow(2 * k, back);
+    lines.push(back.length ? back.reverse().concat(fwd) : fwd);
   }
   return lines;
 }
