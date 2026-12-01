@@ -332,3 +332,45 @@ export const flare: BackgroundSpec = {
     p.add(`<g fill="none" stroke="${p.L(rgba(VIOLET, 0.14), rgba("#FFFFFF", 0.12))}" stroke-width="0.8">${rims}</g>`);
   },
 };
+
+// ------------------------------------------------------------------ Bokeh
+const AMBER = "#FFB347";
+
+function disc(p: Painter, stops: readonly (readonly [number, string, number])[]): string {
+  const id = p.id("rd");
+  p.defs.push(`<radialGradient id="${id}">` + stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${rgba(c, a)}"/>`).join("") + `</radialGradient>`);
+  return id;
+}
+const night = (p: Painter, top: string, bot: string) => {
+  p.base = p.L("#E3E3E6", bot);
+  p.vgrad([[0, p.L("#E0E1E9", top), 1], [1, p.L("#E4E4E5", bot), 1]]);
+};
+
+export const bokeh: BackgroundSpec = {
+  name: "bokeh", label: "Bokeh", group: GROUP, kind: "pitch",
+  blurb: "City lights far out of focus, as a long lens sees them at night: soft discs of cyan, violet, magenta and amber drifting in two corners.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    night(p, "#0B0B14", "#09090E");
+    const cols = [CYAN, VIOLET, MAGENTA, AMBER, BLUE];
+    // one gradient per colour, in each disc's own box: a bright rim, as an
+    // out-of-focus light has
+    const g = cols.map((c) => disc(p, [[0, c, p.L(0.09, 0.12)], [0.86, c, p.L(0.11, 0.14)], [0.94, c, p.L(0.15, 0.19)], [1, c, 0]]));
+    p.glow(W * 0.88, H * 0.12, S * 0.4, VIOLET, p.L(0.06, 0.1));
+    p.glow(W * 0.1, H * 0.9, S * 0.4, CYAN, p.L(0.06, 0.1));
+    const r = rng(51);
+    const by = new Map<number, string>();
+    const cluster = (cx: number, cy: number, n: number, spread: number) => {
+      for (let i = 0; i < n; i++) {
+        const a = r.range(0, 2 * PI), d = spread * Math.sqrt(r.next());
+        const x = cx + cos(a) * d * 1.3, y = cy + sin(a) * d * 0.8;
+        const R = S * r.range(0.015, 0.06);
+        const c = r.int(cols.length);
+        by.set(c, (by.get(c) ?? "") + `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}"/>`);
+      }
+    };
+    cluster(W * 0.9, H * 0.1, 26, S * 0.22);
+    cluster(W * 0.08, H * 0.92, 20, S * 0.18);
+    for (const [c, s] of [...by].sort((a, b) => a[0] - b[0])) p.add(`<g fill="url(#${g[c]})">${s}</g>`);
+  },
+};
