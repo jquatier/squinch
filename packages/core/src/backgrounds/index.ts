@@ -10,7 +10,7 @@ import { blueprint, dusk, field, grid, halo, mark, paper, prism, ripple, tide } 
 import { aurora, frost, horizon, spectrum, studio } from "./set/light.js";
 import { arches, circuit, contour, flow, hex, iso } from "./set/lines.js";
 import { constellation, facets, globe, pixels } from "./set/shapes.js";
-import { signature, watermark } from "./set/brand.js";
+import { watermark } from "./set/brand.js";
 import { dotCamo, microCamo } from "./set/camo.js";
 
 export type { BackgroundSpec } from "./types.js";
@@ -21,7 +21,7 @@ export const BACKGROUNDS: readonly BackgroundSpec[] = [
   aurora, frost, studio, horizon, spectrum,
   contour, iso, hex, flow, arches, circuit,
   constellation, facets, globe, pixels,
-  watermark, signature,
+  watermark,
   dotCamo, microCamo,
 ];
 
@@ -65,7 +65,7 @@ export interface Ground {
 const isDark = (t: Theme) => lightness(t.canvas) < 0.5;
 
 function painter(spec: BackgroundSpec, w: number, h: number, t: Theme): Painter {
-  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt, t.font.css);
+  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt);
   spec.draw(p);
   p.finish();
   return p;

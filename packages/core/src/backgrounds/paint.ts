@@ -44,8 +44,6 @@ export class Painter {
     readonly dark: boolean,
     readonly canvas: string,
     readonly recess: string,
-    /** the theme's CSS font stack, for the one background that sets type */
-    readonly font = "sans-serif",
   ) {
     this.base = canvas;
   }

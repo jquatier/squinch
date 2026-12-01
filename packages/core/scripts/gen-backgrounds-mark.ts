@@ -1,6 +1,6 @@
 // Lift the Squinch mark out of docs/assets/mark.svg into
-// src/backgrounds/mark.generated.ts, so the Watermark and Signature
-// backgrounds draw the real mark without core reading a file (core is
+// src/backgrounds/mark.generated.ts, so the Watermark
+// background draws the real mark without core reading a file (core is
 // isomorphic). The brand mark is drawn once; this is a generated copy, and
 // `test/backgrounds.test.ts` fails when it drifts from the source.
 //

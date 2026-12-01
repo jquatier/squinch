@@ -361,7 +361,7 @@ Every theme is the full token set of §2 — never a palette swap on top of ligh
 
 A background (SPEC §7) is a ground behind the drawing, not a theme: it swaps no
 token, and the cards, edges, chips and labels on top of it are exactly what
-they are on the flat canvas. That is why a set of 29 is fine where three extra
+they are on the flat canvas. That is why a set of 28 is fine where three extra
 themes were not.
 
 - **It never rides a geometry change.** A theme repaints every card, so each
