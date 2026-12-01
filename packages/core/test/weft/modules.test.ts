@@ -418,6 +418,26 @@ describe("gutter", () => {
     expect(Math.abs(first.va - second.va)).toBe(16);
     expect(Math.min(first.va, second.va)).toBeGreaterThanOrEqual(16 + 8); // on the shorter box's wall
   });
+  it("steps one of two wires twice where both ends are fixed and the two trade levels", () => {
+    // two containers whose rows share their levels: one wire leaves at 40 and
+    // arrives at 72, the other the other way round (lookbook 46 with `rows`)
+    const p = problem([leaf("a"), leaf("b")], ["a>b", "a>b"], pin({ a: 0, b: 0 }));
+    p.wires[1].id = "a>b#2";
+    const [root] = sheets(p);
+    const want = new Map(root.flats.map((f, i) => [f.key, i ? { e: 72, w: 40 } : { e: 40, w: 72 }]));
+    const g = gutters(root, [0, 0], (_k, wall, key) => want.get(key)![wall]);
+    const cs = root.flats.map((f) => g.of.get(f)!);
+    expect(cs.map((c) => [c.va, c.vb])).toEqual([[40, 72], [72, 40]]);
+    expect(cs.filter((c) => c.twice)).toHaveLength(1);
+    // every level run of the two in the gutter, as [level, from, to]; no two of different wires overlap
+    const W = 1000, runs = cs.map((c) => {
+      const cols = [0, c.step!, ...(c.twice ? [c.twice.step] : []), W], levels = [c.va, ...(c.twice ? [c.twice.v] : []), c.vb];
+      return levels.map((v, i) => [v, cols[i], cols[i + 1]]);
+    });
+    for (const [v, lo, hi] of runs[0]) for (const [w, lo2, hi2] of runs[1]) expect(v === w && lo < hi2 && lo2 < hi, `${v}: ${lo}–${hi} along ${lo2}–${hi2}`).toBe(false);
+    const t = cs.find((c) => c.twice)!.twice!;
+    expect(t.v).toBe(56); // a level of its own, between its two
+  });
   it("asks for room for the labels: side by side where they would collide", () => {
     const { root, g } = plan([60, 40]);
     expect(g.room.get(root.flats[0].a)).toBe(12 + 60 + 8 + 40 + 12);

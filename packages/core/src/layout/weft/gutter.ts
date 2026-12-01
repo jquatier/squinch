@@ -19,6 +19,8 @@ export interface Crossing {
   va: number; vb: number;
   /** the column it steps on, from `a`'s wall, when the two differ */
   step?: number;
+  /** a wire that steps twice: from `step` across to level `v`, and on to `b`'s level on column `step` */
+  twice?: { v: number; step: number };
   /** the middle of its label, from `a`'s wall */
   label?: number;
   /** The gutter's own room — the columns wires step on, the labels — lies
@@ -97,9 +99,38 @@ export function gutters(s: Sheet, dv: number[], fixed: (kid: Kid, wall: "e" | "w
     });
 
     // steps, each on its own column; then labels, in columns where they would collide
-    const bent: Net[] = flats.flatMap((f) => { const c = of.get(f)!; return c.va === c.vb ? [] : [{ id: f.wire, tops: [c.va], bots: [c.vb], lo: Math.min(c.va, c.vb), hi: Math.max(c.va, c.vb), thick: 0 }]; });
-    const cols = stack(bent);
-    for (const f of flats) if (cols.track.has(f.wire)) of.get(f)!.step = PORT * (1 + cols.track.get(f.wire)!);
+    const net = (id: string, top: number, bot: number, under?: string): Net => ({ id, tops: [top], bots: [bot], lo: Math.min(top, bot), hi: Math.max(top, bot), thick: 0, ...(under ? { under } : {}) });
+    let bent: Net[] = flats.flatMap((f) => { const c = of.get(f)!; return c.va === c.vb ? [] : [net(f.wire, c.va, c.vb)]; });
+    let cols = stack(bent);
+    // Two wires trading levels — one leaving `a` where the other meets `b`,
+    // and the other way round — clash in any order of columns: each would lie
+    // along the other's stub. Where both ends are fixed (two containers, whose
+    // rows share their levels) nothing can step aside, so one of the two steps
+    // twice, as in a channel (`lay.ts`): across to a level no wire of the
+    // gutter stands on, between its own two, on a column before the other
+    // wire's, and on from there on one after it.
+    const mids = new Map<string, number>();
+    for (let tries = 0; cols.clash && tries < flats.length; tries++) {
+      const levels = flats.flatMap((f) => [of.get(f)!.va, of.get(f)!.vb]);
+      let done = false;
+      for (const n of [cols.clash.upper, cols.clash.lower]) {
+        if (n.under || mids.has(n.id) || n.hi - n.lo < 2 * PORT) continue;
+        const mid = nearestFree(levels, n.lo + Math.round((n.hi - n.lo) / 16) * 8, n.lo + PORT, n.hi - PORT, [16, 8], true);
+        if (mid === undefined) continue;
+        mids.set(n.id, mid);
+        bent = bent.flatMap((x) => x.id !== n.id ? [x] : [net(x.id, x.tops[0], mid), net(`${x.id}~`, mid, x.bots[0], x.id)]);
+        cols = stack(bent);
+        done = true;
+        break;
+      }
+      if (!done) break;
+    }
+    if (cols.clash) cols = stack(bent, true);
+    for (const f of flats) if (cols.track.has(f.wire)) {
+      const c = of.get(f)!, mid = mids.get(f.wire);
+      c.step = PORT * (1 + cols.track.get(f.wire)!);
+      if (mid !== undefined) c.twice = { v: mid, step: PORT * (1 + cols.track.get(`${f.wire}~`)!) };
+    }
     let width = bent.length ? PORT * (cols.count + 1) : 0;
     const columns: { v: number; h: number }[][] = [], wide: number[] = [];
     for (const f of [...flats].filter((x) => x.label).sort((p, q) => of.get(p)!.vb - of.get(q)!.vb)) {

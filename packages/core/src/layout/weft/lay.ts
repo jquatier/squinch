@@ -491,6 +491,7 @@ export function lay(s: Sheet, root: boolean): Geo {
     // …and past the lanes of `a`'s own hooks on that wall, short of those of `b`'s (`Crossing.after`, `before`)
     const g0 = c.after === undefined ? x0 + a.kid!.room.e : u[c.after], g1 = c.before === undefined ? x1 - b.kid!.room.w : u[c.before];
     if (f.label) label(f.wire, c.label === undefined ? (g0 + g1) / 2 : g0 + c.label, yb, f.label.u, f.label.v);
+    if (c.step !== undefined && c.twice) return [{ x: x0, y: ya }, { x: g0 + c.step, y: ya }, { x: g0 + c.step, y: rowTop[k] + c.twice.v }, { x: g0 + c.twice.step, y: rowTop[k] + c.twice.v }, { x: g0 + c.twice.step, y: yb }, { x: x1, y: yb }];
     return c.step === undefined ? [{ x: x0, y: ya }, { x: x1, y: yb }] : [{ x: x0, y: ya }, { x: g0 + c.step, y: ya }, { x: g0 + c.step, y: yb }, { x: x1, y: yb }];
   }
   function drawSide(d: Side): Pt[] {
