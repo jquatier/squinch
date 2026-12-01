@@ -357,6 +357,37 @@ Every theme is the full token set of §2 — never a palette swap on top of ligh
   unreviewed palettes riding every geometry change cost more than they returned.
   A new theme is a design exercise against docs/design, not a token swap.
 
+### Backgrounds
+
+A background (SPEC §7) is a ground behind the drawing, not a theme: it swaps no
+token, and the cards, edges, chips and labels on top of it are exactly what
+they are on the flat canvas. That is why a set of 29 is fine where three extra
+themes were not.
+
+- **It never rides a geometry change.** A theme repaints every card, so each
+  restyle has to be redone in every palette. A background draws only behind
+  the cards, which stay opaque over it, so a change to card anatomy needs
+  nothing from it.
+- **It never carries meaning.** Nothing on a ground says anything about the
+  system: no colour on it maps to a kind, a zone or a status, and a diagram
+  read without it says everything it said with it. It is the same rule as
+  "colour is reinforcement", one step further: the ground is not even
+  reinforcement.
+- **It is curated and checked, not open.** The set is fixed and each one was
+  reviewed by eye in both themes. Tests hold the promises that matter: the
+  two themes differ only in colour (so the adaptive file carries it),
+  secondary text keeps 4.5:1 against the ground under every word, the markup
+  stays small, and a PNG costs at most a few times the bare diagram.
+- **What it touches is small and fixed.** Depth-0 frames turn into a light
+  tint so the ground reads through them; context and dimmed cards get an
+  opaque underlay so they still read as faded rather than see-through; chips
+  and frame titles keep a clean surface. Everything else is the flat-canvas
+  drawing.
+
+Unset, a render is byte-for-byte the flat canvas, which stays the default:
+a backdrop is something an author asks for, for a deck or a README, never
+something a diagram needs.
+
 ## 7. Design references
 
 Study: Stripe docs diagrams (restraint, edge craft), AWS official reference

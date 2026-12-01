@@ -103,7 +103,7 @@ export const frost: BackgroundSpec = {
     const blobs = [[0.08, 0.1, 0.34, MAGENTA], [0.42, 0.02, 0.3, VIOLET], [0.95, 0.3, 0.34, CYAN],
       [0.2, 0.92, 0.3, BLUE], [0.78, 0.98, 0.26, VIOLET]] as const;
     for (const [x, y, rr, c] of blobs) p.blob(x * W, y * H, rr * S, rr * S * 0.7, c, a, 110);
-    p.fill(rgba(p.base, p.L(0.66, 0.7)));
+    p.fill(rgba(p.base, p.L(0.66, 0.73)));
     p.grain(0.08, 3);
   },
 };

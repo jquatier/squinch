@@ -492,6 +492,7 @@ A view is a projection of the model. Zooming in the UI = navigating between view
 view overview {                 // name is the URL anchor: #/view/overview
   title "System Landscape"
   theme dark
+  background none               // this view on the flat canvas (§7)
   include *                     // all top-level systems, collapsed
 }
 
@@ -932,6 +933,7 @@ pack aws                     // resolved from the registered packs (@squinch/pac
 pack corp from "./icons"     // local: directory with pack.json + svgs
 
 theme light                  // file-level default; views override. Unset: dark
+background aurora            // the ground behind the drawing; views override. Unset: none
 expose api, db               // [v2] this file's public surface for importers
 ```
 
@@ -945,12 +947,32 @@ defaults to `light`, because `dark` is the counterpart, not a base: an
 adaptive file is a light render carrying a dark override, so `--adaptive
 --theme dark` is a check error naming the themes that do pair.
 
+A **background** is a named ground drawn behind the diagram in place of the
+flat canvas: `background aurora`, from a curated set of 29 (an unknown name is
+an error that suggests the nearest one or lists the set; the playground has a
+picker).
+Like `theme`, it is set once per project and a view may override it;
+`background none` turns it off for one view. A project has one background:
+two files naming different ones is a check error, as is a second `background`
+line in one file or one view. A host can override both, which is what the
+playground's picker and the VS Code `squinch.preview.background` setting do;
+the CLI has no override, so to change it you edit the file. HTML export is
+document-wide like the theme: it uses the file's background for every view.
+
+A background is decoration and never meaning. It carries no information a
+reader could lose, cards and labels stay opaque over it, and secondary text
+keeps WCAG AA contrast on every one (a test checks it at the pixels text
+covers). Each draws the same geometry in light and dark, so an adaptive render
+carries it too. Unset, the output is byte-for-byte what it was before
+backgrounds existed. The CLI's `--background <colour>` is unrelated: it is the
+colour a PNG is flattened onto.
+
 ## 8. Grammar sketch (informal EBNF)
 
 ```ebnf
 file        = { statement } ;
-statement   = pack | import | node | container | edge | view | theme | expose
-            | zone | flow ;
+statement   = pack | import | node | container | edge | view | theme | background
+            | expose | zone | flow ;
 
 zone        = "zone" ident [ label ] [ ident ] "{" "contains" pathlist "}" ;
 flow        = "flow" ident [ label ] "{" { chain } "}" ;
@@ -978,10 +1000,11 @@ arrow       = "->" | "~>" | "<->" | "--" ;
 path        = ident { "." ident } ;
 pathlist    = path { "," path } ;
 theme       = "theme" ident ;
+background  = "background" ident ;                     (* a name, or `none`; §7 *)
 expose      = "expose" pathlist ;                       (* v2, not built *)
 
 view        = "view" path "{" { viewstmt } "}" ;
-viewstmt    = "title" string | "theme" ident | "scope" path
+viewstmt    = "title" string | "theme" ident | "background" ident | "scope" path
             | "only" targets
             | "include" targets | "exclude" targets
             | "detail" pathlist | "expand" ( "*" | pathlist )
