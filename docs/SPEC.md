@@ -960,9 +960,9 @@ the CLI has no override, so to change it you edit the file. HTML export is
 document-wide like the theme: it uses the file's background for every view.
 
 A background is decoration and never meaning. It carries no information a
-reader could lose, cards and labels stay opaque over it, and secondary text
-keeps WCAG AA contrast on every one (a test checks it at the pixels text
-covers). Each draws the same geometry in light and dark, so an adaptive render
+reader could lose, cards and labels stay opaque over it, and on a real diagram
+secondary text keeps WCAG AA contrast on every one (a test checks the
+payments example, at the pixels its text covers). Each draws the same geometry in light and dark, so an adaptive render
 carries it too. Unset, the output is byte-for-byte what it was before
 backgrounds existed. The CLI's `--background <colour>` is unrelated: it is the
 colour a PNG is flattened onto.

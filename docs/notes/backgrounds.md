@@ -107,6 +107,18 @@ Line work is where bytes go, so paths are simplified (`simplify`, a fraction
 of a pixel), written as relative steps in tenths, merged into one path per
 stroke style where they share one, and cut where they leave the canvas.
 
+## Text over the brightest spots
+
+The contrast test checks real text, on the payments example: every word of
+secondary text keeps 4.5:1 against the ground under it. It does not promise
+that anywhere at all would. In dark, a label set on Aurora's curtains,
+Horizon's line or Spectrum's band reads at about 1.6 to 3:1. Dimming them
+enough to pass anywhere was tried (dark only, the bright parts alone) and
+turned down (JQ, Dec 2026): it costs most of what makes them worth picking,
+Horizon's line above all, and the bright parts sit where diagrams are
+sparse. Text that lands there is the author's call, like any colour on any
+ground.
+
 ## Rules for a new ground
 
 - Use `num.ts` for every random draw and every sin, cos and exp, so output is

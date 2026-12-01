@@ -376,7 +376,8 @@ themes were not.
 - **It is curated and checked, not open.** The set is fixed and each one was
   reviewed by eye in both themes. Tests hold the promises that matter: the
   two themes differ only in colour (so the adaptive file carries it),
-  secondary text keeps 4.5:1 against the ground under every word, the markup
+  secondary text on the payments example keeps 4.5:1 against the ground
+  under every word, the markup
   stays small, and a PNG costs at most a few times the bare diagram.
 - **What it touches is small and fixed.** Depth-0 frames turn into a light
   tint so the ground reads through them; context and dimmed cards get an
