@@ -102,6 +102,21 @@ describe("diff — zones, flows, views", () => {
     expect(hidden.changes.find((c) => c.subject === "view")?.weight).toBe("structural");
     const styled = diff(BASE, BASE.replace("  include *", `  include *\n  title "Landscape"`));
     expect(styled.changes.find((c) => c.subject === "view")?.weight).toBe("cosmetic");
+    const ground = diff(BASE, BASE.replace("  include *", "  include *\n  background tide"));
+    expect(ground.changes.map((c) => `${c.weight} ${c.subject}`)).toEqual(["cosmetic view"]);
+  });
+
+  it("reports the file's theme and background, as cosmetic", () => {
+    // both set how every view looks, and the diff used to miss the theme
+    const set = diff(BASE, `theme light\nbackground mark\n${BASE}`);
+    expect(set.structural).toBe(0);
+    expect(set.changes.map((c) => `${c.kind} ${c.subject} ${c.detail}`))
+      .toEqual(["added file background mark", "added file theme light"]);
+    const swapped = diff(`background mark\n${BASE}`, `background tide\n${BASE}`);
+    expect(swapped.changes).toMatchObject([{ kind: "changed", subject: "file", before: "mark", after: "tide" }]);
+    expect(formatDiff(swapped)).toContain("~ file      background  mark → tide");
+    const dropped = diff(`background mark\n${BASE}`, BASE);
+    expect(dropped.changes.map((c) => `${c.kind} ${c.detail}`)).toEqual(["removed background mark"]);
   });
 });
 

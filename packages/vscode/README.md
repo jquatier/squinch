@@ -10,7 +10,8 @@ Language support and a live preview for `.squinch` architecture diagrams.
 - **Hover** — icon titles, node labels, descriptions and tags.
 - **Outline** — systems and their children, plus zones, flows and views.
 - **Live preview** — *Squinch: Open Preview to the Side*, with a view picker;
-  theme via `squinch.preview.theme`.
+  theme via `squinch.preview.theme`, and `squinch.preview.background` to try a
+  backdrop without editing the file.
 
 ## Install
 

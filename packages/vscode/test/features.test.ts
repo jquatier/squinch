@@ -5,9 +5,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   diagnosticsFor, allDiagnosticsFor, completionsAt, hoverAt, symbolsOf,
-  blockStack, replacementIn, offsetAt, esc,
+  blockStack, replacementIn, offsetAt, esc, previewBackground,
 } from "../src/features.js";
-import { render, viewIndex } from "@squinch/core";
+import { backgroundList, render, viewIndex } from "@squinch/core";
 
 const SRC = `pack aws
 
@@ -299,6 +299,26 @@ describe("the Marketplace manifest", () => {
   // packages whatever the manifest names without checking it exists.
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+
+  it("reads the preview's background setting, leaving unknown names to the file", () => {
+    expect(previewBackground("file")).toBeUndefined();
+    expect(previewBackground(undefined)).toBeUndefined();
+    expect(previewBackground("none")).toBe("none");
+    expect(previewBackground("tide")).toBe("tide");
+    // hand-edited settings.json, or a name a later release dropped: no error
+    // in the preview, just the file's own choice
+    expect(previewBackground("rays")).toBeUndefined();
+  });
+
+  it("offers every background in the preview setting, and only those", () => {
+    // The manifest is static and the set lives in core: a background added
+    // there must show in the Settings dropdown, and a label must stay paired.
+    const prop = pkg.contributes.configuration.properties["squinch.preview.background"];
+    const names = backgroundList().map((b) => b.name);
+    expect(prop.enum).toEqual(["file", "none", ...names]);
+    expect(prop.enumItemLabels).toEqual(["As the file says", "None", ...backgroundList().map((b) => b.label)]);
+    expect(prop.default).toBe("file");
+  });
 
   it("surfaces the preview everywhere a reader right-clicks", () => {
     // The command existed for months reachable only from the palette and the

@@ -234,7 +234,7 @@ its files share a namespace.
 | Command | |
 | --- | --- |
 | `check` | parse + lint; `--format json` for agents |
-| `render` | `--view`, `--theme`, `--adaptive`, `--sync`, `--check`; `-o out.png` rasterizes (`--scale`, `--width`, `--background`), `-o out.html` exports the interactive viewer |
+| `render` | `--view`, `--theme`, `--adaptive`, `--sync`, `--check`; `-o out.png` rasterizes (`--scale`, `--width`, `--background` for the flatten colour), `-o out.html` exports the interactive viewer |
 | `diff` | semantic model diff — `--base <ref>`, `--format markdown`, `--fail-on structural\|any` for CI |
 | `icons search` | find an icon id across installed packs |
 | `init` | scaffold a starter project |
@@ -568,6 +568,14 @@ a filter. The same two nodes, both ways:
 
 `--adaptive` folds the pair into one file behind `prefers-color-scheme`, so an
 embedded diagram follows the reader's OS without you picking a side.
+
+Behind either theme you can set a backdrop: `background aurora` at the top of
+a file, beside `theme`, picks one of 29 named grounds (soft light, line work,
+dots, the Squinch mark, camo), and a view may override it or say
+`background none`. They come out the same on every platform, work in light,
+dark and `--adaptive`, and never carry meaning: cards stay opaque on top. The
+playground's picker shows them all. This is not the CLI's `--background`,
+which is the colour a PNG is flattened onto.
 
 The [lookbook](lookbook/) renders 35 deliberately awkward cases — dense meshes,
 long labels, deep nesting, coplanar rows — to 86 committed SVGs across the

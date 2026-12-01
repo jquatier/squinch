@@ -2,7 +2,7 @@
 // (src/server.ts) is a thin protocol shell around these — everything that can
 // be wrong lives here, where vitest can reach it without a running editor.
 import {
-  buildProject, renderProject, allPackNames, iconIds, iconMeta, iconTitle, packExists, HUES, LEGEND_KEYS,
+  buildProject, renderProject, allPackNames, backgroundList, iconIds, iconMeta, iconTitle, packExists, HUES, LEGEND_KEYS,
   type Diagnostic as CoreDiagnostic,
 } from "@squinch/core";
 
@@ -371,4 +371,14 @@ export function symbolsOf(src: string): Sym[] {
 export function esc(s: string): string {
   return s.replace(/[<>&"']/g, (c) =>
     ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+/**
+ * The background the preview asks for, from the `squinch.preview.background`
+ * setting: `file` (or anything unknown, such as a name a later release
+ * dropped) leaves it to the file; `none` and a name override it.
+ */
+export function previewBackground(setting: string | undefined): string | undefined {
+  if (setting === "none") return "none";
+  return backgroundList().some((b) => b.name === setting) ? setting : undefined;
 }

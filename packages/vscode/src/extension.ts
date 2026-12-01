@@ -6,7 +6,7 @@ import {
   type LanguageClientOptions, type ServerOptions,
 } from "vscode-languageclient/node.js";
 import { renderProject, viewIndex } from "@squinch/core";
-import { esc } from "./features.js";
+import { esc, previewBackground } from "./features.js";
 
 let client: LanguageClient | undefined;
 
@@ -83,7 +83,8 @@ class Preview {
       // previously waited for the next keystroke to take effect.
       vscode.window.onDidChangeActiveColorTheme(() => void this.refresh()),
       vscode.workspace.onDidChangeConfiguration((e) => {
-        if (e.affectsConfiguration("squinch.preview.theme")) void this.refresh();
+        if (e.affectsConfiguration("squinch.preview.theme") || e.affectsConfiguration("squinch.preview.background"))
+          void this.refresh();
       }),
     );
     void this.refresh();
@@ -108,13 +109,16 @@ class Preview {
     const theme = setting === "auto"
       ? (kind === vscode.ColorThemeKind.Dark || kind === vscode.ColorThemeKind.HighContrast ? "dark" : "light")
       : setting;
+    const background = previewBackground(
+      vscode.workspace.getConfiguration("squinch").get<string>("preview.background", "file"),
+    );
     const views = viewIndex(src);
     const view = this.view && views.some((v) => v.name === this.view) ? this.view : views[0]?.name;
 
     // The extension's own manifest version, which the workspace guardrail
     // pins to the engine's — so the preview's stamp is the one the CLI writes.
     const result = await renderProject([{ name, src }], {
-      view, theme, toolVersion: this.context.extension.packageJSON.version,
+      view, theme, background, toolVersion: this.context.extension.packageJSON.version,
     });
     this.panel.title = `Preview — ${name}`;
     this.panel.webview.html = result.ok

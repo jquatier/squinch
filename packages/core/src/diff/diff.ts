@@ -14,7 +14,7 @@ export interface Change {
   kind: ChangeKind;
   weight: Weight;
   /** what sort of thing changed — node, edge, zone… */
-  subject: "system" | "container" | "node" | "edge" | "zone" | "flow" | "view";
+  subject: "system" | "container" | "node" | "edge" | "zone" | "flow" | "view" | "file";
   /** stable identity of the thing (path, edge signature, view name…) */
   id: string;
   /** one-line human summary */
@@ -52,7 +52,7 @@ function mapBy<T>(items: Iterable<T>, key: (t: T) => string): Map<string, T> {
  *  byte-gated the way SVG is, so nothing was failing; it was simply the one
  *  place in the codebase where the answer depended on the environment, which is
  *  exactly what the determinism rule exists to exclude. */
-const SUBJECT_ORDER = ["system", "container", "node", "edge", "zone", "flow", "view"] as const;
+const SUBJECT_ORDER = ["system", "container", "node", "edge", "zone", "flow", "view", "file"] as const;
 function sortChanges(changes: Change[]): Change[] {
   return [...changes].sort((a, b) => {
     if (a.weight !== b.weight) return a.weight === "structural" ? -1 : 1;
@@ -379,7 +379,7 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
   // that teaches people to ignore the tool.
   const presentation = (v: SView) =>
     JSON.stringify({
-      title: v.title, theme: v.theme, highlight: [...v.highlight].sort(),
+      title: v.title, theme: v.theme, background: v.background, highlight: [...v.highlight].sort(),
       colors: (v.colors ?? []).map((c) => [c.tag, c.hue]),
       showFlow: v.showFlow,
       legend: !v.legend ? null : "auto" in v.legend ? "auto" : v.legend.entries.map((e) => [e.key, e.label]),
@@ -420,6 +420,21 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
         detail: `view ${name} presentation (title/layout/annotations)`,
       });
   }
+
+  // ── the file's own settings ──────────────────────────────────────────────
+  // `theme` and `background` at the top of a file set how every view looks;
+  // neither changes what a reader can see, so both are cosmetic.
+  for (const [key, b, a] of [
+    ["theme", before.fileTheme, after.fileTheme],
+    ["background", before.fileBackground, after.fileBackground],
+  ] as const)
+    if (b !== a)
+      add({
+        kind: b === undefined ? "added" : a === undefined ? "removed" : "changed",
+        weight: "cosmetic", subject: "file", id: key,
+        detail: b === undefined ? `${key} ${a}` : a === undefined ? `${key} ${b}` : key,
+        ...(b !== undefined && a !== undefined ? { before: b, after: a } : {}),
+      });
 
   const sorted = sortChanges(changes);
   const structural = sorted.filter((c) => c.weight === "structural").length;

@@ -39,6 +39,11 @@ describe("the background set", () => {
     }
   });
 
+  it("is the size the README says", () => {
+    const readme = readFileSync(new URL("README.md", root), "utf8");
+    expect(readme).toMatch(new RegExp(`picks one of ${NAMES.length} named grounds`));
+  });
+
   it("draws the mark from docs/assets/mark.svg, not a copy of its own", () => {
     // The brand mark is drawn once (CLAUDE.md). The generated module is a
     // lift of it; re-run scripts/gen-backgrounds-mark.ts after a change.
