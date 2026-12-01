@@ -32,7 +32,7 @@ const BG_KEY = "squinch:background";
 const BACKGROUNDS = backgroundList();
 const BG_LABEL = new Map(BACKGROUNDS.map((b) => [b.name, b.label]));
 /** the order the arrows and the presenter's G walk: auto, none, then the set */
-const BG_CYCLE = ["auto", "none", ...BACKGROUNDS.map((b) => b.name)];
+const BG_CYCLE = ["none", ...BACKGROUNDS.map((b) => b.name)];
 const knownBg = (v: string | null | undefined): string | undefined =>
   v && BG_CYCLE.includes(v) ? v : undefined;
 /** what a render's `background` option should be for a picker state */
@@ -147,9 +147,14 @@ export function App() {
     localStorage.setItem(BG_KEY, bg);
   }, [bg]);
 
+  // what the picker shows selected: the file's own background while following
+  // it (none when it has none), else the pick. "auto" stays the stored state, so
+  // a file's `background` line is followed until someone picks.
+  const picked =
+    bg === "auto" ? (preview.background && BG_CYCLE.includes(preview.background) ? preview.background : "none") : bg;
   const stepBg = useCallback(
-    (dir: 1 | -1) => setBg((b) => BG_CYCLE[(BG_CYCLE.indexOf(b) + dir + BG_CYCLE.length) % BG_CYCLE.length]),
-    [],
+    (dir: 1 | -1) => setBg(BG_CYCLE[(BG_CYCLE.indexOf(picked) + dir + BG_CYCLE.length) % BG_CYCLE.length]),
+    [picked],
   );
 
   useEffect(() => {
@@ -192,11 +197,7 @@ export function App() {
     const painted: Partial<Record<BackdropCut, string>> = {};
     return (cut: BackdropCut) => (painted[cut] ??= backdropURL(shownBg, cut, t, "-bd"));
   }, [shownBg, theme]);
-  // what the picker reads: auto says which background the file chose
-  const bgLabel =
-    bg === "auto"
-      ? `Auto${preview.background && bg === debouncedBg ? ` · ${BG_LABEL.get(preview.background)}` : ""}`
-      : bg === "none" ? "None" : BG_LABEL.get(bg) ?? bg;
+  const bgLabel = picked === "none" ? "None" : BG_LABEL.get(picked) ?? picked;
   // The light half of the adaptive pair for whatever is on screen: the theme
   // itself if it declares a dark counterpart, otherwise the one that declares
   // *it*. Read off the theme table rather than restated here, so adding a pair
@@ -488,13 +489,17 @@ export function App() {
             ‹
           </button>
           <span className="div" />
+          <span className="pg-field">
+          <span className="face" aria-hidden="true">
+            <span className="key">Background: </span>
+            {bgLabel}
+          </span>
           <select
-            value={bg}
+            value={picked}
             onChange={(e) => setBg(e.target.value)}
-            title="The background the diagram sits on. Auto is the file's own `background` line."
+            title="The background the diagram sits on. Until you pick one, it follows the file's own `background` line."
             aria-label="Background"
           >
-            <option value="auto">{bg === "auto" ? bgLabel : "Auto"}</option>
             <option value="none">None</option>
             {[...new Set(BACKGROUNDS.map((b) => b.group))].map((group) => (
               <optgroup key={group} label={group}>
@@ -506,6 +511,7 @@ export function App() {
               </optgroup>
             ))}
           </select>
+          </span>
           <span className="div" />
           <button onClick={() => stepBg(1)} title="Next background" aria-label="Next background">
             ›

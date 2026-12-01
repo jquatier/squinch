@@ -93,6 +93,39 @@ body {
   background-repeat: no-repeat;
   background-position: right 9px center;
 }
+/* a select whose closed face is two-toned ("Background: Aurora"): the label is
+   what is seen and sizes the box, the real select lies over it unseen and
+   keeps the native list, keyboard and accessibility */
+.pg-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='6'><path d='M0 0h8L4 6z' fill='%236C6B66'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+.pg-field > .face {
+  padding: 6px 24px 6px 11px;
+  font: 500 12.5px/1.3 var(--font-mono);
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.pg-field > .face > .key { color: var(--text-3); font-weight: 400; }
+.pg-field > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+/* the label is the control's whole point, so the example picker gives first */
+.pg-group:has(> .pg-field) { flex: none; }
+.pg-field:hover { background-color: var(--control); }
+.pg-field:focus-within { box-shadow: inset 0 0 0 1px var(--line); }
 /* segmented: one shell, the active segment lifts */
 .pg-seg {
   display: flex;
