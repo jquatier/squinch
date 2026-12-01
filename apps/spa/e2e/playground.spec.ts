@@ -30,7 +30,7 @@ test("loads, compiles and draws — with a clean console", async ({ page }) => {
 
 test("an example loads and its views are in the bar", async ({ page }) => {
   await page.goto("/playground/");
-  await page.getByRole("combobox").selectOption("Examples/Microservices");
+  await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
 
   // the view bar is built from the compiled model, so its presence is evidence
   // the whole pipeline ran, not just that a string got into the editor
@@ -47,7 +47,7 @@ test("an example loads and its views are in the bar", async ({ page }) => {
 
 test("switching view redraws the canvas", async ({ page }) => {
   await page.goto("/playground/");
-  await page.getByRole("combobox").selectOption("Examples/Microservices");
+  await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
   await expect(page.locator('[data-path="orders"]')).toBeVisible();
 
   const bar = page.getByRole("navigation", { name: "Views" });
@@ -62,7 +62,7 @@ test("switching view redraws the canvas", async ({ page }) => {
 
 test("clicking a card zooms, and the home button offers the way back", async ({ page }) => {
   await page.goto("/playground/");
-  await page.getByRole("combobox").selectOption("Examples/Microservices");
+  await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
   // the card, not its label: the click handler binds to closest([data-path]),
   // and a <text> glyph is not reliably the hit-test winner over the canvas rect
   await page.locator('[data-path="orders"]').click();
@@ -76,7 +76,7 @@ test("clicking a card zooms, and the home button offers the way back", async ({ 
 
 test("presenting, B puts the bar away and the top edge brings it back", async ({ page }) => {
   await page.goto("/playground/");
-  await page.getByRole("combobox").selectOption("Examples/Microservices");
+  await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
   await expect(nodes(page).first()).toBeVisible();
   await page.getByRole("button", { name: /Present/ }).click();
 
@@ -99,7 +99,7 @@ test("on a phone the bar folds to fit, clear of the editor toggle", async ({ pag
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/playground/");
-    await page.getByRole("combobox").selectOption("Examples/Microservices");
+    await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
     const bar = page.getByRole("navigation", { name: "Views" });
     await expect(bar).toBeVisible();
     const toggle = (await page.getByRole("button", { name: /editor/ }).boundingBox())!;
@@ -170,7 +170,7 @@ const atRest = (page: Page) =>
 const readout = (page: Page) => page.getByRole("button", { name: "Zoom to 100%" });
 const microservices = async (page: Page) => {
   await page.goto("/playground/");
-  await page.getByRole("combobox").selectOption("Examples/Microservices");
+  await page.getByRole("combobox", { name: "Example" }).selectOption("Examples/Microservices");
   await expect(page.locator('[data-path="orders"]')).toBeVisible();
   await page.waitForTimeout(400); // let the first fit land
 };
@@ -268,7 +268,7 @@ test("a dive from a zoomed view arrives fitted; loading another example refits",
   await page.getByRole("button", { name: "Zoom in" }).click();
   await page.getByRole("button", { name: "Zoom in" }).click();
   await atRest(page);
-  await page.getByRole("combobox").selectOption({ index: 3 });
+  await page.getByRole("combobox", { name: "Example" }).selectOption({ index: 3 });
   await page.waitForTimeout(1200);
   expect((await camOf(page)).k).toBeLessThanOrEqual(1);
   expect(await inside()).toBe(true);

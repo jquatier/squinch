@@ -411,6 +411,7 @@ export function App() {
             </button>
             <span className="div" />
             <select
+              aria-label="Example"
               value={currentExample ? `${currentExample.group}/${currentExample.name}` : ""}
               onChange={(e) => {
                 // keyed by group too: `landscape` is both an example project and
