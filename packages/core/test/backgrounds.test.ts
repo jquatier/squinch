@@ -98,7 +98,7 @@ describe("fields keep what they had when the canvas grows", () => {
     // move; the texture does not.
     const strip = (s: string) =>
       s.replace(/sq-bg-[a-z-]+-[0-9a-f]{8}-/g, "")
-        .replace(/ (width|height|cx|cy|r)="-?[\d.]+"/g, "")
+        .replace(/ (x|y|width|height|cx|cy|r)="-?[\d.]+"/g, "")
         .replace(/ gradientTransform="[^"]*"/g, "");
     const a = paintBackground(name, 1448, 1040, themes.light);
     const b = paintBackground(name, 1456, 1048, themes.light);

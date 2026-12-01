@@ -6,13 +6,24 @@ import type { Theme } from "../themes/index.js";
 import { hash8, lightness } from "./num.js";
 import { Painter } from "./paint.js";
 import type { BackgroundSpec } from "./types.js";
-import { grid, mark, tide } from "./set/early.js";
-import { watermark } from "./set/brand.js";
+import { blueprint, dusk, field, grid, halo, mark, paper, prism, ripple, tide } from "./set/early.js";
+import { aurora, frost, horizon, spectrum, studio } from "./set/light.js";
+import { arches, circuit, contour, flow, hex, iso } from "./set/lines.js";
+import { constellation, facets, globe, pixels } from "./set/shapes.js";
+import { signature, watermark } from "./set/brand.js";
+import { dotCamo, microCamo } from "./set/camo.js";
 
 export type { BackgroundSpec } from "./types.js";
 
 /** Every background, in the order a picker lists them. */
-export const BACKGROUNDS: readonly BackgroundSpec[] = [mark, tide, grid, watermark];
+export const BACKGROUNDS: readonly BackgroundSpec[] = [
+  mark, halo, dusk, tide, grid, blueprint, paper, prism, ripple, field,
+  aurora, frost, studio, horizon, spectrum,
+  contour, iso, hex, flow, arches, circuit,
+  constellation, facets, globe, pixels,
+  watermark, signature,
+  dotCamo, microCamo,
+];
 
 /** The value that turns a file-level background off for one view. */
 export const NO_BACKGROUND = "none";
@@ -54,7 +65,7 @@ export interface Ground {
 const isDark = (t: Theme) => lightness(t.canvas) < 0.5;
 
 function painter(spec: BackgroundSpec, w: number, h: number, t: Theme): Painter {
-  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt);
+  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt, t.font.css);
   spec.draw(p);
   p.finish();
   return p;

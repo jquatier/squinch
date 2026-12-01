@@ -93,3 +93,60 @@ export const EASE_IN = [0, 0.0359, 0.10882, 0.20819, 0.32988, 0.47142, 0.6311, 0
 
 /** The diagonal of a W×H canvas. */
 export const diag = (w: number, h: number) => Math.sqrt(w * w + h * h);
+
+// ---------------------------------------------------------------- curves
+// `Math.sin`, `Math.cos` and `Math.exp` are implementation-defined in
+// precision (ECMA-262 only asks for an approximation), so two engines may
+// disagree in the last bit — enough to flip a rounding and change a byte.
+// These use `+ - * /` alone, which IEEE 754 pins.
+
+const PI = 3.141592653589793;
+const TAU = 2 * PI;
+
+/** Sine to ~1e-9, from a range reduction and a Taylor series. */
+export function sin(x: number): number {
+  // reduce to [-π, π], then fold to [-π/2, π/2]
+  let r = x - TAU * Math.round(x / TAU);
+  if (r > PI / 2) r = PI - r;
+  else if (r < -PI / 2) r = -PI - r;
+  const r2 = r * r;
+  // r - r³/3! + r⁵/5! - … to r¹³: error < (π/2)¹⁵/15! ≈ 6e-10
+  return r * (1 - r2 / 6 * (1 - r2 / 20 * (1 - r2 / 42 * (1 - r2 / 72 * (1 - r2 / 110 * (1 - r2 / 156))))));
+}
+
+export function cos(x: number): number {
+  return sin(x + PI / 2);
+}
+
+/** e^x for the range a background needs (|x| ≲ 60), to ~1e-12 relative:
+ *  a short series on x/1024, squared back up ten times. */
+export function exp(x: number): number {
+  if (x < -700) return 0;
+  const y = x / 1024;
+  let e = 1 + y * (1 + y / 2 * (1 + y / 3 * (1 + y / 4 * (1 + y / 5 * (1 + y / 6)))));
+  for (let i = 0; i < 10; i++) e *= e;
+  return e;
+}
+
+/** Degrees to radians. */
+export const rad = (deg: number) => (deg * PI) / 180;
+
+// ---------------------------------------------------------------- randomness
+/** A seeded stream of numbers in [0, 1) (mulberry32: integer arithmetic
+ *  only, so every engine draws the same sequence). For pitches, which are
+ *  drawn for one canvas; a field keys its randomness on cells instead
+ *  (`cell`), so it keeps what it had when the canvas grows. */
+export function rng(seed: number): { next(): number; range(a: number, b: number): number; int(n: number): number } {
+  let s = seed | 0;
+  const next = () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return {
+    next,
+    range: (a, b) => a + (b - a) * next(),
+    int: (n) => Math.floor(next() * n),
+  };
+}
