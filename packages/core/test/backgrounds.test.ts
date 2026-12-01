@@ -18,9 +18,9 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  backdropSVG, backdropURL, backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
+  backdropSVG, backdropURL, backgroundList, buildProject, exportHTML, render, renderProject, themes,
 } from "../src/index.js";
-import { BACKGROUNDS, paintBackground } from "../src/backgrounds/index.js";
+import { BACKGROUNDS, frameFill, paintBackground } from "../src/backgrounds/index.js";
 import { MARK } from "../src/backgrounds/mark.generated.js";
 import { validateSVG } from "../src/render/validate.js";
 import { liftMark } from "../scripts/gen-backgrounds-mark.js";
@@ -206,7 +206,11 @@ describe("rendering over a background", () => {
   it("shares one HTML document across views and both palettes", async () => {
     const r = await exportHTML([{ name: "payments.squinch", src: FIXTURE }], { background: "watermark" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
-    expect(r.html).toContain(`--sq-canvas:${backgroundSurfaces("watermark", themes.dark).edge}`);
+    // The chrome keeps the theme's own canvas colour. It took the ground's
+    // edge colour while each view carried its ground and the window showed
+    // bars round it; the still backdrop covers the window, and nothing but
+    // one nav button could be seen to change.
+    expect(r.html).toContain(`--sq-canvas:${themes.dark.canvas}`);
   });
 
   it("sets zone chips on a canvas plate, so a bright ground can't wash out the label", async () => {
@@ -252,10 +256,15 @@ describe("rendering over a background", () => {
     expect(plain.html).not.toContain("body::before");
   });
 
-  it("gives a host the edge colour to fill around the diagram", () => {
-    for (const name of NAMES)
-      for (const t of [themes.light, themes.dark])
-        expect(backgroundSurfaces(name, t).edge).toMatch(/^#[0-9A-F]{6}$/);
+  it("fills frames by what the background declares, without drawing it", () => {
+    // tint unless the spec says veil; a coloured veil for a coloured ground
+    expect(frameFill("aurora", themes.dark)).toBe("#FFFFFF08");
+    expect(frameFill("aurora", themes.light)).toBe("#0000000B");
+    expect(frameFill("contour", themes.dark)).toBe(`${themes.dark.surfaceAlt}C7`);
+    expect(frameFill("blueprint", themes.dark)).toBe("#132640D9");
+    expect(frameFill("blueprint", themes.light)).toBe("#E3EAF1D9");
+    const veiled = BACKGROUNDS.filter((b) => b.frame).map((b) => b.name);
+    expect(veiled).toEqual(["grid", "blueprint", "ripple", "field", "contour", "iso", "circuit", "micro-camo"]);
   });
 });
 

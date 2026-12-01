@@ -20,21 +20,12 @@ export const CYAN = "#15B6FF";
 export const MAGENTA = "#C441FE";
 export const BLUE = "#3585FF";
 
-/** How a depth-0 container frame reads over the background. `tint` darkens
- *  (lightens, in dark) whatever is under it, so the background shows through;
- *  `veil` lays a mostly opaque sheet of the base colour, for line patterns
- *  that would otherwise run through the frame's contents. */
-export type FrameMode = "tint" | "veil";
-
 export class Painter {
   readonly defs: string[] = [];
   readonly layers: string[] = [];
   private n = 0;
   /** the ground's flat colour; a background may replace it (Blueprint, Paper) */
   base: string;
-  frame: FrameMode = "tint";
-  /** the veil's colour, when it should not be the theme's own recession */
-  frameFill?: string;
   /** strength of the shared edge falloff, 0..1 */
   vignette = 1;
 
@@ -43,7 +34,6 @@ export class Painter {
     readonly H: number,
     readonly dark: boolean,
     readonly canvas: string,
-    readonly recess: string,
   ) {
     this.base = canvas;
   }
@@ -257,22 +247,5 @@ export class Painter {
     );
     this.add(this.full(`url(#${i})`));
     this.glow(W * 0.5, -H * 0.1, W * 0.7, "#FFFFFF", this.L(0.22, 0) * this.vignette, 0.5);
-  }
-
-  /** The colour the ground settles to at its edges — what a host should
-   *  fill around a diagram so it does not sit in a grey letterbox. */
-  edge(): string {
-    // the base, under the vignette's outer stop
-    const a = this.L(0.05, 0.24) * this.vignette;
-    const ch = (i: number) => parseInt(this.base.slice(1 + 2 * i, 3 + 2 * i), 16);
-    let out = "#";
-    for (let i = 0; i < 3; i++) out += Math.round(ch(i) * (1 - a)).toString(16).toUpperCase().padStart(2, "0");
-    return out;
-  }
-
-  /** What a depth-0 frame is filled with over this ground. */
-  frameColor(): string {
-    if (this.frame === "tint") return this.L(rgba("#000000", 0.045), rgba("#FFFFFF", 0.03));
-    return this.frameFill ? rgba(this.frameFill, 0.85) : rgba(this.recess, 0.78);
   }
 }

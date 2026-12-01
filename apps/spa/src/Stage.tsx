@@ -105,9 +105,6 @@ export interface StageProps {
   /** overlays that live inside the canvas (toolbars, breadcrumbs) */
   children?: React.ReactNode;
   className?: string;
-  /** the colour a diagram's background settles to at its edges, so the stage
-   *  around it continues the ground instead of framing it in the plain canvas */
-  ground?: string;
   /** the background itself, painted behind the camera so it stays still while
    *  the diagram pans, zooms and dives: a CSS image for the cut asked for,
    *  wide or tall, whichever is nearer the stage's shape, drawn to cover it */
@@ -115,7 +112,7 @@ export interface StageProps {
 }
 
 export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
-  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className, ground, backdrop },
+  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className, backdrop },
   ref,
 ) {
   const viewport = useRef<HTMLElement>(null);
@@ -366,19 +363,16 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         // camera, so it holds still while the diagram moves over it.
         className="absolute inset-0 cursor-grab select-none overflow-hidden bg-[var(--canvas)]"
         style={
-          ground
+          backdropImage
             ? {
-                // the colour alone, never the `background` shorthand: React
-                // rewrites only the keys that changed, and a shorthand
-                // re-applied on a theme change resets the size, position and
-                // repeat below, which did not change and are not written again
-                backgroundColor: ground,
-                ...(backdropImage && {
-                  backgroundImage: backdropImage,
-                  backgroundPosition: "center",
-                  backgroundSize: "cover",
-                  backgroundRepeat: "no-repeat",
-                }),
+                // Longhands only, never the `background` shorthand beside
+                // them: React rewrites only the keys that changed, and a
+                // shorthand re-applied later resets the others. The image
+                // covers the stage, so there is no colour to set under it.
+                backgroundImage: backdropImage,
+                backgroundPosition: "center",
+                backgroundSize: "cover",
+                backgroundRepeat: "no-repeat",
               }
             : undefined
         }

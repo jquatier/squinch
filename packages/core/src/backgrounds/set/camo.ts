@@ -122,11 +122,10 @@ export const dotCamo: BackgroundSpec = {
 };
 
 export const microCamo: BackgroundSpec = {
-  name: "micro-camo", label: "Micro camo", group: GROUP, kind: "field",
+  name: "micro-camo", label: "Micro camo", group: GROUP, kind: "field", frame: "veil",
   blurb: "A true two-scale digital camo: big patches broken up by 4px micro-pixels at every edge, in cool tonal greys, low contrast and full bleed.",
   draw(p: Painter) {
     p.fill(p.base);
-    p.frame = "veil";
     const c = 4, n = 192, T = n * c;
     const lay = camoLayers(n, [0.44, 0.28, 0.14], 606, [[96, 1], [32, 0.42], [12, 0.2], [3, 0.14]]);
     const tones = p.L(["#DADADC", "#D0D1D5", "#C4C4CD"], ["#1C1C20", "#232328", "#2C2A36"]);

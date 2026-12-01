@@ -28,12 +28,11 @@ export const tide: BackgroundSpec = {
 };
 
 export const grid: BackgroundSpec = {
-  name: "grid", label: "Grid", group: GROUP, kind: "field",
+  name: "grid", label: "Grid", group: GROUP, kind: "field", frame: "veil",
   blurb: "No colour: the drafting table. A dot on the layout's own 16px grid, and a soft vignette.",
   draw(p: Painter) {
     const { W, H } = p;
     p.fill(p.base);
-    p.frame = "veil";
     // its own, rounder vignette replaces the shared one in dark
     p.vignette = p.L(1, 0);
     p.dots(p.L("#1C1C1A", "#FFFFFF"), p.L(0.16, 0.09), 16, 0.85);
@@ -91,13 +90,11 @@ export const dusk: BackgroundSpec = {
 };
 
 export const blueprint: BackgroundSpec = {
-  name: "blueprint", label: "Blueprint", group: GROUP, kind: "field",
+  name: "blueprint", label: "Blueprint", group: GROUP, kind: "field", frame: { veil: ["#E3EAF1", "#132640"] },
   blurb: "The architect's sheet: a minor line every 16px and a major every 64, on the layout's own grid, on pale blue or navy.",
   draw(p: Painter) {
     p.base = p.L("#DCE5EE", "#0E1C30");
     p.fill(p.base);
-    p.frame = "veil";
-    p.frameFill = p.L("#E3EAF1", "#132640");
     const col = p.L("#2F6FB5", "#7FB2EE");
     // one 64px tile; the major line is drawn on both edges of it, so each
     // tile carries half its width and the two halves meet at the seam
@@ -137,12 +134,11 @@ export const prism: BackgroundSpec = {
 };
 
 export const ripple: BackgroundSpec = {
-  name: "ripple", label: "Ripple", group: GROUP, kind: "pitch",
+  name: "ripple", label: "Ripple", group: GROUP, kind: "pitch", frame: "veil",
   blurb: "Rings spreading from the header corner like a signal, fading out over a faint violet wash.",
   draw(p: Painter) {
     const D = diag(p.W, p.H);
     p.fill(p.base);
-    p.frame = "veil";
     p.glow(0, 0, D * 0.6, VIOLET, p.L(0.1, 0.14));
     // The rings fade out with distance from the corner. A radial mask did
     // that, but the mask is concentric with the rings, so each ring takes one
@@ -161,12 +157,11 @@ export const ripple: BackgroundSpec = {
 };
 
 export const field: BackgroundSpec = {
-  name: "field", label: "Field", group: GROUP, kind: "pitch",
+  name: "field", label: "Field", group: GROUP, kind: "pitch", frame: "veil",
   blurb: "Mark's two glows with Grid's dots over them: colour and a drafting surface at once.",
   draw(p: Painter) {
     const { W, H, S } = p;
     p.fill(p.base);
-    p.frame = "veil";
     p.glow(0, 0, S * 0.85, VIOLET, p.L(0.22, 0.28));
     p.glow(W, H, S * 0.8, CYAN, p.L(0.16, 0.2));
     p.dots(p.L("#1B1446", "#FFFFFF"), p.L(0.16, 0.1));

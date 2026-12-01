@@ -4,7 +4,7 @@
 // existed. `docs/notes/backgrounds.md` has the design and the rules.
 import type { Theme } from "../themes/index.js";
 import { suggest } from "../model/suggest.js";
-import { hash8, lightness } from "./num.js";
+import { hash8, lightness, rgba } from "./num.js";
 import { Painter } from "./paint.js";
 import type { BackgroundSpec } from "./types.js";
 import { blueprint, dusk, field, grid, halo, mark, paper, prism, ripple, tide } from "./set/early.js";
@@ -74,16 +74,12 @@ export interface Ground {
   defs: string;
   /** the ground itself, a `<g>` covering the whole canvas */
   layer: string;
-  /** the fill a depth-0 container frame takes over this ground */
-  frame: string;
-  /** the colour the ground settles to at its edges */
-  edge: string;
 }
 
 const isDark = (t: Theme) => lightness(t.canvas) < 0.5;
 
 function painter(spec: BackgroundSpec, w: number, h: number, t: Theme): Painter {
-  const p = new Painter(w, h, isDark(t), t.canvas, t.surfaceAlt);
+  const p = new Painter(w, h, isDark(t), t.canvas);
   spec.draw(p);
   p.finish();
   return p;
@@ -114,8 +110,6 @@ export function paintBackground(name: string, w: number, h: number, t: Theme, sc
     name: spec.name,
     defs: named(defs),
     layer: `<g data-kind="background" data-background="${spec.name}">${named(layers)}</g>`,
-    frame: p.frameColor(),
-    edge: p.edge(),
   };
 }
 
@@ -148,11 +142,13 @@ export function backdropURL(name: string, cut: BackdropCut, t: Theme, scope = ""
   return `url("data:image/svg+xml,${backdropSVG(name, w, h, t, scope).replace(/[%#"<>\n]/g, encodeURIComponent)}")`;
 }
 
-/** The colours a host needs before it has a canvas: what frames take, and
- *  what to fill around the diagram. Size-independent by construction. */
-export function backgroundSurfaces(name: string, t: Theme): { frame: string; edge: string } {
+/** What a depth-0 container frame is filled with over a background
+ *  (`BackgroundSpec.frame`). Read off the spec: nothing is drawn. */
+export function frameFill(name: string, t: Theme): string {
   const spec = findBackground(name);
   if (!spec) throw new Error(`unknown background \`${name}\``);
-  const p = painter(spec, 64, 64, t);
-  return { frame: p.frameColor(), edge: p.edge() };
+  const dark = isDark(t);
+  if (!spec.frame) return dark ? rgba("#FFFFFF", 0.03) : rgba("#000000", 0.045);
+  if (spec.frame === "veil") return rgba(t.surfaceAlt, 0.78);
+  return rgba(spec.frame.veil[dark ? 1 : 0], 0.85);
 }

@@ -14,7 +14,7 @@ import type { Positioned, PEdge, PNode, PZone, PFrame, LegendSwatch, PLegendEntr
 import type { EdgeAnimate, EdgeMark, Hue, SNote, ZoneKind } from "../model/types.js";
 import { MARK_HALF } from "../layout/sizes.js";
 import { hueOf } from "../themes/index.js";
-import { backgroundSurfaces, paintBackground } from "../backgrounds/index.js";
+import { frameFill, paintBackground } from "../backgrounds/index.js";
 import { hash8, lightness } from "../backgrounds/num.js";
 
 const PLATE = 40;
@@ -1598,8 +1598,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   };
   if (opts.background) {
     const dark = lightness(t.canvas) < 0.5;
-    const surf = backgroundSurfaces(opts.background, t);
-    rc.ground = { name: opts.background, frame: surf.frame, knock: [], dark };
+    rc.ground = { name: opts.background, frame: frameFill(opts.background, t), knock: [], dark };
     rc.actorGrad = `${ACTOR_GLASS}${opts.defsScope ?? ""}`;
   }
   const hl = opts.highlight ?? [];

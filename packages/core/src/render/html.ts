@@ -28,7 +28,7 @@ import { fontFaceCSS, allFaces } from "./svg.js";
 import { RUNTIME_JS } from "./html/runtime.generated.js";
 import type { Diagnostic } from "../model/types.js";
 import { navViews, type NavView } from "../view/navigate.js";
-import { backdropURL, backgroundSurfaces, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
+import { backdropURL, findBackground, NO_BACKGROUND } from "../backgrounds/index.js";
 
 export interface HTMLExportOpts {
   /** Which view opens. Default: the first declared one. */
@@ -252,7 +252,7 @@ function document(a: {
     ? `;--sq-bd-l:${backdropURL(a.background, "wide", t, `-bd-${t.name}`)};--sq-bd-p:${backdropURL(a.background, "tall", t, `-bd-${t.name}`)}`
     : "";
   const vars = (t: Theme, sel: string) =>
-    `${sel}{--sq-canvas:${a.background ? backgroundSurfaces(a.background, t).edge : t.canvas};--sq-ink:${t.ink};--sq-muted:${t.muted};--sq-border:${t.border};--sq-surface:${t.surface}${bd(t)}}`;
+    `${sel}{--sq-canvas:${t.canvas};--sq-ink:${t.ink};--sq-muted:${t.muted};--sq-border:${t.border};--sq-surface:${t.surface}${bd(t)}}`;
   const themeVars = a.palette
     .map((t, i) => vars(t, i === 0 ? ":root,:root[data-theme=\"" + t.name + "\"]" : `:root[data-theme="${t.name}"]`))
     .join("");

@@ -94,12 +94,11 @@ function contours(Z: Float64Array, nx: number, ny: number, xs: (i: number) => nu
 }
 
 export const contour: BackgroundSpec = {
-  name: "contour", label: "Contour", group: GROUP, kind: "pitch",
+  name: "contour", label: "Contour", group: GROUP, kind: "pitch", frame: "veil",
   blurb: "Topographic contour lines in violet, every fifth line heavier, as if the system were a landscape.",
   draw(p: Painter) {
     const { W, H } = p;
     p.fill(p.base);
-    p.frame = "veil";
     const step = 8;
     const nx = Math.floor(W / step) + 3, ny = Math.floor(H / step) + 3;
     const xs = (i: number) => i * step - step, ys = (j: number) => j * step - step;
@@ -138,12 +137,11 @@ export const contour: BackgroundSpec = {
 };
 
 export const iso: BackgroundSpec = {
-  name: "iso", label: "Iso", group: GROUP, kind: "pitch",
+  name: "iso", label: "Iso", group: GROUP, kind: "pitch", frame: "veil",
   blurb: "An isometric lattice at the mark's own 30° angles, faintly violet, with every fourth line heavier.",
   draw(p: Painter) {
     const { W, H } = p;
     p.fill(p.base);
-    p.frame = "veil";
     const gap = 16 * 0.8660254037844386 * 1.5;
     const D = diag(W, H);
     const thin: string[] = [], thick: string[] = [];
@@ -241,12 +239,11 @@ export const arches: BackgroundSpec = {
 };
 
 export const circuit: BackgroundSpec = {
-  name: "circuit", label: "Circuit", group: GROUP, kind: "pitch",
+  name: "circuit", label: "Circuit", group: GROUP, kind: "pitch", frame: "veil",
   blurb: "Faint circuit-board traces with vias, running at 90° and 45° on the 16px grid, in cyan.",
   draw(p: Painter) {
     const { W, H, S } = p;
     p.fill(p.base);
-    p.frame = "veil";
     const r = rng(21);
     const g = 16, cw = Math.floor(W / g), ch = Math.floor(H / g);
     const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;

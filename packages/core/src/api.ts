@@ -207,10 +207,10 @@ export type * from "./model/types.js";
 // the one colour vocabulary, for editors that complete it and tests that sweep it
 export { HUES, LEGEND_KEYS } from "./model/types.js";
 export { hueOf } from "./themes/index.js";
-// the background set, for hosts that list it (the playground picker) and fill
-// around a diagram with its edge colour
+// the background set, for hosts that list it (the playground picker) and
+// paint it still behind a moving diagram
 export {
-  backdropSVG, backdropURL, BACKDROP_CUTS, backgroundList, backgroundSurfaces, NO_BACKGROUND,
+  backdropSVG, backdropURL, BACKDROP_CUTS, backgroundList, NO_BACKGROUND,
   type BackdropCut, type BackgroundInfo,
 } from "./backgrounds/index.js";
 export type { Positioned } from "./layout/layout.js";
@@ -226,8 +226,7 @@ export interface RenderResult {
    *  a viewer should step to. */
   flow?: { label: string; steps: number };
   /** The background the render drew, after the option, the view and the
-   *  file were resolved; absent when it drew none. `backgroundSurfaces`
-   *  gives its edge colour for a host to fill around the diagram. */
+   *  file were resolved; absent when it drew none. */
   background?: string;
 }
 

@@ -14,7 +14,7 @@ import { ZOOM_STEP } from "@squinch/core/browser";
 import { compile, ensureRenderable, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
 import {
   themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar,
-  backdropURL, backgroundList, backgroundSurfaces, type BackdropCut,
+  backdropURL, backgroundList, type BackdropCut,
 } from "@squinch/core/browser";
 import { EXAMPLES } from "./examples";
 
@@ -180,10 +180,6 @@ export function App() {
 
   const shown = preview.svg ?? lastGood;
   const shownBg = preview.svg ? preview.background : lastBg;
-  const ground = useMemo(
-    () => (shownBg && themes[theme] ? backgroundSurfaces(shownBg, themes[theme]).edge : undefined),
-    [shownBg, theme],
-  );
   // The ground the stage keeps still behind the camera, so panning, zooming
   // and diving move the diagram over it rather than the ground with the
   // diagram. The interactive export's own image (`backdropURL`), in the cut
@@ -404,7 +400,6 @@ export function App() {
         onCycleTheme={cycleTheme}
         onCycleBackground={stepBg}
         background={bgLabel}
-        ground={ground}
         backdrop={backdrop}
         onExit={() => setPresenting(false)}
       />
@@ -583,7 +578,6 @@ export function App() {
           onFitChange={setAtFit}
           onPick={onPick}
           onBlank={upView ? () => navigate(upView) : undefined}
-          ground={ground}
           backdrop={backdrop}
         >
           {/* Everything over the stage is a floating translucent pill inset

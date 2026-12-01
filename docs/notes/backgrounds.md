@@ -71,7 +71,9 @@ What survived the rounds, and why:
   lift is drawn in dark too, at alpha 0. A test diffs the two themes' skeletons.
 - **Surfaces over a ground.** Content cards stay opaque. Depth-0 frames take a
   translucent tint, or a veil where the ground has line work that would run
-  through the frame's contents. Context and dimmed cards get an opaque canvas
+  through the frame's contents. Which one is a field on the background's spec
+  (`frame`), not something set while it draws: it was, and the renderer drew
+  every ground twice, once on a 64px canvas only to read it. Context and dimmed cards get an opaque canvas
   patch first, so 0.75 and 0.35 still read as faded rather than as glass. Where
   the flat canvas painted itself over a wire (zone chips, a frame title the
   wire passes behind) a ground would show a grey slab, so the wires are masked
@@ -172,6 +174,8 @@ ground.
 - Run the core tests (goldens with `UPDATE_GOLDEN=1` after looking at it) and
   the CLI pixel tests, which check text contrast at the fixture's own text and
   the rasterize time.
+- If it has line work, declare `frame: "veil"` on the spec; if it also
+  replaces the canvas colour, give the veil that colour (Blueprint does).
 - Add it to `BACKGROUNDS` in picker order, and update the count the README
   states (a test checks it) and the VS Code setting's list (a test checks
   that too).

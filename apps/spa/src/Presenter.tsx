@@ -32,8 +32,6 @@ export interface PresenterProps {
   onCycleBackground(dir: 1 | -1): void;
   /** what the picker reads now, shown for a moment when G changes it */
   background: string;
-  /** the colour the background settles to at its edges */
-  ground?: string;
   /** the background, kept still behind the camera — see `Stage` */
   backdrop?: StageProps["backdrop"];
   onExit(): void;
@@ -44,7 +42,7 @@ const HINT =
 
 export function Presenter({
   svg, views, activeView, bar, upView, flow, flowStep, onFlowStep,
-  animate, intent, onNavigate, onPick, onCycleTheme, onCycleBackground, background, ground, backdrop, onExit,
+  animate, intent, onNavigate, onPick, onCycleTheme, onCycleBackground, background, backdrop, onExit,
 }: PresenterProps) {
   const at = Math.max(0, views.findIndex((v) => v.name === activeView));
   const current = views[at];
@@ -158,7 +156,6 @@ export function Presenter({
       className={`fixed inset-0 z-50 flex flex-col bg-[var(--canvas)] text-[var(--fg)] ${
         idle ? "cursor-none [&_*]:!cursor-none" : ""
       }`}
-      style={ground ? { background: ground } : undefined}
     >
       <Stage
         svg={svg}
@@ -168,7 +165,6 @@ export function Presenter({
         onPick={onPick}
         onBlank={upView ? () => onNavigate(upView) : undefined}
         className="[background-image:none]"
-        ground={ground}
         backdrop={backdrop}
       />
 
