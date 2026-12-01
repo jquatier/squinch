@@ -40,11 +40,13 @@ export interface Preview {
   views: ViewRef[];
   /** set when the active view shows a flow — `steps` is how far it can be walked */
   flow?: { label: string; steps: number };
+  /** the background the render drew, after the picker and the file resolved */
+  background?: string;
 }
 
 export async function compile(
   source: string,
-  opts: { view?: string; theme: string; flowStep?: number; adaptive?: boolean },
+  opts: { view?: string; theme: string; flowStep?: number; adaptive?: boolean; background?: string },
 ): Promise<Preview> {
   await ensurePacks();
   const built = buildProject([{ name: "diagram.squinch", src: source }]);
@@ -63,6 +65,7 @@ export async function compile(
     theme: opts.theme,
     flowStep: opts.flowStep,
     adaptive: opts.adaptive,
+    background: opts.background,
     toolVersion: __SQUINCH_VERSION__,
   });
   return { ...result, views };
@@ -112,4 +115,4 @@ export async function ensureRenderable(source: string): Promise<void> {
 }
 
 // Share-link codec lives in lib/ so it can be tested without a browser.
-export { encodeShare, decodeShare } from "./lib/share";
+export { encodeShare, decodeShare, readShare, shareFragment } from "./lib/share";

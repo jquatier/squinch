@@ -6,7 +6,7 @@
 // invisible until someone notices the animation feels off or a share link does
 // not open, so they were pulled out of the components to be reachable.
 import { describe, it, expect } from "vitest";
-import { encodeShare, decodeShare } from "../src/lib/share";
+import { encodeShare, decodeShare, readShare, shareFragment } from "../src/lib/share";
 // the scope arithmetic and the dive geometry live in core now — one
 // implementation, because the interactive HTML export performs the same
 // motion. Their tests moved with them (packages/core/test/navigate.test.ts).
@@ -79,5 +79,23 @@ describe("share links", () => {
 
   it("round-trips the empty document", () => {
     expect(round("")).toBe("");
+  });
+});
+
+describe("share fragments — the source and the background it was shown on", () => {
+  const src = `system a "A ✓" { x = sys/server "X" }\n`.repeat(40);
+
+  it("round-trips the source with and without a background", () => {
+    expect(readShare(shareFragment(src))).toEqual({ source: src });
+    expect(readShare("#" + shareFragment(src, "tide"))).toEqual({ source: src, background: "tide" });
+  });
+
+  it("still opens a link from before backgrounds", () => {
+    expect(readShare(`s=${encodeShare(src)}`)).toEqual({ source: src });
+  });
+
+  it("ignores a background that is not a name", () => {
+    expect(readShare(`s=${encodeShare(src)}&bg=%3Cscript%3E`)).toEqual({ source: src });
+    expect(readShare(`bg=Tide`)).toEqual({});
   });
 });

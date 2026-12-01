@@ -34,3 +34,32 @@ export function decodeShare(fragment: string): string | undefined {
     return undefined;
   }
 }
+
+/** What a share link carries: the source, and the background it was shown on
+ *  when one was picked. The fragment is a query string (`s=…&bg=…`) read with
+ *  URLSearchParams, so a link from before backgrounds (`#s=…` alone) still
+ *  opens, and a parameter added later cannot be mistaken for part of the
+ *  source — base64url has no `&`. */
+export interface ShareState {
+  source?: string;
+  background?: string;
+}
+
+export function shareFragment(source: string, background?: string): string {
+  const p = new URLSearchParams();
+  p.set("s", encodeShare(source));
+  if (background) p.set("bg", background);
+  return p.toString();
+}
+
+export function readShare(fragment: string): ShareState {
+  const p = new URLSearchParams(fragment.replace(/^#/, ""));
+  const s = p.get("s");
+  const bg = p.get("bg");
+  return {
+    ...(s ? { source: decodeShare(s) } : {}),
+    // a name, never markup: anything that is not one is ignored, and the
+    // caller still checks it against the set it knows
+    ...(bg && /^[a-z][a-z0-9-]*$/.test(bg) ? { background: bg } : {}),
+  };
+}

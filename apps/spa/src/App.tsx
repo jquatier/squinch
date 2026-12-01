@@ -11,8 +11,11 @@ import { Presenter } from "./Presenter";
 import { ViewBar } from "./ViewBar";
 import { Stage, useReducedMotion, type Box, type Intent, type StageHandle } from "./Stage";
 import { ZOOM_STEP } from "@squinch/core/browser";
-import { compile, decodeShare, encodeShare, ensureRenderable, svgToPng, type Preview } from "./squinch";
-import { themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar } from "@squinch/core/browser";
+import { compile, ensureRenderable, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
+import {
+  themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar,
+  backgroundList, backgroundSurfaces,
+} from "@squinch/core/browser";
 import { EXAMPLES } from "./examples";
 
 type Theme = "light" | "dark";
@@ -20,6 +23,20 @@ const THEME_CYCLE: Theme[] = ["light", "dark"];
 const THEME_LABEL: Record<Theme, string> = { light: "Light", dark: "Dark" };
 
 const STORAGE_KEY = "squinch:source";
+
+// The background picker. `auto` is the file's own `background` line (none if
+// it has none), `none` turns it off, and a name overrides the file — the same
+// three states a render's `background` option has, auto being the option left
+// unset.
+const BG_KEY = "squinch:background";
+const BACKGROUNDS = backgroundList();
+const BG_LABEL = new Map(BACKGROUNDS.map((b) => [b.name, b.label]));
+/** the order the arrows and the presenter's G walk: auto, none, then the set */
+const BG_CYCLE = ["auto", "none", ...BACKGROUNDS.map((b) => b.name)];
+const knownBg = (v: string | null | undefined): string | undefined =>
+  v && BG_CYCLE.includes(v) ? v : undefined;
+/** what a render's `background` option should be for a picker state */
+const bgOption = (choice: string) => (choice === "auto" ? undefined : choice);
 
 function useDebounced<T>(value: T, ms: number): T {
   const [v, setV] = useState(value);
@@ -31,14 +48,14 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 export function App() {
-  const [source, setSource] = useState(() => {
-    const fragment = location.hash.slice(1);
-    if (fragment.startsWith("s=")) {
-      const decoded = decodeShare(fragment.slice(2));
-      if (decoded) return decoded;
-    }
-    return localStorage.getItem(STORAGE_KEY) ?? EXAMPLES[0].source;
-  });
+  const [source, setSource] = useState(
+    () => readShare(location.hash).source ?? localStorage.getItem(STORAGE_KEY) ?? EXAMPLES[0].source,
+  );
+  // A share link's background wins over this browser's last pick, so the
+  // reader sees what the sender saw.
+  const [bg, setBg] = useState(
+    () => knownBg(readShare(location.hash).background) ?? knownBg(localStorage.getItem(BG_KEY)) ?? "auto",
+  );
   const [theme, setTheme] = useState<Theme>(
     // first visit follows the OS; an explicit choice (cycleTheme persists it)
     // wins forever after
@@ -48,6 +65,8 @@ export function App() {
   const [view, setView] = useState<string>();
   const [preview, setPreview] = useState<Preview>({ diagnostics: [], ok: true, views: [] });
   const [lastGood, setLastGood] = useState<string>();
+  /** the background the last-good render drew, which the stage continues */
+  const [lastBg, setLastBg] = useState<string>();
   const [copied, setCopied] = useState<string>();
   // Phones open on the canvas: the editor is a 520px desktop pane, and on a
   // 390px screen it was the only thing you saw. It is one tap away.
@@ -76,6 +95,9 @@ export function App() {
   const reduced = useReducedMotion();
 
   const debounced = useDebounced(source, 180);
+  // short: the arrows are clicked in runs while choosing, and only where the
+  // run stops needs rendering
+  const debouncedBg = useDebounced(bg, 90);
 
   // Which example the buffer *is*, derived rather than remembered: the select
   // used to pin `value=""`, so it snapped back to the placeholder the moment
@@ -115,21 +137,33 @@ export function App() {
   }, [source]);
 
   useEffect(() => {
+    localStorage.setItem(BG_KEY, bg);
+  }, [bg]);
+
+  const stepBg = useCallback(
+    (dir: 1 | -1) => setBg((b) => BG_CYCLE[(BG_CYCLE.indexOf(b) + dir + BG_CYCLE.length) % BG_CYCLE.length]),
+    [],
+  );
+
+  useEffect(() => {
     let stale = false;
     const t0 = performance.now();
-    compile(debounced, { view, theme, flowStep: presenting ? flowStep : undefined }).then((next) => {
+    compile(debounced, {
+      view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg),
+    }).then((next) => {
       if (stale) return;
       setPreview(next);
       // last-good preview: never blank the canvas while typing
       if (next.svg) {
         setLastGood(next.svg);
+        setLastBg(next.background);
         setRenderMs(Math.max(1, Math.round(performance.now() - t0)));
       }
     });
     return () => {
       stale = true;
     };
-  }, [debounced, view, theme, presenting, flowStep]);
+  }, [debounced, view, theme, presenting, flowStep, debouncedBg]);
 
   // Settle an "enter at the end" overshoot once the view's length is known.
   useEffect(() => {
@@ -137,6 +171,16 @@ export function App() {
   }, [preview.flow, flowStep]);
 
   const shown = preview.svg ?? lastGood;
+  const shownBg = preview.svg ? preview.background : lastBg;
+  const ground = useMemo(
+    () => (shownBg && themes[theme] ? backgroundSurfaces(shownBg, themes[theme]).edge : undefined),
+    [shownBg, theme],
+  );
+  // what the picker reads: auto says which background the file chose
+  const bgLabel =
+    bg === "auto"
+      ? `Auto${preview.background && bg === debouncedBg ? ` · ${BG_LABEL.get(preview.background)}` : ""}`
+      : bg === "none" ? "None" : BG_LABEL.get(bg) ?? bg;
   // The light half of the adaptive pair for whatever is on screen: the theme
   // itself if it declares a dark counterpart, otherwise the one that declares
   // *it*. Read off the theme table rather than restated here, so adding a pair
@@ -158,11 +202,12 @@ export function App() {
   };
 
   const share = useCallback(() => {
-    const url = `${location.origin}${location.pathname}#s=${encodeShare(source)}`;
-    navigator.clipboard.writeText(url);
-    history.replaceState(null, "", `#s=${encodeShare(source)}`);
+    // the background travels only when one was picked; auto is the file's
+    const fragment = shareFragment(source, bgOption(bg));
+    navigator.clipboard.writeText(`${location.origin}${location.pathname}#${fragment}`);
+    history.replaceState(null, "", `#${fragment}`);
     flash("Link copied");
-  }, [source]);
+  }, [source, bg]);
 
   const views = preview.views;
   const activeView = views.find((v) => v.name === view)?.name ?? views[0]?.name;
@@ -238,14 +283,14 @@ export function App() {
    *  so carrying the other around all the time would be waste. */
   const downloadAdaptive = useCallback(async () => {
     if (!adaptiveBase) return;
-    const r = await compile(source, { view: activeView, theme: adaptiveBase, adaptive: true });
+    const r = await compile(source, { view: activeView, theme: adaptiveBase, adaptive: true, background: bgOption(bg) });
     if (!r.svg) return flash("Could not export adaptive SVG");
     save(
       URL.createObjectURL(new Blob([r.svg], { type: "image/svg+xml" })),
       "svg",
       "adaptive",
     );
-  }, [adaptiveBase, source, activeView, save]);
+  }, [adaptiveBase, source, activeView, save, bg]);
 
   /** Every view of the project in one file, with the dive between them — the
    *  altitude experience, portable. Renders view × palette up front, which is a
@@ -260,6 +305,8 @@ export function App() {
       await ensureRenderable(source);
       const r = await exportHTML([{ name: "diagram.squinch", src: source }], {
         ...(activeView ? { view: activeView } : {}),
+        // what is on screen, as everything else here exports
+        ...(bgOption(bg) ? { background: bgOption(bg) } : {}),
         toolVersion: __SQUINCH_VERSION__,
       });
       if (!r.ok || !r.html) return flash("Could not build the interactive export");
@@ -267,7 +314,7 @@ export function App() {
     } finally {
       setExporting(false);
     }
-  }, [source, activeView, save]);
+  }, [source, activeView, save, bg]);
 
   const onPick = useCallback(
     (path: string, box: Box) => {
@@ -322,6 +369,9 @@ export function App() {
         onNavigate={navigate}
         onPick={onPick}
         onCycleTheme={cycleTheme}
+        onCycleBackground={stepBg}
+        background={bgLabel}
+        ground={ground}
         onExit={() => setPresenting(false)}
       />
     );
@@ -401,6 +451,37 @@ export function App() {
 
         {/* phones follow the OS palette — the seg is a desktop luxury, and it
             is the ~90px that kept Share and Export off a 390px screen */}
+        {/* which background the diagram sits on — the example picker's shape,
+            so a run through the set is a run of clicks on one arrow */}
+        <div className="pg-group max-md:!hidden" role="group" aria-label="Background">
+          <button onClick={() => stepBg(-1)} title="Previous background" aria-label="Previous background">
+            ‹
+          </button>
+          <span className="div" />
+          <select
+            value={bg}
+            onChange={(e) => setBg(e.target.value)}
+            title="The background the diagram sits on. Auto is the file's own `background` line."
+            aria-label="Background"
+          >
+            <option value="auto">{bg === "auto" ? bgLabel : "Auto"}</option>
+            <option value="none">None</option>
+            {[...new Set(BACKGROUNDS.map((b) => b.group))].map((group) => (
+              <optgroup key={group} label={group}>
+                {BACKGROUNDS.filter((b) => b.group === group).map((b) => (
+                  <option key={b.name} value={b.name} title={b.blurb}>
+                    {b.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <span className="div" />
+          <button onClick={() => stepBg(1)} title="Next background" aria-label="Next background">
+            ›
+          </button>
+        </div>
+
         <div className="pg-seg max-md:!hidden" role="group" aria-label="Theme">
           {THEME_CYCLE.map((t) => (
             <button
@@ -467,6 +548,7 @@ export function App() {
           onFitChange={setAtFit}
           onPick={onPick}
           onBlank={upView ? () => navigate(upView) : undefined}
+          ground={ground}
         >
           {/* Everything over the stage is a floating translucent pill inset
               14/16px from the edges (design handoff §4). */}

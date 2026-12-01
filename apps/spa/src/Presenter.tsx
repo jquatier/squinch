@@ -28,15 +28,21 @@ export interface PresenterProps {
   onNavigate(name: string, rect?: Box, enterAtEnd?: boolean): void;
   onPick(path: string, box: Box): void;
   onCycleTheme(): void;
+  /** step the background picker; the name it lands on comes back as `background` */
+  onCycleBackground(dir: 1 | -1): void;
+  /** what the picker reads now, shown for a moment when G changes it */
+  background: string;
+  /** the colour the background settles to at its edges */
+  ground?: string;
   onExit(): void;
 }
 
 const HINT =
-  "→ ← step · B hides the bar · click a card to zoom in, the backdrop to come out · drag or scroll to pan, pinch or + − to zoom, 0 to fit · T theme · F fullscreen · Esc exit";
+  "→ ← step · B hides the bar · click a card to zoom in, the backdrop to come out · drag or scroll to pan, pinch or + − to zoom, 0 to fit · T theme · G background · F fullscreen · Esc exit";
 
 export function Presenter({
   svg, views, activeView, bar, upView, flow, flowStep, onFlowStep,
-  animate, intent, onNavigate, onPick, onCycleTheme, onExit,
+  animate, intent, onNavigate, onPick, onCycleTheme, onCycleBackground, background, ground, onExit,
 }: PresenterProps) {
   const at = Math.max(0, views.findIndex((v) => v.name === activeView));
   const current = views[at];
@@ -47,6 +53,17 @@ export function Presenter({
   // on every step.
   const [barHidden, setBarHidden] = useState(false);
   const idleTimer = useRef<number | undefined>(undefined);
+  // The background's name, for a moment after G changes it: a deck has no
+  // picker on screen, and a ground nobody can name is hard to ask for again.
+  const [toast, setToast] = useState<string>();
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!asked.current) return;
+    asked.current = false;
+    setToast(background);
+    const id = setTimeout(() => setToast(undefined), 1400);
+    return () => clearTimeout(id);
+  }, [background]);
 
   // One key does both jobs, in the order a narrator needs them: walk the
   // current view's flow to its end, and only then move to the next view. Going
@@ -98,11 +115,15 @@ export function Presenter({
       if (k === "End") return onNavigate(views[views.length - 1]?.name);
       if (k === "f" || k === "F") return toggleFullscreen();
       if (k === "t" || k === "T") return onCycleTheme();
+      if (k === "g" || k === "G") {
+        asked.current = true;
+        return onCycleBackground(e.shiftKey ? -1 : 1);
+      }
       if (k === "b" || k === "B") return setBarHidden((h) => !h);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [step, upView, onExit, onNavigate, views, bar.home, toggleFullscreen, onCycleTheme]);
+  }, [step, upView, onExit, onNavigate, views, bar.home, toggleFullscreen, onCycleTheme, onCycleBackground]);
 
   // The chrome earns its place only while you're moving; after that it's in the
   // way of the diagram, which is the whole point of the mode.
@@ -132,6 +153,7 @@ export function Presenter({
       className={`fixed inset-0 z-50 flex flex-col bg-[var(--canvas)] text-[var(--fg)] ${
         idle ? "cursor-none [&_*]:!cursor-none" : ""
       }`}
+      style={ground ? { background: ground } : undefined}
     >
       <Stage
         svg={svg}
@@ -141,7 +163,17 @@ export function Presenter({
         onPick={onPick}
         onBlank={upView ? () => onNavigate(upView) : undefined}
         className="[background-image:none]"
+        ground={ground}
       />
+
+      {toast && (
+        <div
+          role="status"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[12px] text-[var(--fg)] shadow-sm"
+        >
+          {toast}
+        </div>
+      )}
 
       {views.length > 1 && (
         <div

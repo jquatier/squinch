@@ -104,10 +104,13 @@ export interface StageProps {
   /** overlays that live inside the canvas (toolbars, breadcrumbs) */
   children?: React.ReactNode;
   className?: string;
+  /** the colour a diagram's background settles to at its edges, so the stage
+   *  around it continues the ground instead of framing it in the plain canvas */
+  ground?: string;
 }
 
 export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
-  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className },
+  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className, ground },
   ref,
 ) {
   const viewport = useRef<HTMLElement>(null);
@@ -339,8 +342,10 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         ref={viewport}
         onClick={click}
         // A plain ground, the diagram's own: the stage floods with its canvas
-        // colour, so a render has no visible edge to sit inside.
+        // colour, so a render has no visible edge to sit inside. Over a
+        // background it floods with the colour that background ends in.
         className="absolute inset-0 cursor-grab select-none overflow-hidden bg-[var(--canvas)]"
+        style={ground ? { background: ground } : undefined}
       >
         {/* No `style` prop on the camera or on either layer: they are written
             imperatively, and a prop would be re-applied over a gesture or a
