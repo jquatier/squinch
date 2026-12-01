@@ -39,7 +39,9 @@ The set was drawn first as a Python prototype (`gen.py`, kept with the
 round-three renders outside the repo) over three rounds of review on a contact
 sheet of real diagrams: 31 candidates in the end, of which 28 shipped:
 Rays and Halftone were cut there, and Signature after seeing it on real
-diagrams. The prototype is the visual reference, not the code
+diagrams. Orbit, Nebula and Flare came after, drawn straight in TypeScript
+to sit beside Aurora and Horizon, picked from eleven candidates on the same
+kind of sheet. The prototype is the visual reference, not the code
 reference. Ported grounds were checked against its renders by eye and by mean
 colour over regions, never byte for byte, because the port changed the
 numerics on purpose.

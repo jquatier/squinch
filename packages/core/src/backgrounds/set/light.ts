@@ -1,6 +1,6 @@
 // Light and colour: skies, glows and studio light, sized to the canvas.
 // Ported from the prototype (gen.py); see `docs/notes/backgrounds.md`.
-import { mix, n1, rgba, rng, sin } from "../num.js";
+import { cos, mix, n1, noise, rgba, rng, sin } from "../num.js";
 import { BLUE, CYAN, MAGENTA, VIOLET, type Painter } from "../paint.js";
 import type { BackgroundSpec } from "../types.js";
 
@@ -183,5 +183,152 @@ export const spectrum: BackgroundSpec = {
     const a = p.L(0.34, 0.42) * 0.86;
     const cols = ["#ED7100", "#E7157B", "#8C4FFF", "#01A88D", "#7AA116"];
     cols.forEach((c, k) => p.blob(W * (0.02 + 0.24 * k), H * 1.03, S * 0.19, H * 0.17, c, a, 80));
+  },
+};
+
+// ---------------------------------------------------------------- night skies
+// Orbit, Nebula and Flare came later than the rest of the set, drawn to sit
+// beside Aurora and Horizon: one light phenomenon each, kept to the edges.
+
+const PI = 3.141592653589793;
+
+/** `n` stars, each placed by `at` as [x, y, alpha]: white in dark, and in
+ *  light the same dots, transparent, so both themes draw one markup. */
+function stars(p: Painter, seed: number, n: number, at: (r: ReturnType<typeof rng>) => [number, number, number]): void {
+  const r = rng(seed);
+  let s = "";
+  for (let k = 0; k < n; k++) {
+    const [x, y, a] = at(r);
+    if (a <= 0.02) continue;
+    s += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r.range(0.4, 1.05).toFixed(2)}" fill-opacity="${a.toFixed(2)}"/>`;
+  }
+  p.add(`<g fill="${p.L("#FFFFFF00", "#FFFFFF")}">${s}</g>`);
+}
+
+/** A linear gradient in user space; stops are [offset, colour, alpha]. */
+function lin(p: Painter, x1: number, y1: number, x2: number, y2: number, stops: readonly (readonly [number, string, number])[]): string {
+  const id = p.id("lu");
+  p.defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}">` +
+    stops.map(([o, c, a]) => `<stop offset="${+o.toFixed(4)}" stop-color="${rgba(c, a)}"/>`).join("") + `</linearGradient>`);
+  return id;
+}
+
+/** A radial gradient in user space; stops are [offset, colour, alpha]. */
+function rad(p: Painter, cx: number, cy: number, r: number, stops: readonly (readonly [number, string, number])[]): string {
+  const id = p.id("ru");
+  p.defs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}">` +
+    stops.map(([o, c, a]) => `<stop offset="${+o.toFixed(4)}" stop-color="${rgba(c, a)}"/>`).join("") + `</radialGradient>`);
+  return id;
+}
+
+export const orbit: BackgroundSpec = {
+  name: "orbit", label: "Orbit", group: GROUP, kind: "pitch",
+  blurb: "The curve of a planet along the foot of the diagram, seen from orbit: a thin bright line of atmosphere, a sunrise breaking on its left, stars above.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    p.base = p.L("#E2E4EA", "#0A0C14");
+    p.vgrad([[0, p.L("#DCE1EC", "#05070E"), 1], [0.7, p.L("#E3E5EA", "#0B0E18"), 1], [1, p.L("#E1E5EE", "#101626"), 1]]);
+    stars(p, 71, 120, (r) => { const y = r.range(0, H * 0.8); return [r.range(0, W), y, r.range(0.15, 0.6) * (1 - y / (H * 0.8))]; });
+    const R = S * 1.7, cx = W * 0.56, cy = H * 0.9 + R;
+    const Rm = R * 1.1, o = R / Rm;
+    const body = p.L("#D3D9E4", "#04060B");
+    const air = p.L("#2F63D6", "#7CC4FF");
+    // the planet, its lit rim and the air over it, in one gradient
+    const g = rad(p, cx, cy, Rm, [
+      [0, body, 1], [o - 0.05, body, 1], [o - 0.012, mix(body, air, p.L(0.08, 0.1)), 1], [o - 0.002, mix(body, air, p.L(0.3, 0.45)), 1],
+      [o, air, p.L(0.7, 0.85)], [o + 0.0025, CYAN, p.L(0.3, 0.4)], [o + 0.012, BLUE, p.L(0.13, 0.16)],
+      [o + 0.035, VIOLET, p.L(0.05, 0.06)], [o + 0.07, VIOLET, 0],
+    ]);
+    p.add(p.boxed(`url(#${g})`, cx, cy, Rm, Rm));
+    // the sun, just breaking over the limb
+    const sx = W * 0.16, sy = cy - Math.sqrt(R * R - (sx - cx) * (sx - cx));
+    p.glow(sx, sy, S * 0.55, BLUE, p.L(0.08, 0.12), 0.45);
+    p.glow(sx, sy, S * 0.22, CYAN, p.L(0.16, 0.22), 0.4);
+    p.glow(sx, sy, S * 0.9, p.L("#FFFFFF", "#CFE6FF"), p.L(0.5, 0.5), 0.006);
+    p.glow(sx, sy, S * 0.05, "#FFFFFF", p.L(0.8, 0.9));
+    // the limb itself, crisp, brightest toward the sun
+    const lg = lin(p, 0, 0, W, 0, [[0, "#FFFFFF", p.L(0.5, 0.75)], [sx / W, "#FFFFFF", p.L(0.95, 1)], [0.55, air, p.L(0.6, 0.6)], [1, air, p.L(0.25, 0.2)]]);
+    p.add(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" fill="none" stroke="url(#${lg})" stroke-width="1.1"/>`);
+  },
+};
+
+export const nebula: BackgroundSpec = {
+  name: "nebula", label: "Nebula", group: GROUP, kind: "pitch",
+  blurb: "Two clouds of glowing gas in opposite corners, magenta and violet over cyan, billowing and cut by dark dust, in a field of stars.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    const r = rng(53);
+    p.base = p.L("#E5E3EA", "#0D0B15");
+    p.vgrad([[0, p.L("#E3E0EB", "#100D1B"), 1], [1, p.L("#E6E5EA", "#0B0A11"), 1]]);
+    // the broad wash under each cloud
+    p.glow(W * 0.9, H * 0.08, S * 0.5, VIOLET, p.L(0.14, 0.24), 0.62, -22);
+    p.glow(W * 0.08, H * 0.98, S * 0.42, BLUE, p.L(0.12, 0.2), 0.55, 14);
+    // a cloud is many small puffs, set where noise is high, coloured hot at
+    // the heart and cool at the rim
+    const cloud = (cx: number, cy: number, rx: number, ry: number, n: number, seed: number, cols: readonly string[]) => {
+      for (let i = 0; i < n; i++) {
+        const a = r.range(0, 2 * PI), d = Math.sqrt(r.next());
+        const x = cx + cos(a) * rx * d, y = cy + sin(a) * ry * d;
+        const v = noise(x, y, S * 0.09, seed);
+        if (v < 0.42) continue;
+        const c = cols[Math.min(cols.length - 1, Math.floor(d * cols.length))];
+        p.glow(x, y, S * r.range(0.04, 0.1) * (1.2 - 0.5 * d), c, p.L(0.1, 0.2) * Math.min(1, (v - 0.32) * 3), r.range(0.5, 1), r.range(-40, 40));
+      }
+    };
+    cloud(W * 0.88, H * 0.1, S * 0.34, S * 0.22, 70, 3, ["#FF6FC4", MAGENTA, VIOLET, CYAN]);
+    cloud(W * 0.1, H * 0.95, S * 0.28, S * 0.18, 48, 9, [CYAN, BLUE, VIOLET, MAGENTA]);
+    // dust lanes: dark in the night, pale in the day
+    for (const [x, y, rr, rot] of [[0.8, 0.13, 0.1, -25], [0.92, 0.2, 0.06, 10], [0.86, 0.04, 0.05, 40], [0.14, 0.93, 0.08, 18]] as const)
+      p.glow(W * x, H * y, S * rr, p.L("#FFFFFF", "#000000"), p.L(0.3, 0.5), 0.28, rot);
+    // stars, thickest in the clouds
+    stars(p, 59, 280, (q) => {
+      const x = q.range(0, W), y = q.range(0, H);
+      const near = Math.max(1 - Math.sqrt((x / W - 0.86) ** 2 + (y / H - 0.12) ** 2) / 0.5, 1 - Math.sqrt((x / W - 0.12) ** 2 + (y / H - 0.94) ** 2) / 0.45, 0);
+      return [x, y, q.range(0.1, 0.65) * (0.25 + 0.75 * near)];
+    });
+    // a few bright stars, with spikes
+    let sp = "";
+    for (const [x, y, k] of [[0.7, 0.07, 1], [0.95, 0.38, 0.7], [0.22, 0.84, 0.85], [0.04, 0.64, 0.6]] as const) {
+      const X = W * x, Y = H * y, L = S * 0.018 * k;
+      sp += `M${n1(X - L)} ${n1(Y)}h${n1(2 * L)}M${n1(X)} ${n1(Y - L)}v${n1(2 * L)}`;
+      p.glow(X, Y, S * 0.012 * k, "#FFFFFF", p.L(0, 0.7));
+    }
+    p.add(`<path d="${sp}" stroke="${p.L("#FFFFFF00", "#FFFFFF8C")}" stroke-width="0.7"/>`);
+  },
+};
+
+export const flare: BackgroundSpec = {
+  name: "flare", label: "Flare", group: GROUP, kind: "pitch",
+  blurb: "A light just off the top-right corner, as a lens sees it: a long blue streak across the top, a faint halo, and soft ghosts of the aperture down the far diagonal.",
+  draw(p: Painter) {
+    const { W, H, S } = p;
+    p.base = p.L("#E3E3E4", "#0A0B12");
+    p.vgrad([[0, p.L("#DFE3EC", "#0B0F1C"), 1], [0.5, p.L("#E3E3E3", "#0A0B12"), 1], [1, p.L("#E3E3E2", "#09090F"), 1]]);
+    const sx = W * 0.9, sy = H * 0.06;
+    p.glow(sx, sy, S * 0.6, BLUE, p.L(0.1, 0.16));
+    p.glow(sx, sy, S * 0.2, CYAN, p.L(0.14, 0.22));
+    p.add(p.ring(sx, sy, S * 0.26, S * 0.26, p.L(VIOLET, "#8FD6FF"), p.L(0.07, 0.08), S * 0.012));
+    // the anamorphic streak: a glow squashed flat, and a fine core
+    p.glow(sx, sy, W * 1.1, p.L(BLUE, "#4FA8FF"), p.L(0.25, 0.32), 0.018);
+    p.glow(sx, sy, W * 0.95, p.L("#5B8CF0", "#DDEEFF"), p.L(0.45, 0.75), 0.0035);
+    p.glow(sx, sy, S * 0.045, "#FFFFFF", p.L(0.9, 0.95));
+    // ghosts down the line through the middle, kept off the middle itself
+    const ex = W - sx * 0.95, ey = H - sy * 0.6;
+    const ghosts = [
+      [0.12, 0.016, CYAN, 0.22, 0], [0.2, 0.03, VIOLET, 0.1, 1], [0.27, 0.012, MAGENTA, 0.2, 0],
+      [0.76, 0.045, MAGENTA, 0.08, 0], [0.86, 0.085, BLUE, 0.07, 1], [0.95, 0.028, CYAN, 0.16, 0], [1.06, 0.12, VIOLET, 0.05, 0],
+    ] as const;
+    let rims = "";
+    for (const [t, rr, c, a, hex] of ghosts) {
+      const x = sx + (ex - sx) * t, y = sy + (ey - sy) * t, R = S * rr;
+      const k = p.L(0.7, 1.2);
+      const fill = rad(p, x, y, R, [[0, c, a * 0.35 * k], [0.7, c, a * 0.6 * k], [0.95, c, a * k], [1, c, 0]]);
+      if (hex) {
+        const v = [0, 1, 2, 3, 4, 5].map((i) => `${n1(x + R * cos(i * PI / 3 + 0.3))} ${n1(y + R * sin(i * PI / 3 + 0.3))}`);
+        p.add(`<path d="M${v.join("L")}Z" fill="url(#${fill})"/>`);
+      } else p.add(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="url(#${fill})"/>`);
+      if (!hex) rims += `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}"/>`;
+    }
+    p.add(`<g fill="none" stroke="${p.L(rgba(VIOLET, 0.14), rgba("#FFFFFF", 0.12))}" stroke-width="0.8">${rims}</g>`);
   },
 };
