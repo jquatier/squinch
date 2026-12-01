@@ -5,10 +5,8 @@ import { CYAN, VIOLET, type Painter } from "../paint.js";
 import { polyline, rects, simplify, type Pt } from "../path.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Dots and shapes";
-
 export const constellation: BackgroundSpec = {
-  name: "constellation", label: "Constellation", group: GROUP, kind: "pitch",
+  name: "constellation", label: "Constellation", kind: "pitch",
   blurb: "A sparse network of points and links, like a star map of nodes, with a violet glow in one corner.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -45,7 +43,7 @@ export const constellation: BackgroundSpec = {
 };
 
 export const facets: BackgroundSpec = {
-  name: "facets", label: "Facets", group: GROUP, kind: "pitch",
+  name: "facets", label: "Facets", kind: "pitch",
   blurb: "A low-poly surface of flat triangles a shade apart, lit from the top-left with a violet cast; no gradients, so nothing can band.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -84,7 +82,7 @@ export const facets: BackgroundSpec = {
 };
 
 export const globe: BackgroundSpec = {
-  name: "globe", label: "Globe", group: GROUP, kind: "pitch",
+  name: "globe", label: "Globe", kind: "pitch",
   blurb: "A big wireframe globe rising from the bottom-right corner, lit cyan, for systems that span regions.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -150,7 +148,7 @@ export const globe: BackgroundSpec = {
 };
 
 export const pixels: BackgroundSpec = {
-  name: "pixels", label: "Pixels", group: GROUP, kind: "pitch",
+  name: "pixels", label: "Pixels", kind: "pitch",
   blurb: "A crisp LED-matrix field: tiny squares on an 8px pitch that grow toward the top-right and bottom-left corners and dissolve pixel by pixel, violet into cyan over a soft glow.",
   draw(p: Painter) {
     const { W, H, S } = p;

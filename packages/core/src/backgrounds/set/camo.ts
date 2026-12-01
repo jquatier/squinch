@@ -10,8 +10,6 @@ import type { Painter } from "../paint.js";
 import { rects } from "../path.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Camo";
-
 /** Value noise on an `n`×`n` grid of cells that wraps at its edges, at
  *  lattice spacing `s` cells (which must divide `n`). */
 function wrapNoise(n: number, s: number, seed: number): Float64Array {
@@ -75,7 +73,7 @@ function runs(on: (x: number, y: number) => boolean, n: number, c: number): stri
 }
 
 export const dotCamo: BackgroundSpec = {
-  name: "dot-camo", label: "Dot camo", group: GROUP, kind: "pitch",
+  name: "dot-camo", label: "Dot camo", kind: "pitch",
   blurb: "Digital camo set as a halftone: a dot on every 8px cell, larger in the darker patches, so the pattern appears from a distance and dissolves up close.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -122,7 +120,7 @@ export const dotCamo: BackgroundSpec = {
 };
 
 export const microCamo: BackgroundSpec = {
-  name: "micro-camo", label: "Micro camo", group: GROUP, kind: "field", frame: "veil",
+  name: "micro-camo", label: "Micro camo", kind: "field", frame: "veil",
   blurb: "A true two-scale digital camo: big patches broken up by 4px micro-pixels at every edge, in cool tonal greys, low contrast and full bleed.",
   draw(p: Painter) {
     p.fill(p.base);

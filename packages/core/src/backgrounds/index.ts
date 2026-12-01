@@ -16,15 +16,30 @@ import { dotCamo, microCamo } from "./set/camo.js";
 
 export type { BackgroundSpec } from "./types.js";
 
-/** Every background, in the order a picker lists them. */
-export const BACKGROUNDS: readonly BackgroundSpec[] = [
-  mark, halo, dusk, tide, grid, blueprint, paper, prism, ripple, field,
-  aurora, frost, studio, horizon, spectrum, orbit, nebula, flare, bokeh, afterglow, twilight, ecliptic,
-  contour, iso, hex, flow, arches, circuit, traces,
-  constellation, facets, globe, pixels,
-  watermark,
-  dotCamo, microCamo,
+/** A background as a host lists it: the drawing, and the group a picker
+ *  files it under. */
+export interface Background extends BackgroundSpec {
+  group: string;
+}
+
+/**
+ * The picker's groups, and the order within each. Grouped by what a ground
+ * looks like, which is how one is chosen — the first grouping followed the
+ * order the set was designed in, and its first group was called "Earlier".
+ * Stated here and nowhere else: a spec does not know its group, and the
+ * modules under `set/` are split by how a ground is drawn, not by this.
+ */
+const GROUPS: readonly (readonly [group: string, specs: readonly BackgroundSpec[]])[] = [
+  ["Squinch brand", [mark, prism, arches, watermark]],
+  ["Light and colour", [tide, halo, studio, frost, spectrum, flare, bokeh]],
+  ["Sky and space", [dusk, afterglow, twilight, horizon, aurora, orbit, nebula, ecliptic]],
+  ["Grids and paper", [grid, blueprint, field, paper, iso, hex]],
+  ["Line work", [contour, flow, ripple, circuit, traces, globe, constellation]],
+  ["Pattern and texture", [pixels, facets, dotCamo, microCamo]],
 ];
+
+/** Every background, in the order a picker lists them. */
+export const BACKGROUNDS: readonly Background[] = GROUPS.flatMap(([group, specs]) => specs.map((s) => ({ ...s, group })));
 
 /** What a host passes to turn a file's background off (a picker's "None").
  *  Not a name a source may write: there, no line is none. */
@@ -47,7 +62,7 @@ export function backgroundNames(): string[] {
   return BACKGROUNDS.map((b) => b.name);
 }
 
-export function findBackground(name: string): BackgroundSpec | undefined {
+export function findBackground(name: string): Background | undefined {
   return BACKGROUNDS.find((b) => b.name === name);
 }
 

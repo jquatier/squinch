@@ -6,8 +6,6 @@ export interface BackgroundSpec {
   name: string;
   /** what a picker shows */
   label: string;
-  /** the picker's group */
-  group: string;
   /** `pitch`: one composition sized to the canvas (glows, a horizon).
    *  `field`: a texture that tiles from the canvas origin, so a canvas that
    *  grows keeps everything it had and only adds at the new edge. */

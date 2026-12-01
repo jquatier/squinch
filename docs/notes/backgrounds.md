@@ -25,11 +25,11 @@ made fast enough, so the next ground starts from it.
 
 | Piece | File |
 |---|---|
-| The set, in picker order, and what a host can list | `packages/core/src/backgrounds/index.ts` |
+| The set, its picker groups and order (`GROUPS`), and what a host can list | `packages/core/src/backgrounds/index.ts` |
 | The drawing kit: glows, blobs, rings, finishing, frame modes | `packages/core/src/backgrounds/paint.ts` |
 | Hashing, value noise, sin/cos/exp tables, rounding | `packages/core/src/backgrounds/num.ts` |
 | Small path data (relative tenths, Douglas–Peucker, rect runs) | `packages/core/src/backgrounds/path.ts` |
-| The grounds themselves, one module per picker group | `packages/core/src/backgrounds/set/*.ts` |
+| The grounds themselves, in modules split by how they are drawn | `packages/core/src/backgrounds/set/*.ts` |
 | Grammar (`FileBackground`; `BackgroundStmt` exists only to refuse one inside a view) and its checks | `src/grammar/squinch.grammar`, `src/model/build.ts` |
 | The hook: the ground in place of the canvas rect, the wire cuts, faded-card underlays | `packages/core/src/render/svg.ts` (`RC.ground`) |
 | Diff (cosmetic, subject `file`) | `packages/core/src/diff/diff.ts` |

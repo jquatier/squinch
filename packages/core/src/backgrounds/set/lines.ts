@@ -5,8 +5,6 @@ import { CYAN, BLUE, VIOLET, type Painter } from "../paint.js";
 import { clip, polyline, simplify, type Pt } from "../path.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Line work";
-
 /** Marching squares over a lattice of heights: the line where `z` crosses
  *  `lv`, as joined polylines.
  *
@@ -94,7 +92,7 @@ function contours(Z: Float64Array, nx: number, ny: number, xs: (i: number) => nu
 }
 
 export const contour: BackgroundSpec = {
-  name: "contour", label: "Contour", group: GROUP, kind: "pitch", frame: "veil",
+  name: "contour", label: "Contour", kind: "pitch", frame: "veil",
   blurb: "Topographic contour lines in violet, every fifth line heavier, as if the system were a landscape.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -137,7 +135,7 @@ export const contour: BackgroundSpec = {
 };
 
 export const iso: BackgroundSpec = {
-  name: "iso", label: "Iso", group: GROUP, kind: "pitch", frame: "veil",
+  name: "iso", label: "Iso", kind: "pitch", frame: "veil",
   blurb: "An isometric lattice at the mark's own 30° angles, faintly violet, with every fourth line heavier.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -165,7 +163,7 @@ export const iso: BackgroundSpec = {
 };
 
 export const hex: BackgroundSpec = {
-  name: "hex", label: "Hex", group: GROUP, kind: "field",
+  name: "hex", label: "Hex", kind: "field",
   blurb: "A honeycomb that shows only toward the edges and corners; the middle of the diagram stays clean.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -186,7 +184,7 @@ export const hex: BackgroundSpec = {
 };
 
 export const flow: BackgroundSpec = {
-  name: "flow", label: "Flow", group: GROUP, kind: "pitch",
+  name: "flow", label: "Flow", kind: "pitch",
   blurb: "A bundle of fine violet-to-cyan lines sweeping up from the bottom-left corner, like a long exposure of traffic.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -218,7 +216,7 @@ const ARCH_FADE = [1, 0.94831, 0.89727, 0.84689, 0.79719, 0.7482, 0.69993, 0.652
   0.47059, 0.42737, 0.38514, 0.34394, 0.30386, 0.26497, 0.22735, 0.19112, 0.15641, 0.12341, 0.09233, 0.06352, 0.0375, 0.01523];
 
 export const arches: BackgroundSpec = {
-  name: "arches", label: "Arches", group: GROUP, kind: "pitch",
+  name: "arches", label: "Arches", kind: "pitch",
   blurb: "Nested quarter-arches in two corners, the architectural squinch the tool is named for: violet top-left, cyan bottom-right.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -239,7 +237,7 @@ export const arches: BackgroundSpec = {
 };
 
 export const circuit: BackgroundSpec = {
-  name: "circuit", label: "Circuit", group: GROUP, kind: "pitch", frame: "veil",
+  name: "circuit", label: "Circuit", kind: "pitch", frame: "veil",
   blurb: "Faint circuit-board traces with vias, running at 90° and 45° on the 16px grid, in cyan.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -304,7 +302,7 @@ export const circuit: BackgroundSpec = {
 };
 
 export const traces: BackgroundSpec = {
-  name: "traces", label: "Traces", group: GROUP, kind: "pitch",
+  name: "traces", label: "Traces", kind: "pitch",
   blurb: "Fine circuit traces running in from the top-left and bottom-right corners, turning at forty-five degrees and ending in small pads, fading out before they reach the diagram.",
   draw(p: Painter) {
     const { W, H, S } = p;

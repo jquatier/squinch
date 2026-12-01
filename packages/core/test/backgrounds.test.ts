@@ -42,6 +42,17 @@ describe("the background set", () => {
     }
   });
 
+  it("is grouped by what a ground looks like, each group in one run", () => {
+    // The picker, the editor's setting and the skill's reference all list the
+    // set in this order under these headings. The first grouping followed the
+    // order the set was designed in and opened with a group called "Earlier".
+    const groups = [...new Set(BACKGROUNDS.map((b) => b.group))];
+    expect(groups).toEqual(["Squinch brand", "Light and colour", "Sky and space", "Grids and paper", "Line work", "Pattern and texture"]);
+    // no group is split: its members are consecutive
+    expect(BACKGROUNDS.map((b) => b.group).filter((g, i, a) => g !== a[i - 1])).toEqual(groups);
+    expect(BACKGROUNDS[0].name).toBe("mark");
+  });
+
   it("is the size the README says", () => {
     const readme = readFileSync(new URL("README.md", root), "utf8");
     expect(readme).toMatch(new RegExp(`picks one of ${NAMES.length} named grounds`));
@@ -263,8 +274,8 @@ describe("rendering over a background", () => {
     expect(frameFill("contour", themes.dark)).toBe(`${themes.dark.surfaceAlt}C7`);
     expect(frameFill("blueprint", themes.dark)).toBe("#132640D9");
     expect(frameFill("blueprint", themes.light)).toBe("#E3EAF1D9");
-    const veiled = BACKGROUNDS.filter((b) => b.frame).map((b) => b.name);
-    expect(veiled).toEqual(["grid", "blueprint", "ripple", "field", "contour", "iso", "circuit", "micro-camo"]);
+    const veiled = BACKGROUNDS.filter((b) => b.frame).map((b) => b.name).sort();
+    expect(veiled).toEqual(["blueprint", "circuit", "contour", "field", "grid", "iso", "micro-camo", "ripple"]);
   });
 });
 

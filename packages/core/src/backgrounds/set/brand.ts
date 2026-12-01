@@ -5,8 +5,6 @@ import { n1, n4 } from "../num.js";
 import { CYAN, MAGENTA, type Painter } from "../paint.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Squinch brand";
-
 /** Put the mark in defs, in its own gradients; returns the id of a `<g>`. */
 export function markDef(p: Painter): string {
   const g = p.id("mk");
@@ -28,7 +26,7 @@ export function markAt(id: string, x: number, y: number, size: number, extra = "
 }
 
 export const watermark: BackgroundSpec = {
-  name: "watermark", label: "Watermark", group: GROUP, kind: "pitch",
+  name: "watermark", label: "Watermark", kind: "pitch",
   blurb: "The Squinch mark, large and faint, settled into the bottom-right corner in its own gradients, with its colours glowing softly around it.",
   draw(p: Painter) {
     const { W, H } = p;

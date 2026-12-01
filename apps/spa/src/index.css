@@ -80,6 +80,23 @@ body {
 }
 .pg-group > button:hover { color: var(--fg); background: var(--control); }
 .pg-group > select {
+  border: none;
+  background: none;
+  color: var(--text-3);
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.pg-group > button:hover { color: var(--fg); background: var(--control); }
+/* The open list is the browser's own popup, and outside macOS it takes the
+   select's text colour but paints its own white ground: in the dark theme
+   that was pale text on white, every row but the selected one unreadable.
+   So the rows state both colours. (macOS draws a native menu and ignores
+   this.) */
+.pg-group > select option,
+.pg-group > select optgroup { background: var(--surface); color: var(--fg); }
+.pg-group > select {
   appearance: none;
   color: var(--fg);
   padding: 6px 24px 6px 11px;

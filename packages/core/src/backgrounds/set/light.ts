@@ -4,10 +4,8 @@ import { cos, mix, n1, noise, rgba, rng, sin } from "../num.js";
 import { BLUE, CYAN, MAGENTA, VIOLET, type Painter } from "../paint.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Light and colour";
-
 export const aurora: BackgroundSpec = {
-  name: "aurora", label: "Aurora", group: GROUP, kind: "pitch",
+  name: "aurora", label: "Aurora", kind: "pitch",
   blurb: "A real aurora: green curtains with a sharp lower hem and rays fading up into teal and blue, hung above the diagram in a night sky, with a fainter band glowing up from the bottom.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -92,7 +90,7 @@ export const aurora: BackgroundSpec = {
 };
 
 export const frost: BackgroundSpec = {
-  name: "frost", label: "Frost", group: GROUP, kind: "pitch",
+  name: "frost", label: "Frost", kind: "pitch",
   blurb: "Saturated colour behind a milky veil, like a frosted-glass panel, with heavier grain.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -109,7 +107,7 @@ export const frost: BackgroundSpec = {
 };
 
 export const studio: BackgroundSpec = {
-  name: "studio", label: "Studio", group: GROUP, kind: "pitch",
+  name: "studio", label: "Studio", kind: "pitch",
   blurb: "A seamless photo-studio sweep: lighter at the top, a soft spotlight behind the title, darker toward the floor. No colour at all.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -122,7 +120,7 @@ export const studio: BackgroundSpec = {
 };
 
 export const horizon: BackgroundSpec = {
-  name: "horizon", label: "Horizon", group: GROUP, kind: "pitch",
+  name: "horizon", label: "Horizon", kind: "pitch",
   blurb: "A luminous horizon line over a perspective floor grid, the sky cooling to blue above it and a violet-magenta glow where they meet: the diagram stands on a stage.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -171,7 +169,7 @@ export const horizon: BackgroundSpec = {
 };
 
 export const spectrum: BackgroundSpec = {
-  name: "spectrum", label: "Spectrum", group: GROUP, kind: "pitch",
+  name: "spectrum", label: "Spectrum", kind: "pitch",
   blurb: "Five strong colours (orange, pink, violet, green and olive) blended into a low band of light along the bottom.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -222,7 +220,7 @@ function rad(p: Painter, cx: number, cy: number, r: number, stops: readonly (rea
 }
 
 export const orbit: BackgroundSpec = {
-  name: "orbit", label: "Orbit", group: GROUP, kind: "pitch",
+  name: "orbit", label: "Orbit", kind: "pitch",
   blurb: "The curve of a planet along the foot of the diagram, seen from orbit: a thin bright line of atmosphere, a sunrise breaking on its left, stars above. In light, a dawn sky of lilac and peach.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -254,7 +252,7 @@ export const orbit: BackgroundSpec = {
 };
 
 export const nebula: BackgroundSpec = {
-  name: "nebula", label: "Nebula", group: GROUP, kind: "pitch",
+  name: "nebula", label: "Nebula", kind: "pitch",
   blurb: "Two clouds of glowing gas in opposite corners, magenta and violet over cyan, billowing and cut by dark dust, in a field of stars.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -304,7 +302,7 @@ export const nebula: BackgroundSpec = {
 };
 
 export const flare: BackgroundSpec = {
-  name: "flare", label: "Flare", group: GROUP, kind: "pitch",
+  name: "flare", label: "Flare", kind: "pitch",
   blurb: "A light just off the top-right corner, as a lens sees it: a long blue streak across the top, a faint halo, and soft ghosts of the aperture down the far diagonal.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -353,7 +351,7 @@ const night = (p: Painter, top: string, bot: string) => {
 };
 
 export const bokeh: BackgroundSpec = {
-  name: "bokeh", label: "Bokeh", group: GROUP, kind: "pitch",
+  name: "bokeh", label: "Bokeh", kind: "pitch",
   blurb: "City lights far out of focus, as a long lens sees them at night: soft discs of cyan, violet, magenta and amber drifting in two corners.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -395,7 +393,7 @@ function sky(p: Painter, stops: readonly (readonly [number, string, string])[]):
 }
 
 export const afterglow: BackgroundSpec = {
-  name: "afterglow", label: "Afterglow", group: GROUP, kind: "pitch",
+  name: "afterglow", label: "Afterglow", kind: "pitch",
   blurb: "Just after the sun has gone: the sky banded indigo, rose and amber down to the foot of the diagram, warmest where it set, the first stars out above.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -407,7 +405,7 @@ export const afterglow: BackgroundSpec = {
 };
 
 export const twilight: BackgroundSpec = {
-  name: "twilight", label: "Twilight", group: GROUP, kind: "pitch",
+  name: "twilight", label: "Twilight", kind: "pitch",
   blurb: "Horizon just after sunset: the sun gone, its glow still burning amber and rose on the luminous horizon line, indigo deepening overhead, the floor grid catching the last of it.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -441,7 +439,7 @@ export const twilight: BackgroundSpec = {
 };
 
 export const ecliptic: BackgroundSpec = {
-  name: "ecliptic", label: "Ecliptic", group: GROUP, kind: "pitch",
+  name: "ecliptic", label: "Ecliptic", kind: "pitch",
   blurb: "Faint orbits sweeping out of the bottom-left corner from a warm glow just out of view, a few with a point of light on them. A solar system as a diagram of itself.",
   draw(p: Painter) {
     const { W, H, S } = p;

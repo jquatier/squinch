@@ -4,10 +4,8 @@ import { diag, EASE_IN, n1, n4, rgba } from "../num.js";
 import { BLUE, CYAN, MAGENTA, VIOLET, type Painter } from "../paint.js";
 import type { BackgroundSpec } from "../types.js";
 
-const GROUP = "Earlier";
-
 export const mark: BackgroundSpec = {
-  name: "mark", label: "Mark", group: GROUP, kind: "pitch",
+  name: "mark", label: "Mark", kind: "pitch",
   blurb: "The brand mark's two ends in opposite corners: violet behind the title, cyan under the far corner.",
   draw(p: Painter) {
     const { W, H } = p, D = diag(W, H);
@@ -18,7 +16,7 @@ export const mark: BackgroundSpec = {
 };
 
 export const tide: BackgroundSpec = {
-  name: "tide", label: "Tide", group: GROUP, kind: "pitch",
+  name: "tide", label: "Tide", kind: "pitch",
   blurb: "A sky: blue across the top fading to the neutral ground, with a breath of cyan at the foot.",
   draw(p: Painter) {
     p.fill(p.base);
@@ -28,7 +26,7 @@ export const tide: BackgroundSpec = {
 };
 
 export const grid: BackgroundSpec = {
-  name: "grid", label: "Grid", group: GROUP, kind: "field", frame: "veil",
+  name: "grid", label: "Grid", kind: "field", frame: "veil",
   blurb: "No colour: the drafting table. A dot on the layout's own 16px grid, and a soft vignette.",
   draw(p: Painter) {
     const { W, H } = p;
@@ -48,7 +46,7 @@ export const grid: BackgroundSpec = {
 };
 
 export const halo: BackgroundSpec = {
-  name: "halo", label: "Halo", group: GROUP, kind: "pitch",
+  name: "halo", label: "Halo", kind: "pitch",
   blurb: "A corona over the title: a soft violet bloom with a luminous ring arcing across the top, a breath of cyan at its rim. The drawing's half stays neutral.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -77,7 +75,7 @@ export const halo: BackgroundSpec = {
 };
 
 export const dusk: BackgroundSpec = {
-  name: "dusk", label: "Dusk", group: GROUP, kind: "pitch",
+  name: "dusk", label: "Dusk", kind: "pitch",
   blurb: "A sky just after sunset: cool blue overhead, a warm magenta-to-rose glow along the horizon at the foot of the diagram.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -90,7 +88,7 @@ export const dusk: BackgroundSpec = {
 };
 
 export const blueprint: BackgroundSpec = {
-  name: "blueprint", label: "Blueprint", group: GROUP, kind: "field", frame: { veil: ["#E3EAF1", "#132640"] },
+  name: "blueprint", label: "Blueprint", kind: "field", frame: { veil: ["#E3EAF1", "#132640"] },
   blurb: "The architect's sheet: a minor line every 16px and a major every 64, on the layout's own grid, on pale blue or navy.",
   draw(p: Painter) {
     p.base = p.L("#DCE5EE", "#0E1C30");
@@ -110,7 +108,7 @@ export const blueprint: BackgroundSpec = {
 };
 
 export const paper: BackgroundSpec = {
-  name: "paper", label: "Paper", group: GROUP, kind: "pitch",
+  name: "paper", label: "Paper", kind: "pitch",
   blurb: "A sheet of good paper: warm, with a heavier tooth and a soft lift in the middle. Charcoal card stock in dark.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -122,7 +120,7 @@ export const paper: BackgroundSpec = {
 };
 
 export const prism: BackgroundSpec = {
-  name: "prism", label: "Prism", group: GROUP, kind: "pitch",
+  name: "prism", label: "Prism", kind: "pitch",
   blurb: "All four of the mark's stops, one per corner. The loudest option.",
   draw(p: Painter) {
     const { W, H, S } = p;
@@ -134,7 +132,7 @@ export const prism: BackgroundSpec = {
 };
 
 export const ripple: BackgroundSpec = {
-  name: "ripple", label: "Ripple", group: GROUP, kind: "pitch", frame: "veil",
+  name: "ripple", label: "Ripple", kind: "pitch", frame: "veil",
   blurb: "Rings spreading from the header corner like a signal, fading out over a faint violet wash.",
   draw(p: Painter) {
     const D = diag(p.W, p.H);
@@ -157,7 +155,7 @@ export const ripple: BackgroundSpec = {
 };
 
 export const field: BackgroundSpec = {
-  name: "field", label: "Field", group: GROUP, kind: "pitch", frame: "veil",
+  name: "field", label: "Field", kind: "pitch", frame: "veil",
   blurb: "Mark's two glows with Grid's dots over them: colour and a drafting surface at once.",
   draw(p: Painter) {
     const { W, H, S } = p;
