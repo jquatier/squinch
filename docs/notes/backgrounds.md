@@ -37,8 +37,8 @@ made fast enough, so the next ground starts from it.
 
 The set was drawn first as a Python prototype (`gen.py`, kept with the
 round-three renders outside the repo) over three rounds of review on a contact
-sheet of real diagrams: 31 candidates in the end, of which JQ shipped 29 and
-dropped Rays and Halftone. The prototype is the visual reference, not the code
+sheet of real diagrams: 31 candidates in the end, of which 29 shipped, all
+but Rays and Halftone. The prototype is the visual reference, not the code
 reference. Ported grounds were checked against its renders by eye and by mean
 colour over regions, never byte for byte, because the port changed the
 numerics on purpose.
@@ -114,7 +114,7 @@ secondary text keeps 4.5:1 against the ground under it. It does not promise
 that anywhere at all would. In dark, a label set on Aurora's curtains,
 Horizon's line or Spectrum's band reads at about 1.6 to 3:1. Dimming them
 enough to pass anywhere was tried (dark only, the bright parts alone) and
-turned down (JQ, Dec 2026): it costs most of what makes them worth picking,
+turned down (Dec 2026): it costs most of what makes them worth picking,
 Horizon's line above all, and the bright parts sit where diagrams are
 sparse. Text that lands there is the author's call, like any colour on any
 ground.
