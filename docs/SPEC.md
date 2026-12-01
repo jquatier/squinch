@@ -492,7 +492,6 @@ A view is a projection of the model. Zooming in the UI = navigating between view
 view overview {                 // name is the URL anchor: #/view/overview
   title "System Landscape"
   theme dark
-  background none               // this view on the flat canvas (§7)
   include *                     // all top-level systems, collapsed
 }
 
@@ -933,7 +932,7 @@ pack aws                     // resolved from the registered packs (@squinch/pac
 pack corp from "./icons"     // local: directory with pack.json + svgs
 
 theme light                  // file-level default; views override. Unset: dark
-background aurora            // the ground behind the drawing; views override. Unset: none
+background aurora            // the ground behind every view; no view sets its own. Unset: none
 expose api, db               // [v2] this file's public surface for importers
 ```
 
@@ -951,13 +950,17 @@ A **background** is a named ground drawn behind the diagram in place of the
 flat canvas: `background aurora`, from a curated set of 36 (an unknown name is
 an error that suggests the nearest one or lists the set; the playground has a
 picker).
-Like `theme`, it is set once per project and a view may override it;
-`background none` turns it off for one view. A project has one background:
-two files naming different ones is a check error, as is a second `background`
-line in one file or one view. A host can override both, which is what the
-playground's picker and the VS Code `squinch.preview.background` setting do;
-the CLI has no override, so to change it you edit the file. HTML export is
-document-wide like the theme: it uses the file's background for every view.
+A project has one background, drawn behind every view. Unlike `theme`, a view
+does not set its own: `background` inside a `view { }` is a check error that
+says to move the line to the top of the file. (It was allowed at first, and
+the interactive export, which paints one ground behind all its views, then
+could not show what a render of one view showed.) Two files naming different
+backgrounds is a check error, as is a second `background` line in one file.
+There is no `background none` in a source — no line is none, and writing it is
+an error that says to delete it. A host can override the file's choice or turn
+it off, which is what the playground's picker and the VS Code
+`squinch.preview.background` setting do, and `none` is the value they pass;
+the CLI has no override, so to change it you edit the file.
 
 A background is decoration and never meaning. It carries no information a
 reader could lose, cards and labels stay opaque over it, and on a real diagram
@@ -1000,11 +1003,11 @@ arrow       = "->" | "~>" | "<->" | "--" ;
 path        = ident { "." ident } ;
 pathlist    = path { "," path } ;
 theme       = "theme" ident ;
-background  = "background" ident ;                     (* a name, or `none`; §7 *)
+background  = "background" ident ;                     (* a name from the set; §7 *)
 expose      = "expose" pathlist ;                       (* v2, not built *)
 
 view        = "view" path "{" { viewstmt } "}" ;
-viewstmt    = "title" string | "theme" ident | "background" ident | "scope" path
+viewstmt    = "title" string | "theme" ident | "scope" path
             | "only" targets
             | "include" targets | "exclude" targets
             | "detail" pathlist | "expand" ( "*" | pathlist )

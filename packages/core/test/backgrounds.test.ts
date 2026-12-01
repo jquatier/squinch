@@ -7,8 +7,9 @@
 // - a light and a dark ground differ only in colour, so their ids agree;
 // - each ground fits its size budget, and a field keeps what it had when the
 //   canvas grows;
-// - the language: `background` at file and view level, `none`, unknown
-//   names, a second line, two files disagreeing;
+// - the language: `background` once for the project and refused in a view,
+//   `none` refused in a source, unknown names, a second line, two files
+//   disagreeing;
 // - a render with no background is untouched (the goldens hold that);
 // - a host that paints the ground behind the diagram (the interactive export)
 //   gets SVGs without it and one still ground for the window.
@@ -252,14 +253,38 @@ describe("the background statement", () => {
   };
   const SYS = `system s "S" { a = sys/server "A" }\n`;
 
-  it("sets the file's background, which a view may override or turn off", async () => {
-    const src = `background mark\n${SYS}view s { title "S" }\nview t { scope s\n background none }\nview u { scope s\n background tide }`;
+  it("sets one background for every view, which only a host overrides", async () => {
+    const src = `background mark\n${SYS}view s { title "S" }\nview t { scope s }`;
     expect(diag(src)).toEqual([]);
-    expect((await renderProject([{ name: "a", src }], { view: "s" })).background).toBe("mark");
-    expect((await renderProject([{ name: "a", src }], { view: "t" })).background).toBeUndefined();
-    expect((await renderProject([{ name: "a", src }], { view: "u" })).background).toBe("tide");
-    // the caller's choice wins over both
-    expect((await renderProject([{ name: "a", src }], { view: "u", background: "grid" })).background).toBe("grid");
+    for (const view of ["s", "t"])
+      expect((await renderProject([{ name: "a", src }], { view })).background).toBe("mark");
+    // the caller's choice wins, and `none` is how a caller turns it off
+    expect((await renderProject([{ name: "a", src }], { view: "t", background: "grid" })).background).toBe("grid");
+    expect((await renderProject([{ name: "a", src }], { view: "t", background: "none" })).background).toBeUndefined();
+  });
+
+  it("refuses a background inside a view, saying where the line goes", () => {
+    // It was allowed for a week: a view could override the file's ground or
+    // turn it off. The interactive export paints one ground behind every
+    // view, so it could not show what a render of that view showed.
+    const [moved] = diag(`${SYS}view s { background tide }`);
+    expect(moved.message).toBe("`background` is set once for the whole project, not per view");
+    expect(moved.fix).toBe("move it to the top of the file, beside `theme`: `background tide`");
+    const [extra] = diag(`background mark\n${SYS}view s { background none }`);
+    expect(extra.fix).toBe("delete this line — the file's `background mark` is drawn behind every view");
+    expect(diag(`${SYS}view s { background none }`)[0].fix).toContain("every view already draws on the flat canvas");
+    // one error a line, and a name that is not one still gets a line to write
+    const both = diag(`${SYS}view s { background tyde\n background mark }`);
+    expect(both.map((d) => d.fix)).toEqual([
+      "move it to the top of the file, beside `theme`: `background mark`",
+      "move it to the top of the file, beside `theme`: `background mark`",
+    ]);
+  });
+
+  it("refuses `background none` in a source: no line is none", () => {
+    const [d] = diag(`background none\n${SYS}`);
+    expect(d.message).toContain("`background none` sets nothing");
+    expect(d.fix).toBe("delete this line");
   });
 
   it("refuses an unknown name with a did-you-mean", async () => {
@@ -271,9 +296,8 @@ describe("the background statement", () => {
     expect(r.diagnostics.at(-1)!.fix).toContain("`tide`");
   });
 
-  it("refuses a second line in one file or one view", () => {
+  it("refuses a second line in one file", () => {
     expect(diag(`background mark\nbackground tide\n${SYS}`)[0].message).toBe("this file already sets a `background`");
-    expect(diag(`${SYS}view s { background mark\n background tide }`)[0].message).toBe("view `s` already sets a `background`");
   });
 
   it("refuses two files that disagree, naming the first", () => {

@@ -61,8 +61,8 @@ interface Expect {
   requireBadge?: string;
   /** a view must carry a titleblock */
   requireTitleblock?: boolean;
-  /** The diagram draws on one of these backgrounds — the file's line or an
-   *  explicit view's. The prompt asks by feel, never by name, so this tests
+  /** The diagram draws on one of these backgrounds — the file's line, the
+   *  only place one is set. The prompt asks by feel, never by name, so this tests
    *  that the agent found the set (references/backgrounds.md) and picked a
    *  fitting one; an unknown name already fails the build. */
   background?: string[];
@@ -369,10 +369,8 @@ for (const p of prompts) {
   if (e.requireTitleblock && !m.views.some((v) => v.titleblock))
     problems.push("no view carries a titleblock");
   if (e.background) {
-    const used = [m.fileBackground, ...m.views.filter((v) => !v.auto).map((v) => v.background)]
-      .filter((b): b is string => !!b && b !== "none");
-    if (!used.some((b) => e.background!.includes(b)))
-      problems.push(`background: ${used.length ? used.join(", ") : "none set"}, wanted one of ${e.background.join(" | ")}`);
+    if (!m.fileBackground || !e.background.includes(m.fileBackground))
+      problems.push(`background: ${m.fileBackground ?? "none set"}, wanted one of ${e.background.join(" | ")}`);
   }
   if ((e.requireAbout || e.aboutMatches) && !m.views.some((v) => !v.auto && v.about))
     problems.push("no view carries an `about`");

@@ -445,9 +445,9 @@ or PNG to add text: `render --check` then reports it stale on every run. Say it
 in the source.
 
 A diagram draws on a flat canvas. Only when the user asks for a backdrop, set
-`background <name>` once at the top of the file, beside `theme`; a view may
-override it, and `background none` turns it off for that view. An unknown name
-is an error that lists the set. It is a ground, never content: nothing on it
+`background <name>` once at the top of the file, beside `theme`. It is drawn
+behind every view: a view cannot set its own, and no line means none. An
+unknown name is an error that lists the set. It is a ground, never content: nothing on it
 means anything. Read `references/backgrounds.md` when you need to pick one: it
 lists every name with what it looks like, and which suit which occasion.
 

@@ -278,7 +278,7 @@ export async function renderProject(
     /** Stamp the root with `data-squinch` — see `RenderOpts.toolVersion`. */
     toolVersion?: string;
     /** A named background (`backgroundList()`), or `none`; overrides the
-     *  view's and the file's own `background`. */
+     *  file's own `background`. */
     background?: string;
     /** Leave the background out of the SVG for a host that paints it behind
      *  the diagram with `backdropSVG` — see `RenderOpts.backgroundBehind`. */
@@ -350,9 +350,9 @@ export async function renderProject(
       ok: false,
     };
 
-  // The background, like the theme: the caller's choice, then the view's,
-  // then the file's. `none` at any level turns it off from there down.
-  const bgName = opts.background ?? view.background ?? built.model.fileBackground;
+  // The background: the caller's choice, else the file's. A view has none of
+  // its own. `none` from the caller turns the file's off.
+  const bgName = opts.background ?? built.model.fileBackground;
   const background = bgName && bgName !== NO_BACKGROUND ? bgName : undefined;
   if (background && !findBackground(background)) {
     const names = backgroundNames();

@@ -29,7 +29,8 @@ kw<term> { @extend[@name={term}]<Ident, term> }
 PackStmt { kw<"pack"> Ident (kw<"from"> String)? }
 FileTheme { kw<"theme"> Ident }
 // A named ground drawn behind the diagram (`backgrounds/index.ts`): set once
-// for the file, like `theme`; a view may override it, `none` turns it off.
+// for the file, beside `theme`. Unlike `theme` it is the project's alone: no
+// view sets its own (see `BackgroundStmt`).
 FileBackground { kw<"background"> Ident }
 // Tag* for the same reason NodeDecl and Container have it: rounds 15-16
 // legalized the kind-position tag everywhere else, and `person vip "V" #gold`
@@ -148,6 +149,8 @@ TitleStmt { kw<"title"> String }
 // why, for the reader (SPEC §5). Usually a block string.
 AboutStmt { kw<"about"> String }
 ThemeStmt { kw<"theme"> Ident }
+// Parsed only to be refused with a line that says where it goes: a view has
+// no background of its own, and a bare syntax error would not say so.
 BackgroundStmt { kw<"background"> Ident }
 ScopeStmt { kw<"scope"> Path }
 OnlyStmt { kw<"only"> TargetList }

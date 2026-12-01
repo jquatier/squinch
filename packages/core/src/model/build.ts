@@ -226,11 +226,17 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   /** A background name is static too, and checked here for the same reason
    *  as a theme: so `check` catches the typo, not the first render. */
   const checkBackground = (ctx: Ctx, at: SyntaxNode, name: string) => {
-    if (name === NO_BACKGROUND || findBackground(name)) return;
+    if (findBackground(name)) return;
+    // `none` is what a host passes to turn a file's background off (the
+    // playground's picker, the editor's setting). In a source it has nothing
+    // to turn off: a file with no `background` line already draws none.
+    if (name === NO_BACKGROUND)
+      return error(ctx, at, "`background none` sets nothing — a file with no `background` line already draws on the flat canvas",
+        "delete this line");
     const names = backgroundNames();
-    const s = suggest(name, [...names, NO_BACKGROUND]);
+    const s = suggest(name, names);
     error(ctx, at, `unknown background \`${name}\``,
-      s ? `did you mean \`${s}\`?` : `backgrounds: ${names.join(" | ")} | ${NO_BACKGROUND}`);
+      s ? `did you mean \`${s}\`?` : `backgrounds: ${names.join(" | ")}`);
   };
   // Which file set the project's background, so a second file disagreeing
   // can be told where the first one is. Theme is last-file-wins; a
@@ -1065,7 +1071,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       checkBackground(ctx, fbIdent, name);
       if (model.fileBackground !== undefined && model.fileBackground !== name)
         error(ctx, fb, `\`background ${name}\` disagrees with \`background ${model.fileBackground}\` in ${fileBackgroundIn}`,
-          "a project has one background — keep one of the two lines, or set it per view inside `view { }`");
+          "a project has one background — keep one of the two lines");
       else { model.fileBackground = name; fileBackgroundIn = ctx.name; }
     }
     for (const m of fbMore)
@@ -1954,15 +1960,20 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       view.theme = ctx.text(themeIdent);
       checkTheme(ctx, themeIdent, view.theme);
     }
-    const [bg, ...bgMore] = body.getChildren("BackgroundStmt");
-    const bgIdent = bg?.getChild("Ident");
-    if (bg && !bgIdent) error(ctx, bg, "`background` needs a background name", `background ${backgroundNames()[0]}`);
-    else if (bgIdent) {
-      view.background = ctx.text(bgIdent);
-      checkBackground(ctx, bgIdent, view.background);
+    // A background is the project's, never a view's: one ground under every
+    // view, so moving between them never swaps it and the interactive export
+    // (which paints it once, behind them all) shows what each render shows.
+    // The statement is parsed so this can say where the line goes.
+    for (const bg of body.getChildren("BackgroundStmt")) {
+      const id = bg.getChild("Ident");
+      const name = id ? ctx.text(id) : undefined;
+      error(ctx, bg, `\`background\` is set once for the whole project, not per view`,
+        model.fileBackground !== undefined
+          ? `delete this line — the file's \`background ${model.fileBackground}\` is drawn behind every view`
+          : name === NO_BACKGROUND
+            ? "delete this line — with no `background` line in the file, every view already draws on the flat canvas"
+            : `move it to the top of the file, beside \`theme\`: \`background ${name && findBackground(name) ? name : backgroundNames()[0]}\``);
     }
-    for (const m of bgMore)
-      error(ctx, m, `view \`${view.name}\` already sets a \`background\``, "keep one `background` line");
     const inScope = view.scope ?? "";
 
     // `only` is the view's filter — the *which* axis, where `scope` is *where*.

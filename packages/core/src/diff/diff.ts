@@ -379,7 +379,7 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
   // that teaches people to ignore the tool.
   const presentation = (v: SView) =>
     JSON.stringify({
-      title: v.title, theme: v.theme, background: v.background, highlight: [...v.highlight].sort(),
+      title: v.title, theme: v.theme, highlight: [...v.highlight].sort(),
       colors: (v.colors ?? []).map((c) => [c.tag, c.hue]),
       showFlow: v.showFlow,
       legend: !v.legend ? null : "auto" in v.legend ? "auto" : v.legend.entries.map((e) => [e.key, e.label]),

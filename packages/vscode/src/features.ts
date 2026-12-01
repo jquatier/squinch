@@ -143,7 +143,7 @@ const LEGEND_DETAIL: Record<string, string> = {
 };
 const TOP_KEYWORDS = ["pack", "person", "system", "container", "zone", "flow", "view", "theme", "background"];
 const VIEW_KEYWORDS = [
-  "title", "theme", "background", "scope", "only", "include", "exclude", "detail", "expand", "preview", "context",
+  "title", "theme", "scope", "only", "include", "exclude", "detail", "expand", "preview", "context",
   "highlight", "color", "show", "legend", "titleblock", "about", "note", "layout",
 ];
 const LAYOUT_KEYWORDS = ["direction", "density", "lines", "rows", "cols", "place", "align", "route", "channel", "wrap"];

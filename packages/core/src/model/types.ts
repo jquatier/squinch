@@ -194,8 +194,6 @@ export interface SView {
   name: string;
   title?: string;
   theme?: string;
-  /** `background <name>` in the view, or `none`; overrides the file's */
-  background?: string;
   scope?: string; // container path
   /** Filter: keep only interior elements matching these ids/tags. Empty = no
    *  filter. This is the view's *which* axis; `scope` is its *where*. */
@@ -301,7 +299,7 @@ export interface SModel {
   flows: SFlow[];
   views: SView[];
   fileTheme?: string;
-  /** `background <name>` at file level, or `none` — one per project */
+  /** `background <name>` at file level — one per project, and no view sets its own */
   fileBackground?: string;
 }
 

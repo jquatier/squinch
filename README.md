@@ -571,9 +571,9 @@ embedded diagram follows the reader's OS without you picking a side.
 
 Behind either theme you can set a backdrop: `background aurora` at the top of
 a file, beside `theme`, picks one of 36 named grounds (soft light, line work,
-dots, the Squinch mark, camo), and a view may override it or say
-`background none`. They come out the same on every platform, work in light,
-dark and `--adaptive`, and never carry meaning: cards stay opaque on top. The
+dots, the Squinch mark, camo), drawn behind every view. They come out the same
+on every platform, work in light, dark and `--adaptive`, and never carry
+meaning: cards stay opaque on top. The
 playground's picker shows them all. This is not the CLI's `--background`,
 which is the colour a PNG is flattened onto.
 

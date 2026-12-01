@@ -102,8 +102,6 @@ describe("diff — zones, flows, views", () => {
     expect(hidden.changes.find((c) => c.subject === "view")?.weight).toBe("structural");
     const styled = diff(BASE, BASE.replace("  include *", `  include *\n  title "Landscape"`));
     expect(styled.changes.find((c) => c.subject === "view")?.weight).toBe("cosmetic");
-    const ground = diff(BASE, BASE.replace("  include *", "  include *\n  background tide"));
-    expect(ground.changes.map((c) => `${c.weight} ${c.subject}`)).toEqual(["cosmetic view"]);
   });
 
   it("reports the file's theme and background, as cosmetic", () => {

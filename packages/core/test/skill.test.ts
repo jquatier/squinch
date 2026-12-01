@@ -368,10 +368,12 @@ describe("the skill — diagnostic coverage", () => {
     "needs a label — what does it mean in this view?",
     "this `legend { }` is empty",
     // `background` (2026-12): an unknown name lists the set with a
-    // did-you-mean; the rest write the line to keep or the name to give.
+    // did-you-mean; the rest write the line to keep, move or delete.
     "unknown background", "background` needs a background name",
-    "already sets a `background", "this file already sets a `background",
+    "this file already sets a `background",
     "background", "disagrees with `background",
+    "background` is set once for the whole project, not per view",
+    "background none` sets nothing — a file with no `background` line already draws on the flat canvas",
   ]);
 
   it("every diagnostic that needs a technique is in the cookbook", () => {

@@ -7,11 +7,15 @@ changes nothing at all.**
 ```squinch
 theme light
 background aurora
-
-view overview {
-  background none     // this one on the flat canvas
-}
 ```
+
+One line, for the whole project. A view cannot set its own or turn it off:
+that was allowed at first, and removed because the interactive export paints
+one ground behind every view, so a view with its own could not look in the
+export as it did in a render. `background` inside a view is now a check error
+that says to move the line to the top, and `background none` in a source is an
+error that says to delete it — `none` is only what a host passes (the
+playground's picker, the editor's setting) to turn the file's choice off.
 
 SPEC §7 has the rules and DESIGN §6 has why a set of grounds is fine where
 extra themes were retired. This note keeps how the set was made and how it was
@@ -26,7 +30,7 @@ made fast enough, so the next ground starts from it.
 | Hashing, value noise, sin/cos/exp tables, rounding | `packages/core/src/backgrounds/num.ts` |
 | Small path data (relative tenths, Douglas–Peucker, rect runs) | `packages/core/src/backgrounds/path.ts` |
 | The grounds themselves, one module per picker group | `packages/core/src/backgrounds/set/*.ts` |
-| Grammar (`FileBackground`, `BackgroundStmt`) and its checks | `src/grammar/squinch.grammar`, `src/model/build.ts` |
+| Grammar (`FileBackground`; `BackgroundStmt` exists only to refuse one inside a view) and its checks | `src/grammar/squinch.grammar`, `src/model/build.ts` |
 | The hook: the ground in place of the canvas rect, the wire cuts, faded-card underlays | `packages/core/src/render/svg.ts` (`RC.ground`) |
 | Diff (cosmetic, subject `file`) | `packages/core/src/diff/diff.ts` |
 | The playground picker, and the stage's still ground | `apps/spa` (`Stage.tsx`) |

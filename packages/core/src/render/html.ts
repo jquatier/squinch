@@ -57,9 +57,8 @@ export interface HTMLExportOpts {
    *  file is not a `render -o` artifact anyway. See `RenderOpts.toolVersion`. */
   toolVersion?: string;
   /** A named background for every view, or `none`. Default: the file's
-   *  `background`. Like the theme, it is the document's rather than each
-   *  view's — a view's own `background` is overridden here, so switching
-   *  views never swaps the ground under the reader. */
+   *  `background`. One ground for the document, as in the language: no view
+   *  has its own, so switching views never swaps it under the reader. */
   background?: string;
 }
 
@@ -168,7 +167,7 @@ export async function exportHTML(
       // palette, or a dark view would draw with the light texture
       defsScope: `-${th}`,
       // passed whatever it is, so an unknown name fails here as it does in
-      // `render`, and `none` overrides a view's own
+      // `render`
       background: bgName ?? NO_BACKGROUND,
       // the document paints the background once, behind the camera, so it
       // stays still while a reader zooms and dives (see BACKDROP)

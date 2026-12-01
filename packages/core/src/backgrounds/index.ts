@@ -25,7 +25,8 @@ export const BACKGROUNDS: readonly BackgroundSpec[] = [
   dotCamo, microCamo,
 ];
 
-/** The value that turns a file-level background off for one view. */
+/** What a host passes to turn a file's background off (a picker's "None").
+ *  Not a name a source may write: there, no line is none. */
 export const NO_BACKGROUND = "none";
 
 /** What a host needs to list the set: everything but the drawing. */
