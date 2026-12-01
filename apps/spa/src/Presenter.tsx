@@ -34,6 +34,8 @@ export interface PresenterProps {
   background: string;
   /** the colour the background settles to at its edges */
   ground?: string;
+  /** the background, kept still behind the camera — see `Stage` */
+  backdrop?: { wide: string; tall: string };
   onExit(): void;
 }
 
@@ -42,7 +44,7 @@ const HINT =
 
 export function Presenter({
   svg, views, activeView, bar, upView, flow, flowStep, onFlowStep,
-  animate, intent, onNavigate, onPick, onCycleTheme, onCycleBackground, background, ground, onExit,
+  animate, intent, onNavigate, onPick, onCycleTheme, onCycleBackground, background, ground, backdrop, onExit,
 }: PresenterProps) {
   const at = Math.max(0, views.findIndex((v) => v.name === activeView));
   const current = views[at];
@@ -164,6 +166,7 @@ export function Presenter({
         onBlank={upView ? () => onNavigate(upView) : undefined}
         className="[background-image:none]"
         ground={ground}
+        backdrop={backdrop}
       />
 
       {toast && (

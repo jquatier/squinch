@@ -209,7 +209,7 @@ export { HUES, LEGEND_KEYS } from "./model/types.js";
 export { hueOf } from "./themes/index.js";
 // the background set, for hosts that list it (the playground picker) and fill
 // around a diagram with its edge colour
-export { backgroundList, backgroundSurfaces, NO_BACKGROUND, type BackgroundInfo } from "./backgrounds/index.js";
+export { backdropSVG, backgroundList, backgroundSurfaces, NO_BACKGROUND, type BackgroundInfo } from "./backgrounds/index.js";
 export type { Positioned } from "./layout/layout.js";
 export type { Theme } from "./themes/index.js";
 
@@ -250,6 +250,9 @@ export async function render(
     /** A named background (`backgroundList()`), or `none`; overrides the
      *  file's own `background`. */
     background?: string;
+    /** Leave the background out of the SVG for a host that paints it behind
+     *  the diagram with `backdropSVG` — see `RenderOpts.backgroundBehind`. */
+    backgroundBehind?: boolean;
   } = {},
 ): Promise<RenderResult> {
   return renderProject([{ name: "input", src }], opts);
@@ -277,6 +280,9 @@ export async function renderProject(
     /** A named background (`backgroundList()`), or `none`; overrides the
      *  view's and the file's own `background`. */
     background?: string;
+    /** Leave the background out of the SVG for a host that paints it behind
+     *  the diagram with `backdropSVG` — see `RenderOpts.backgroundBehind`. */
+    backgroundBehind?: boolean;
   } = {},
 ): Promise<RenderResult> {
   // Normalized here as well as inside buildProject: this is a public entry
@@ -389,6 +395,7 @@ export async function renderProject(
       defsScope: opts.defsScope,
       toolVersion: opts.toolVersion,
       background,
+      ...(background && opts.backgroundBehind ? { backgroundBehind: true } : {}),
     });
 
   let svg = draw(theme);

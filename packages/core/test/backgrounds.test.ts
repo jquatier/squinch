@@ -9,13 +9,15 @@
 //   canvas grows;
 // - the language: `background` at file and view level, `none`, unknown
 //   names, a second line, two files disagreeing;
-// - a render with no background is untouched (the goldens hold that).
+// - a render with no background is untouched (the goldens hold that);
+// - a host that paints the ground behind the diagram (the interactive export)
+//   gets SVGs without it and one still ground for the window.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
+  backdropSVG, backgroundList, backgroundSurfaces, buildProject, exportHTML, render, renderProject, themes,
 } from "../src/index.js";
 import { BACKGROUNDS, paintBackground } from "../src/backgrounds/index.js";
 import { MARK } from "../src/backgrounds/mark.generated.js";
@@ -85,6 +87,16 @@ describe.each(NAMES)("background %s", (name) => {
       const gz = gzipSync(g.defs + g.layer).length;
       expect(gz, `${name}: ${gz} bytes gzipped`).toBeLessThan(10 * 1024);
     }
+  });
+
+  it("paints a still backdrop for a wide and a tall window, deterministically", () => {
+    for (const t of [themes.light, themes.dark])
+      for (const [w, h] of [[1600, 1000], [1000, 1600]]) {
+        const a = backdropSVG(name, w, h, t, "-bd");
+        expect(validateSVG(a).ok, `${name}/${t.name} ${w}x${h}`).toBe(true);
+        expect(a).toContain('preserveAspectRatio="xMidYMid slice"');
+        expect(backdropSVG(name, w, h, t, "-bd")).toBe(a);
+      }
   });
 
   it("draws at the smallest and the largest canvases", () => {
@@ -159,6 +171,39 @@ describe("rendering over a background", () => {
     const r = await exportHTML([{ name: "payments.squinch", src: FIXTURE }], { background: "watermark" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
     expect(r.html).toContain(`--sq-canvas:${backgroundSurfaces("watermark", themes.dark).edge}`);
+  });
+
+  it("leaves the ground out for a host that paints it behind", async () => {
+    const full = await render(FIXTURE, { theme: "light", background: "mark" });
+    const behind = await render(FIXTURE, { theme: "light", background: "mark", backgroundBehind: true });
+    expect(behind.ok).toBe(true);
+    expect(behind.background).toBe("mark");
+    expect(validateSVG(behind.svg!).ok).toBe(true);
+    expect(behind.svg).not.toContain('data-kind="background"');
+    expect(behind.svg).not.toContain("sq-bg-");
+    // still styled for the ground: the wires are cut, not painted over
+    expect(behind.svg).toMatch(/<g mask="url\(#sq-knock-/);
+    expect(behind.svg!.length).toBeLessThan(full.svg!.length);
+    // and with no background it changes nothing
+    const plain = await render(FIXTURE, { theme: "dark" });
+    expect((await render(FIXTURE, { theme: "dark", backgroundBehind: true })).svg).toBe(plain.svg);
+  });
+
+  it("keeps the ground still behind the camera in the HTML export", async () => {
+    const files = [{ name: "payments.squinch", src: FIXTURE }];
+    const r = await exportHTML(files, { background: "horizon" });
+    expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
+    // no view carries its own ground: one is painted behind the stage
+    expect(r.html).not.toContain('data-kind="background"');
+    expect(r.html).toContain("body::before{");
+    expect(r.html).toContain("@media (orientation:portrait)");
+    for (const t of ["light", "dark"])
+      expect(r.html).toMatch(new RegExp(`:root\\[data-theme="${t}"\\]\\{[^}]*--sq-bd-l:url\\("data:image/svg\\+xml,[^"]+"\\);--sq-bd-p:url\\("data:image/svg\\+xml,`));
+    expect((await exportHTML(files, { background: "horizon" })).html).toBe(r.html);
+    // and none without a background
+    const plain = await exportHTML(files, { background: "none" });
+    expect(plain.html).not.toContain("--sq-bd-");
+    expect(plain.html).not.toContain("body::before");
   });
 
   it("gives a host the edge colour to fill around the diagram", () => {

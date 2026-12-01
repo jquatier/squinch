@@ -14,7 +14,7 @@ import { ZOOM_STEP } from "@squinch/core/browser";
 import { compile, ensureRenderable, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
 import {
   themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar,
-  backgroundList, backgroundSurfaces,
+  backdropSVG, backgroundList, backgroundSurfaces,
 } from "@squinch/core/browser";
 import { EXAMPLES } from "./examples";
 
@@ -150,6 +150,8 @@ export function App() {
     const t0 = performance.now();
     compile(debounced, {
       view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg),
+      // the stage paints the ground itself, still behind the moving camera
+      backgroundBehind: true,
     }).then((next) => {
       if (stale) return;
       setPreview(next);
@@ -176,6 +178,16 @@ export function App() {
     () => (shownBg && themes[theme] ? backgroundSurfaces(shownBg, themes[theme]).edge : undefined),
     [shownBg, theme],
   );
+  // The ground the stage keeps still behind the camera, a wide and a tall cut
+  // (the interactive export's sizes), so panning, zooming and diving move the
+  // diagram over it rather than the ground with the diagram.
+  const backdrop = useMemo(() => {
+    const t = themes[theme];
+    if (!shownBg || !t) return undefined;
+    const url = (w: number, h: number) =>
+      `url("data:image/svg+xml,${backdropSVG(shownBg, w, h, t, "-bd").replace(/[%#"<>\n]/g, encodeURIComponent)}")`;
+    return { wide: url(1600, 1000), tall: url(1000, 1600) };
+  }, [shownBg, theme]);
   // what the picker reads: auto says which background the file chose
   const bgLabel =
     bg === "auto"
@@ -261,10 +273,22 @@ export function App() {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }, [activeView, theme]);
 
-  const download = useCallback(() => {
+  /** The SVG a download carries. The preview leaves its ground to the stage,
+   *  so over a background the file is rendered again with the ground in it. */
+  const standalone = useCallback(async (): Promise<string | undefined> => {
+    if (!shownBg) return shown;
+    const r = await compile(debounced, {
+      view, theme, flowStep: presenting ? flowStep : undefined, background: bgOption(debouncedBg),
+    });
+    return r.svg;
+  }, [shown, shownBg, debounced, view, theme, presenting, flowStep, debouncedBg]);
+
+  const download = useCallback(async () => {
     if (!shown) return;
-    save(URL.createObjectURL(new Blob([shown], { type: "image/svg+xml" })), "svg");
-  }, [shown, save]);
+    const svg = await standalone();
+    if (!svg) return flash("Could not export SVG");
+    save(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), "svg");
+  }, [shown, standalone, save]);
 
   const downloadPng = useCallback(async () => {
     if (!shown) return;
@@ -272,10 +296,11 @@ export function App() {
     // SVGs embed — so unlike the CLI there are no fonts to wire up. 2× because
     // a PNG's whole reason to exist is being pasted somewhere, usually a
     // retina screen.
-    const png = await svgToPng(shown, 2);
+    const svg = await standalone();
+    const png = svg && (await svgToPng(svg, 2));
     if (!png) return flash("Could not export PNG");
     save(png, "png");
-  }, [shown, save]);
+  }, [shown, standalone, save]);
 
   /** One file that follows the reader's colour scheme — for embedding
    *  somewhere the background isn't ours to pick. Compiled on demand rather
@@ -372,6 +397,7 @@ export function App() {
         onCycleBackground={stepBg}
         background={bgLabel}
         ground={ground}
+        backdrop={backdrop}
         onExit={() => setPresenting(false)}
       />
     );
@@ -550,6 +576,7 @@ export function App() {
           onPick={onPick}
           onBlank={upView ? () => navigate(upView) : undefined}
           ground={ground}
+        backdrop={backdrop}
         >
           {/* Everything over the stage is a floating translucent pill inset
               14/16px from the edges (design handoff §4). */}

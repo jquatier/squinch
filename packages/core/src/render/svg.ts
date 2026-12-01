@@ -98,6 +98,13 @@ export interface RenderOpts {
    *  rasterizer's `background`, which is a colour to flatten onto. Omitted,
    *  the output is byte-identical to before backgrounds existed. */
   background?: string;
+  /** With `background`: the host paints that background itself, behind the
+   *  diagram, and keeps it still while the camera moves (the interactive
+   *  export and the playground). Frames, wires and cards are styled for the
+   *  ground exactly as before, but no ground is drawn, so the canvas is
+   *  transparent. Static output never sets it: an SVG or PNG on its own has
+   *  nothing behind it to show. */
+  backgroundBehind?: boolean;
 }
 
 /** The accent bar down a live system card carries the brand ramp off the
@@ -2023,12 +2030,15 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     }
   }
   if (rc.ground) {
-    const g = paintBackground(rc.ground.name, width, height, t, opts.defsScope ?? "");
-    // One def per ground, keyed by its own hashed id, so the HTML export's
-    // shared map takes it like any other definition.
-    const d = def(rc, `sq-bg-${hash8(g.defs)}`, g.defs);
-    if (d) L.push(`<defs>${d}</defs>`);
-    L.push(g.layer);
+    // Painted behind by the host (`backgroundBehind`), the canvas stays clear.
+    if (!opts.backgroundBehind) {
+      const g = paintBackground(rc.ground.name, width, height, t, opts.defsScope ?? "");
+      // One def per ground, keyed by its own hashed id, so the HTML export's
+      // shared map takes it like any other definition.
+      const d = def(rc, `sq-bg-${hash8(g.defs)}`, g.defs);
+      if (d) L.push(`<defs>${d}</defs>`);
+      L.push(g.layer);
+    }
     if (rc.ground.knock.length) {
       // the cut, in the body's own coordinates (it is translated below)
       const ox = -padX, oy = -(padY + headerH);

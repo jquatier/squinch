@@ -107,13 +107,26 @@ export interface StageProps {
   /** the colour a diagram's background settles to at its edges, so the stage
    *  around it continues the ground instead of framing it in the plain canvas */
   ground?: string;
+  /** the background itself, painted behind the camera so it stays still while
+   *  the diagram pans, zooms and dives: CSS images cut wide and tall, the one
+   *  nearer the stage's shape drawn to cover it */
+  backdrop?: { wide: string; tall: string };
 }
 
 export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
-  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className, ground },
+  { svg, stale, animate, intent, fill, fitKey, readout, onFitChange, onPick, onBlank, children, className, ground, backdrop },
   ref,
 ) {
   const viewport = useRef<HTMLElement>(null);
+  // which cut of the backdrop fits: tall once the stage is taller than wide
+  const [tall, setTall] = useState(false);
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el || !backdrop) return;
+    const ro = new ResizeObserver(() => setTall(el.clientHeight > el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [backdrop]);
   const cameraRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -343,9 +356,22 @@ export const Stage = forwardRef<StageHandle, StageProps>(function Stage(
         onClick={click}
         // A plain ground, the diagram's own: the stage floods with its canvas
         // colour, so a render has no visible edge to sit inside. Over a
-        // background it floods with the colour that background ends in.
+        // background the stage paints that background itself, behind the
+        // camera, so it holds still while the diagram moves over it.
         className="absolute inset-0 cursor-grab select-none overflow-hidden bg-[var(--canvas)]"
-        style={ground ? { background: ground } : undefined}
+        style={
+          ground
+            ? {
+                background: ground,
+                ...(backdrop && {
+                  backgroundImage: tall ? backdrop.tall : backdrop.wide,
+                  backgroundPosition: "center",
+                  backgroundSize: "cover",
+                  backgroundRepeat: "no-repeat",
+                }),
+              }
+            : undefined
+        }
       >
         {/* No `style` prop on the camera or on either layer: they are written
             imperatively, and a prop would be re-applied over a gesture or a

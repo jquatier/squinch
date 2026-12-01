@@ -29,7 +29,8 @@ made fast enough, so the next ground starts from it.
 | Grammar (`FileBackground`, `BackgroundStmt`) and its checks | `src/grammar/squinch.grammar`, `src/model/build.ts` |
 | The hook: the ground in place of the canvas rect, the wire cuts, faded-card underlays | `packages/core/src/render/svg.ts` (`RC.ground`) |
 | Diff (cosmetic, subject `file`) | `packages/core/src/diff/diff.ts` |
-| The playground picker | `apps/spa` |
+| The playground picker, and the stage's still ground | `apps/spa` (`Stage.tsx`) |
+| The export's still ground | `packages/core/src/render/html.ts` (`BACKDROP_CSS`) |
 | Markup tests and goldens | `packages/core/test/backgrounds.test.ts` |
 | Pixel tests: text contrast, resvg time | `packages/cli/test/backgrounds.test.ts` |
 
@@ -71,6 +72,33 @@ What survived the rounds, and why:
   the flat canvas painted itself over a wire (zone chips, a frame title the
   wire passes behind) a ground would show a grey slab, so the wires are masked
   there instead, with one mask for the whole body.
+
+## A still ground behind a moving camera
+
+A static SVG or PNG carries its ground, sized to its canvas. A host with a
+camera does not: the interactive export and the playground (stage and
+presenter) paint the ground themselves, behind the camera, so panning, zooming
+and diving move the diagram over a ground that holds still. Each view used to
+carry its own ground at its own size, which scaled with the zoom and was redrawn
+from scratch at every dive.
+
+- `render(..., { background, backgroundBehind: true })` styles everything for
+  the ground exactly as before (frame tints, wire cuts, faded-card patches) but
+  draws no ground, so the canvas is transparent. Static output never sets it.
+- `backdropSVG(name, w, h, theme)` paints the ground alone, with
+  `preserveAspectRatio="xMidYMid slice"`, for the host to lay behind the
+  stage. Both hosts use two cuts, 1600×1000 and 1000×1600, drawn to cover the
+  window, the tall one once the stage is taller than wide.
+- The export puts them in its theme variables (`--sq-bd-l`, `--sq-bd-p`) as
+  data URIs on a fixed `body::before`, not as an `<svg>`: every `<svg>` in that
+  file is a view body or the sprite, and its tests count them. Leaving the
+  ground out of each view also makes the file smaller.
+- The playground's SVG and PNG downloads render again with the ground in, since
+  the preview has none.
+
+What it costs: the contrast gate checks text where the payments example puts
+it, but a still ground lets any label pass over any part of it while panning,
+including a pitch's bright centre in dark.
 
 ## Making it fast
 

@@ -101,6 +101,19 @@ export function paintBackground(name: string, w: number, h: number, t: Theme, sc
   };
 }
 
+/** A background on its own, as a standalone SVG of the given size, for a host
+ *  that paints it behind the diagram and keeps it still while the camera moves
+ *  (the interactive export, the playground). It is laid out to that size, so
+ *  a host paints it to the size of its window; `xMidYMid slice` lets it cover
+ *  a box of another shape, the way CSS `cover` does. Deterministic like any
+ *  render: the same name, size and theme give the same bytes. */
+export function backdropSVG(name: string, w: number, h: number, t: Theme, scope = ""): string {
+  const W = Math.max(1, Math.round(w)), H = Math.max(1, Math.round(h));
+  const g = paintBackground(name, W, H, t, scope);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ` +
+    `preserveAspectRatio="xMidYMid slice">${g.defs ? `<defs>${g.defs}</defs>` : ""}${g.layer}</svg>`;
+}
+
 /** The colours a host needs before it has a canvas: what frames take, and
  *  what to fill around the diagram. Size-independent by construction. */
 export function backgroundSurfaces(name: string, t: Theme): { frame: string; edge: string } {

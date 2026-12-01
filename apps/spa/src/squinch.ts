@@ -46,7 +46,11 @@ export interface Preview {
 
 export async function compile(
   source: string,
-  opts: { view?: string; theme: string; flowStep?: number; adaptive?: boolean; background?: string },
+  opts: {
+    view?: string; theme: string; flowStep?: number; adaptive?: boolean; background?: string;
+    /** leave the ground out: the stage paints it behind, still while the camera moves */
+    backgroundBehind?: boolean;
+  },
 ): Promise<Preview> {
   await ensurePacks();
   const built = buildProject([{ name: "diagram.squinch", src: source }]);
@@ -66,6 +70,7 @@ export async function compile(
     flowStep: opts.flowStep,
     adaptive: opts.adaptive,
     background: opts.background,
+    backgroundBehind: opts.backgroundBehind,
     toolVersion: __SQUINCH_VERSION__,
   });
   return { ...result, views };
