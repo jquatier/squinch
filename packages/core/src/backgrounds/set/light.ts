@@ -290,14 +290,8 @@ export const nebula: BackgroundSpec = {
       const near = Math.max(1 - from(0.86, 0.12) / 0.5, 1 - from(0.12, 0.94) / 0.45, 0);
       return [x, y, q.range(0.1, 0.65) * (0.25 + 0.75 * near)];
     });
-    // a few bright stars, with spikes
-    let sp = "";
-    for (const [x, y, k] of [[0.7, 0.07, 1], [0.95, 0.38, 0.7], [0.22, 0.84, 0.85], [0.04, 0.64, 0.6]] as const) {
-      const X = W * x, Y = H * y, L = S * 0.018 * k;
-      sp += `M${n1(X - L)} ${n1(Y)}h${n1(2 * L)}M${n1(X)} ${n1(Y - L)}v${n1(2 * L)}`;
-      p.glow(X, Y, S * 0.012 * k, "#FFFFFF", p.L(0, 0.7));
-    }
-    p.add(`<path d="${sp}" stroke="${p.L("#FFFFFF00", "#FFFFFF8C")}" stroke-width="0.7"/>`);
+    // No bright spiked stars: placed by fraction of the canvas, they landed on
+    // cards and frame corners, and a four-point spike reads as a mark.
   },
 };
 
