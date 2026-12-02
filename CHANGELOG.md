@@ -6,6 +6,52 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
+## 0.25.0 — 2026-12-02
+
+**Diagrams can stand on a background.** One line at the top of a file, `background aurora` beside `theme`, draws one of 36 named designs behind every view in place of the flat canvas: glows and skies, grids and paper, line work and texture, each drawn for both themes. It is never content. Cards stay opaque and readable, nothing on it means anything, and a diagram with no `background` line renders exactly as before. The new [backgrounds case](https://github.com/jquatier/squinch/blob/main/lookbook/cases/46-backgrounds.squinch) draws an image-processing system on `flare`.
+
+![A background: one line at the top of the file, beside theme, picks one of the named set and draws it behind every view in place of the flat canvas.](https://github.com/jquatier/squinch/blob/v0.25.0/lookbook/out/46-backgrounds.opened.light.svg?raw=true)
+
+No existing diagram redraws. Re-run `squinch skill` so your agents know the set and can pick one from a description.
+
+### Backgrounds
+
+- **36 of them, in six groups by look:** Squinch (the mark's colours and the mark itself), Light and colour, Sky and space, Grids and paper, Line work, and Pattern and texture. The [backgrounds sheet](https://github.com/jquatier/squinch/blob/main/lookbook/BACKGROUNDS.md) draws one diagram on every one of them, with a line on each.
+- **One per project.** A background belongs to the file, so every view and every export of it stands on the same one. `background` inside a view is a `check` error that says to move the line to the top of the file, and `background none` in a source is an error that says to delete it.
+- **The diagram is drawn for it.** An opened frame takes a tint the background shows through, a label on a wire cuts the wire instead of sitting on a plate, faded cards keep an opaque underlay, and a zone's chip sits on a plate of the canvas colour so it reads over a bright patch.
+- **Text stays readable, and it stays fast.** A test renders the payments example on every background, in light and dark, and holds secondary text to 4.5:1 contrast against the pixels under it. A PNG costs at most 3.5 times the bare diagram (5 times for Aurora, whose curtains are blurred by design).
+- **Deterministic like everything else.** Every background is drawn from code with its own seeded randomness, so the same file renders byte for byte the same on every platform.
+
+![The same system's overview on Flare: the background shows through the frames and behind the wires.](https://github.com/jquatier/squinch/blob/v0.25.0/lookbook/out/46-backgrounds.landscape.light.svg?raw=true)
+
+### Everywhere you look at a diagram
+
+- **The interactive export holds the background still.** Panning, zooming and diving move the diagram over a background that stays put. A background adds at most 420 KB to an export.
+- **The playground has a background picker** beside the theme control. It shows the file's own background, or None when the file has none, and you can pick any other to try it. The choice rides share links and every download: SVG, PNG, adaptive and interactive HTML. In presentation mode, G and Shift-G step through the set.
+- **The VS Code preview** has a `squinch.preview.background` setting. Its default, "file", follows the file's line; any other choice changes the preview only.
+- **`squinch diff`** reports a change to the file's `theme` or `background` as cosmetic. A change to the file's theme was not reported at all before.
+
+![Every background behind the assistant example, here Aurora in dark.](https://github.com/jquatier/squinch/blob/v0.25.0/lookbook/out/backgrounds/aurora.dark.svg?raw=true)
+
+### Fixed
+
+- **Two wires no longer run along one line between side-by-side containers.** When two containers stood in one row and a wire left one at the same level another arrived, the two could be drawn on top of each other. One of them now steps around through a free level, the way a channel does. No committed diagram changes.
+- **The site's dropdowns open in the right colours in the dark theme.** The site never told the browser it was dark, so outside macOS a dropdown opened as a white list in pale text, and every row but the chosen one was unreadable.
+- **The playground fits a narrow phone.** From 360 px down the example picker pushed into the wordmark, and at 320 px it made the page wider than the screen. It now shrinks.
+
+### Agents
+
+- The skill teaches the `background` line and points at a new reference: all 36 backgrounds with a line on each, and a short table by occasion, so an agent asked for "something dark and techy" or "a night sky" can pick a name.
+- A new gauntlet prompt asks for a starry night-sky backdrop without naming one. In a full round run on this release, its agent read the reference, picked `nebula` and checked clean in one call. The round scored 42 of 43, 33 of 43 clean on the first `check`; the miss, prompt 20, drew a sync job as an arrow rather than a box, as it has before.
+
+### Also in this release
+
+- A new architecture mark: the S on an isometric grid, framed as a small wire diagram. The VS Code, Claude plugin and Agent Plugins icons and the site's touch icon are all rendered from it.
+- The skill's plugin is listed for OpenAI's plugin directory (ChatGPT and Codex), and the plugin folder now holds only what Anthropic's plugin directory accepts.
+- The site has a privacy page saying what leaves your machine and where it goes. Google Analytics is gone in favour of Cloudflare's cookieless counts, there is no consent banner because nothing needs one, and the fonts are served from squinch.cc rather than Google Fonts. The playground carries no analytics.
+- Each icon pack on npm has a README with its licence terms stated up front, and keywords so it can be found.
+- Dependency updates, including vitest 5.
+
 ## 0.24.0 — 2026-11-25
 
 **Icons for most of a modern stack.** The `logos` pack nearly doubles, from 147 product marks to 283, so the things architecture diagrams name and squinch used to draw as a plain box now have their mark: model providers and AI tooling, operating systems and hypervisors, infrastructure as code, identity, network gear, data and observability tools. The new [assistant example](https://github.com/jquatier/squinch/blob/main/examples/assistant/assistant.squinch) draws a support assistant on a language model almost entirely with them.
