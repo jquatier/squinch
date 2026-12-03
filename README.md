@@ -356,11 +356,11 @@ and byte-compared on every push — so none of them can quietly stop being true.
 </td>
 <td width="50%" valign="top">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="examples/notifications/notifications.pipeline.dark.svg">
-  <img alt="A notification pipeline: events queue, a worker archives and pushes to the customer" src="examples/notifications/notifications.pipeline.light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="examples/checkout/checkout.round-trip.dark.svg">
+  <img alt="A checkout round trip: the order runs from shopper to API to orders, its event fans out, and the receipt and tracking update loop back to the shopper" src="examples/checkout/checkout.round-trip.light.svg" width="100%">
 </picture>
 <b>Motion that carries meaning</b><br>
-Events arrive as <code>packets</code>, the archive job drifts <code>slow</code>, and a <code>comet</code> rides the final push at 150px/s — CSS keyframes, each at its own constant speed, animating right here in this README
+The order runs down a <code>fast</code> dotted spine, its event fans out as <code>packets</code> to consumers at <code>fast</code>, <code>slow</code> and <code>flow</code>, and the receipt and tracking update ride long loops home as <code>comet</code>s at 150px/s — CSS keyframes, each at its own constant speed, animating right here in this README
 </td>
 </tr>
 <tr>

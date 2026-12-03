@@ -56,6 +56,7 @@ jobs:
       - run: node packages/cli/bin/squinch.js render examples/storefront --check
       - run: node packages/cli/bin/squinch.js render examples/microservices --check
       - run: node packages/cli/bin/squinch.js render examples/notifications --check
+      - run: node packages/cli/bin/squinch.js render examples/checkout --check
       - run: node packages/cli/bin/squinch.js render examples/payments --check
       - run: node packages/cli/bin/squinch.js render examples/assistant --check
       # the playground must keep building (it embeds core via the browser entry)
@@ -123,6 +124,7 @@ jobs:
       - run: node packages/cli/bin/squinch.js render examples/storefront --check
       - run: node packages/cli/bin/squinch.js render examples/microservices --check
       - run: node packages/cli/bin/squinch.js render examples/notifications --check
+      - run: node packages/cli/bin/squinch.js render examples/checkout --check
       - run: node packages/cli/bin/squinch.js render examples/payments --check
       - run: node packages/cli/bin/squinch.js render examples/assistant --check
       - run: cd packages/core && npx tsx scripts/gen-html-runtime.ts

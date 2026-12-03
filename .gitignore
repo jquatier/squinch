@@ -36,8 +36,8 @@ apps/spa/public/montage-dark.webp
 apps/spa/public/zoom-dark.mp4
 apps/spa/public/zoom-dark.webp
 apps/spa/public/mascot.png
-# the landing's motion card is examples/notifications' own committed render
-apps/spa/public/notifications-pipeline-dark.svg
+# the landing's motion card is examples/checkout's own committed render
+apps/spa/public/checkout-round-trip-dark.svg
 apps/spa/public/products-dark.svg
 apps/spa/public/products-light.svg
 # /compare/ shows examples/microservices' own committed renders

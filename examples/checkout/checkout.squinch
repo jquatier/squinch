@@ -1,0 +1,34 @@
+// A checkout's round trip: motion carries meaning. The order runs down a blue
+// dotted spine, the event fans out to three consumers at three cadences, and
+// the receipt and the tracking update ride long loops all the way back to the
+// shopper as comets. Each moves at its own constant speed, from CSS keyframes
+// alone.
+pack aws
+
+system shop "Shop" {
+  user   = person "shopper"
+  api    = aws/api-gateway    "checkout API"
+  orders = aws/lambda         "orders"
+  db     = aws/dynamodb       "orders table" datastore
+  bus    = aws/eventbridge    "order events"
+  mail   = aws/ses            "receipts"
+  ship   = aws/step-functions "fulfilment"
+  lake   = aws/s3             "analytics" datastore
+
+  user   -> api    "checkout"    { style: dotted  animate: fast  color: blue }
+  api    -> orders               { style: dotted  animate: fast  color: blue }
+  orders -> db     "write"       { animate: pulse }
+  orders ~> bus    "OrderPlaced" { animate: packets }
+  bus    ~> mail                 { animate: fast }
+  bus    ~> lake                 { animate: slow }
+  bus    ~> ship                 { animate: flow }
+  mail   ~> user   "receipt"     { animate: comet  color: pink }
+  ship   ~> user   "tracking"    { animate: comet  color: teal }
+
+  layout { rows [user] [api] [orders db] [bus] [mail lake ship] }
+}
+
+view round-trip {
+  scope shop
+  layout { density spacious }
+}

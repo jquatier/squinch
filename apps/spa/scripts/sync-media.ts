@@ -43,14 +43,17 @@ const FILES: [string, string][] = [
 for (const [from, to] of FILES) copyFileSync(join(assetsDir, from), join(publicDir, to));
 
 // The landing's "Motion carries meaning" card shows the README's own motion
-// example. It is a committed example render, not a brand asset, and the
-// lookbook sync only copies lookbook/out/ — so it rides along here. Dark only:
+// example, the checkout round trip: its comets ride long loops back to the
+// shopper, so the motion still reads at card size (the notifications example
+// it replaced had 80px legs, and a comet crossed each in half a second). It is
+// a committed example render, not a brand asset, and the lookbook sync only
+// copies lookbook/out/ — so it rides along here. Dark only:
 // the marketing pages never show the light palette — with one exception, the
 // "One file, both palettes" band, whose whole subject is the pair. It shows the
 // Kubernetes lookbook case both ways under a comparison slider, and the lookbook
 // sync already copies both.
 const EXAMPLES: [string, string][] = [
-  ["notifications/notifications.pipeline.dark.svg", "notifications-pipeline-dark.svg"],
+  ["checkout/checkout.round-trip.dark.svg", "checkout-round-trip-dark.svg"],
   // /compare/ sets these beside five other tools' renders of the same system.
   // Theirs are committed (apps/spa/compare/img) because the build cannot
   // regenerate them; ours is the committed example, as ever.
