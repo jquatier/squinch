@@ -517,8 +517,8 @@
         const at = { ...to };
         let frame = 0;
         const step = () => {
-          at.x += (to.x - at.x) * 0.12;
-          at.y += (to.y - at.y) * 0.12;
+          at.x += (to.x - at.x) * 0.35;
+          at.y += (to.y - at.y) * 0.35;
           root.setProperty("--mx", at.x.toFixed(1) + "px");
           root.setProperty("--my", at.y.toFixed(1) + "px");
           root.setProperty("--gx", (at.x / innerWidth * 2 - 1).toFixed(3));
