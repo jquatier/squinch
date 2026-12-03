@@ -652,6 +652,31 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .bg::before, .bg::after { animation: none; }
 }
+/* The glows lean with the mouse (index.html's last script sets --gx/--gy,
+   -1 to 1 across the window). `translate` composes with the drift's
+   `transform`, so the two never fight. Unset, both are 0 and nothing moves. */
+.bg::before { translate: calc(var(--gx, 0) * 5vmax) calc(var(--gy, 0) * 4vmax); }
+.bg::after  { translate: calc(var(--gx, 0) * -3vmax) calc(var(--gy, 0) * -2.5vmax); }
+
+/* A soft light under the mouse: the dot grid again, brighter and tinted
+   toward the accent, shown only in a disc around the pointer, with a faint
+   wash of the brand violet. Fixed to the window and behind every box
+   (z-index -1 sits it above the page's own background, below all content);
+   --sy slides its dots with the scroll so they land on the body's grid. */
+.cursor-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background:
+    radial-gradient(color-mix(in srgb, var(--accent) 85%, var(--fg)) 1.4px, transparent 1.4px) 0 var(--sy, 0) / 22px 22px,
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 30%), rgba(196, 65, 254, 0.16), rgba(21, 182, 255, 0.05) 45%, transparent 75%);
+  -webkit-mask-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 30%), #000 0%, transparent 100%);
+}
+.cursor-light.is-on { opacity: 1; }
 
 /* every landing section below the hero shares the column */
 .band { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding-inline: 40px; }
