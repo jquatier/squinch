@@ -221,7 +221,14 @@ file in fifty sessions, the cookbook moved without a trace because the
 diagnostics carry their own fixes, and moving the icon lists out cost six
 first checks to guessed ids until compact per-pack id runs went back into the
 body — for a cold agent the inline lists are *vocabulary*, not lookup
-(`gauntlet/README.md`). Every consumer carries the directory, never the file:
+(`gauntlet/README.md`). The 2026-12 trim to the Agent Skills 500-line limit
+(Copilot's intake lint refuses a longer SKILL.md) moved tables, styling, view
+extras and deep layout into `tables.md`, `styling.md`, `views.md` and
+`layout.md`, each behind a pointer whose trigger matches the request's words.
+The rules whose breach `check` cannot catch stayed in the body, pinned by a
+test. Measured against main the same day, both scored 31/43 clean on the
+first check, and the table and view prompts opened their file every run.
+Every consumer carries the directory, never the file:
 `scripts/gen-skill.mjs` bundles every file under it into `SKILL_FILES`,
 `squinch skill` writes the set (stamping SKILL.md, replacing `references/`
 whole), `--print` streams it under per-file comments, `update.ts` reads the

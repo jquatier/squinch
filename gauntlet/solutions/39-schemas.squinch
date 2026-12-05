@@ -1,64 +1,75 @@
 pack aws
-pack logos
 
-svc = aws/lambda "Order Service" { subtitle: "Lambda" }
+system checkout "Checkout" {
+  description: "Order Service with its own stores"
+  icon: aws/lambda
 
-container pg "Orders DB" {
-  icon: logos/postgres
-  description: "Postgres · 2 tables"
-  orders = sys/table "orders" datastore {
+  svc = aws/lambda "Order Service" { subtitle: "Lambda" }
+
+  container orders_db "Orders Database" {
+    icon: logos/postgres
+    description: "Postgres · 2 tables"
+    orders = sys/table "orders" datastore {
+      fields {
+        id           uuid                      pk
+        customer_id  uuid
+        status       enum(pending, paid, shipped)
+        total_cents  bigint
+        created_at   timestamptz
+      }
+    }
+    order_items = sys/table "order_items" datastore {
+      fields {
+        order_id    uuid            pk fk ref orders
+        sku         text            pk
+        quantity    int
+        unit_price  numeric(10,2)
+      }
+    }
+    order_items -> orders "order_id"
+  }
+
+  carts = aws/dynamodb "Carts" datastore {
+    subtitle: "single-table design"
     fields {
-      id          uuid                     pk
-      customer_id uuid
-      status      enum(pending, paid, shipped)
-      total_cents bigint
-      created_at  timestamptz
+      pk         string  hash "CART#<cartId>"
+      sk         string  pk "ITEM#<sku>"
+      gsi1pk     string  index gsi1 "CUSTOMER#<customerId>"
+      qty        number
+      expires_at number  ttl
     }
   }
-  order_items = sys/table "order_items" datastore {
-    fields {
-      order_id   uuid          pk fk ref orders
-      sku        text          pk
-      quantity   int
-      unit_price numeric(10,2)
-    }
-  }
-  order_items -> orders "order_id"
+
+  svc -> orders_db.orders "writes orders"
+  svc -> carts "keeps carts"
 }
 
-carts = aws/dynamodb "Carts" datastore {
-  subtitle: "single-table design"
-  fields {
-    pk         string  hash "CART#<cartId>"
-    sk         string  range "ITEM#<sku>"
-    gsi1pk     string  index gsi1 "CUSTOMER#<customerId>"
-    qty        number
-    expires_at number  ttl
-  }
-}
-
-events = logos/kafka "order-events" {
+topic = logos/kafka "order-events" {
   subtitle: "Kafka topic"
   fields {
-    key     string "order_id"
-    type    enum(OrderPlaced, OrderPaid)
-    payload.total_cents long
-    payload.items       array "line items"
+    key            string  pk "order_id"
+    type           enum(OrderPlaced, OrderPaid)
+    payload.total_cents  long
+    payload.items        array "line items"
   }
 }
+analytics = aws/glue "Analytics Job" { subtitle: "Glue" }
 
-etl = aws/glue "Analytics Job"
-
-svc -> pg.orders "writes orders"
-svc -> pg.order_items "writes items"
-svc -> carts "reads/writes carts"
-svc ~> events "publishes orders"
-events ~> etl "consumes"
+checkout.svc ~> topic "publishes every order"
+topic ~> analytics "consumes"
 
 view landscape {
-  title "Checkout"
+  title "Checkout Landscape"
   include *
-  preview carts, events
+  preview topic
 }
-view pg { title "Orders DB schema"
-  scope pg }
+view checkout { title "Order Service and its stores" }
+view orders_db {
+  title "Postgres schema"
+  scope checkout.orders_db
+}
+view carts_schema {
+  title "Carts table schema"
+  scope checkout
+  only svc, carts
+}

@@ -1,27 +1,27 @@
 person customer "Customer"
 person data_team "Data Team"
 
-mobile  = sys/smartphone "Mobile App"
-web     = sys/globe "Website"
-gateway = sys/api "Gateway"
+mobile = sys/smartphone "Mobile App"
+web = sys/globe "Website"
+gw = sys/api "Gateway"
 account = sys/server "Account Service"
 billing = sys/server "Billing Service"
-pg      = logos/postgres "Main Postgres" datastore
-billdb  = sys/database "Billing Database" datastore
-stripe  = logos/stripe "Stripe" external
-export  = aws/s3 "Nightly Export" datastore
+main_db = logos/postgres "Main Postgres" datastore
+billing_db = sys/database "Billing Database" datastore
+stripe = logos/stripe "Stripe" external
+export = aws/s3 "Nightly Export" datastore
 
 customer -> mobile
 customer -> web
-mobile -> gateway
-web -> gateway
-gateway -> account
-gateway -> billing
-account -> pg "writes"
-billing -> billdb
+mobile -> gw
+web -> gw
+gw -> account
+gw -> billing
+account -> main_db "writes"
+billing -> billing_db
 billing -> stripe
-pg ~> export "nightly export"
-export -> data_team
+main_db ~> export "nightly export"
+data_team -> export "reads"
 
 view landscape {
   title "Platform Overview"

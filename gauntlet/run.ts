@@ -68,7 +68,7 @@
 // your rights while you are away.
 import { spawn, execFileSync } from "node:child_process";
 import {
-  cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, appendFileSync,
+  cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, appendFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -312,7 +312,10 @@ const ESCAPES = [/\/Users\//, /~\//, /\.\.\//, /github\/squinch/];
  *  recorded per prompt: a cookbook nobody reads is lookup material that should
  *  be back in the body, and the split's whole claim is that the body carries
  *  the common case alone. */
-const REFERENCES = ["backgrounds", "cookbook", "icons"];
+const REFERENCES = readdirSync(join(skillDir, "references"))
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => f.slice(0, -3))
+  .sort();
 /** The serialized inputs of every tool call on one stream-json line — an
  *  assistant turn's `tool_use` blocks — and nothing else on it. */
 function toolInputs(line: string): string[] {
@@ -451,7 +454,11 @@ child.on("exit", (code) => {
         // agent reaching outside the box.
         for (const input of toolInputs(line)) {
           if (ESCAPES.some((re) => re.test(input))) escapes++;
-          for (const r of REFERENCES) if (input.includes(`references/${r}.md`)) reads.add(r);
+          let named = false;
+          for (const r of REFERENCES)
+            if (input.includes(`references/${r}.md`)) reads.add(r), (named = true);
+          // A glob or grep over the directory reads files no path names.
+          if (!named && input.includes("references/")) reads.add("(dir)");
         }
         // A permission denial is a harness fault wearing an agent's clothes:
         // the run looks like "the agent never validated its work" when in fact
@@ -571,7 +578,7 @@ const clean = results.filter((r) => r.status === "ok" && r.checkCalls === 1 && !
 console.log(`\n── round ${stamp} ──`);
 console.log(`clean first try : ${clean.length}/${results.length}`);
 console.log(`produced a file : ${results.filter((r) => r.status !== "no-solution").length}/${results.length}`);
-for (const r of REFERENCES)
+for (const r of [...REFERENCES, "(dir)"])
   console.log(`read ${r.padEnd(12)}: ${results.filter((x) => x.reads.includes(r)).length}/${results.length}`);
 const leaked = results.filter((r) => r.escapes);
 console.log(

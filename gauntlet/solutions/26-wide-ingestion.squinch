@@ -9,22 +9,20 @@ wh = sys/database "Warehouse" datastore
 idx = sys/search "Search Index" datastore
 alert = sys/siren "Alerting Service"
 
-c1 ~> norm
-c2 ~> norm
-c3 ~> norm
-c4 ~> norm
-c5 ~> norm
-c6 ~> norm
-norm -> wh
-norm -> idx
-norm -> alert
+c1 -> norm
+c2 -> norm
+c3 -> norm
+c4 -> norm
+c5 -> norm
+c6 -> norm
+norm -> wh, idx, alert
 
 view landscape {
   title "Ingestion Estate"
   include *
   layout {
+    direction right
     density compact
-    rows [c1 c2 c3 c4 c5 c6] [norm] [wh alert] [idx]
-    cols [wh idx]
+    channel c1, c2, c3, c4, c5, c6 -> norm
   }
 }

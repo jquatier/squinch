@@ -407,8 +407,18 @@ describe("the skill directory", () => {
   // The body points at the references and nothing else does: a reference
   // file no pointer names is unreachable to an agent that reads SKILL.md
   // first, and a pointer to a file that is not there sends it hunting.
-  it("has the reference files: the two the split made, and the backgrounds", () => {
-    expect(REFERENCES).toEqual(["references/backgrounds.md", "references/cookbook.md", "references/icons.md"]);
+  it("has the reference files: the two the split made, the backgrounds, and the four the 500-line trim made", () => {
+    expect(REFERENCES).toEqual([
+      "references/backgrounds.md", "references/cookbook.md", "references/icons.md",
+      "references/layout.md", "references/styling.md", "references/tables.md", "references/views.md",
+    ]);
+  });
+
+  it("SKILL.md stays under the Agent Skills spec's 500 lines", () => {
+    // The spec's recommendation, and a gate: the awesome-copilot marketplace's
+    // intake lint (vally) refuses a SKILL.md over 500 lines. Lookup material
+    // goes to references/, behind a pointer that says when to read it.
+    expect(SKILL.split("\n").length).toBeLessThanOrEqual(500);
   });
 
   it("SKILL.md names every reference file, and names no file that is missing", () => {
@@ -422,6 +432,25 @@ describe("the skill directory", () => {
     expect(SKILL).toMatch(/not\s+self-explanatory, open `references\/cookbook\.md`/);
     expect(SKILL).toMatch(/Read `references\/icons\.md` when you need an icon id outside the AWS basics/);
     expect(SKILL).toMatch(/Read `references\/backgrounds\.md` when you need to pick one/);
+    expect(SKILL).toMatch(/what is \*in\* it\. When it\s+does[\s\S]{0,80}read\s+`references\/tables\.md` before you write it/);
+    expect(SKILL).toMatch(/Read `references\/styling\.md` when you set a colour/);
+    expect(SKILL).toMatch(/Read `references\/views\.md` when the reader wants/);
+    expect(SKILL).toMatch(/Read\s+`references\/layout\.md` when you arrange/);
+  });
+
+  it("keeps in the body the rules whose breach passes check silently", () => {
+    // The 500-line trim moved detail out, but an agent that can write a
+    // feature from the body never opens its reference (round 31: no cold
+    // agent opened one in fifty sessions). These rules are what the gauntlet
+    // scores and no diagnostic catches, so they stay in SKILL.md itself.
+    const body = SKILL.replace(/\s+/g, " ");
+    expect(body).toContain("a `highlight #tag` needs no key"); // 08, round 39
+    expect(body).toContain("a tables request that states none draws none"); // 36, 41
+    expect(body).toMatch(/one node inside the service that owns it, with no container/); // 37
+    expect(body).toContain("`cols` and `align` work across bands, never within one"); // 26
+    expect(body).toMatch(/hints relating two of its members replace that block whole/); // 30, 31
+    expect(body).toContain("`preview` beside `expand` on the same container is an error");
+    expect(body).toContain("Zones nest by sharing members, never by naming each other");
   });
 
   it("each reference file opens with a title, a when-to-read line and a table of contents", () => {

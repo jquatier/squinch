@@ -1,37 +1,37 @@
 person shopper "Shopper"
-cdn = sys/globe "CDN"
-fulfillment = box "Fulfillment" external
+cdn = sys/cdn "CDN"
 
 system checkout "Checkout" {
-  description: "Order intake and payment"
+  description: "Checkout API, order service and payment processing"
   api     = sys/api "Checkout API"
-  service = sys/server "Order Service"
+  orders  = sys/server "Order Service"
   cache   = sys/database "Session Cache" datastore
-  events  = sys/stream "Order Events" 
+  events  = sys/workflow "Order Events"
   worker  = sys/worker "Payment Worker"
-  orders  = sys/table "Orders" datastore
+  table   = sys/table "Orders" datastore
 
-  api -> service
-  service -> cache
-  service ~> events "order placed"
+  api -> orders
+  orders -> cache
+  orders ~> events
   events ~> worker
-  service -> orders "writes"
-  worker -> orders "writes"
-
-  layout { rows [api] [service] [cache events] [worker] [orders] }
+  orders -> table
+  worker -> table
+  layout { rows [api] [orders] [cache events] [worker] [table] }
 }
+
+fulfillment = box "Fulfillment"
 
 shopper -> cdn
 cdn -> checkout.api
-checkout.service -> fulfillment
+checkout.orders -> fulfillment
 
 view landscape {
-  title "Checkout Landscape"
+  title "Checkout landscape"
   include *
   expand checkout
+  layout { rows [shopper] [cdn] [checkout fulfillment] }
 }
 
 view checkout {
   title "Checkout"
-  scope checkout
 }

@@ -1,17 +1,13 @@
 gw     = sys/api "API Gateway"
 auth   = sys/lock "Auth Service"
-ledger = logos/postgres "Ledger" datastore {
-  subtitle: "Postgres"
-}
-worker = sys/worker "Settlement Worker" {
-  subtitle: "Overnight batches"
-}
-bank   = box "Bank" external
+ledger = logos/postgres "Ledger" datastore { subtitle: "Postgres" }
+worker = sys/worker "Settlement Worker"
+bank   = sys/bank "Bank" external
 
 gw -> auth
 gw -> ledger
-worker -> ledger "reads"
-worker ~> bank "overnight batch"
+worker -> ledger
+worker ~> bank "nightly batch"
 
 view landscape {
   title "Payments Architecture"

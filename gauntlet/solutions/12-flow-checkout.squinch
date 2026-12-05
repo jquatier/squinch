@@ -1,32 +1,33 @@
 pack aws
 
-gw     = aws/api-gateway "API Gateway"
-cart   = aws/lambda "Cart" { subtitle: "Lambda" }
-pay    = aws/lambda "Payment" { subtitle: "Lambda" }
-orders = aws/dynamodb "DynamoDB" datastore
-queue  = aws/sqs "SQS Queue"
-worker = box "Fulfilment Worker"
+system checkout "Checkout" {
+  api     = aws/api-gateway "API Gateway"
+  cart    = aws/lambda "Cart" { subtitle: "Lambda" }
+  payment = aws/lambda "Payment" { subtitle: "Lambda" }
+  db      = aws/dynamodb "DynamoDB" datastore
+  queue   = aws/sqs "SQS Queue"
+  worker  = aws/lambda "Fulfilment Worker"
 
-gw -> cart
-cart -> pay
-pay -> orders "writes"
-pay ~> queue "publishes"
-queue ~> worker "drains"
+  api -> cart
+  cart -> payment
+  payment -> db "write"
+  payment ~> queue "publish"
+  queue ~> worker "drain"
+}
 
-flow checkout "Checkout" {
-  gw -> cart
-  cart -> pay
-  pay -> orders
-  pay ~> queue
-  queue ~> worker
+flow journey "Checkout journey" {
+  checkout.api -> checkout.cart
+  checkout.cart -> checkout.payment
+  checkout.payment -> checkout.db
+  checkout.payment ~> checkout.queue
+  checkout.queue ~> checkout.worker
 }
 
 view checkout {
-  title "Checkout Flow"
-  include *
-  show flow checkout
+  title "Checkout path"
+  show flow journey
   legend {
-    -> "Synchronous call"
-    ~> "Asynchronous message"
+    ->  "Synchronous call"
+    ~>  "Asynchronous message"
   }
 }

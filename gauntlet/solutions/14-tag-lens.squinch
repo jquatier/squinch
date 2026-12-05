@@ -1,9 +1,9 @@
 pack aws
 
 system payments "Payments Platform" {
-  api       = aws/lambda   "API" { tags: #pci }
-  tokenizer = aws/lambda   "Tokenizer" { tags: #pci }
-  vault     = aws/dynamodb "Card Vault" datastore { tags: #pci }
+  api       = aws/lambda   "API" #pci
+  tokenizer = aws/lambda   "Tokenizer" #pci
+  vault     = aws/dynamodb "Card Vault" datastore #pci
   analytics = aws/lambda   "Analytics"
   warehouse = aws/redshift "Warehouse" datastore
 
@@ -12,18 +12,21 @@ system payments "Payments Platform" {
   analytics -> warehouse
 }
 
-view landscape {
-  title "Payments platform"
-  include *
-  expand payments
+view full {
+  title "Payments Platform — Full Picture"
+  scope payments
   color #pci red
-  legend { #pci "In PCI scope" }
+  legend {
+    #pci "In PCI scope"
+  }
 }
 
-view auditor {
-  title "PCI audit view"
+view audit {
+  title "PCI Audit View"
   scope payments
   only #pci
   color #pci red
-  legend { #pci "In PCI scope" }
+  legend {
+    #pci "In PCI scope"
+  }
 }

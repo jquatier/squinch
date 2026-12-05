@@ -1,19 +1,19 @@
 pack aws
 
-view landscape {
-  title "Order Events"
-}
-
-bus = aws/eventbridge "Order Events Bus"
-
+bus       = aws/eventbridge "Order Events"
 notifier  = aws/lambda "Email Notifier"
-topic     = aws/sns "Email Topic"
-writer    = aws/lambda "Analytics Writer"
+sns       = aws/sns "Email Topic"
+analytics = aws/lambda "Analytics Writer"
 lake      = aws/s3 "Data Lake" datastore
 dlq       = aws/sqs "Dead-Letter Queue"
 
-bus ~> notifier "order events"
-bus ~> writer "order events"
-notifier ~> topic "email"
-writer ~> lake "events"
+bus ~> notifier "order event"
+notifier ~> sns "notify"
+bus ~> analytics "order event"
+analytics -> lake "write"
 bus ~> dlq "failed events"
+
+view events {
+  title "Order Event Flow"
+  include *
+}

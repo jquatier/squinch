@@ -2,19 +2,20 @@ pack aws
 
 person analyst "Analysts"
 
-stream    = aws/kinesis "Clickstream"
-transform = aws/lambda  "Transformer"
-lake      = aws/s3      "Data Lake" datastore
-catalog   = aws/glue    "Glue Catalog"
-athena    = aws/athena  "Athena"
+stream  = aws/kinesis "Clickstream" 
+xform   = aws/lambda "Transformer"
+lake    = aws/s3 "Data Lake" datastore
+catalog = aws/glue "Glue Catalog"
+athena  = aws/athena "Athena"
 
-stream ~> transform "click events"
-transform -> lake "writes"
+stream ~> xform
+xform -> lake "lands data"
 catalog -> lake "catalogs"
-analyst -> athena "queries"
-athena -> lake "reads"
+analyst -> athena "query"
+athena -> lake
+athena -> catalog
 
-view pipeline {
+view landscape {
   title "Clickstream Data Pipeline"
   include *
 }

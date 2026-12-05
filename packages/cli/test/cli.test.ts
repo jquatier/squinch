@@ -69,7 +69,7 @@ describe("squinch cli", () => {
     expect(await main(["skill", dir])).toBe(0);
     const canonicalDir = fileURLToPath(new URL("../../skill/skills/squinch/references/", import.meta.url));
     const refs = readdirSync(canonicalDir).sort();
-    expect(refs).toEqual(["backgrounds.md", "cookbook.md", "icons.md"]);
+    expect(refs).toEqual(["backgrounds.md", "cookbook.md", "icons.md", "layout.md", "styling.md", "tables.md", "views.md"]);
     const installed = join(dir, ".agents", "skills", "squinch", "references");
     expect(readdirSync(installed).sort()).toEqual(refs);
     for (const r of refs)

@@ -1,33 +1,37 @@
 system orders "Orders" {
   description: "Takes and tracks customer orders"
   preview: [api workflow store]
-  api      = sys/api "Orders API" { subtitle: "Entry point" }
-  workflow = sys/workflow "Order Workflow" { subtitle: "Order lifecycle" }
-  store    = sys/database "Orders Store" datastore
-  events   = sys/radio-tower "Order Events"
-  api -> workflow
+  api = sys/api "Orders API"
+  validator = sys/shield-check "Order Validation"
+  workflow = sys/workflow "Order Workflow"
+  store = sys/database "Orders Store" datastore
+  publisher = sys/webhook "Event Publisher"
+  api -> validator
+  validator -> workflow
   workflow -> store
-  workflow ~> events
+  workflow ~> publisher "order events"
 }
 
 system inventory "Inventory" {
   description: "Tracks stock levels"
   preview: [api stock]
-  api   = sys/api "Inventory API"
+  api = sys/api "Inventory API"
   stock = sys/database "Stock Store" datastore
-  api -> stock
+  reservations = sys/cog "Reservations"
+  api -> reservations
+  reservations -> stock
 }
 
 system notifications "Notifications" {
   description: "Tells customers about their orders"
   preview: [consumer sender]
-  consumer = sys/worker "Event Consumer"
-  sender   = sys/notification "Sender"
+  consumer = sys/download "Event Consumer"
+  sender = sys/notification "Sender"
   consumer -> sender
 }
 
-orders.workflow -> inventory.api "reserve stock"
-orders.events ~> notifications.consumer "order events"
+orders.api -> inventory.api "checks stock"
+orders.publisher ~> notifications.consumer "order events"
 
 view landscape {
   title "Order Platform"
@@ -36,5 +40,5 @@ view landscape {
 }
 
 view orders {
-  title "How Orders Is Put Together"
+  title "Orders"
 }

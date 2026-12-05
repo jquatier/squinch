@@ -3,13 +3,11 @@ pack aws
 person user "User"
 
 alb   = aws/elastic-load-balancing "Application Load Balancer"
-app   = aws/fargate "ECS Service" {
-  subtitle: "ECS · Fargate"
-}
+app   = aws/fargate "ECS Service" { subtitle: "ECS · Fargate" }
 db    = aws/aurora "Aurora Database" datastore
 cache = aws/elasticache "ElastiCache" datastore
 
-user -> alb "requests"
+user -> alb
 alb -> app
 app -> db
 app -> cache

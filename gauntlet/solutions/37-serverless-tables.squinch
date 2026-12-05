@@ -1,22 +1,30 @@
 pack aws
 
 system notifications "Notifications Service" {
-  description: "Accepts send requests and delivers them by email"
-
+  description: "Accepts send requests and delivers them"
   api     = aws/api-gateway "API Gateway"
-  intake  = aws/lambda "Intake Lambda" { subtitle: "takes send requests" }
+  intake  = aws/lambda "API Lambda" { subtitle: "Takes send requests" }
   queue   = aws/sqs "Send Queue"
-  sender  = aws/lambda "Sender Lambda" { subtitle: "works the queue" }
-  ses     = aws/ses "SES"
+  sender  = aws/lambda "Sender Lambda" { subtitle: "Works the queue" }
   prefs   = aws/dynamodb "preferences" datastore
-  dlog    = aws/dynamodb "delivery-log" datastore
+  log     = aws/dynamodb "delivery-log" datastore
 
   api -> intake
   intake -> prefs "reads"
-  intake ~> queue "enqueues"
+  intake ~> queue "enqueue"
   queue ~> sender
-  sender -> ses "sends"
-  sender -> dlog "writes"
+  sender -> log "writes"
 }
 
-view notifications { title "Notifications Service" }
+ses = aws/ses "SES" external
+
+notifications.sender -> ses "sends"
+
+view landscape {
+  title "Notifications"
+  include *
+}
+
+view notifications {
+  title "Notifications Service"
+}
