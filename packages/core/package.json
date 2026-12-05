@@ -63,7 +63,7 @@
     "@lezer/generator": "^1.8.1",
     "@playwright/test": "^1.65.1",
     "esbuild": "^0.28.2",
-    "fontkit": "^2.0.4",
+    "fontkit": "^3.0.0",
     "subset-font": "^2.9.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
