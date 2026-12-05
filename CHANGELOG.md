@@ -6,6 +6,28 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
+## 0.25.1 — 2026-12-05
+
+**The agent skill fits the Agent Skills limit.** SKILL.md was 767 lines, and the Agent Skills specification caps it at 500, so directories that lint skills against the spec turned it away. It is now 496 lines. The detail moved into four new reference files that an agent opens when a request needs them, and the rules whose breach `check` cannot catch stay in the body. Agents draw as well with it as they did before.
+
+No existing diagram redraws. Re-run `squinch skill` so your agents get the shorter skill and its new references.
+
+### Agents
+
+- **Four new references:** layout (zones, bands, `cols`, `align` and `place`), styling (colour, highlights and legends), tables (columns and crow's-foot marks) and views (flows and `show flow`). They join backgrounds, icons and the cookbook.
+- **Measured against 0.25.0, side by side.** A full gauntlet round on each skill, Sonnet both times, came out 31 of 43 clean on the first `check` for both, with the same kinds of miss. The trimmed skill's round scored 42 of 43; the miss, prompt 22, left out a badge. Every prompt that asks for tables opened the tables reference.
+- The committed corpus is that round's answers, with three prompts keeping earlier ones, and scores 43 of 43.
+
+### A new example
+
+- **A checkout's round trip** ([source](https://github.com/jquatier/squinch/blob/main/examples/checkout/checkout.squinch)) shows motion carrying meaning: the receipt and tracking comets ride long loops back to the shopper, and the short hops carry dashes. It is now the motion card on the site and in the README, and it is in the playground's examples.
+
+![A checkout's round trip: motion carries meaning.](https://github.com/jquatier/squinch/blob/v0.25.1/examples/checkout/checkout.round-trip.light.svg?raw=true)
+
+### Also in this release
+
+- The site's landing page answers the mouse: the dot grid lights up under the pointer and the hero's two glows lean toward it. It is mouse only, and off under reduced motion.
+
 ## 0.25.0 — 2026-12-02
 
 **Diagrams can stand on a background.** One line at the top of a file, `background aurora` beside `theme`, draws one of 36 named designs behind every view in place of the flat canvas: glows and skies, grids and paper, line work and texture, each drawn for both themes. It is never content. Cards stay opaque and readable, nothing on it means anything, and a diagram with no `background` line renders exactly as before. The new [backgrounds case](https://github.com/jquatier/squinch/blob/main/lookbook/cases/46-backgrounds.squinch) draws an image-processing system on `flare`.
