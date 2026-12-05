@@ -2,28 +2,24 @@ pack logos
 
 person dev "Developers"
 
-gh   = logos/github "GitHub"
-web  = logos/nextjs "Next.js Frontend"
-api  = logos/nestjs "NestJS API"
+gh   = logos/github     "GitHub"
+k8s  = logos/kubernetes "Kubernetes"
+web  = logos/nextjs     "Next.js Frontend"
+api  = logos/nestjs     "NestJS API"
 pg   = logos/postgresql "PostgreSQL" datastore
-rd   = logos/redis "Redis Cache" datastore
-kf   = logos/apachekafka "Kafka"
-graf = logos/grafana "Grafana"
+rd   = logos/redis      "Redis Cache" datastore
+bus  = logos/kafka      "Kafka"
+graf = logos/grafana    "Grafana"
 
 dev -> gh "push"
+gh -> k8s "deploys"
 web -> api
 api -> pg
-api -> rd "cache"
-api ~> kf "events"
-graf -> web, api, pg, rd, kf "monitors"
-
-zone k8s "Kubernetes" custom {
-  icon: logos/kubernetes
-  contains web, api, pg, rd, kf
-}
-gh -> web, api "deploys"
+api -> rd "caching"
+api ~> bus "events"
+graf -> web, api, pg, rd, bus "monitors"
 
 view landscape {
-  title "Application Stack"
+  title "Logos Stack"
   include *
 }
