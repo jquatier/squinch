@@ -14,9 +14,9 @@ run `squinch render <dir> --sync`, and commit both.
   and a self-warming index. The smallest project here that shows zones.
 - **internet-banking/** — the C4 model's own example (c4model.com/example,
   by Simon Brown, CC BY 4.0), redrawn: one model, with its System Context and
-  Container diagrams as two views. `expand` opens the system in place, so the
-  boundary, the outside systems and the relationship between them stay on the
-  page, as in the C4 Container diagram.
+  Container diagrams as two views of one diagram. The container view is
+  scoped to the system, so in the interactive export the system's card zooms
+  into it.
 - **storefront/** — C4-style altitudes (SPEC §10.2): a landscape of system cards,
   a zoomed service view with an aggregated edge and a context card, a `#pci`
   highlight view with notes, and a container frame via `expand`.

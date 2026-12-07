@@ -97,8 +97,10 @@ drift — see [examples/microservices](examples/microservices) for the source.
 
 Here is the [C4 model's own example](https://c4model.com/example), the
 Internet Banking System, as one Squinch model with two views: its System
-Context diagram and its Container diagram. The source is
-[examples/internet-banking](examples/internet-banking).
+Context diagram and its Container diagram. They are the same diagram at two
+altitudes, so in the interactive export clicking the Internet Banking System
+card zooms into its containers, and the breadcrumb zooms back out. The source
+is [examples/internet-banking](examples/internet-banking).
 
 <p align="center">
   <picture>
@@ -123,13 +125,16 @@ How the C4 abstractions map onto Squinch:
 | Container | an element inside the system, with its technology as `subtitle:` |
 | Relationship | `ui -> backend "Makes API requests to [JSON/HTTP]"` |
 | System Context diagram | `view context { include * }` |
-| Container diagram | `view containers { include *  expand banking }` |
+| Container diagram | `view containers { scope banking }`, the view the system's card zooms into |
 
-Two differences from the original are worth knowing. Element descriptions
-show on the cards and in hover cards rather than inside every box, and in the
+A few differences from the original are worth knowing. Element descriptions
+show on the cards and in hover cards rather than inside every box. In the
 System Context view the customer's two relationships into the system share
 one arrow with a `×2` badge, because they are the same two edges seen from
-further out. A few relationship labels are shortened to fit one line.
+further out. Zoomed in, the view is the system itself, so its name is the
+view's title rather than a drawn boundary, and the outside systems show only
+the relationships that reach inside it. A few relationship labels are
+shortened to fit one line.
 
 ## Tables and fields
 

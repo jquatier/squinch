@@ -7,7 +7,8 @@
 // Software System, drawn as a card, and the elements inside it are its
 // Containers, with the technology as their subtitle. The two systems outside
 // it are not broken down, so each is a single element marked `external`.
-// Both diagrams are views of this one model, so nothing is drawn twice.
+// Both diagrams are views of this one model, so nothing is drawn twice, and
+// in the interactive export the first zooms into the second.
 pack aws
 
 person customer "Personal Banking Customer" {
@@ -67,8 +68,9 @@ view context {
   include *
 }
 
+// Scoped to the system, so this is the view its card opens into: click
+// Internet Banking System in the context view and the diagram zooms in here.
 view containers {
   title "Container: Internet Banking System"
-  include *
-  expand banking
+  scope banking
 }
