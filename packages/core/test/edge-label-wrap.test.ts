@@ -100,3 +100,30 @@ describe("edge subtitles", () => {
     expect(lifted("gRPC").map((e) => e.subtitle)).toEqual([undefined]);
   });
 });
+
+describe("view titles", () => {
+  const titled = (title: string) => `a = sys/server "A"\nb = sys/database "B"\na -> b\nview v { title "${title}" }\n`;
+  const width = (out: string) => Number(/<svg [^>]*width="(\d+)"/.exec(out)![1]);
+  const SHORT_BODY = "Edge labels: wrapped, with a subtitle";
+  const TWO = "The quarterly regulatory reconciliation batch process and its settlement records, end to end";
+  const TOO_LONG = "word ".repeat(60).trim();
+
+  it("widens a narrow canvas to hold the title on one line", async () => {
+    const out = await svg(titled(SHORT_BODY));
+    expect(out).toContain(`>${SHORT_BODY}<`);
+    expect(width(out)).toBeGreaterThanOrEqual(Math.ceil(measure(SHORT_BODY, 19, "600")) + 36);
+  });
+
+  it("takes a second line past 600, and draws it whole", async () => {
+    const out = await svg(titled(TWO));
+    expect(out).not.toContain(`>${TWO}<`);
+    expect(out).not.toContain(`<title>${TWO}</title>`);
+    expect(width(out)).toBeLessThanOrEqual(600 + 36);
+    expect(warnings(titled(TWO)).filter((m) => m.startsWith("title of view"))).toEqual([]);
+  });
+
+  it("cuts past two lines, says so at check time, and keeps the whole title in a tooltip", async () => {
+    expect(warnings(titled(TOO_LONG))).toContain(`title of view \`v\` is ${TOO_LONG.length} characters — it will be cut off`);
+    expect(await svg(titled(TOO_LONG))).toContain(`<title>${TOO_LONG}</title>`);
+  });
+});

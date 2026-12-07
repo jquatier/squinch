@@ -87,13 +87,14 @@ export function labelFits(label: string, kind: keyof typeof WIDEST_TITLE_ROOM): 
 /** Text room in an edge label at its widest: the 240px pill less its 12px of
  *  padding. A label wider than this wraps, a subtitle is cut. */
 export const PILL_TEXT_W = 228;
-/** An edge label's lines: one line while it fits the pill, else two broken at
- *  the space that makes them most even (a long label reads as a block, not a
- *  full line and a stray word), and only then cut. `cut` says it was. */
-export function pillLines(
-  text: string, sizePx: number, family: FontFamily = "inter", maxPx: number = PILL_TEXT_W,
+/** A label on one line while it fits, else on two broken at the space that
+ *  makes them most even (a long label reads as a block, not a full line and a
+ *  stray word), and only then cut — `titleLines`' break, the tail ellipsized.
+ *  `cut` says it was. Edge labels and view titles both set this way. */
+export function balancedLines(
+  text: string, maxPx: number, sizePx: number, weight: FontWeight = "400", family: FontFamily = "inter",
 ): { lines: string[]; cut: boolean } {
-  const w = (t: string) => measure(t, sizePx, "400", family);
+  const w = (t: string) => measure(t, sizePx, weight, family);
   if (w(text) <= maxPx) return { lines: [text], cut: false };
   let best: [string, string] | undefined, widest = Infinity;
   for (let i = text.indexOf(" "); i > 0; i = text.indexOf(" ", i + 1)) {
@@ -102,9 +103,25 @@ export function pillLines(
     if (a && b && m <= maxPx && m < widest) { best = [a, b]; widest = m; }
   }
   if (best) return { lines: best, cut: false };
-  // a word wider than the pill stands on its own line in `wrapText`; cut it
-  const lines = wrapText(text, maxPx, sizePx, family, 2).map((l) => fit(l, maxPx, sizePx, "400", family));
-  return { lines, cut: lines.join(" ") !== text };
+  const lines = titleLines(text, maxPx, sizePx, weight, family);
+  return { lines, cut: titleCut(lines, text) };
+}
+
+/** An edge label's lines: `balancedLines` in the pill's text room at 11px. */
+export function pillLines(
+  text: string, sizePx: number, family: FontFamily = "inter", maxPx: number = PILL_TEXT_W,
+): { lines: string[]; cut: boolean } {
+  return balancedLines(text, maxPx, sizePx, "400", family);
+}
+
+/** A view title's widest line: the canvas widens this far for a title before
+ *  the title takes a second line. */
+export const VIEW_TITLE_W = 600;
+
+/** Whether a view title draws whole at the room it is always given: two lines
+ *  of 19px semibold at `VIEW_TITLE_W`. A wider diagram gives it more. */
+export function viewTitleFits(title: string): boolean {
+  return !balancedLines(title, VIEW_TITLE_W, 19, "600").cut;
 }
 
 /** Whether an edge label draws whole: two lines of an edge pill at 11px. */

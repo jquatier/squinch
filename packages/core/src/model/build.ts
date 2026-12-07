@@ -3,7 +3,7 @@
 // single model namespace: declarations are collected per file, resolution runs
 // across all of them (SPEC §2 "Projects").
 import type { SyntaxNode } from "@lezer/common";
-import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits } from "../metrics.js";
+import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits, viewTitleFits } from "../metrics.js";
 // @ts-ignore generated
 import { parser } from "../grammar/parser.js";
 import { iconExists, packExists, iconIds, allPackNames } from "./packs.js";
@@ -1966,7 +1966,13 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     const title = body.getChildren("TitleStmt")[0];
     const titleStr = title?.getChild("String");
     if (title && !titleStr) error(ctx, title, "`title` needs a quoted string", 'title "My Diagram"');
-    else if (titleStr) view.title = ctx.str(titleStr);
+    else if (titleStr) {
+      view.title = ctx.str(titleStr);
+      // it widens the canvas to 600, then takes two lines, then is cut
+      if (!viewTitleFits(view.title))
+        warn(ctx, title, `title of view \`${view.name}\` is ${view.title.length} characters — it will be cut off`,
+          "a title gets two lines: shorten it, and say the rest in the view's `about`");
+    }
     // `about`: one per view. A second would have to be joined to the first or
     // dropped, and choosing silently is the dropped-hint class the check forbids.
     const [about, ...more] = body.getChildren("AboutStmt");

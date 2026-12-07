@@ -55,7 +55,9 @@ test("switching view redraws the canvas", async ({ page }) => {
   await bar.getByRole("menuitemradio", { name: /^Order Service/ }).click();
   // the orders view shows that system's internals, which the landscape does not
   await expect(page.locator('[data-path="orders.api"]')).toBeVisible();
-  await expect(page.locator('[data-path="orders"]')).toHaveCount(0);
+  // and the system itself is the boundary drawn around them, no longer a card
+  await expect(page.locator('[data-path="orders"][data-kind="card"]')).toHaveCount(0);
+  await expect(page.locator('[data-path="orders"][data-kind="frame"]')).toHaveCount(1);
   // and the bar now stands there, with its siblings one click away
   await expect(bar.getByRole("button", { name: "Order Service" })).toHaveAttribute("aria-current", "page");
 });

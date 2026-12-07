@@ -1,7 +1,7 @@
 // Positioned + Theme (+ view annotations) → deterministic SVG string.
 // Integers, LF, fixed attribute order — the string is the artifact under
 // byte-identity tests.
-import { fit, measure, titleCut, titleLines, wrapText } from "../metrics.js";
+import { balancedLines, fit, measure, titleCut, titleLines, VIEW_TITLE_W, wrapText } from "../metrics.js";
 import { FONTS } from "../fonts.generated.js";
 import { iconMeta, packMonochrome, packFullBleed } from "../model/packs.js";
 import { iconAsset, symbolId } from "../packs/registry.js";
@@ -1187,8 +1187,19 @@ const META_ORDER = ["version", "commit", "date"];
  *  where a drawing's identity belongs — it used to sit bottom-right, which put
  *  the two things a reader needs first (what is this, which version) in the
  *  last place they look. Returns the band's height so the body can shift. */
-function headerDims(rc: RC, title: string | undefined, kv: Record<string, string>) {
-  if (!title && !Object.keys(kv).length) return { h: 0, segs: [] as [string, string][], chipW: 0 };
+function headerDims(rc: RC, title: string | undefined, kv: Record<string, string>, bodyW: number) {
+  if (!title && !Object.keys(kv).length) return { h: 0, segs: [] as [string, string][], chipW: 0, w: 0, lines: [] as string[] };
+  // The title works like any name: the canvas widens to hold it, up to
+  // VIEW_TITLE_W, then it takes a second line, and only then is it cut, with
+  // the check warning and the whole title in a tooltip. The titleblock's
+  // subtitle widens the canvas the same way and is cut past the same width.
+  const room = (text: string, size: number, weight: "400" | "600") =>
+    Math.max(bodyW - 36, Math.min(Math.ceil(measure(text, size, weight, rc.fam)), VIEW_TITLE_W));
+  const lines = title ? balancedLines(title, room(title, rc.fx(19), "600"), rc.fx(19), "600", rc.fam).lines : [];
+  const sub = kv.subtitle ? fit(kv.subtitle, room(kv.subtitle, rc.fx(11.5), "400"), rc.fx(11.5), "400", rc.fam) : undefined;
+  const w = Math.max(0,
+    ...lines.map((l) => Math.ceil(measure(l, rc.fx(19), "600", rc.fam))),
+    sub ? Math.ceil(measure(sub, rc.fx(11.5), "400", rc.fam)) : 0) + 36;
   const known = new Set([...META_ORDER, "subtitle"]);
   const segs: [string, string][] = [
     ...META_ORDER.filter((k) => kv[k]).map((k) => [k, kv[k]] as [string, string]),
@@ -1201,9 +1212,12 @@ function headerDims(rc: RC, title: string | undefined, kv: Record<string, string
     Math.ceil(measure(v, rc.fx(10.5), k === "commit" ? "400" : "500", k === "commit" ? "mono" : rc.fam)) +
     (META_ORDER.includes(k) ? 0 : Math.ceil(measure(`${k} `, rc.fx(10.5), "400", rc.fam))) + 14;
   const chipW = segs.length ? segs.reduce((a, [k, v]) => a + segW(k, v), 0) : 0;
-  const h = (title ? 24 : 0) + (kv.subtitle ? 16 : 0) + (segs.length ? 28 : 0);
-  return { h, segs, chipW };
+  const h = (title ? 24 + (lines.length - 1) * TITLE_LINE : 0) + (kv.subtitle ? 16 : 0) + (segs.length ? 28 : 0);
+  return { h, segs, chipW, w, lines, ...(sub ? { sub } : {}) };
 }
+
+/** Baseline to baseline when a view title takes two lines. */
+const TITLE_LINE = 23;
 
 function header(
   rc: RC, x: number, y: number, title: string | undefined, kv: Record<string, string>,
@@ -1216,16 +1230,22 @@ function header(
     // subtitle under it. Negative, so the measured width is an overestimate
     // and nothing it is fitted against can overflow.
     ty += 18;
+    const cut = titleCut(dims.lines, title);
     L.push(
-      `<text x="${x}" y="${ty}" font-size="${rc.fx(19)}" font-weight="600" letter-spacing="-.01em" fill="${t.ink}">${esc(title)}</text>`,
+      (cut ? "<g>" : "") +
+      dims.lines.map((l, i) =>
+        `<text x="${x}" y="${ty + i * TITLE_LINE}" font-size="${rc.fx(19)}" font-weight="600" letter-spacing="-.01em" fill="${t.ink}">${esc(l)}</text>`).join("") +
+      (cut ? `<title>${esc(title)}</title></g>` : ""),
     );
     rc.faces.add("inter:600");
-    ty += 6;
+    ty += 6 + (dims.lines.length - 1) * TITLE_LINE;
   }
   if (kv.subtitle) {
     ty += 12;
+    const shown = dims.sub ?? kv.subtitle;
     L.push(
-      `<text x="${x}" y="${ty}" font-size="${rc.fx(11.5)}" fill="${t.muted}">${esc(kv.subtitle)}</text>`,
+      `<text x="${x}" y="${ty}" font-size="${rc.fx(11.5)}" fill="${t.muted}">${esc(shown)}` +
+      (shown !== kv.subtitle ? `<title>${esc(kv.subtitle)}</title>` : "") + `</text>`,
     );
     ty += 4;
   }
@@ -1904,7 +1924,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   let padX = 0, padY = 0, width = p.width;
   // The header sits above everything, so the body shifts down by its height —
   // the same padY machinery notes already use for a diagram that grew upward.
-  const hd = headerDims(rc, opts.title, opts.titleblock ?? {});
+  const hd = headerDims(rc, opts.title, opts.titleblock ?? {}, p.width);
   let headerH = hd.h ? hd.h + 22 : 0;
   if (opts.notes?.length) {
     // Notes are placed on the body alone. The header and the legend band sit
@@ -1925,7 +1945,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   const contentH = height;
   if (headerH) {
     header(rc, 18, 14, opts.title, opts.titleblock ?? {}, hd, chrome);
-    width = Math.max(width, hd.chipW + 36);
+    width = Math.max(width, hd.chipW + 36, hd.w);
   }
   // `about` sets under the header, at a measure that follows the canvas: the
   // canvas widens to the narrowest measure rather than squeezing the prose

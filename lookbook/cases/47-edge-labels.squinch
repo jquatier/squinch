@@ -20,6 +20,6 @@ shopper -> web.ui "Browses"
 web.api -> payments "Charges cards" { subtitle: "REST/HTTPS" }
 
 view labels {
-  title "Edge labels"
+  title "Edge labels: wrapped, with a subtitle"
   scope web
 }

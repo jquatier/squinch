@@ -555,6 +555,12 @@ too. Themes style them as callouts. A note beside a node has its room kept there
 the layout — inside the node's own container or zone when it is in one — and a note
 on an edge has its room kept beside that wire; the authored side never changes.
 
+The `title` heads the view, top-left. Like any name it is never clipped by the
+drawing under it: the canvas widens to hold it, up to 600, then it takes a second
+line, broken where the two come out most even, and only past two lines is it cut,
+with the check warning and the whole title in a tooltip. The titleblock's
+`subtitle` widens the canvas the same way and is cut past the same width.
+
 `about` is the view's own prose: set in the header under the title and subtitle,
 at a reading measure that follows the canvas (360–560 px), with the drawing moved
 down to make room. One per view — a second is an error, because joining or
