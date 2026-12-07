@@ -9,7 +9,7 @@ import type { Theme } from "../themes/index.js";
 // SHELF_H is layout's: the shelf is inside the card height it sets, so the
 // strip the renderer fills and the room the card reserves are one number.
 import { parseProse, setProse, CODE_PAD, type ProseFont, type SetProse } from "../prose.js";
-import { pillDims, noteFont, NOTE_GUTTER, SHELF_H, ROW_H, CARD_HEAD_H, FIELD_ROW_H, CHIP_PAD, CHIP_GAP, FIELD_GAP, REF_ARROW_W } from "../layout/layout.js";
+import { pillDims, PILL_LINE, PILL_SUB_LINE, noteFont, NOTE_GUTTER, SHELF_H, ROW_H, CARD_HEAD_H, FIELD_ROW_H, CHIP_PAD, CHIP_GAP, FIELD_GAP, REF_ARROW_W } from "../layout/layout.js";
 import type { Positioned, PEdge, PNode, PZone, PFrame, LegendSwatch, PLegendEntry } from "../layout/layout.js";
 import type { EdgeAnimate, EdgeMark, Hue, SNote, ZoneKind } from "../model/types.js";
 import { MARK_HALF } from "../layout/sizes.js";
@@ -1302,7 +1302,9 @@ function drawProse(set: SetProse, x: number, y: number, f: ProseFont, ink: strin
 
 interface Pill {
   x: number; y: number; w: number; h: number;
-  mx: number; label: string; dimmed: boolean;
+  mx: number; lines: string[]; sub?: string; dimmed: boolean;
+  /** What the pill had to cut, whole, for its tooltip. */
+  full?: string;
   edgeId?: string;
 }
 
@@ -1335,19 +1337,21 @@ function computePills(p: Positioned, rc: RC, edgeMatches: (e: PEdge) => boolean)
   const pills: Pill[] = [];
   for (const e of p.edges) {
     if (!e.label) continue;
-    const dims = pillDims(e.label, { metrics: rc.fam, scale: rc.t.font.scale });
+    const dims = pillDims(e.label, { metrics: rc.fam, scale: rc.t.font.scale }, e.subtitle);
     // A labelled edge without a reservation cannot happen for engine-produced
     // layouts; the midpoint fallback keeps a hand-built `Positioned` (tests,
     // future tooling) drawing its label rather than silently dropping it.
     const r = e.labelRect ?? {
       x: Math.round((e.points[0].x + e.points[e.points.length - 1].x) / 2 - dims.w / 2),
-      y: Math.round((e.points[0].y + e.points[e.points.length - 1].y) / 2) - 9,
-      w: dims.w, h: 18,
+      y: Math.round((e.points[0].y + e.points[e.points.length - 1].y) / 2 - dims.h / 2),
+      w: dims.w, h: dims.h,
     };
-    const py = r.y + Math.round((r.h - 18) / 2);
+    const py = r.y + Math.round((r.h - dims.h) / 2);
+    const cut = dims.lines.join(" ") !== e.label || (!!e.subtitle && dims.sub !== e.subtitle);
     pills.push({
-      x: r.x, y: py, w: r.w, h: 18, mx: r.x + Math.round(r.w / 2),
-      label: dims.label, dimmed: !edgeMatches(e), edgeId: e.id,
+      x: r.x, y: py, w: r.w, h: dims.h, mx: r.x + Math.round(r.w / 2),
+      lines: dims.lines, ...(dims.sub ? { sub: dims.sub } : {}), dimmed: !edgeMatches(e), edgeId: e.id,
+      ...(cut ? { full: [e.label, e.subtitle].filter(Boolean).join("\n") } : {}),
     });
   }
   return pills;
@@ -1434,7 +1438,13 @@ function pillMarkup(pill: Pill, rc: RC): string {
   const op = pill.dimmed ? ` opacity="${DIM}"` : "";
   return (
     `<g${op}>` + box(rc, pill.x, pill.y, pill.w, pill.h, 2, t.surface, t.border, 1) +
-    `<text x="${pill.mx}" y="${pill.y + 13}" text-anchor="middle" font-size="${rc.fx(11)}" fill="${t.muted}">${esc(pill.label)}</text></g>`
+    pill.lines.map((l, i) =>
+      `<text x="${pill.mx}" y="${pill.y + 13 + i * PILL_LINE}" text-anchor="middle" font-size="${rc.fx(11)}" fill="${t.muted}">${esc(l)}</text>`).join("") +
+    (pill.sub
+      ? `<text x="${pill.mx}" y="${pill.y + 13 + (pill.lines.length - 1) * PILL_LINE + PILL_SUB_LINE}" text-anchor="middle" font-size="${rc.fx(10)}" fill="${t.faint}">${esc(pill.sub)}</text>`
+      : "") +
+    (pill.full ? `<title>${esc(pill.full)}</title>` : "") +
+    `</g>`
   );
 }
 

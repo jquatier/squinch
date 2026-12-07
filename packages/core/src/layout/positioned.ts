@@ -36,6 +36,8 @@ export interface PZone {
 export interface PEdge {
   id: string; from: string; to: string;
   label?: string; async: boolean;
+  /** Drawn as a quieter line under the label, inside its pill. */
+  subtitle?: string;
   animate?: import("../model/types.js").EdgeAnimate;
   style?: "dashed" | "dotted";
   count: number;

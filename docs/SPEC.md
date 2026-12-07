@@ -377,6 +377,7 @@ api <-> cache "read/write"          // bidirectional
 web -- cdn                          // undirected association
 
 get -> db "query" {                 // edge attribute block
+  subtitle: "DynamoDB API"            // a quieter line under the label
   description: "Point reads by order id"
   tags:    #hot-path
   animate: false
@@ -387,6 +388,19 @@ get -> db "query" {                 // edge attribute block
 
 Rules: an edge may appear anywhere its two endpoints are both in scope; duplicate edges
 (same endpoints, same label) merge with a warning; labels are optional.
+
+**Labels and `subtitle:`** — an edge's label works like a leaf's name: its pill
+widens to fit, up to 240, then the label takes a second line, broken where the
+two lines come out most even, and only past two lines is it cut, with the check
+warning and the full text in a tooltip. `subtitle:` is the edge's quieter second
+line, drawn under the label at 10px: what the call runs over — `JSON/HTTPS`,
+`gRPC`, `MySQL protocol` — the C4 relationship's technology. It is one line, cut
+past the pill's width with a warning, and it needs a label to hang from: on an
+unlabelled edge the check warns that it is not drawn. `tech:` and `technology:`
+point at it, as they do on a leaf. A lifted arrow keeps the subtitle only when
+every edge it stands for says the same (§lifting rule 4), so the technology of
+one container's call drops away at the altitude where the system draws as one
+card.
 
 **`style:`** — `solid | dashed | dotted`. Sync edges default to solid, async to
 dashed; the pattern is a presentation attribute, so it survives PNG export.
@@ -746,7 +760,7 @@ re-anchors them deterministically:
    the summary has no visible end and the detail draws instead — the C4 habit of
    stating each relationship at the altitude it is read.
 4. A merged arrow keeps styling only on unanimous agreement: when every constituent
-   shares the same arrow kind, `animate`, `style` and `color`, the arrow carries them;
+   shares the same arrow kind, `animate`, `style`, `color` and `subtitle`, the arrow carries them;
    any disagreement renders style-neutral (solid, medium), and the styling
    reappears at the altitude where those edges are native. (An all-`~>` bundle
    has always kept its dashes and drift; this codifies that.)

@@ -90,6 +90,9 @@ export interface VEdge {
   from: string;
   to: string;
   label?: string;
+  /** The edge's quieter second line — what the call runs over (SPEC §4). A
+   *  merged arrow keeps it only when every member says the same. */
+  subtitle?: string;
   async: boolean;
   /** Which animation, if any (SPEC §edges). Async edges default to `flow`
    *  unless `animate: false`; sync edges are still unless they opt in. */
@@ -146,6 +149,10 @@ const styleOf = (e: SEdge): "dashed" | "dotted" | undefined => {
   if (s === "dashed" || s === "dotted") return s;
   return e.arrow === "~>" ? "dashed" : undefined;
 };
+
+/** An edge's subtitle, as a spread: absent when it has none. */
+const subOf = (e: SEdge): { subtitle?: string } =>
+  e.attrs.subtitle ? { subtitle: e.attrs.subtitle } : {};
 
 const parentOf = (p: string) => (p.includes(".") ? p.slice(0, p.lastIndexOf(".")) : "");
 const topOf = (p: string) => p.split(".")[0];
@@ -663,7 +670,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     if (!lifted) {
       nativeKeys.add(`${f}|${t}`);
       edges.push({
-        id: e.id, from: f, to: t, label: e.label, async: e.arrow === "~>",
+        id: e.id, from: f, to: t, label: e.label, ...subOf(e), async: e.arrow === "~>",
         animate: animateOf(e), style: styleOf(e), count: 1,
         tags: e.tags, color: e.color, heads: headsOf(e.arrow),
         ...(e.marks ? { marks: e.marks } : {}),
@@ -709,7 +716,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       if (es.length === 1) {
         const e = es[0];
         return {
-          id: e.id, from: g.from, to: g.to, label: e.label, async: e.arrow === "~>",
+          id: e.id, from: g.from, to: g.to, label: e.label, ...subOf(e), async: e.arrow === "~>",
           animate: animateOf(e), style: styleOf(e), count: 1,
           tags: e.tags, color: e.color, heads: headsOf(e.arrow),
         };
@@ -720,6 +727,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
         id: `agg:${g.from}|${g.to}${i ? `#${i}` : ""}`,
         from: g.from, to: g.to,
         label: es[0].label,
+        ...(es.every((e) => e.attrs.subtitle === es[0].attrs.subtitle) ? subOf(es[0]) : {}),
         async: es.every((e) => e.arrow === "~>"),
         animate: es.every((e) => animateOf(e) === agreedAnimate) ? agreedAnimate : undefined,
         style: es.every((e) => styleOf(e) === agreedStyle) ? agreedStyle : undefined,

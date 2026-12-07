@@ -609,3 +609,13 @@ Source: [`cases/46-backgrounds.squinch`](cases/46-backgrounds.squinch)
 | light | dark |
 |---|---|
 | ![](out/46-backgrounds.opened.light.svg) | ![](out/46-backgrounds.opened.dark.svg) |
+
+## Edge Labels
+
+Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip. `subtitle:` is the quieter line under it: what the call runs over, the C4 relationship's technology.
+
+Source: [`cases/47-edge-labels.squinch`](cases/47-edge-labels.squinch)
+
+| light | dark |
+|---|---|
+| ![](out/47-edge-labels.labels.light.svg) | ![](out/47-edge-labels.labels.dark.svg) |

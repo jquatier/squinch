@@ -1,9 +1,9 @@
 {
   "corpus": {
-    "views": 290,
+    "views": 291,
     "totals": {
       "crossings": 20,
-      "bends": 855,
+      "bends": 851,
       "kinks": 0,
       "nearMiss": 0,
       "lopsided": 139,
@@ -13,7 +13,7 @@
     }
   },
   "corpus, turned right": {
-    "views": 283,
+    "views": 284,
     "totals": {
       "crossings": 23,
       "bends": 1189,

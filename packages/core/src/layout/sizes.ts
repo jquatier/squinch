@@ -2,7 +2,7 @@
 // they hold and the theme's font. Shared by the planner (which hands sizes to
 // the engine), the annotation passes and the renderer — one source of truth,
 // so room is always reserved for the thing that is actually drawn.
-import { fit, measure, type FontFamily } from "../metrics.js";
+import { fit, measure, pillLines, PILL_TEXT_W, type FontFamily } from "../metrics.js";
 import { parseProse, setProse, type ProseFont, type SetProse } from "../prose.js";
 import type { VNode, FieldRow } from "../view/resolve.js";
 import type { ThemeFont } from "../themes/index.js";
@@ -74,11 +74,31 @@ const NOTE_TEXT_W = NOTE_MAX_W - 24 - NOTE_GUTTER;
  *  is for a different pill than the one drawn. Cap 240 mirrors computePills'
  *  maxW; the canvas-width term is unknowable before layout and only ever
  *  shrinks tiny diagrams, where a slightly generous reservation is harmless. */
-export function pillDims(text: string, font: Pick<ThemeFont, "metrics" | "scale">): { label: string; w: number; h: number } {
-  const fx11 = Math.round(11 * font.scale);
-  const label = fit(text, 240 - 12, fx11, "400", font.metrics);
-  return { label, w: Math.round(measure(label, fx11, "400", font.metrics)) + 12, h: 18 };
+export function pillDims(
+  text: string, font: Pick<ThemeFont, "metrics" | "scale">, subtitle?: string,
+): PillDims {
+  const fx11 = Math.round(11 * font.scale), fx10 = Math.round(10 * font.scale);
+  const { lines } = pillLines(text, fx11, font.metrics);
+  const sub = subtitle ? fit(subtitle, PILL_TEXT_W, fx10, "400", font.metrics) : undefined;
+  const widest = Math.max(
+    ...lines.map((l) => measure(l, fx11, "400", font.metrics)),
+    sub ? measure(sub, fx10, "400", font.metrics) : 0,
+  );
+  return {
+    lines, ...(sub ? { sub } : {}),
+    w: Math.round(widest) + 12,
+    h: PILL_H + (lines.length - 1) * PILL_LINE + (sub ? PILL_SUB_LINE : 0),
+  };
 }
+
+/** A pill one line tall; its text sits on a baseline 13px down. */
+export const PILL_H = 18;
+/** Each further line of a wrapped label. */
+export const PILL_LINE = 13;
+/** The subtitle's line under the label, at 10px. */
+export const PILL_SUB_LINE = 12;
+/** An edge label's pill: its label lines, its subtitle, and the box they need. */
+export interface PillDims { lines: string[]; sub?: string; w: number; h: number }
 
 /** The box a note will render as, and the lines inside it — the single source
  *  of truth shared by every path that places one (edge notes, layer notes, the

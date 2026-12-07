@@ -3,7 +3,7 @@
 // single model namespace: declarations are collected per file, resolution runs
 // across all of them (SPEC §2 "Projects").
 import type { SyntaxNode } from "@lezer/common";
-import { drawable, labelFits } from "../metrics.js";
+import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits } from "../metrics.js";
 // @ts-ignore generated
 import { parser } from "../grammar/parser.js";
 import { iconExists, packExists, iconIds, allPackNames } from "./packs.js";
@@ -88,7 +88,10 @@ function textsInModel(model: SModel): [string, string, Loc, string | undefined][
     const d = c.attrs["description"];
     if (d) out.push([`description of \`${c.name}\``, d, c.loc, c.file]);
   }
-  for (const e of model.edges) if (e.label) out.push([`edge label`, e.label, e.loc, e.file]);
+  for (const e of model.edges) {
+    if (e.label) out.push([`edge label`, e.label, e.loc, e.file]);
+    if (e.attrs.subtitle) out.push([`edge subtitle`, e.attrs.subtitle, e.loc, e.file]);
+  }
   for (const z of model.zones) {
     if (z.label) out.push([`zone \`${z.id}\``, z.label, z.loc, z.file]);
     if (z.detail) out.push([`detail of zone \`${z.id}\``, z.detail, z.loc, z.file]);
@@ -1409,7 +1412,10 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     // check contract forbids. Values follow the zone-colour pattern; keys get
     // a warning because SPEC names an attr (`description`) that parses ahead
     // of being wired.
-    const EDGE_ATTR_KEYS = ["description", "animate", "style", "color", "from", "to"];
+    const EDGE_ATTR_KEYS = ["description", "subtitle", "animate", "style", "color", "from", "to"];
+    // what a call runs over is the edge's subtitle, as it is a leaf's; the C4
+    // word for it (and the leaf's own aliases) point there
+    const EDGE_SUBTITLE_ALIASES = ["tech", "technology", "protocol", "stack", "caption", "sub"];
     const color = meta.attrs.color ? checkHue(ctx, node, meta.attrs.color) : undefined;
     // one attribute for both ends is the other natural spelling of a
     // relationship; it is answered with the marks, below
@@ -1418,7 +1424,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       if (EDGE_ATTR_KEYS.includes(key) || key === relKey) continue;
       // `to` is two letters: offered as a did-you-mean it would claim every
       // short unknown key (`tls`, `on`, `ttl`)
-      const sug = suggest(key, EDGE_ATTR_KEYS.filter((k) => k !== "to"));
+      const sug = EDGE_SUBTITLE_ALIASES.includes(key) ? "subtitle" : suggest(key, EDGE_ATTR_KEYS.filter((k) => k !== "to"));
       warn(ctx, node, `unknown edge attribute \`${key}\``,
         sug ? `did you mean \`${sug}\`?` : `one of: ${EDGE_ATTR_KEYS.join(", ")}`);
     }
@@ -1671,6 +1677,24 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       `subtitle is ${n.subtitle.length} characters — it will be cut off`,
       "keep it to a few words; put the rest in `description:`",
     );
+  }
+
+  // An edge label wraps to two lines before it is cut, and its subtitle is
+  // one line: the same nudge as a name, measured the same way. A subtitle
+  // draws under its label, so on an unlabelled edge there is nothing to hang
+  // it from.
+  for (const e of model.edges) {
+    const ctx = { name: e.file ?? "input" } as Ctx;
+    if (e.label && !edgeLabelFits(e.label))
+      warn(ctx, e.loc, `edge label is ${e.label.length} characters — it will be cut off`,
+        "a label gets two lines: shorten it, and put what the call runs over in `subtitle:` or the rest in `description:`");
+    const sub = e.attrs.subtitle;
+    if (sub && !e.label)
+      warn(ctx, e.loc, "`subtitle:` on an edge without a label is not drawn — it is the line under the label",
+        `give the edge a label: \`${e.from} ${e.arrow} ${e.to} "…" { subtitle: ${JSON.stringify(sub)} }\``);
+    else if (sub && !edgeSubtitleFits(sub))
+      warn(ctx, e.loc, `edge subtitle is ${sub.length} characters — it will be cut off`,
+        "a subtitle is one line: keep it to what the call runs over, and put the rest in `description:`");
   }
 
   // Text the bundled faces cannot draw. `measure` falls back to an average

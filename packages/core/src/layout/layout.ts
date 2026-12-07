@@ -65,7 +65,7 @@ export async function layoutView(
     for (const [node, pt] of [[e.from, w.points[0]], [e.to, w.points[w.points.length - 1]]] as const)
       ports.push({ edge: e.id, node, side: wallOf(rect(node), pt), x: pt.x, y: pt.y });
     return {
-      id: e.id, from: e.from, to: e.to, label: e.label, async: e.async, animate: e.animate, style: e.style,
+      id: e.id, from: e.from, to: e.to, label: e.label, ...(e.label && e.subtitle ? { subtitle: e.subtitle } : {}), async: e.async, animate: e.animate, style: e.style,
       count: e.count, tags: e.tags, color: e.color, heads: e.heads, points: w.points, labelRect: w.label,
       ...(e.marks && !straight ? { marks: e.marks } : {}),
       ...(p.problem.wires.find((x) => x.id === e.id)?.bundle?.startsWith("wrap") ? { via: "bus" as const } : {}),
@@ -123,12 +123,14 @@ export async function layoutView(
     const i = p.edgeNote.get(e.id), r = e.labelRect;
     if (i === undefined || !r) continue;
     const nt = noteBox(view.notes![i].text, font), cx = r.x + Math.round(r.w / 2), cy = r.y + Math.round(r.h / 2);
-    const pill = e.label ? pillDims(e.label, font).w + (badgeWidth(p.graph.flow, e.id, font) ? badgeWidth(p.graph.flow, e.id, font) + BADGE_GAP : 0) : 0;
+    const dims = e.label ? pillDims(e.label, font, e.subtitle) : undefined;
+    const pill = dims ? dims.w + (badgeWidth(p.graph.flow, e.id, font) ? badgeWidth(p.graph.flow, e.id, font) + BADGE_GAP : 0) : 0;
+    const half = dims ? Math.round(dims.h / 2) : 0;
     const across = r.w >= 2 * (noteOff(pill) + nt.w); // reserved across the wire: it runs down here
     boxes.set(i, across
       ? { x: cx + noteOff(pill), y: cy - Math.round(nt.h / 2), w: nt.w, h: nt.h }
-      : { x: cx - Math.round(nt.w / 2), y: cy + (pill ? 9 : 0) + NOTE_CLEAR, w: nt.w, h: nt.h });
-    if (e.label) e.labelRect = { x: cx - Math.round(pill / 2), y: cy - 9, w: pill, h: 18 };
+      : { x: cx - Math.round(nt.w / 2), y: cy - half + (dims?.h ?? 0) + NOTE_CLEAR, w: nt.w, h: nt.h });
+    if (dims) e.labelRect = { x: cx - Math.round(pill / 2), y: cy - half, w: pill, h: dims.h };
     else delete e.labelRect;
   }
 

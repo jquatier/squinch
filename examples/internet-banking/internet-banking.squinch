@@ -1,12 +1,13 @@
 // The Internet Banking System, the C4 model's own example
 // (c4model.com/example), redrawn in Squinch: its System Context and
-// Container diagrams. Original by Simon Brown, CC BY 4.0. A few relationship
-// labels are shortened to fit on one line.
+// Container diagrams. Original by Simon Brown, CC BY 4.0.
 //
 // How the C4 abstractions map: a `person` is a Person; a `system` is a
 // Software System, drawn as a card, and the elements inside it are its
 // Containers, with the technology as their subtitle. The two systems outside
 // it are not broken down, so each is a single element marked `external`.
+// A relationship's technology is the edge's `subtitle:`, drawn as a quieter
+// line under its label.
 // Both diagrams are views of this one model, so nothing is drawn twice, and
 // in the interactive export the first zooms into the second.
 pack aws
@@ -42,9 +43,9 @@ system banking "Internet Banking System" {
   }
 
   static  -> ui         "Delivers"
-  ui      -> backend    "Makes API requests to [JSON/HTTP]"
-  backend -> statements "Reads and writes [AWS S3 API/HTTP]"
-  backend -> db         "Reads and writes [MySQL protocol]"
+  ui      -> backend    "Makes API requests to"    { subtitle: "JSON/HTTP" }
+  backend -> statements "Reads from and writes to" { subtitle: "AWS S3 API/HTTP" }
+  backend -> db         "Reads from and writes to" { subtitle: "MySQL protocol" }
 }
 
 email = aws/simple-email-service "Amazon Web Services Simple Email Service" external {
@@ -62,14 +63,14 @@ core = sys/landmark "Core Banking System" external {
 // work. Zoomed out, the container edges lift onto the system and fold into
 // its label; zoomed in, the system has no box of its own to end on, so the
 // container edges draw instead.
-customer -> banking        "Views balances, makes payments using"
+customer -> banking        "Views account balances and makes payments using"
 customer -> banking.static "Loads the UI from"
-customer -> banking.ui     "Views balances, makes payments using"
+customer -> banking.ui     "Views account balances and makes payments using"
 banking -> email           "Sends e-mails to customers using"
-banking -> core            "Gets account info, makes payments using"
+banking -> core            "Gets bank account information from and makes payments using"
 
-banking.backend -> email   "Sends e-mails using [AWS SES API/HTTP]"
-banking.backend -> core    "Makes API requests to [XML/HTTPS]"
+banking.backend -> email   "Sends e-mails to customers using" { subtitle: "AWS SES API/HTTP" }
+banking.backend -> core    "Makes API requests to"            { subtitle: "XML/HTTPS" }
 email -> customer          "Sends e-mails to"
 
 view context {

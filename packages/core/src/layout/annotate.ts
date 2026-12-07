@@ -10,7 +10,7 @@ import { fit, measure } from "../metrics.js";
 import type { ViewGraph } from "../view/resolve.js";
 import type { ThemeFont } from "../themes/index.js";
 import type { PEdge, PFrame, PNode, PZone, Positioned } from "./positioned.js";
-import { CHIP_H } from "./sizes.js";
+import { CHIP_H, pillDims } from "./sizes.js";
 
 type Font = Pick<ThemeFont, "metrics" | "scale">;
 type Rect = { x: number; y: number; w: number; h: number };
@@ -87,7 +87,8 @@ export function annotate(
       // With a pill, the reservation covers both and either end of it is free.
       // Put the badge at the end nearest the wire: the number then reads as
       // belonging to that line rather than to whatever pill it sits beside.
-      const vertical = r.h > r.w;
+      // taller than the pill it holds: the reservation runs down the wire
+      const vertical = r.h > r.w && r.h > pillDims(e.label, font, e.subtitle).h;
       const near = nearestPoint(e.points, r.x + r.w / 2, r.y + r.h / 2);
       if (vertical) {
         const atTop = near.y <= r.y + r.h / 2;
@@ -104,16 +105,19 @@ export function annotate(
   }
 
   // the DRAWN pill, not the reservation: a reservation can be taller (it
-  // doubles as the gap spacer), and chips historically avoided the 18-tall
+  // doubles as the gap spacer), and chips historically avoided the
   // pill the renderer draws centred inside it — feeding them the raw
   // reservation shifted 7 views by 3px at the gate
   // e.label too, not just labelRect: a reservation without a label is not a
   // pill. The renderer ignores it (`if (!e.label)`); obstacles must too.
-  const pillRects = pEdges.filter((e) => e.label && e.labelRect).map((e) => ({
-    x: e.labelRect!.x,
-    y: e.labelRect!.y + Math.round((e.labelRect!.h - 18) / 2),
-    w: e.labelRect!.w, h: 18, edgeId: e.id,
-  }));
+  const pillRects = pEdges.filter((e) => e.label && e.labelRect).map((e) => {
+    const h = pillDims(e.label!, font, e.subtitle).h;
+    return {
+      x: e.labelRect!.x,
+      y: e.labelRect!.y + Math.round((e.labelRect!.h - h) / 2),
+      w: e.labelRect!.w, h, edgeId: e.id,
+    };
+  });
 
   const chips: Positioned["chips"] = [];
   {

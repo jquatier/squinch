@@ -115,8 +115,8 @@ components or the layout: the diagram shows them.
    dashed, related things sit together. If you could not view the image, say
    so in the hand-over and make no claim about how the layout looks.
 4. Labels are short noun phrases. A `subtitle:` of a few words says what a
-   leaf runs on or who owns it; anything longer goes in `description`, never
-   the label.
+   leaf runs on or who owns it, or what an edge runs over (`JSON/HTTPS`);
+   anything longer goes in `description`, never the label.
 5. Model semantics honestly: request/response is `->`; anything that queues,
    buffers or fans out is `~>`. If the prose says stream, queue, topic, event,
    publishes, emits, feeds, notifies or subscribes — Kinesis, Kafka, SQS, SNS,
@@ -180,6 +180,8 @@ system shop "Order Service" {         // systems/containers nest arbitrarily
   db ~> sync "DynamoDB stream"        // async edge (dashed); label optional
   api -> create { tags: #hot-path }   // edges take tags and attrs too
   api -> db { color: amber }          // a hue on the stroke and head
+  api -> db "Reads from" { subtitle: "DynamoDB API" }  // a quieter line under
+                                      // the label: the protocol or technology
   a <-> b                             // bidirectional;  a -- b  undirected
 }
 

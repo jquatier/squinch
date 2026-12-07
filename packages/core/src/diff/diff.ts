@@ -282,6 +282,13 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
       // Styling attrs are cosmetic by definition, but invisible changes make a
       // reviewer distrust the diff — a PR that switches an edge to `packets`
       // should say so.
+      // what the call runs over, like a leaf's subtitle above
+      if ((b.attrs.subtitle ?? "") !== (a.attrs.subtitle ?? ""))
+        add({
+          kind: "changed", weight: "cosmetic", subject: "edge", id: edgeId(a),
+          detail: `${a.from} → ${a.to} subtitle`,
+          before: b.attrs.subtitle ?? "(none)", after: a.attrs.subtitle ?? "(none)",
+        });
       for (const key of ["animate", "style", "color"] as const)
         if ((b.attrs[key] ?? "") !== (a.attrs[key] ?? ""))
           add({

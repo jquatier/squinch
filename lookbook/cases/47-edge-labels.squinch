@@ -1,0 +1,25 @@
+// Edge labels work like a leaf's name: the pill widens to fit, then the label
+// takes a second line, broken where the two come out most even, and only past
+// two lines is it cut, with the check warning and the whole label in a
+// tooltip. `subtitle:` is the quieter line under it: what the call runs over,
+// the C4 relationship's technology.
+person shopper "Shopper"
+
+system web "Storefront" {
+  ui = sys/app-window "Web App" { subtitle: "React" }
+  api = sys/server "Storefront API" { subtitle: "Go" }
+  db = sys/database "Catalog" datastore
+
+  ui -> api "Fetches the catalog and places orders through" { subtitle: "JSON/HTTPS" }
+  api -> db "Reads products from" { subtitle: "PostgreSQL wire protocol" }
+}
+
+payments = logos/stripe "Stripe" external
+
+shopper -> web.ui "Browses"
+web.api -> payments "Charges cards" { subtitle: "REST/HTTPS" }
+
+view labels {
+  title "Edge labels"
+  scope web
+}

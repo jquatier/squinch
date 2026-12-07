@@ -507,19 +507,21 @@ export function plan(model: SModel, view: SView, font: Font): Plan {
   });
   const reserve = (e: ViewGraph["edges"][number]): Wire["label"] => {
     const badge = badgeWidth(graph.flow, e.id, font);
-    const pill = e.label ? pillDims(e.label, font).w + (badge ? badge + BADGE_GAP : 0) : 0;
+    const dims = e.label ? pillDims(e.label, font, e.subtitle) : undefined;
+    const pill = dims ? dims.w + (badge ? badge + BADGE_GAP : 0) : 0;
+    const pillH = dims?.h ?? 0;
     const note = edgeNote.has(e.id) ? noteBox(view.notes![edgeNote.get(e.id)!].text, font) : undefined;
     // (a flow badge on an unlabelled wire is a bead that reserves nothing —
     // except on a marked wire, where it needs a place clear of both marks)
-    if (!note) return pill ? { w: pill, h: 18 } : badge && e.marks && view.layout.lines !== "straight" ? { w: badge, h: 18 } : undefined;
+    if (!note) return pill ? { w: pill, h: pillH } : badge && e.marks && view.layout.lines !== "straight" ? { w: badge, h: 18 } : undefined;
     // The pill stays centred on the wire and the note stands off to one side
     // of it — so the reservation, which the engine centres on the wire, is
     // that much to both sides: across the wire where it runs down, along it
     // where it runs rightward.
     const off = noteOff(pill);
     return flowAt(e) === "down"
-      ? { w: 2 * (off + note.w), h: Math.max(pill ? 18 : 0, note.h) }
-      : { w: Math.max(pill, note.w), h: 2 * ((pill ? 9 : 0) + NOTE_CLEAR + note.h) };
+      ? { w: 2 * (off + note.w), h: Math.max(pillH, note.h) }
+      : { w: Math.max(pill, note.w), h: 2 * (Math.round(pillH / 2) + NOTE_CLEAR + note.h) };
   };
   /** The flow of the container a wire's two ends part in — where its label stands. */
   const flowAt = (e: ViewGraph["edges"][number]): Dir => {

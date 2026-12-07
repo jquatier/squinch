@@ -84,6 +84,39 @@ export function labelFits(label: string, kind: keyof typeof WIDEST_TITLE_ROOM): 
   return !titleCut(titleLines(label, WIDEST_TITLE_ROOM[kind], 13), label);
 }
 
+/** Text room in an edge label at its widest: the 240px pill less its 12px of
+ *  padding. A label wider than this wraps, a subtitle is cut. */
+export const PILL_TEXT_W = 228;
+/** An edge label's lines: one line while it fits the pill, else two broken at
+ *  the space that makes them most even (a long label reads as a block, not a
+ *  full line and a stray word), and only then cut. `cut` says it was. */
+export function pillLines(
+  text: string, sizePx: number, family: FontFamily = "inter", maxPx: number = PILL_TEXT_W,
+): { lines: string[]; cut: boolean } {
+  const w = (t: string) => measure(t, sizePx, "400", family);
+  if (w(text) <= maxPx) return { lines: [text], cut: false };
+  let best: [string, string] | undefined, widest = Infinity;
+  for (let i = text.indexOf(" "); i > 0; i = text.indexOf(" ", i + 1)) {
+    const a = text.slice(0, i).trimEnd(), b = text.slice(i + 1).trimStart();
+    const m = Math.max(w(a), w(b));
+    if (a && b && m <= maxPx && m < widest) { best = [a, b]; widest = m; }
+  }
+  if (best) return { lines: best, cut: false };
+  // a word wider than the pill stands on its own line in `wrapText`; cut it
+  const lines = wrapText(text, maxPx, sizePx, family, 2).map((l) => fit(l, maxPx, sizePx, "400", family));
+  return { lines, cut: lines.join(" ") !== text };
+}
+
+/** Whether an edge label draws whole: two lines of an edge pill at 11px. */
+export function edgeLabelFits(label: string): boolean {
+  return !pillLines(label, 11).cut;
+}
+
+/** Whether an edge subtitle draws whole: one line of an edge pill at 10px. */
+export function edgeSubtitleFits(subtitle: string): boolean {
+  return measure(subtitle, 10, "400") <= PILL_TEXT_W;
+}
+
 /** Greedy word-wrap against the committed metrics tables, ellipsizing the last
  *  line — for one-face text drawn in a fixed number of lines. Prose (a note,
  *  a view's `about`) is never cut and wraps in `prose.ts` instead; it moved
