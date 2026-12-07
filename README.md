@@ -132,8 +132,8 @@ to the system, which the System Context view draws with its label, and the
 two edges into its containers, which fold into that one when zoomed out. A
 few differences from the original are worth knowing. Element descriptions
 show on the cards and in hover cards rather than inside every box. Zoomed in,
-the view is the system itself, so its name is the view's title rather than a
-drawn boundary. A few relationship labels are shortened to fit one line.
+the system draws as a boundary around its containers, with the people and
+systems it talks to outside it. A few relationship labels are shortened to fit one line.
 
 ## Tables and fields
 

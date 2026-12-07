@@ -2,11 +2,11 @@
   "corpus": {
     "views": 290,
     "totals": {
-      "crossings": 24,
-      "bends": 845,
+      "crossings": 20,
+      "bends": 849,
       "kinks": 0,
       "nearMiss": 0,
-      "lopsided": 134,
+      "lopsided": 139,
       "offCentre": 0,
       "unstraight": 9,
       "labelOnWire": 0
@@ -15,13 +15,13 @@
   "corpus, turned right": {
     "views": 283,
     "totals": {
-      "crossings": 27,
-      "bends": 1241,
+      "crossings": 23,
+      "bends": 1175,
       "kinks": 0,
       "nearMiss": 0,
-      "lopsided": 130,
+      "lopsided": 133,
       "offCentre": 0,
-      "unstraight": 3,
+      "unstraight": 4,
       "labelOnWire": 0
     }
   },
@@ -29,7 +29,7 @@
     "views": 35,
     "totals": {
       "crossings": 64,
-      "bends": 560,
+      "bends": 556,
       "kinks": 1,
       "nearMiss": 0,
       "lopsided": 89,
@@ -42,7 +42,7 @@
     "views": 32,
     "totals": {
       "crossings": 65,
-      "bends": 642,
+      "bends": 638,
       "kinks": 2,
       "nearMiss": 0,
       "lopsided": 85,
@@ -55,7 +55,7 @@
     "views": 35,
     "totals": {
       "crossings": 2,
-      "bends": 373,
+      "bends": 375,
       "kinks": 1,
       "nearMiss": 0,
       "lopsided": 52,
@@ -68,10 +68,10 @@
     "views": 30,
     "totals": {
       "crossings": 2,
-      "bends": 413,
+      "bends": 411,
       "kinks": 0,
       "nearMiss": 0,
-      "lopsided": 46,
+      "lopsided": 47,
       "offCentre": 0,
       "unstraight": 2,
       "labelOnWire": 0

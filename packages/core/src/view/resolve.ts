@@ -321,15 +321,20 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     }
   }
 
-  // ── 2a. SPIKE: the scope as a drawn boundary ────────────────────────────
-  // A view scoped to a container stands inside it; this draws that container
-  // as the outermost frame around its interior, C4-style, with context cards
-  // outside. Spike toggle: SQUINCH_BOUNDARY=1. The frame is drawn but is not
-  // a lift target, so edges naming the scope behave exactly as before.
-  const boundaryOn =
-    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SQUINCH_BOUNDARY === "1";
+  // ── 2a. the scope as a drawn boundary ───────────────────────────────────
+  // A view scoped to a container stands inside it, so it draws that container
+  // as the outermost frame around its interior, C4-style, with the context it
+  // earns outside. The frame is drawn but is not a lift target, so edges
+  // naming the scope behave exactly as they do without it. A view with
+  // nothing outside drops it again (step 4½): a box around the whole picture
+  // separates nothing.
   const scopeC = scope ? model.containers.get(scope) : undefined;
-  const scopeFrame = boundaryOn && scopeC ? scope : undefined;
+  // Layout nests zones ⊃ frames, never the other way, so a zone drawn around
+  // part of the scope's interior (a VPC holding some of its services) keeps
+  // the view unframed: the zone already says where the line runs.
+  const zoneWithin = scopeC !== undefined &&
+    model.zones.some((z) => z.members.some((m) => m.startsWith(`${scope}.`)));
+  let scopeFrame = scopeC && !zoneWithin ? scope : undefined;
   if (scopeFrame && scopeC) {
     for (const f of frames) if (!f.frame) f.frame = scopeFrame;
     for (const child of scopeC.children) if (!frameOf.has(child)) frameOf.set(child, scopeFrame);
@@ -618,6 +623,15 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       visible = visible.filter((p) => p !== target && !p.startsWith(`${target}.`));
       contextSet.delete(target);
     }
+  }
+
+  // ── 4½. a boundary needs an outside ────────────────────────────────────
+  if (scopeFrame && !visible.some((p) => !p.startsWith(`${scopeFrame}.`))) {
+    const sf = scopeFrame;
+    frames.splice(frames.findIndex((f) => f.path === sf), 1);
+    for (const f of frames) if (f.frame === sf) f.frame = undefined;
+    for (const [child, fr] of frameOf) if (fr === sf) frameOf.delete(child);
+    scopeFrame = undefined;
   }
 
   // ── 5. edge lifting + aggregation over the final visible set ─────────────

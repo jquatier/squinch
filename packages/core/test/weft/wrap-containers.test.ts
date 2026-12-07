@@ -49,7 +49,8 @@ export const cases: Case[] = [
     folds: { line: 3 }, right: ["line"] },
   { name: "a view standing inside a wide container, with its surroundings",
     src: `caller = box "Caller"\nsystem farm "Workers" {\n  q = box "Queue"\n${boxes(range("w", 10))}\n${range("w", 10).map((w) => `  q -> ${w}`).join("\n")}\n}\nstore = box "Store"\ncaller -> farm.q\nfarm.w3 -> store\nfarm.w8 -> store\nview v { scope farm\n  layout { wrap 5 }\n}\n`,
-    folds: { "": 5 } },
+    // the view stands inside `farm`, drawn as its boundary frame
+    folds: { farm: 5 } },
 ];
 
 type R = { x: number; y: number; w: number; h: number };

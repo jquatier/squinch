@@ -646,6 +646,14 @@ A deterministic rule stack, evaluated in fixed order:
 
 1. **Scope children**: the scope's *direct* children — containers as cards, leaves as
    icons. Exactly one level deep; depth is opened deliberately via `expand`.
+   The scope itself draws as the outermost frame around them — the C4 system
+   boundary — with whatever the view brings in from outside (context, `detail`,
+   `include`) around it. It is only a drawing: edges naming the scope lift as
+   they would without it, and nothing attaches to its border. A view with
+   nothing outside the scope draws no boundary, since a box around the whole
+   picture separates nothing; nor does one where a zone holds part of the
+   scope's interior, since zones nest around frames and never inside them, and
+   the zone already says where the line runs.
    `expand` itself obeys the same rule: it opens the scope's own children, one
    level, and frames never nest — with one deliberate exception, `expand *`,
    which opens **every** visible container to leaf depth and lets the frames it

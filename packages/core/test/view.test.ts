@@ -162,7 +162,12 @@ pay.api -> ledger.post
     const g = resolveView(model, view("orders-detail"));
     // a frame carries its container's mark for the header chip — the first
     // leaf's icon here, since `handlers` never named one
-    expect(g.frames).toEqual([{ path: "orders.handlers", label: "API Handlers", icon: { pack: "aws", id: "lambda" } }]);
+    // the view stands inside `orders`, drawn as its boundary; the opened
+    // container nests in it
+    expect(g.frames).toEqual([
+      { path: "orders", label: "Order Service", icon: { pack: "aws", id: "api-gateway" }, color: undefined },
+      { path: "orders.handlers", frame: "orders", label: "API Handlers", icon: { pack: "aws", id: "lambda" } },
+    ]);
     const create = g.nodes.find((n) => n.path === "orders.handlers.create")!;
     expect(create.frame).toBe("orders.handlers");
     // internals visible → api edges are native again, no ×2 aggregate
@@ -171,7 +176,7 @@ pay.api -> ledger.post
     // geometric containment
     const { layoutView } = await import("../src/layout/layout.js");
     const { positioned } = await layoutView(model, view("orders-detail"));
-    const f = positioned.frames[0];
+    const f = positioned.frames.find((x) => x.path === "orders.handlers")!;
     for (const child of positioned.nodes.filter((n) => n.frame === f.path)) {
       expect(child.x).toBeGreaterThan(f.x);
       expect(child.y).toBeGreaterThan(f.y);
@@ -440,7 +445,10 @@ view v {${viewBody}
     const built = buildModel(doc("\n  scope svc\n  expand workers\n  detail client"));
     expect(built.ok, JSON.stringify(built.diagnostics)).toBe(true);
     const g = resolveView(built.model, built.model.views.find((v) => v.name === "v")!);
-    expect(g.frames).toEqual([{ path: "svc.workers", label: "Workers", icon: { pack: "builtin", id: "box" } }]);
+    expect(g.frames).toEqual([
+      { path: "svc", label: "Service", icon: { pack: "builtin", id: "box" }, color: undefined },
+      { path: "svc.workers", frame: "svc", label: "Workers", icon: { pack: "builtin", id: "box" } },
+    ]);
     expect(g.edges.map((e) => `${e.from}>${e.to}`).sort()).toEqual([
       "client>svc.workers",
       "svc.workers>svc.db",
@@ -514,8 +522,9 @@ view v {
       doc("\n  scope svc\n  expand workers\n  detail client\n  exclude workers.w1\n  exclude workers.w2"),
     );
     const g = resolveView(built.model, built.model.views.find((v) => v.name === "v")!);
-    // no members → no frame, and the edges that would have attached to it go too
-    expect(g.frames).toEqual([]);
+    // no members → no frame, and the edges that would have attached to it go
+    // too; only the view's own boundary remains
+    expect(g.frames.map((f) => f.path)).toEqual(["svc"]);
     expect(g.edges.map((e) => `${e.from}>${e.to}`)).toEqual([]);
   });
 
@@ -644,7 +653,7 @@ view full { expand * }
   it("composes with scope: only that subtree opens", () => {
     const scoped = { ...full(), name: "s", scope: "a" };
     const g = resolveView(built.model, scoped);
-    expect(g.frames.map((f) => f.path).sort()).toEqual(["a.inner", "a.inner.core"]);
+    expect(g.frames.map((f) => f.path).sort()).toEqual(["a", "a.inner", "a.inner.core"]);
     expect(g.nodes.some((n) => n.path === "b.w" && n.kind !== "context-card")).toBe(false);
   });
 
