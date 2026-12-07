@@ -108,7 +108,7 @@ export const EXAMPLES: { name: string; group: string; source: string }[] = [
   {
     "name": "Lifted aggregate",
     "group": "Lookbook",
-    "source": "// Zoomed out, several connections between the same two systems collapse into a\n// single line with a count on it. Zoom in and the individual connections are\n// still there.\npack aws\n\nsystem front \"Frontend\" {\n  description: \"Customer-facing surfaces\"\n  glyph: sys/app-window\n  web    = aws/lambda \"Web BFF\"\n  mobile = aws/lambda \"Mobile BFF\"\n}\n\nsystem back \"Backend\" {\n  description: \"Domain services\"\n  glyph: sys/code\n  orders  = aws/lambda \"Orders\"\n  catalog = aws/lambda \"Catalog\"\n}\n\nfront.web -> back.orders \"checkout\"\nfront.web -> back.catalog \"browse\"\nfront.mobile -> back.orders \"checkout\"\nfront.mobile -> back.catalog \"browse\"\n\nview landscape {\n  include *\n}\n"
+    "source": "// Zoomed out, connections between the same two systems keep their labels: one\n// line for each thing they say, and one line for those that say the same\n// thing. Zoom in and each connection runs to the part it reaches.\npack aws\n\nsystem front \"Frontend\" {\n  description: \"Customer-facing surfaces\"\n  glyph: sys/app-window\n  web    = aws/lambda \"Web BFF\"\n  mobile = aws/lambda \"Mobile BFF\"\n}\n\nsystem back \"Backend\" {\n  description: \"Domain services\"\n  glyph: sys/code\n  orders  = aws/lambda \"Orders\"\n  catalog = aws/lambda \"Catalog\"\n}\n\nfront.web -> back.orders \"checkout\"\nfront.web -> back.catalog \"browse\"\nfront.mobile -> back.orders \"checkout\"\nfront.mobile -> back.catalog \"browse\"\n\nview landscape {\n  include *\n}\n"
   },
   {
     "name": "Descriptions",

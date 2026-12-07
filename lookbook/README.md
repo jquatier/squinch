@@ -116,7 +116,7 @@ Source: [`cases/11-async-mesh.squinch`](cases/11-async-mesh.squinch)
 
 ## Lifted Aggregate
 
-Zoomed out, several connections between the same two systems collapse into a single line with a count on it. Zoom in and the individual connections are still there.
+Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing. Zoom in and each connection runs to the part it reaches.
 
 Source: [`cases/12-lifted-aggregate.squinch`](cases/12-lifted-aggregate.squinch)
 
