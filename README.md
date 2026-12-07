@@ -112,7 +112,7 @@ is [examples/internet-banking](examples/internet-banking).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.containers.dark.svg">
-    <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI makes JSON/HTTP API requests to the Backend, and the Backend reads and writes the Statement Store and the Database. The customer, the e-mail service and the Core Banking System sit outside the boundary." src="examples/internet-banking/internet-banking.containers.light.svg" width="820">
+    <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI makes JSON/HTTP API requests to the Backend, and the Backend reads and writes the Statement Store and the Database. The customer, the e-mail service and the Core Banking System sit around it, and the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.containers.light.svg" width="820">
   </picture>
 </p>
 
@@ -123,18 +123,17 @@ How the C4 abstractions map onto Squinch:
 | Person | `person customer "Personal Banking Customer"` |
 | Software system | `system banking "Internet Banking System" { … }`, drawn as a card; one you don't break down is a single element marked `external` |
 | Container | an element inside the system, with its technology as `subtitle:` |
-| Relationship | `ui -> backend "Makes API requests to [JSON/HTTP]"` |
+| Relationship | `ui -> backend "Makes API requests to [JSON/HTTP]"`; one declared on the system itself labels the arrow zoomed out |
 | System Context diagram | `view context { include * }` |
-| Container diagram | `view containers { scope banking }`, the view the system's card zooms into |
+| Container diagram | `view containers { scope banking  include customer, email }`, the view the system's card zooms into; naming the two outside systems keeps the e-mail between them |
 
-A few differences from the original are worth knowing. Element descriptions
-show on the cards and in hover cards rather than inside every box. In the
-System Context view the customer's two relationships into the system share
-one arrow with a `×2` badge, because they are the same two edges seen from
-further out. Zoomed in, the view is the system itself, so its name is the
-view's title rather than a drawn boundary, and the outside systems show only
-the relationships that reach inside it. A few relationship labels are
-shortened to fit one line.
+The customer's relationship is stated at both altitudes, as in C4: one edge
+to the system, which the System Context view draws with its label, and the
+two edges into its containers, which fold into that one when zoomed out. A
+few differences from the original are worth knowing. Element descriptions
+show on the cards and in hover cards rather than inside every box. Zoomed in,
+the view is the system itself, so its name is the view's title rather than a
+drawn boundary. A few relationship labels are shortened to fit one line.
 
 ## Tables and fields
 

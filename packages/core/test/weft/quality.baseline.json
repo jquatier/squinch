@@ -3,7 +3,7 @@
     "views": 290,
     "totals": {
       "crossings": 24,
-      "bends": 839,
+      "bends": 845,
       "kinks": 0,
       "nearMiss": 0,
       "lopsided": 134,
@@ -16,12 +16,12 @@
     "views": 283,
     "totals": {
       "crossings": 27,
-      "bends": 1237,
+      "bends": 1241,
       "kinks": 0,
       "nearMiss": 0,
       "lopsided": 130,
       "offCentre": 0,
-      "unstraight": 4,
+      "unstraight": 3,
       "labelOnWire": 0
     }
   },

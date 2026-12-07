@@ -57,6 +57,9 @@ core = sys/landmark "Core Banking System" external {
   description: "Handles core banking functions including customer information, bank account management, transactions, etc."
 }
 
+// The relationship as the System Context diagram tells it. Zoomed out, the
+// two edges below lift onto this same pair, so they fold into this label.
+customer -> banking        "Views balances, makes payments using"
 customer -> banking.static "Loads the UI from"
 customer -> banking.ui     "Views balances, makes payments using"
 banking.backend -> email   "Sends e-mails using [AWS SES API/HTTP]"
@@ -73,4 +76,7 @@ view context {
 view containers {
   title "Container: Internet Banking System"
   scope banking
+  // The e-mail the service sends the customer is between two outside
+  // systems, which a zoomed view leaves out unless they are named.
+  include customer, email
 }

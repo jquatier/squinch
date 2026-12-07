@@ -1467,3 +1467,76 @@ ${viewBody}
     expect(ONE("include *\npreview pair")).toEqual([]);
   });
 });
+
+describe("a native edge summarises what lifts onto its pair", () => {
+  const src = `pack aws
+person customer "Customer"
+system bank "Bank" {
+  web = aws/cloudfront "Web"
+  app = aws/amplify "App"
+  web -> app
+}
+mail = aws/ses "Mail" external
+customer -> bank "Banks using"
+customer -> bank.web "Loads from"
+customer -> bank.app "Pays using"
+bank.app -> mail "Sends with"
+mail -> customer "E-mails"
+view context { include * }
+view inside { scope bank }
+view inside-named { scope bank
+  include customer, mail }
+view opened { include *  expand bank }`;
+  const built = buildModel(src);
+  const v = (name: string) => built.model.views.find((x) => x.name === name)!;
+  const wires = (name: string) =>
+    resolveView(built.model, v(name)).edges.map((e) => `${e.from}>${e.to}:${e.label ?? ""}`).sort();
+
+  it("zoomed out, the lifted edges fold into the declared one: its label, no ×2 beside it", () => {
+    expect(wires("context")).toEqual([
+      "bank>mail:Sends with",
+      "customer>bank:Banks using",
+      "mail>customer:E-mails",
+    ]);
+  });
+
+  it("zoomed in, the summary has no visible end and the detail draws", () => {
+    expect(wires("inside")).toEqual([
+      "bank.app>mail:Sends with",
+      "bank.web>bank.app:",
+      "customer>bank.app:Pays using",
+      "customer>bank.web:Loads from",
+    ]);
+  });
+
+  it("naming two context neighbours brings back the edge between them, without a warning", () => {
+    const g = resolveView(built.model, v("inside-named"));
+    expect(g.edges.some((e) => e.from === "mail" && e.to === "customer")).toBe(true);
+    expect(g.diagnostics.filter((d) => /changed nothing/.test(d.message))).toEqual([]);
+  });
+
+  it("including an interior element that is already drawn still warns", () => {
+    const m = buildModel(`pack aws
+system s "S" {
+  a = aws/lambda "A"
+}
+view v { scope s
+  include s.a }`).model;
+    const g = resolveView(m, m.views.find((x) => x.name === "v")!);
+    expect(g.diagnostics.some((d) => /changed nothing/.test(d.message))).toBe(true);
+  });
+
+  it("with only lifted edges on a pair, the ×N trunk is unchanged", () => {
+    const m = buildModel(`pack aws
+person c "C"
+system s "S" {
+  a = aws/lambda "A"
+  b = aws/lambda "B"
+}
+c -> s.a "one"
+c -> s.b "two"
+view v { include * }`).model;
+    const e = resolveView(m, m.views[0]).edges.find((x) => x.from === "c")!;
+    expect(e.label).toBe("×2");
+  });
+});

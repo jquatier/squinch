@@ -59,7 +59,7 @@
 <title>Internet Banking System
 Allows customers to view information about their bank accounts and make payments via the web.</title>
 </g>
-<g><rect x="347" y="115" width="26" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="360" y="128" text-anchor="middle" font-size="11" fill="#9C9B94">×2</text></g>
+<g><rect x="251" y="115" width="219" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="361" y="128" text-anchor="middle" font-size="11" fill="#9C9B94">Views balances, makes payments using</text></g>
 <g><rect x="92" y="263" width="232" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="208" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails using [AWS SES API/HTTP]</text></g>
 <g><rect x="410" y="263" width="204" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="512" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Makes API requests to [XML/HTTPS]</text></g>
 <g><rect x="23" y="183" width="99" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="73" y="196" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails to</text></g>

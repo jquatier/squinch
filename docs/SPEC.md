@@ -727,7 +727,12 @@ re-anchors them deterministically:
 3. Edges lifting to the same visible (source, target) pair **merge into one aggregate
    edge**: single constituent keeps its label; multiple render a count badge (`×3`).
    In SPA/VSCode, hover/click lists the constituent relations with jump-links to the
-   view where each is native.
+   view where each is native. A **native** edge on the same pair summarises them:
+   declare `customer -> bank "Banks using"` beside `customer -> bank.web` and
+   `customer -> bank.app`, and zoomed out the two lifted edges fold into the
+   declared one, which draws with its own label and no badge. Zoomed into `bank`
+   the summary has no visible end and the detail draws instead — the C4 habit of
+   stating each relationship at the altitude it is read.
 4. Aggregates keep styling only on unanimous agreement: when every constituent
    shares the same arrow kind, `animate`, `style` and `color`, the trunk carries them;
    any disagreement renders style-neutral (solid, medium), and the styling

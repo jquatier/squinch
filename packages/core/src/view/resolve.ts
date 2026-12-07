@@ -549,7 +549,14 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     let added = 0;
     for (const target of targets) {
       explicitSet.add(target);
-      if (visible.includes(target)) continue;
+      if (visible.includes(target)) {
+        // A context card it already was, but naming it makes it explicit: it
+        // no longer has to earn its spot, and its edges to other named
+        // outsiders now draw (`include customer, email` brings back the e-mail
+        // the service sends its customer). That is a change, so no warning.
+        if (contextSet.has(target)) added++;
+        continue;
+      }
       added++;
       visible.push(target);
       if (!scope || !target.startsWith(`${scope}.`)) contextSet.add(target);
@@ -609,6 +616,11 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
   const groups = new Map<string, Group>();
   const edges: VEdge[] = [];
   const groupSlot = new Map<string, number>(); // key → index in edges[]
+  // A native edge between two visible elements speaks for that pair at this
+  // altitude: edges that lift onto the same (source, target) are the detail
+  // it summarises, so they fold into it instead of drawing a second, ×N trunk
+  // beside it (`customer -> banking "Uses"` over `customer -> banking.ui`).
+  const nativeKeys = new Set<string>();
   for (const e of model.edges) {
     const f = liftIn(e.from, v);
     const t = liftIn(e.to, v);
@@ -621,6 +633,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     if (frameSet.has(t) && f.startsWith(`${t}.`)) continue;
     const lifted = f !== e.from || t !== e.to;
     if (!lifted) {
+      nativeKeys.add(`${f}|${t}`);
       edges.push({
         id: e.id, from: f, to: t, label: e.label, async: e.arrow === "~>",
         animate: animateOf(e), style: styleOf(e), count: 1,
@@ -636,8 +649,13 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     }
     groups.get(key)!.edges.push(e);
   }
+  const folded = new Set<number>();
   for (const [key, g] of groups) {
     const slot = groupSlot.get(key)!;
+    if (nativeKeys.has(key)) {
+      folded.add(slot);
+      continue;
+    }
     if (g.edges.length === 1) {
       const e = g.edges[0];
       edges[slot] = {
@@ -669,6 +687,8 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       };
     }
   }
+  // Drop the slots reserved for folded groups, last first so indices hold.
+  for (const i of [...folded].sort((a, b) => b - a)) edges.splice(i, 1);
 
   // Context exists to show how the scope connects outward. An edge between two
   // *outsiders* is their business, not this view's — suppress it, or zooming
