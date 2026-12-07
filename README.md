@@ -93,6 +93,44 @@ edges that crossed the boundary re-anchor themselves, aggregating behind a count
 badge when several collapse into one. Nothing is duplicated, so nothing can
 drift — see [examples/microservices](examples/microservices) for the source.
 
+## The C4 model, in Squinch
+
+Here is the [C4 model's own example](https://c4model.com/example), the
+Internet Banking System, as one Squinch model with two views: its System
+Context diagram and its Container diagram. The source is
+[examples/internet-banking](examples/internet-banking).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.context.dark.svg">
+    <img alt="System Context diagram: the Personal Banking Customer uses the Internet Banking System, which sends e-mails through Amazon Web Services Simple Email Service and makes API requests to the Core Banking System; the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.context.light.svg" width="640">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.containers.dark.svg">
+    <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI makes JSON/HTTP API requests to the Backend, and the Backend reads and writes the Statement Store and the Database. The customer, the e-mail service and the Core Banking System sit outside the boundary." src="examples/internet-banking/internet-banking.containers.light.svg" width="820">
+  </picture>
+</p>
+
+How the C4 abstractions map onto Squinch:
+
+| C4 | Squinch |
+| --- | --- |
+| Person | `person customer "Personal Banking Customer"` |
+| Software system | `system banking "Internet Banking System" { … }`, drawn as a card; one you don't break down is a single element marked `external` |
+| Container | an element inside the system, with its technology as `subtitle:` |
+| Relationship | `ui -> backend "Makes API requests to [JSON/HTTP]"` |
+| System Context diagram | `view context { include * }` |
+| Container diagram | `view containers { include *  expand banking }` |
+
+Two differences from the original are worth knowing. Element descriptions
+show on the cards and in hover cards rather than inside every box, and in the
+System Context view the customer's two relationships into the system share
+one arrow with a `×2` badge, because they are the same two edges seen from
+further out. A few relationship labels are shortened to fit one line.
+
 ## Tables and fields
 
 A table, collection or topic can carry its schema. Write a `fields { }` block
