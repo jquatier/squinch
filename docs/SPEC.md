@@ -106,7 +106,11 @@ working tree or the clock would make two renders of one file disagree.
 `description` and `tags` are available on **every** node, container, and edge.
 A description is prose: it renders as a container's card tagline and in hover
 cards, and never inside a leaf — one line at 11px held about thirty characters
-of it, so the old `show descriptions` view toggle is retired and warns.
+of it, so the old `show descriptions` view toggle is retired and warns. A
+tagline works like a name: one line while it fits, then two lines broken where
+they come out most even, the card widening past its usual 320 (to 360, then
+400) only when that keeps the two lines whole, and only then cut, with the
+check warning and the whole text in hover.
 Container tags are inherited by everything inside (tag `shop` with `#pci` and
 all its children match `#pci`).
 
@@ -117,6 +121,9 @@ Leaves only: a `person` has no line under its name and a card's is its
 past 24 characters the check warns, and a leaf widens to fit what it holds, up to
 240 for a subtitle. A long label takes a wider leaf up to 320, then a second line,
 and only then is cut, with the check warning and the full text in a tooltip.
+Outside a scoped view's interior a leaf is drawn as a context card and drops
+its subtitle, except an `external` one: what it is ("Software System") is true
+from any altitude.
 `link` makes a leaf's or person's title a hyperlink that opens in a new tab:
 `api = aws/lambda "API" { link: "https://runbooks.example.com/api" }`. It takes
 an absolute `http` or `https` URL in quotes, and anything else is a check error.

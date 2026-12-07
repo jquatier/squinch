@@ -925,8 +925,10 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       external: n.kinds.includes("external") || undefined,
       description: n.description,
       // a context leaf is scenery and drops its subtitle the way a context
-      // card drops its shelf; a person never had one
-      subtitle: kind === "leaf" ? n.subtitle : undefined,
+      // card drops its shelf — except an external one, whose subtitle is
+      // usually what it is ("Software System"), true from any altitude;
+      // a person never had one
+      subtitle: kind === "leaf" || (kind === "context-leaf" && n.kinds.includes("external")) ? n.subtitle : undefined,
       // kept on a context leaf: where it points is still true from out here
       link: n.link,
       frame: frameOf.get(path),

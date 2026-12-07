@@ -200,3 +200,43 @@ describe("review fixes", () => {
     expect(g.nodes.find((n) => n.path === "a.s.l")?.frame).toBe("a");
   });
 });
+
+describe("card descriptions", () => {
+  const BANK = "Allows customers to view information about their bank accounts and make payments via the web.";
+  const card = (desc: string) =>
+    `system bank "Internet Banking System" {\n description: "${desc}"\n icon: sys/landmark\n web = sys/server "Web"\n}\nc = sys/server "C"\nc -> bank\nview v { include * }\n`;
+  const cardW = (out: string) => {
+    const g = /<g data-path="bank" data-kind="card">\s*<rect x="\d+" y="\d+" width="(\d+)"/.exec(out);
+    return Number(g![1]);
+  };
+
+  it("a short description stays one line on a card of the usual width", async () => {
+    const out = await svg(card("Online banking for customers."));
+    expect(out).toContain(">Online banking for customers.<");
+    expect(cardW(out)).toBeLessThanOrEqual(320);
+  });
+
+  it("a long one takes two lines, and the card widens only as far as keeps them whole", async () => {
+    const out = await svg(card(BANK));
+    expect(out).toContain(">Allows customers to view information about their<");
+    expect(out).toContain(">bank accounts and make payments via the web.<");
+    expect(cardW(out)).toBe(360);
+    expect(warnings(card(BANK)).filter((m) => m.startsWith("description of"))).toEqual([]);
+  });
+
+  it("past 400 on two lines it is cut, says so at check time, and keeps the whole text on hover", async () => {
+    const long = `${BANK} ${BANK}`;
+    expect(warnings(card(long))).toContain(`description of \`bank\` is ${long.length} characters — it will be cut off on its card`);
+    const out = await svg(card(long));
+    expect(cardW(out)).toBe(400);
+    expect(out).toContain(long);
+  });
+
+  it("an external leaf keeps its subtitle when it is drawn as context", () => {
+    const m = buildModel(`system s "S" {\n a = sys/server "A"\n}\next = sys/server "Ext" external { subtitle: "Software System" }\nother = sys/server "Other" { subtitle: "Internal" }\n`
+      + `s.a -> ext\ns.a -> other\nview v { scope s\n include ext, other }\n`).model!;
+    const g = resolveView(m, m.views.find((v) => v.name === "v")!);
+    expect(g.nodes.find((n) => n.path === "ext")).toMatchObject({ kind: "context-leaf", subtitle: "Software System" });
+    expect(g.nodes.find((n) => n.path === "other")?.subtitle).toBeUndefined();
+  });
+});

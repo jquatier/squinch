@@ -17,15 +17,15 @@
 <path d="M 360 151 L 366 143 L 354 143 Z" fill="#8D8C84"/>
 </g>
 <g>
-<path d="M 208 247 L 208 303" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
-<path d="M 208 303 L 214 295 L 202 295 Z" fill="#8D8C84"/>
+<path d="M 192 247 L 192 303" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
+<path d="M 192 303 L 198 295 L 186 295 Z" fill="#8D8C84"/>
 </g>
 <g>
-<path d="M 512 247 L 512 303" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
-<path d="M 512 303 L 518 295 L 506 295 Z" fill="#8D8C84"/>
+<path d="M 528 247 L 528 303" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
+<path d="M 528 303 L 534 295 L 522 295 Z" fill="#8D8C84"/>
 </g>
 <g>
-<path d="M 72 303 L 72 112 Q 72 104 80 104 L 328 104 Q 336 104 336 96 L 336 88" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
+<path d="M 64 303 L 64 112 Q 64 104 72 104 L 328 104 Q 336 104 336 96 L 336 88" fill="none" stroke="#8D8C84" stroke-width="1.5"/>
 <path d="M 336 88 L 330 96 L 342 96 Z" fill="#8D8C84"/>
 </g>
 <g data-path="customer" data-kind="person">
@@ -48,21 +48,20 @@
 <text x="472" y="334" font-size="13" font-weight="500" fill="#EDEDEA">Core Banking System</text>
 <text x="472" y="350" font-size="11" fill="#7A796F">Software System</text>
 </g>
-<path d="M224 247 V251 A8 8 0 0 0 232 259 H488 A8 8 0 0 0 496 251 V247 Z" fill="#1B1B1E" filter="url(#sq-shadow)"/><path d="M224 247 V251 A8 8 0 0 0 232 259 H488 A8 8 0 0 0 496 251 V247" fill="none" stroke="#33333A" stroke-width="1"/><path d="M212.25 247 A8 8 0 0 0 220 253 H500 A8 8 0 0 0 507.75 247 Z" fill="#202023" filter="url(#sq-shadow)"/><path d="M212.25 247 A8 8 0 0 0 220 253 H500 A8 8 0 0 0 507.75 247" fill="none" stroke="#33333A" stroke-width="1"/>
+<path d="M204 247 V251 A8 8 0 0 0 212 259 H508 A8 8 0 0 0 516 251 V247 Z" fill="#1B1B1E" filter="url(#sq-shadow)"/><path d="M204 247 V251 A8 8 0 0 0 212 259 H508 A8 8 0 0 0 516 251 V247" fill="none" stroke="#33333A" stroke-width="1"/><path d="M192.25 247 A8 8 0 0 0 200 253 H520 A8 8 0 0 0 527.75 247 Z" fill="#202023" filter="url(#sq-shadow)"/><path d="M192.25 247 A8 8 0 0 0 200 253 H520 A8 8 0 0 0 527.75 247" fill="none" stroke="#33333A" stroke-width="1"/>
 <g data-path="banking" data-kind="card">
-<rect x="200" y="151" width="320" height="96" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
-<clipPath id="sq-cardclip-320-96"><rect x="0" y="0" width="320" height="96" rx="8"/></clipPath>
-<g transform="translate(200,151)" clip-path="url(#sq-cardclip-320-96)"><rect x="0" y="0" width="3" height="96" fill="url(#sq-accent)"/></g>
-<rect x="217" y="179" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="224" y="186" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-landmark" x="229" y="191" width="16" height="16"/></g>
-<text x="269" y="197" font-size="15" font-weight="500" fill="#EDEDEA">Internet Banking System</text>
-<text x="269" y="212" font-size="11" fill="#9C9B94">Allows customers to view information abo…</text>
-<title>Internet Banking System
-Allows customers to view information about their bank accounts and make payments via the web.</title>
+<rect x="180" y="151" width="360" height="96" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<clipPath id="sq-cardclip-360-96"><rect x="0" y="0" width="360" height="96" rx="8"/></clipPath>
+<g transform="translate(180,151)" clip-path="url(#sq-cardclip-360-96)"><rect x="0" y="0" width="3" height="96" fill="url(#sq-accent)"/></g>
+<rect x="197" y="179" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="204" y="186" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-landmark" x="209" y="191" width="16" height="16"/></g>
+<text x="249" y="191" font-size="15" font-weight="500" fill="#EDEDEA">Internet Banking System</text>
+<text x="249" y="206" font-size="11" fill="#9C9B94">Allows customers to view information about their</text>
+<text x="249" y="219" font-size="11" fill="#9C9B94">bank accounts and make payments via the web.</text>
 </g>
 <g><rect x="283" y="112" width="154" height="31" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="360" y="125" text-anchor="middle" font-size="11" fill="#9C9B94">Views account balances</text><text x="360" y="138" text-anchor="middle" font-size="11" fill="#9C9B94">and makes payments using</text></g>
-<g><rect x="114" y="263" width="189" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="209" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails to customers using</text></g>
-<g><rect x="421" y="263" width="182" height="31" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="512" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Gets bank account information</text><text x="512" y="289" text-anchor="middle" font-size="11" fill="#9C9B94">from and makes payments using</text></g>
-<g><rect x="23" y="190" width="99" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="73" y="203" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails to</text></g>
+<g><rect x="98" y="263" width="189" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="193" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails to customers using</text></g>
+<g><rect x="437" y="263" width="182" height="31" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="528" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">Gets bank account information</text><text x="528" y="289" text-anchor="middle" font-size="11" fill="#9C9B94">from and makes payments using</text></g>
+<g><rect x="15" y="190" width="99" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="65" y="203" text-anchor="middle" font-size="11" fill="#9C9B94">Sends e-mails to</text></g>
 </g>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#EDEDEA">System Context: Internet Banking System</text>
 </svg>

@@ -4,6 +4,7 @@
 // across all of them (SPEC §2 "Projects").
 import type { SyntaxNode } from "@lezer/common";
 import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits } from "../metrics.js";
+import { cardTagline, CARD_MAX_W } from "../layout/sizes.js";
 // @ts-ignore generated
 import { parser } from "../grammar/parser.js";
 import { iconExists, packExists, iconIds, allPackNames } from "./packs.js";
@@ -1673,6 +1674,18 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   };
   for (const n of model.nodes.values()) cutLabel(n.label, n.kinds.includes("person") ? "person" : "leaf", n.loc, n.file);
   for (const c of model.containers.values()) cutLabel(c.label ?? c.name, "card", c.loc, c.file);
+  // A card's description takes two lines, and the card widens to its widest
+  // tier to keep them whole; past that it is cut. Measured with an icon plate,
+  // which nearly every card has (a card with none has more room, not less).
+  for (const c of model.containers.values()) {
+    const d = c.attrs["description"];
+    if (!d || !cardTagline(d, CARD_MAX_W, true, !!c.attrs["glyph"], { metrics: "inter", scale: 1 }).cut) continue;
+    warn(
+      { name: c.file ?? "input" } as Ctx, c.loc,
+      `description of \`${c.name}\` is ${d.length} characters — it will be cut off on its card`,
+      "a card's description gets two lines: say what the system is for in one sentence; the whole text stays in hover",
+    );
+  }
   // The same nudge for a subtitle. It is one line, never wrapped, ellipsized
   // past the widest leaf tier — and it widens the tier to fit, so a long one
   // costs the whole diagram width. The field exists to be short: a runtime,

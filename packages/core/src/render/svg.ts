@@ -9,7 +9,7 @@ import type { Theme } from "../themes/index.js";
 // SHELF_H is layout's: the shelf is inside the card height it sets, so the
 // strip the renderer fills and the room the card reserves are one number.
 import { parseProse, setProse, CODE_PAD, type ProseFont, type SetProse } from "../prose.js";
-import { pillDims, PILL_LINE, PILL_SUB_LINE, noteFont, NOTE_GUTTER, SHELF_H, ROW_H, CARD_HEAD_H, FIELD_ROW_H, CHIP_PAD, CHIP_GAP, FIELD_GAP, REF_ARROW_W } from "../layout/layout.js";
+import { cardTagline, pillDims, PILL_LINE, PILL_SUB_LINE, noteFont, NOTE_GUTTER, SHELF_H, ROW_H, CARD_HEAD_H, FIELD_ROW_H, CHIP_PAD, CHIP_GAP, FIELD_GAP, REF_ARROW_W } from "../layout/layout.js";
 import type { Positioned, PEdge, PNode, PZone, PFrame, LegendSwatch, PLegendEntry } from "../layout/layout.js";
 import type { EdgeAnimate, EdgeMark, Hue, SNote, ZoneKind } from "../model/types.js";
 import { MARK_HALF } from "../layout/sizes.js";
@@ -920,14 +920,17 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // Alone, the title takes the centre itself.
   const mid = py + PLATE / 2;
   const shownLabel = fit(n.label, maxText, rc.fx(15), "500", rc.fam);
-  const shownTagline = n.tagline && fit(n.tagline, maxText + GLYPH_CHIP, rc.fx(11), "400", rc.fam);
+  // A description takes a second line before it is cut, like a name; the block
+  // of three lines stays centred on the plate and inside the head.
+  const tag = n.tagline ? cardTagline(n.tagline, n.w, !!n.icon, !!n.glyph, { metrics: rc.fam, scale: rc.t.font.scale }) : undefined;
+  const two = !!tag && tag.lines.length > 1;
   L.push(
-    `<text x="${tx}" y="${n.tagline ? mid - 2 : mid + 5}" font-size="${rc.fx(15)}" font-weight="500" fill="${ctx ? t.muted : t.ink}">${esc(shownLabel)}</text>`,
+    `<text x="${tx}" y="${!n.tagline ? mid + 5 : two ? mid - 8 : mid - 2}" font-size="${rc.fx(15)}" font-weight="500" fill="${ctx ? t.muted : t.ink}">${esc(shownLabel)}</text>`,
   );
-  if (n.tagline)
-    L.push(
-      `<text x="${tx}" y="${mid + 13}" font-size="${rc.fx(11)}" fill="${t.muted}">${esc(shownTagline as string)}</text>`,
-    );
+  if (tag)
+    tag.lines.forEach((line, i) => L.push(
+      `<text x="${tx}" y="${(two ? mid + 7 : mid + 13) + i * 13}" font-size="${rc.fx(11)}" fill="${t.muted}">${esc(line)}</text>`,
+    ));
   if (n.glyph) {
     // A bordered chip, not a bare mark: the glyph says what kind of thing the
     // card is, and the chip is what makes it read as a label rather than as
@@ -1021,7 +1024,7 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
       }
     }
   }
-  pushFullText(L, shownLabel !== n.label || shownTagline !== n.tagline, n.label, n.tagline);
+  pushFullText(L, shownLabel !== n.label || !!tag?.cut, n.label, n.tagline);
   L.push(`</g>`);
 }
 

@@ -2,7 +2,7 @@
 // they hold and the theme's font. Shared by the planner (which hands sizes to
 // the engine), the annotation passes and the renderer — one source of truth,
 // so room is always reserved for the thing that is actually drawn.
-import { fit, measure, pillLines, PILL_TEXT_W, type FontFamily } from "../metrics.js";
+import { balancedLines, fit, measure, pillLines, PILL_TEXT_W, type FontFamily } from "../metrics.js";
 import { parseProse, setProse, type ProseFont, type SetProse } from "../prose.js";
 import type { VNode, FieldRow } from "../view/resolve.js";
 import type { ThemeFont } from "../themes/index.js";
@@ -13,6 +13,27 @@ const LEAF_TIERS = [120, 160, 200, 240];
  *  otherwise widen a whole view for text that can be shortened. */
 const LEAF_LABEL_TIERS = [240, 280, 320];
 const CARD_TIERS = [200, 240, 280, 320];
+/** Past 320 only a description earns more room, and only as much as keeps it
+ *  whole on two lines. */
+const CARD_TAGLINE_TIERS = [360, 400];
+/** The widest a card gets: the check measures a description against it. */
+export const CARD_MAX_W = CARD_TAGLINE_TIERS[CARD_TAGLINE_TIERS.length - 1];
+
+/** A card's tagline on the card `w` wide: one line while it fits beside the
+ *  name (running under the glyph chip's column), else two lines broken where
+ *  they come out most even, else cut. The first of two lines sits level with
+ *  the glyph chip, so with a chip both keep clear of its column; without one
+ *  they run to the card's inset. Shared by the size and the renderer so the
+ *  room is the room drawn. */
+export function cardTagline(
+  tagline: string, w: number, hasIcon: boolean, hasGlyph: boolean, font: Pick<ThemeFont, "metrics" | "scale">,
+): { lines: string[]; cut: boolean } {
+  const fx11 = Math.round(11 * font.scale), fam = font.metrics as FontFamily;
+  const tx = hasIcon ? PAD + 5 + PLATE + PAD : PAD + 6;
+  const room = w - 11 - GLYPH_CHIP - PAD - tx;
+  if (measure(tagline, fx11, "400", fam) <= room + GLYPH_CHIP) return { lines: [tagline], cut: false };
+  return balancedLines(tagline, hasGlyph ? room : room + GLYPH_CHIP, fx11, "400", fam);
+}
 const LEAF_H = 64;
 /** 88 → 96: the card grew a 30px shelf along its bottom, and 66 of body is
  *  what the title/tagline pair needs above it (docs/design). */
@@ -188,7 +209,13 @@ export function sizeOf(n: VNode, font: Pick<ThemeFont, "metrics" | "scale">): { 
     // detailed cards (`preview *`) must line up along the bottom as well as
     // the top, and because 66 + 32·n lands off the 8px grid without it.
     const h = n.detailed ? CARD_HEAD_H + ROW_H * rows.length + SHELF_H : CARD_H;
-    return { w: CARD_TIERS.find((t) => t >= need) ?? CARD_TIERS[CARD_TIERS.length - 1], h };
+    let w = CARD_TIERS.find((t) => t >= need) ?? CARD_TIERS[CARD_TIERS.length - 1];
+    // A description too long for two lines at the name's tier widens the card
+    // a tier at a time until the two lines are whole, and only past the widest
+    // is it cut — grow, then wrap, then cut, like a name.
+    if (n.tagline && cardTagline(n.tagline, w, !!n.icon, !!n.glyph, font).cut)
+      w = [...CARD_TIERS, ...CARD_TAGLINE_TIERS].find((t) => t > w && !cardTagline(n.tagline!, t, !!n.icon, !!n.glyph, font).cut) ?? CARD_MAX_W;
+    return { w, h };
   }
   // A subtitle widens the tier the way a card's tagline does: the smallest
   // tier leaves 44px of text room, which would clip nearly every one. The
