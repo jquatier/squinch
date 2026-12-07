@@ -321,6 +321,21 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     }
   }
 
+  // ── 2a. SPIKE: the scope as a drawn boundary ────────────────────────────
+  // A view scoped to a container stands inside it; this draws that container
+  // as the outermost frame around its interior, C4-style, with context cards
+  // outside. Spike toggle: SQUINCH_BOUNDARY=1. The frame is drawn but is not
+  // a lift target, so edges naming the scope behave exactly as before.
+  const boundaryOn =
+    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SQUINCH_BOUNDARY === "1";
+  const scopeC = scope ? model.containers.get(scope) : undefined;
+  const scopeFrame = boundaryOn && scopeC ? scope : undefined;
+  if (scopeFrame && scopeC) {
+    for (const f of frames) if (!f.frame) f.frame = scopeFrame;
+    for (const child of scopeC.children) if (!frameOf.has(child)) frameOf.set(child, scopeFrame);
+    frames.unshift({ path: scopeFrame, label: scopeC.label ?? scopeC.name, color: scopeC.color, icon: containerIcon(scopeFrame) });
+  }
+
   // ── 2b. preview: a card drawn detailed ──────────────────────────────────
   // The altitude between a card and a frame. `expand` opens a container and
   // its wires de-aggregate; `preview` keeps the card and the wires, and draws
@@ -423,7 +438,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
    *  wire whose end is the container's own box). A frame `only` or
    *  `exclude` has emptied is dead: it must neither render nor catch lifts. */
   const liveFramePaths = () =>
-    frames.filter((f) => visible.some((p) => p.startsWith(`${f.path}.`))).map((f) => f.path);
+    frames.filter((f) => f.path !== scopeFrame && visible.some((p) => p.startsWith(`${f.path}.`))).map((f) => f.path);
 
   // ── 3. only: the view's filter ───────────────────────────────────────────
   // `scope` answers *where I stand*; `only` answers *which of that I keep*.
@@ -610,7 +625,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
   // parallel edges are legal and distinct at their own altitude. Only LIFTED
   // edges aggregate into count-badged neutrals.
   const liveFrames = frames.filter((f) => visible.some((p) => p.startsWith(`${f.path}.`)));
-  const frameSet = new Set(liveFrames.map((f) => f.path));
+  const frameSet = new Set(liveFrames.filter((f) => f.path !== scopeFrame).map((f) => f.path));
   const v = new Set([...visible, ...frameSet]);
   interface Group { edges: typeof model.edges; from: string; to: string }
   const groups = new Map<string, Group>();
