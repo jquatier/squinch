@@ -1,7 +1,7 @@
 // Positioned + Theme (+ view annotations) → deterministic SVG string.
 // Integers, LF, fixed attribute order — the string is the artifact under
 // byte-identity tests.
-import { balancedLines, fit, measure, titleCut, titleLines, VIEW_TITLE_W, wrapText } from "../metrics.js";
+import { balancedLines, fit, headerRoom, measure, titleCut, titleLines, wrapText } from "../metrics.js";
 import { FONTS } from "../fonts.generated.js";
 import { iconMeta, packMonochrome, packFullBleed } from "../model/packs.js";
 import { iconAsset, symbolId } from "../packs/registry.js";
@@ -1191,10 +1191,11 @@ function headerDims(rc: RC, title: string | undefined, kv: Record<string, string
   if (!title && !Object.keys(kv).length) return { h: 0, segs: [] as [string, string][], chipW: 0, w: 0, lines: [] as string[] };
   // The title works like any name: the canvas widens to hold it, up to
   // VIEW_TITLE_W, then it takes a second line, and only then is it cut, with
-  // the check warning and the whole title in a tooltip. The titleblock's
-  // subtitle widens the canvas the same way and is cut past the same width.
-  const room = (text: string, size: number, weight: "400" | "600") =>
-    Math.max(bodyW - 36, Math.min(Math.ceil(measure(text, size, weight, rc.fam)), VIEW_TITLE_W));
+  // the check warning and the whole title in a tooltip. A diagram wider than
+  // that gives it its own width first. The titleblock's subtitle widens the
+  // canvas the same way and is cut past the same width. `viewTitleCut` and
+  // `viewSubtitleCut` measure the same room for the check.
+  const room = (text: string, size: number, weight: "400" | "600") => headerRoom(text, size, weight, bodyW, rc.fam);
   const lines = title ? balancedLines(title, room(title, rc.fx(19), "600"), rc.fx(19), "600", rc.fam).lines : [];
   const sub = kv.subtitle ? fit(kv.subtitle, room(kv.subtitle, rc.fx(11.5), "400"), rc.fx(11.5), "400", rc.fam) : undefined;
   const w = Math.max(0,
@@ -1367,11 +1368,11 @@ function computePills(p: Positioned, rc: RC, edgeMatches: (e: PEdge) => boolean)
       w: dims.w, h: dims.h,
     };
     const py = r.y + Math.round((r.h - dims.h) / 2);
-    const cut = dims.lines.join(" ") !== e.label || (!!e.subtitle && dims.sub !== e.subtitle);
+    const cut = dims.cut || !!e.labels;
     pills.push({
       x: r.x, y: py, w: r.w, h: dims.h, mx: r.x + Math.round(r.w / 2),
       lines: dims.lines, ...(dims.sub ? { sub: dims.sub } : {}), dimmed: !edgeMatches(e), edgeId: e.id,
-      ...(cut ? { full: [e.label, e.subtitle].filter(Boolean).join("\n") } : {}),
+      ...(cut ? { full: [...(e.labels ?? [e.label]), e.subtitle].filter(Boolean).join("\n") } : {}),
     });
   }
   return pills;

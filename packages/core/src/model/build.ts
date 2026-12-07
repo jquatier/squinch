@@ -3,7 +3,7 @@
 // single model namespace: declarations are collected per file, resolution runs
 // across all of them (SPEC §2 "Projects").
 import type { SyntaxNode } from "@lezer/common";
-import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits, viewTitleFits } from "../metrics.js";
+import { drawable, edgeLabelFits, edgeSubtitleFits, labelFits } from "../metrics.js";
 // @ts-ignore generated
 import { parser } from "../grammar/parser.js";
 import { iconExists, packExists, iconIds, allPackNames } from "./packs.js";
@@ -15,7 +15,6 @@ const LEGEND_ALIASES: Record<string, string> = {
   async: "~>", event: "~>", events: "~>",
   "two-way": "<->", bidirectional: "<->", both: "<->",
   undirected: "--", line: "--",
-  merged: "aggregated", aggregate: "aggregated", lifted: "aggregated",
   "third-party": "external", outside: "external",
 };
 
@@ -163,7 +162,9 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   /** A view's `legend` (SPEC §5): the author's key, one line per mark. What a
    *  view draws decides which entries show (`view/legend.ts`); everything that
    *  can be known from the source alone is checked here. */
-  const legendKeys = `${LEGEND_KEYS.join(" ")} #tag`;
+  // `aggregated` still parses, to say it is retired, but is offered to nobody
+  const liveLegendKeys = LEGEND_KEYS.filter((k) => k !== "aggregated");
+  const legendKeys = `${liveLegendKeys.join(" ")} #tag`;
   const unknownLegendKey = (raw: string): [string, string] => {
     const alias = LEGEND_ALIASES[raw.toLowerCase()];
     if (alias) return [`unknown legend key \`${raw}\` — did you mean \`${alias}\`?`, `keys: ${legendKeys}`];
@@ -172,7 +173,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     if ((HUES as readonly string[]).includes(raw))
       return [`\`${raw}\` is not a legend key — a colour means something only through a tag`,
         `tag what it marks, colour the tag in the view (\`color #tag ${raw}\`) and key \`#tag\``];
-    const s = suggest(raw, [...LEGEND_KEYS]);
+    const s = suggest(raw, [...liveLegendKeys]);
     return [`unknown legend key \`${raw}\`${s ? ` — did you mean \`${s}\`?` : ""}`, `keys: ${legendKeys}`];
   };
   const readLegend = (ctx: Ctx, body: SyntaxNode, view: SView) => {
@@ -203,6 +204,13 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       if (keyNode.name === "Arrow" || keyNode.name === "Tag") key = raw as LegendKey;
       else if ((LEGEND_KEYS as readonly string[]).includes(raw)) key = raw as LegendKey;
       else { const [m, f] = unknownLegendKey(raw); error(ctx, keyNode, m, f); continue; }
+      // Retired when lifted edges stopped merging into a ×n pill: nothing is
+      // drawn for it, so the line would be dropped in silence.
+      if (key === "aggregated") {
+        warn(ctx, it, "`aggregated` no longer marks anything — lifted edges keep their own labels",
+          "delete this line");
+        continue;
+      }
       const labelNode = it.getChild("String");
       const label = labelNode ? ctx.str(labelNode) : "";
       if (!label.trim()) {
@@ -1683,7 +1691,12 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   // one line: the same nudge as a name, measured the same way. A subtitle
   // draws under its label, so on an unlabelled edge there is nothing to hang
   // it from.
+  // A fan-out (`a -> b, c "…"`) is one statement and several edges: say it once.
+  const edgeStmtsSeen = new Set<string>();
   for (const e of model.edges) {
+    const at = `${e.file ?? ""}:${e.loc.from}`;
+    if (edgeStmtsSeen.has(at)) continue;
+    edgeStmtsSeen.add(at);
     const ctx = { name: e.file ?? "input" } as Ctx;
     if (e.label && !edgeLabelFits(e.label))
       warn(ctx, e.loc, `edge label is ${e.label.length} characters — it will be cut off`,
@@ -1691,7 +1704,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     const sub = e.attrs.subtitle;
     if (sub && !e.label)
       warn(ctx, e.loc, "`subtitle:` on an edge without a label is not drawn — it is the line under the label",
-        `give the edge a label: \`${e.from} ${e.arrow} ${e.to} "…" { subtitle: ${JSON.stringify(sub)} }\``);
+        "give the edge a label in quotes before the `{`, or delete the `subtitle:`");
     else if (sub && !edgeSubtitleFits(sub))
       warn(ctx, e.loc, `edge subtitle is ${sub.length} characters — it will be cut off`,
         "a subtitle is one line: keep it to what the call runs over, and put the rest in `description:`");
@@ -1968,10 +1981,8 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     if (title && !titleStr) error(ctx, title, "`title` needs a quoted string", 'title "My Diagram"');
     else if (titleStr) {
       view.title = ctx.str(titleStr);
-      // it widens the canvas to 600, then takes two lines, then is cut
-      if (!viewTitleFits(view.title))
-        warn(ctx, title, `title of view \`${view.name}\` is ${view.title.length} characters — it will be cut off`,
-          "a title gets two lines: shorten it, and say the rest in the view's `about`");
+      // whether it is cut depends on the diagram's width: render says so
+      view.titleLoc = ctx.loc(title);
     }
     // `about`: one per view. A second would have to be joined to the first or
     // dropped, and choosing silently is the dropped-hint class the check forbids.
@@ -2119,7 +2130,10 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     }
     readLegend(ctx, body, view);
     const tb = body.getChildren("TitleBlockStmt")[0];
-    if (tb) view.titleblock = attrsOf(ctx, tb.getChild("AttrBlock")).attrs;
+    if (tb) {
+      view.titleblock = attrsOf(ctx, tb.getChild("AttrBlock")).attrs;
+      view.titleblockLoc = ctx.loc(tb);
+    }
     for (const n of body.getChildren("NoteStmt")) {
       // half-typed `note` — anchor and text both arrive later
       const anchorNode = n.getChild("NoteAnchor");

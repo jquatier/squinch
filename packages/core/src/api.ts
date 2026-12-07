@@ -4,6 +4,7 @@ import { buildModel, buildProject, formatDiagnostics, type ProjectFile } from ".
 import { normalizeFiles } from "./model/source.js";
 import { layoutView } from "./layout/layout.js";
 import { renderSVG } from "./render/svg.js";
+import { viewSubtitleCut, viewTitleCut } from "./metrics.js";
 // the bundled face inventory — the HTML export hoists it, tests assert against it
 export { allFaces, fontFaceCSS } from "./render/svg.js";
 import { validateSVG } from "./render/validate.js";
@@ -365,6 +366,22 @@ export async function renderProject(
 
   const { positioned, diagnostics: layoutDiags } = await layoutView(built.model, view, theme.font);
   diagnostics.push(...layoutDiags.map(stampFile(built.model, view)));
+  // The header's room follows the drawing's width, so whether its title or
+  // subtitle is cut is known only now: a wide diagram sets a long title whole.
+  const font = [theme.font.scale, theme.font.metrics] as const;
+  if (view.title && viewTitleCut(view.title, positioned.width, ...font))
+    diagnostics.push(stampFile(built.model, view)({
+      severity: "warning", loc: view.titleLoc ?? view.loc,
+      message: `title of view \`${view.name}\` is ${view.title.length} characters — it will be cut off`,
+      fix: "a title gets two lines: shorten it, and say the rest in the view's `about`",
+    }));
+  const tbSub = view.titleblock?.["subtitle"];
+  if (tbSub && viewSubtitleCut(tbSub, positioned.width, ...font))
+    diagnostics.push(stampFile(built.model, view)({
+      severity: "warning", loc: view.titleblockLoc ?? view.loc,
+      message: `titleblock subtitle of view \`${view.name}\` is ${tbSub.length} characters — it will be cut off`,
+      fix: "the subtitle is one line: shorten it, and say the rest in the view's `about`",
+    }));
   if (diagnostics.some((d) => d.severity === "error")) return { diagnostics, ok: false };
   const flow = positioned.flow
     ? {

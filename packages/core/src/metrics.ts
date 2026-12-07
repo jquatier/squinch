@@ -97,7 +97,7 @@ export function balancedLines(
   const w = (t: string) => measure(t, sizePx, weight, family);
   if (w(text) <= maxPx) return { lines: [text], cut: false };
   let best: [string, string] | undefined, widest = Infinity;
-  for (let i = text.indexOf(" "); i > 0; i = text.indexOf(" ", i + 1)) {
+  for (let i = text.indexOf(" "); i >= 0; i = text.indexOf(" ", i + 1)) {
     const a = text.slice(0, i).trimEnd(), b = text.slice(i + 1).trimStart();
     const m = Math.max(w(a), w(b));
     if (a && b && m <= maxPx && m < widest) { best = [a, b]; widest = m; }
@@ -118,10 +118,29 @@ export function pillLines(
  *  the title takes a second line. */
 export const VIEW_TITLE_W = 600;
 
-/** Whether a view title draws whole at the room it is always given: two lines
- *  of 19px semibold at `VIEW_TITLE_W`. A wider diagram gives it more. */
-export function viewTitleFits(title: string): boolean {
-  return !balancedLines(title, VIEW_TITLE_W, 19, "600").cut;
+/** The measure a view title (or the titleblock's subtitle) is set at over a
+ *  body `bodyW` wide: the body's width less the header's margins, else as
+ *  much as the text needs up to `VIEW_TITLE_W` — a narrow diagram's canvas
+ *  widens that far for it. */
+export function headerRoom(
+  text: string, sizePx: number, weight: FontWeight, bodyW: number, family: FontFamily = "inter",
+): number {
+  return Math.max(bodyW - 36, Math.min(Math.ceil(measure(text, sizePx, weight, family)), VIEW_TITLE_W));
+}
+
+/** Whether a view title is cut over a body `bodyW` wide: two lines of 19px
+ *  semibold at its `headerRoom`. Measured off the finished layout, so the
+ *  warning is exact: a wide diagram gives its title more than 600. */
+export function viewTitleCut(title: string, bodyW: number, scale = 1, family: FontFamily = "inter"): boolean {
+  const px = Math.round(19 * scale);
+  return balancedLines(title, headerRoom(title, px, "600", bodyW, family), px, "600", family).cut;
+}
+
+/** Whether a titleblock's `subtitle:` is cut: one line of 11.5px (drawn at
+ *  the rounded size) at its `headerRoom`. */
+export function viewSubtitleCut(subtitle: string, bodyW: number, scale = 1, family: FontFamily = "inter"): boolean {
+  const px = Math.round(11.5 * scale);
+  return measure(subtitle, px, "400", family) > headerRoom(subtitle, px, "400", bodyW, family);
 }
 
 /** Whether an edge label draws whole: two lines of an edge pill at 11px. */

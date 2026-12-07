@@ -558,8 +558,11 @@ on an edge has its room kept beside that wire; the authored side never changes.
 The `title` heads the view, top-left. Like any name it is never clipped by the
 drawing under it: the canvas widens to hold it, up to 600, then it takes a second
 line, broken where the two come out most even, and only past two lines is it cut,
-with the check warning and the whole title in a tooltip. The titleblock's
-`subtitle` widens the canvas the same way and is cut past the same width.
+with the check warning and the whole title in a tooltip. A diagram wider than
+600 gives the title its own width first, and the check measures the finished
+drawing, so it warns only on a title that is really cut. The titleblock's
+`subtitle` widens the canvas the same way and is cut, with a warning, past the
+same width.
 
 `about` is the view's own prose: set in the header under the title and subtitle,
 at a reading measure that follows the canvas (360–560 px), with the drawing moved
@@ -635,7 +638,7 @@ may share a line (`-> "Request"  ~> "Event"`), separated by nothing, `,` or
 | Key | Shown when the view draws | Swatch |
 |---|---|---|
 | `->` `~>` `<->` `--` | an edge drawn as that arrow | the arrow's pattern and heads, in the theme's colour |
-| `aggregated` | nothing: retired when lifted edges stopped merging into a ×n pill, so the entry is always left out | — |
+| `aggregated` | nothing: retired when lifted edges stopped merging into a ×n pill, so the entry is left out with a warning | — |
 | `external` | anything drawn hatched | a hatched card |
 | `context` | a context card | a dashed card |
 | `#tag` | anything this view's `color #tag hue` painted | a chip in the hue |
@@ -759,7 +762,12 @@ re-anchors them deterministically:
    carrying it, and different labels draw side by side, each with its own. A
    merge never draws a count — `orders.api -> catalog.api "price check"` and
    `orders.worker -> catalog.db "decrement stock"` read, zoomed out, as two
-   labelled arrows from `orders` to `catalog`, not as a `×2`. A **native** edge on the same pair summarises them:
+   labelled arrows from `orders` to `catalog`, not as a `×2`. An unlabelled
+   edge on a pair that has labelled ones rides on the first of them: it says
+   only that the two talk, so it adds no arrow and has no say in rule 4. Past
+   three labels the side-by-side arrows stop reading apart, so the pair draws
+   one arrow naming the first label and counting the rest (`price check +6
+   more`), with every label in its tooltip. A **native** edge on the same pair summarises them:
    declare `customer -> bank "Banks using"` beside `customer -> bank.web` and
    `customer -> bank.app`, and zoomed out the two lifted edges fold into the
    declared one, which draws alone with its own label. Zoomed into `bank`

@@ -65,7 +65,7 @@ export async function layoutView(
     for (const [node, pt] of [[e.from, w.points[0]], [e.to, w.points[w.points.length - 1]]] as const)
       ports.push({ edge: e.id, node, side: wallOf(rect(node), pt), x: pt.x, y: pt.y });
     return {
-      id: e.id, from: e.from, to: e.to, label: e.label, ...(e.label && e.subtitle ? { subtitle: e.subtitle } : {}), async: e.async, animate: e.animate, style: e.style,
+      id: e.id, from: e.from, to: e.to, label: e.label, ...(e.label && e.subtitle ? { subtitle: e.subtitle } : {}), ...(e.labels ? { labels: e.labels } : {}), async: e.async, animate: e.animate, style: e.style,
       count: e.count, tags: e.tags, color: e.color, heads: e.heads, points: w.points, labelRect: w.label,
       ...(e.marks && !straight ? { marks: e.marks } : {}),
       ...(p.problem.wires.find((x) => x.id === e.id)?.bundle?.startsWith("wrap") ? { via: "bus" as const } : {}),

@@ -78,7 +78,7 @@ export function pillDims(
   text: string, font: Pick<ThemeFont, "metrics" | "scale">, subtitle?: string,
 ): PillDims {
   const fx11 = Math.round(11 * font.scale), fx10 = Math.round(10 * font.scale);
-  const { lines } = pillLines(text, fx11, font.metrics);
+  const { lines, cut } = pillLines(text, fx11, font.metrics);
   const sub = subtitle ? fit(subtitle, PILL_TEXT_W, fx10, "400", font.metrics) : undefined;
   const widest = Math.max(
     ...lines.map((l) => measure(l, fx11, "400", font.metrics)),
@@ -86,6 +86,7 @@ export function pillDims(
   );
   return {
     lines, ...(sub ? { sub } : {}),
+    cut: cut || (!!subtitle && sub !== subtitle),
     w: Math.round(widest) + 12,
     h: PILL_H + (lines.length - 1) * PILL_LINE + (sub ? PILL_SUB_LINE : 0),
   };
@@ -98,7 +99,12 @@ export const PILL_LINE = 13;
 /** The subtitle's line under the label, at 10px. */
 export const PILL_SUB_LINE = 12;
 /** An edge label's pill: its label lines, its subtitle, and the box they need. */
-export interface PillDims { lines: string[]; sub?: string; w: number; h: number }
+export interface PillDims {
+  lines: string[]; sub?: string; w: number; h: number;
+  /** Whether the label or the subtitle was cut — never a comparison of the
+   *  joined lines, which loses a break at `/` or a doubled space. */
+  cut: boolean;
+}
 
 /** The box a note will render as, and the lines inside it — the single source
  *  of truth shared by every path that places one (edge notes, layer notes, the

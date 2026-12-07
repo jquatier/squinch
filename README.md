@@ -105,7 +105,7 @@ is [examples/internet-banking](examples/internet-banking).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.context.dark.svg">
-    <img alt="System Context diagram: the Personal Banking Customer uses the Internet Banking System, which sends e-mails through Amazon Web Services Simple Email Service and makes API requests to the Core Banking System; the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.context.light.svg" width="640">
+    <img alt="System Context diagram: the Personal Banking Customer views account balances and makes payments using the Internet Banking System, which sends e-mails to customers using Amazon Web Services Simple Email Service and gets bank account information from and makes payments using the Core Banking System; the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.context.light.svg" width="640">
   </picture>
 </p>
 
@@ -123,7 +123,7 @@ How the C4 abstractions map onto Squinch:
 | Person | `person customer "Personal Banking Customer"` |
 | Software system | `system banking "Internet Banking System" { … }`, drawn as a card; one you don't break down is a single element marked `external` |
 | Container | an element inside the system, with its technology as `subtitle:` |
-| Relationship | `ui -> backend "Makes API requests to [JSON/HTTP]"`; one declared on the system itself labels the arrow zoomed out |
+| Relationship | `ui -> backend "Makes API requests to" { subtitle: "JSON/HTTP" }`, the technology drawn as a quieter line under the label; one declared on the system itself labels the arrow zoomed out |
 | System Context diagram | `view context { include * }` |
 | Container diagram | `view containers { scope banking  include customer, email }`, the view the system's card zooms into; naming the two outside systems keeps the e-mail between them |
 
@@ -133,7 +133,7 @@ two edges into its containers, which fold into that one when zoomed out. A
 few differences from the original are worth knowing. Element descriptions
 show on the cards and in hover cards rather than inside every box. Zoomed in,
 the system draws as a boundary around its containers, with the people and
-systems it talks to outside it. A few relationship labels are shortened to fit one line.
+systems it talks to outside it.
 
 ## Tables and fields
 

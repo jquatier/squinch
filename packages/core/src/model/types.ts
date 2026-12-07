@@ -193,6 +193,10 @@ export interface LegendEntry { key: LegendKey; label: string; loc: Loc }
 export interface SView {
   name: string;
   title?: string;
+  /** Where `title` was written: render warns there when it is cut. */
+  titleLoc?: Loc;
+  /** Where `titleblock { }` was written, for the same warning on its subtitle. */
+  titleblockLoc?: Loc;
   theme?: string;
   scope?: string; // container path
   /** Filter: keep only interior elements matching these ids/tags. Empty = no

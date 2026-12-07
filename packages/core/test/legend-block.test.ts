@@ -14,11 +14,11 @@ const messages = (r: ReturnType<typeof buildModel>) => r.diagnostics.map((d) => 
 
 describe("legend { } — parsing", () => {
   it("reads every key kind, in written order, with or without a colon", () => {
-    const r = build(`  color #money red\n  legend {\n    #money: "Payment path"\n    -> "Request"\n    ~>: "Event"\n    <-> "Sync both ways"\n    -- "Related"\n    aggregated "Merged calls"\n    external "Third-party"\n    context: "Outside this view"\n  }`);
+    const r = build(`  color #money red\n  legend {\n    #money: "Payment path"\n    -> "Request"\n    ~>: "Event"\n    <-> "Sync both ways"\n    -- "Related"\n    external "Third-party"\n    context: "Outside this view"\n  }`);
     expect(r.diagnostics).toEqual([]);
     expect(legendOf(viewV(r))).toEqual([
       ["#money", "Payment path"], ["->", "Request"], ["~>", "Event"], ["<->", "Sync both ways"],
-      ["--", "Related"], ["aggregated", "Merged calls"], ["external", "Third-party"], ["context", "Outside this view"],
+      ["--", "Related"], ["external", "Third-party"], ["context", "Outside this view"],
     ]);
   });
 
@@ -52,6 +52,14 @@ describe("legend { } — parsing", () => {
 });
 
 describe("legend { } — check-time diagnostics", () => {
+  it("`aggregated` is retired: it parses, warns, and keys nothing", () => {
+    const r = build(`  legend {\n    -> "Request"\n    aggregated "Merged calls"\n  }`);
+    expect(legendOf(viewV(r))).toEqual([["->", "Request"]]);
+    expect(messages(r)).toEqual([
+      "warning: `aggregated` no longer marks anything — lifted edges keep their own labels | delete this line",
+    ]);
+  });
+
   it("`legend off` warns: there is nothing to turn off", () => {
     const r = build(`  legend off`);
     expect(legendOf(viewV(r))).toBe(null);
@@ -61,12 +69,11 @@ describe("legend { } — check-time diagnostics", () => {
   });
 
   it("an unknown key names the key it meant, then every key", () => {
-    const keys = "keys: -> ~> <-> -- aggregated external context #tag";
+    const keys = "keys: -> ~> <-> -- external context #tag";
     const cases: [string, string, string][] = [
       ["sync", "unknown legend key `sync` — did you mean `->`?", keys],
       ["async", "unknown legend key `async` — did you mean `~>`?", keys],
       ["two-way", "unknown legend key `two-way` — did you mean `<->`?", keys],
-      ["merged", "unknown legend key `merged` — did you mean `aggregated`?", keys],
       ["externl", "unknown legend key `externl` — did you mean `external`?", keys],
       ["vpc", "`vpc` is not a legend key — zones and flows name themselves on the drawing", keys],
       ["flow", "`flow` is not a legend key — zones and flows name themselves on the drawing", keys],

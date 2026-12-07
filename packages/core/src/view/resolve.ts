@@ -93,6 +93,10 @@ export interface VEdge {
   /** The edge's quieter second line — what the call runs over (SPEC §4). A
    *  merged arrow keeps it only when every member says the same. */
   subtitle?: string;
+  /** Every label a crowded pair's one arrow stands for, its own first, when
+   *  more than `MAX_ARROWS_PER_PAIR` would have drawn side by side. The pill
+   *  says "+n more" and lists them all on hover. */
+  labels?: string[];
   async: boolean;
   /** Which animation, if any (SPEC §edges). Async edges default to `flow`
    *  unless `animate: false`; sync edges are still unless they opt in. */
@@ -151,6 +155,10 @@ const styleOf = (e: SEdge): "dashed" | "dotted" | undefined => {
 };
 
 /** An edge's subtitle, as a spread: absent when it has none. */
+/** The most arrows one pair of cards draws side by side before they become
+ *  one arrow naming the first label and counting the rest. */
+export const MAX_ARROWS_PER_PAIR = 3;
+
 const subOf = (e: SEdge): { subtitle?: string } =>
   e.attrs.subtitle ? { subtitle: e.attrs.subtitle } : {};
 
@@ -633,19 +641,23 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
   }
 
   // ── 4½. a boundary needs an outside ────────────────────────────────────
-  if (scopeFrame && !visible.some((p) => !p.startsWith(`${scopeFrame}.`))) {
+  // Checked again after step 5 prunes context cards no edge reached: an
+  // outside that only `exclude` emptied of its wires is no outside either.
+  const dropLoneBoundary = () => {
+    if (!scopeFrame || visible.some((p) => !p.startsWith(`${scopeFrame}.`))) return;
     const sf = scopeFrame;
     frames.splice(frames.findIndex((f) => f.path === sf), 1);
     for (const f of frames) if (f.frame === sf) f.frame = undefined;
     for (const [child, fr] of frameOf) if (fr === sf) frameOf.delete(child);
     scopeFrame = undefined;
-  }
+  };
+  dropLoneBoundary();
 
   // ── 5. edge lifting + aggregation over the final visible set ─────────────
   // Native edges (endpoints unchanged by lifting) always render individually —
   // parallel edges are legal and distinct at their own altitude. Only LIFTED
   // edges merge, and only where they say the same thing.
-  const liveFrames = frames.filter((f) => visible.some((p) => p.startsWith(`${f.path}.`)));
+  let liveFrames = frames.filter((f) => visible.some((p) => p.startsWith(`${f.path}.`)));
   const frameSet = new Set(liveFrames.filter((f) => f.path !== scopeFrame).map((f) => f.path));
   const v = new Set([...visible, ...frameSet]);
   interface Group { edges: typeof model.edges; from: string; to: string }
@@ -705,15 +717,24 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       byLabel.get(k)!.push(e);
     }
     // An unlabelled edge says only that the two talk, which a labelled arrow
-    // on the pair already says: it joins the first of those rather than
-    // drawing a bare wire beside them.
-    const bare = byLabel.get("");
-    if (bare && byLabel.size > 1) {
-      byLabel.delete("");
-      byLabel.values().next().value!.push(...bare);
+    // on the pair already says: it rides along on the first of those — its
+    // tags still reach a lens — but has no say in what that arrow looks like,
+    // so a bare wire never strips another arrow's async, colour or subtitle.
+    const bare = byLabel.size > 1 ? byLabel.get("") ?? [] : [];
+    if (bare.length) byLabel.delete("");
+    // Past a few labels the arrows stop reading as separate statements —
+    // seven parallel wires a few pixels apart, each pill over its neighbours'
+    // lines. The pair then draws one arrow that names the first and counts
+    // the rest, every label in its tooltip.
+    let groupsOf = [...byLabel.values()];
+    let labels: string[] | undefined;
+    if (groupsOf.length > MAX_ARROWS_PER_PAIR) {
+      labels = groupsOf.map((es) => es[0].label!);
+      groupsOf = [groupsOf.flat()];
     }
-    const arrows = [...byLabel.values()].map((es, i): VEdge => {
-      if (es.length === 1) {
+    const arrows = groupsOf.map((es, i): VEdge => {
+      const riders = i === 0 ? bare : [];
+      if (es.length === 1 && !riders.length && !labels) {
         const e = es[0];
         return {
           id: e.id, from: g.from, to: g.to, label: e.label, ...subOf(e), async: e.arrow === "~>",
@@ -726,13 +747,14 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       return {
         id: `agg:${g.from}|${g.to}${i ? `#${i}` : ""}`,
         from: g.from, to: g.to,
-        label: es[0].label,
+        label: labels ? `${labels[0]} +${labels.length - 1} more` : es[0].label,
+        ...(labels ? { labels } : {}),
         ...(es.every((e) => e.attrs.subtitle === es[0].attrs.subtitle) ? subOf(es[0]) : {}),
         async: es.every((e) => e.arrow === "~>"),
         animate: es.every((e) => animateOf(e) === agreedAnimate) ? agreedAnimate : undefined,
         style: es.every((e) => styleOf(e) === agreedStyle) ? agreedStyle : undefined,
-        count: es.length,
-        tags: [...new Set(es.flatMap((e) => e.tags))],
+        count: es.length + riders.length,
+        tags: [...new Set([...es, ...riders].flatMap((e) => e.tags))],
         color: es.every((e) => e.color === es[0].color) ? es[0].color : undefined,
         // only a shape every member agrees on; a mix falls back to the plain
         // arrow rather than asserting something false
@@ -768,6 +790,23 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     if (!scopeEdges.some((e) => e.from === c || e.to === c)) {
       contextSet.delete(c);
       visible = visible.filter((p) => p !== c);
+    }
+  }
+  if (scopeFrame) {
+    const sf = scopeFrame;
+    dropLoneBoundary();
+    if (!scopeFrame) liveFrames = liveFrames.filter((f) => f.path !== sf);
+  }
+  // Everything drawn inside the scope sits inside its boundary, not only its
+  // direct children: a leaf `detail` brought up from deeper sits in the
+  // nearest frame around it.
+  if (scopeFrame) {
+    const live = new Set(liveFrames.map((f) => f.path));
+    for (const p of visible) {
+      if (!p.startsWith(`${scopeFrame}.`) || frameOf.has(p)) continue;
+      let up = parentOf(p);
+      while (up && !live.has(up)) up = parentOf(up);
+      if (up) frameOf.set(p, up);
     }
   }
   // frames are drawable endpoints too — an edge lifted to an expanded

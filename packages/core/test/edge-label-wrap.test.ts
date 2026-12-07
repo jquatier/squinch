@@ -20,6 +20,8 @@ const svg = async (src: string) => {
   expect(validateSVG(r.svg!).ok).toBe(true);
   return r.svg!;
 };
+const renderWarnings = async (src: string) =>
+  (await render(src, { theme: "light", view: "v" })).diagnostics.filter((d) => d.severity === "warning").map((d) => d.message);
 const warnings = (src: string) =>
   buildModel(src).diagnostics.filter((d) => d.severity === "warning").map((d) => d.message);
 
@@ -119,11 +121,82 @@ describe("view titles", () => {
     expect(out).not.toContain(`>${TWO}<`);
     expect(out).not.toContain(`<title>${TWO}</title>`);
     expect(width(out)).toBeLessThanOrEqual(600 + 36);
-    expect(warnings(titled(TWO)).filter((m) => m.startsWith("title of view"))).toEqual([]);
+    expect((await renderWarnings(titled(TWO))).filter((m) => m.startsWith("title of view"))).toEqual([]);
   });
 
   it("cuts past two lines, says so at check time, and keeps the whole title in a tooltip", async () => {
-    expect(warnings(titled(TOO_LONG))).toContain(`title of view \`v\` is ${TOO_LONG.length} characters — it will be cut off`);
+    expect(await renderWarnings(titled(TOO_LONG))).toContain(`title of view \`v\` is ${TOO_LONG.length} characters — it will be cut off`);
     expect(await svg(titled(TOO_LONG))).toContain(`<title>${TOO_LONG}</title>`);
+  });
+});
+
+describe("review fixes", () => {
+  const edgesOf = (src: string, view = "v") => {
+    const m = buildModel(src).model!;
+    return resolveView(m, m.views.find((v) => v.name === view)!);
+  };
+
+  it("an unlabelled lifted edge rides along without stripping another arrow's styling", () => {
+    const g = edgesOf(`system a "A" {\n x = sys/server "X"\n z = sys/server "Z"\n}\nsystem b "B" {\n y = sys/server "Y"\n w = sys/server "W"\n}\n`
+      + `a.x ~> b.y "events" { subtitle: "Kafka" color: red }\na.x -> b.y "query" { subtitle: "gRPC" }\na.z -> b.w\nview v { include * }\n`);
+    const events = g.edges.find((e) => e.label === "events")!;
+    expect(events).toMatchObject({ async: true, subtitle: "Kafka", color: "red", count: 2 });
+    expect(g.edges.find((e) => e.label === "query")).toMatchObject({ subtitle: "gRPC" });
+    expect(g.edges).toHaveLength(2);
+  });
+
+  it("past three labels a pair draws one arrow naming the first and counting the rest", async () => {
+    const labels = ["price check", "decrement stock", "reads products", "nightly reconcile"];
+    const src = `system o "Orders" {\n a = sys/server "A"\n}\nsystem c "Catalog" {\n b = sys/server "B"\n}\n`
+      + labels.map((l) => `o.a -> c.b "${l}"`).join("\n") + `\nview v { include * }\n`;
+    const g = edgesOf(src);
+    expect(g.edges).toHaveLength(1);
+    expect(g.edges[0]).toMatchObject({ label: "price check +3 more", labels });
+    const out = await svg(src);
+    expect(out).toContain(`<title>${labels.join("\n")}</title>`);
+    // three labels still draw side by side
+    expect(edgesOf(src.replace(/o\.a -> c\.b "nightly reconcile"\n/, "")).edges).toHaveLength(3);
+  });
+
+  it("no tooltip on a label that wraps whole at a slash or a doubled space", async () => {
+    for (const label of ["https://api.example.com/v1/orders/{orderId}/line-items/{lineItemId}/x",
+      "Records the order and its  line items in the ledger table"]) {
+      expect(await svg(edge(label))).not.toContain("<title>");
+      expect(warnings(edge(label))).toEqual([]);
+    }
+  });
+
+  it("warns once for a fan-out, not once per target", () => {
+    const src = `a = sys/server "A"\nb = sys/server "B"\nc = sys/server "C"\na -> b, c "${FAR_TOO_LONG}"\nview v { include * }\n`;
+    expect(warnings(src).filter((m) => m.startsWith("edge label is"))).toHaveLength(1);
+  });
+
+  it("a wide diagram gives its title its own width, and the check does not warn", async () => {
+    const LONG_TITLE = "word ".repeat(40).trim();
+    const wide = Array.from({ length: 9 }, (_, i) => `n${i} = sys/server "Service number ${i}"`).join("\n")
+      + `\nview v { title "${LONG_TITLE}"\n include * }\n`;
+    expect(await renderWarnings(wide)).toEqual([]);
+    expect(await svg(wide)).not.toContain("<title>");
+    // the same title over a narrow diagram is cut, and said to be
+    expect(await renderWarnings(`a = sys/server "A"\nview v { title "${LONG_TITLE}"\n include * }\n`))
+      .toContain(`title of view \`v\` is ${LONG_TITLE.length} characters — it will be cut off`);
+  });
+
+  it("warns on a titleblock subtitle that will be cut", async () => {
+    const src = `a = sys/server "A"\nview v { include *\n titleblock { subtitle: "${FAR_TOO_LONG}" } }\n`;
+    expect(await renderWarnings(src)).toContain(`titleblock subtitle of view \`v\` is ${FAR_TOO_LONG.length} characters — it will be cut off`);
+  });
+
+  it("drops the boundary when exclude leaves nothing outside the scope", () => {
+    const g = edgesOf(`system bank "Bank" {\n web = sys/server "Web"\n api = sys/server "API"\n}\next = sys/server "Ext"\n`
+      + `bank.api -> ext "calls"\nview v { scope bank\n exclude bank.api }\n`);
+    expect(g.frames).toEqual([]);
+    expect(g.nodes.map((n) => n.path)).toEqual(["bank.web"]);
+  });
+
+  it("an element detail brings up from deeper sits inside the boundary", () => {
+    const g = edgesOf(`system a "A" {\n x = sys/server "X"\n container s "S" {\n  l = sys/server "L"\n  m = sys/server "M"\n }\n}\next = sys/server "Ext"\n`
+      + `a.x -> ext "out"\na.s.l -> a.x "in"\nview v { scope a\n detail a.s.l }\n`);
+    expect(g.nodes.find((n) => n.path === "a.s.l")?.frame).toBe("a");
   });
 });

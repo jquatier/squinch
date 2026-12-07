@@ -38,6 +38,8 @@ export interface PEdge {
   label?: string; async: boolean;
   /** Drawn as a quieter line under the label, inside its pill. */
   subtitle?: string;
+  /** The labels a crowded pair's one arrow stands for (view `VEdge.labels`). */
+  labels?: string[];
   animate?: import("../model/types.js").EdgeAnimate;
   style?: "dashed" | "dotted";
   count: number;
