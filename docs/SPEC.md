@@ -702,7 +702,9 @@ A deterministic rule stack, evaluated in fixed order:
    narrowing a view narrows its periphery with it — no special case, just the
    existing rule that neighbours must earn their place. A sibling dropped by
    `only` never returns here: it lifts to the container being scoped, and a view
-   must not draw a muted card of itself.
+   must not draw a muted card of itself. A person is the exception to the
+   muting: it keeps its person look at every altitude, because who uses the
+   system is never "outside" the picture.
 4. **`detail <path>`** redraws a named outside element at its own depth,
    replacing the top-level card that would otherwise stand in for its branch.
 5. **Explicit `include`** adds elements, or every element carrying a tag. It is

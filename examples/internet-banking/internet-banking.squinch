@@ -57,11 +57,17 @@ core = sys/landmark "Core Banking System" external {
   description: "Handles core banking functions including customer information, bank account management, transactions, etc."
 }
 
-// The relationship as the System Context diagram tells it. Zoomed out, the
-// two edges below lift onto this same pair, so they fold into this label.
+// Each relationship is stated twice, as C4 does: once on the system, as the
+// System Context diagram tells it, and once on the container that does the
+// work. Zoomed out, the container edges lift onto the system and fold into
+// its label; zoomed in, the system has no box of its own to end on, so the
+// container edges draw instead.
 customer -> banking        "Views balances, makes payments using"
 customer -> banking.static "Loads the UI from"
 customer -> banking.ui     "Views balances, makes payments using"
+banking -> email           "Sends e-mails to customers using"
+banking -> core            "Gets account info, makes payments using"
+
 banking.backend -> email   "Sends e-mails using [AWS SES API/HTTP]"
 banking.backend -> core    "Makes API requests to [XML/HTTPS]"
 email -> customer          "Sends e-mails to"

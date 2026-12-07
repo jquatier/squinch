@@ -863,7 +863,10 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     const badge = badgeRef?.includes("/")
       ? { pack: badgeRef.split("/")[0], id: badgeRef.split("/")[1] }
       : undefined;
-    const kind = isContext ? "context-leaf" : n.kinds.includes("person") ? "person" : "leaf";
+    // A person is drawn as a person at every altitude: context mutes what
+    // belongs to another part of the system, and a person belongs to none —
+    // the C4 container view draws its users as they are in the context view.
+    const kind = n.kinds.includes("person") ? "person" : isContext ? "context-leaf" : "leaf";
     return {
       path,
       kind,
