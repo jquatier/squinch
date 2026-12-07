@@ -34,7 +34,6 @@ view overview {
   legend {
     ->         "Synchronous call"
     ~>         "Queued, asynchronous"
-    aggregated "Calls merged into one"
     context    "Outside this view"
   }
   titleblock {
@@ -55,7 +54,6 @@ view pay {
   legend {
     ->         "Synchronous call"
     ~>         "Queued, asynchronous"
-    aggregated "Calls merged into one"
     context    "Outside this view"
   }
   titleblock {

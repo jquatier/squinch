@@ -58,20 +58,21 @@ const shown = async (src: string, name: string) => {
 
 describe("legend matching", () => {
   it("one block in three views shows each view only what it draws, in written order", async () => {
-    // v: shop open; pay a card the two API calls merge into (×2)
-    expect(await shown(MODEL + VIEWS, "v")).toEqual(["->", "~>", "--", "aggregated", "external", "#pci", "#money"]);
+    // v: shop open; pay a card the two API calls merge into. `aggregated` is
+    // retired: no view draws a ×n pill, so the entry is always left out
+    expect(await shown(MODEL + VIEWS, "v")).toEqual(["->", "~>", "--", "external", "#pci", "#money"]);
     // s: scoped to shop; pay and stripe are context, and the lens skips context cards
-    expect(await shown(MODEL + VIEWS, "s")).toEqual(["->", "~>", "--", "aggregated", "external", "context"]);
+    expect(await shown(MODEL + VIEWS, "s")).toEqual(["->", "~>", "--", "external", "context"]);
     // p: pay open, its two-way edge drawn; no colour lines here, so no tags
-    expect(await shown(MODEL + VIEWS, "p")).toEqual(["->", "<->", "aggregated", "external"]);
+    expect(await shown(MODEL + VIEWS, "p")).toEqual(["->", "<->", "external"]);
   });
 
-  it("a ×n edge is its arrow too, and keeps a tag one of its members carries", async () => {
+  it("a merged edge is its arrow, and keeps a tag one of its members carries", async () => {
     const { model, view, positioned } = await laid(MODEL + VIEWS, "v");
     const merged = positioned.edges.find((e) => e.to === "pay")!;
     expect(merged.count).toBe(2);
     expect(drawnLegendKeys(model, view, { ...positioned, edges: [merged] }))
-      .toEqual(["->", "aggregated", "external", "#pci", "#money"]);
+      .toEqual(["->", "external", "#pci", "#money"]);
   });
 
   it("a tag on a context card does not show — the card stays muted", async () => {
@@ -88,7 +89,6 @@ describe("legend matching", () => {
       // every async edge here is dotted, so the sample is
       "~>": { kind: "arrow", arrow: "~>", style: "dotted" },
       "--": { kind: "arrow", arrow: "--" },
-      aggregated: { kind: "aggregated" },
       external: { kind: "external" },
       "#pci": { kind: "tag", hue: "red" },
       "#money": { kind: "tag", hue: "green" },

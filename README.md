@@ -89,8 +89,8 @@ together.
 **C4-style zoom, from one model.** The altitudes are derived, never drawn twice:
 a collapsed system is a card previewing what is inside; opening it shows the
 internals while the neighbours it talks to stay on screen as muted context; and
-edges that crossed the boundary re-anchor themselves, aggregating behind a count
-badge when several collapse into one. Nothing is duplicated, so nothing can
+edges that crossed the boundary re-anchor themselves and keep their labels,
+merging only where they say the same thing. Nothing is duplicated, so nothing can
 drift — see [examples/microservices](examples/microservices) for the source.
 
 ## The C4 model, in Squinch
@@ -448,7 +448,7 @@ The order runs down a <code>fast</code> dotted spine, its event fans out as <cod
   <img alt="Beyond the clouds" src="lookbook/out/21-logos.landscape.light.svg" width="100%">
 </picture>
 <b>Beyond the clouds</b><br>
-<code>pack logos</code> for the non-cloud half of a stack, plated and tinted; the <code>×n</code> badge aggregates lifted edges
+<code>pack logos</code> for the non-cloud half of a stack, plated and tinted; lifted edges keep their labels zoomed out
 </td>
 <td width="50%" valign="top">
 <picture>

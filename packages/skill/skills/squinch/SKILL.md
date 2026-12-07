@@ -315,7 +315,7 @@ system needs none of this: keep it flat.
   already has — its top-level folders, its teams, its domains — and make each
   a `system`. Use the names the code uses. If nothing hands you the areas,
   find them: things that call each other and change together. The landscape
-  then draws one card per area with the calls between them merged (`×4`), and
+  then draws one card per area with the calls between them, still labelled, and
   every area gets its own zoomable view for free.
 - **It holds at every altitude.** Opening an area should read as easily as the
   landscape does. Every service inside one `backend` system has only moved

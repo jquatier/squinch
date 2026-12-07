@@ -3,7 +3,7 @@
     "views": 290,
     "totals": {
       "crossings": 20,
-      "bends": 849,
+      "bends": 855,
       "kinks": 0,
       "nearMiss": 0,
       "lopsided": 139,
@@ -16,10 +16,10 @@
     "views": 283,
     "totals": {
       "crossings": 23,
-      "bends": 1175,
-      "kinks": 0,
+      "bends": 1187,
+      "kinks": 1,
       "nearMiss": 0,
-      "lopsided": 133,
+      "lopsided": 136,
       "offCentre": 0,
       "unstraight": 4,
       "labelOnWire": 0
@@ -30,9 +30,9 @@
     "totals": {
       "crossings": 64,
       "bends": 556,
-      "kinks": 1,
+      "kinks": 2,
       "nearMiss": 0,
-      "lopsided": 89,
+      "lopsided": 88,
       "offCentre": 0,
       "unstraight": 3,
       "labelOnWire": 0
@@ -42,12 +42,12 @@
     "views": 32,
     "totals": {
       "crossings": 65,
-      "bends": 638,
+      "bends": 640,
       "kinks": 2,
       "nearMiss": 0,
       "lopsided": 85,
       "offCentre": 0,
-      "unstraight": 4,
+      "unstraight": 3,
       "labelOnWire": 3
     }
   },
@@ -55,10 +55,10 @@
     "views": 35,
     "totals": {
       "crossings": 2,
-      "bends": 375,
+      "bends": 379,
       "kinks": 1,
       "nearMiss": 0,
-      "lopsided": 52,
+      "lopsided": 51,
       "offCentre": 0,
       "unstraight": 4,
       "labelOnWire": 0
@@ -68,7 +68,7 @@
     "views": 30,
     "totals": {
       "crossings": 2,
-      "bends": 411,
+      "bends": 421,
       "kinks": 0,
       "nearMiss": 0,
       "lopsided": 47,
@@ -81,10 +81,10 @@
     "views": 80,
     "totals": {
       "crossings": 281,
-      "bends": 2502,
+      "bends": 2512,
       "kinks": 11,
       "nearMiss": 0,
-      "lopsided": 579,
+      "lopsided": 581,
       "offCentre": 2,
       "unstraight": 13,
       "labelOnWire": 0
@@ -93,11 +93,11 @@
   "random, turned right": {
     "views": 64,
     "totals": {
-      "crossings": 236,
-      "bends": 2342,
-      "kinks": 2,
+      "crossings": 238,
+      "bends": 2340,
+      "kinks": 1,
       "nearMiss": 0,
-      "lopsided": 451,
+      "lopsided": 452,
       "offCentre": 4,
       "unstraight": 16,
       "labelOnWire": 0

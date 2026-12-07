@@ -97,7 +97,7 @@ export interface VEdge {
   /** Dash pattern beyond each arrow's default: async is dashed already, so
    *  only `dotted` changes it; sync edges can declare either. */
   style?: "dashed" | "dotted";
-  count: number; // >1 = aggregate
+  count: number; // >1 = lifted edges with one label, merged
   /** Effective tags. An aggregate carries the union of what it merged, so a
    *  lens over a tag still finds the trunk that hides a tagged edge inside it. */
   tags: string[];
@@ -637,7 +637,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
   // ── 5. edge lifting + aggregation over the final visible set ─────────────
   // Native edges (endpoints unchanged by lifting) always render individually —
   // parallel edges are legal and distinct at their own altitude. Only LIFTED
-  // edges aggregate into count-badged neutrals.
+  // edges merge, and only where they say the same thing.
   const liveFrames = frames.filter((f) => visible.some((p) => p.startsWith(`${f.path}.`)));
   const frameSet = new Set(liveFrames.filter((f) => f.path !== scopeFrame).map((f) => f.path));
   const v = new Set([...visible, ...frameSet]);
@@ -647,8 +647,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
   const groupSlot = new Map<string, number>(); // key → index in edges[]
   // A native edge between two visible elements speaks for that pair at this
   // altitude: edges that lift onto the same (source, target) are the detail
-  // it summarises, so they fold into it instead of drawing a second, ×N trunk
-  // beside it (`customer -> banking "Uses"` over `customer -> banking.ui`).
+  // it summarises, so they fold into it instead of drawing beside it (`customer -> banking "Uses"` over `customer -> banking.ui`).
   const nativeKeys = new Set<string>();
   for (const e of model.edges) {
     const f = liftIn(e.from, v);
@@ -679,45 +678,69 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
     groups.get(key)!.edges.push(e);
   }
   const folded = new Set<number>();
+  // Extra arrows a group splits into, by the slot they follow, so they land
+  // beside their pair's first arrow in declaration order.
+  const after = new Map<number, VEdge[]>();
   for (const [key, g] of groups) {
     const slot = groupSlot.get(key)!;
     if (nativeKeys.has(key)) {
       folded.add(slot);
       continue;
     }
-    if (g.edges.length === 1) {
-      const e = g.edges[0];
-      edges[slot] = {
-        id: e.id, from: g.from, to: g.to, label: e.label, async: e.arrow === "~>",
-        animate: animateOf(e), style: styleOf(e), count: 1,
-        tags: e.tags, color: e.color, heads: headsOf(e.arrow),
-      };
-    } else {
-      // A trunk only claims styling every member agrees on (same rule as
-      // `heads` below): all-agree keeps the animation and pattern, any
-      // disagreement falls back to neutral rather than asserting something
-      // only some constituents said. SPEC §lifting rule 4 states this.
-      const agreedAnimate = animateOf(g.edges[0]);
-      const agreedStyle = styleOf(g.edges[0]);
-      edges[slot] = {
-        id: `agg:${g.from}|${g.to}`,
-        from: g.from, to: g.to,
-        label: `×${g.edges.length}`,
-        async: g.edges.every((e) => e.arrow === "~>"),
-        animate: g.edges.every((e) => animateOf(e) === agreedAnimate) ? agreedAnimate : undefined,
-        style: g.edges.every((e) => styleOf(e) === agreedStyle) ? agreedStyle : undefined,
-        count: g.edges.length,
-        tags: [...new Set(g.edges.flatMap((e) => e.tags))],
-        color: g.edges.every((e) => e.color === g.edges[0].color) ? g.edges[0].color : undefined,
-        // A trunk only claims a shape every member agrees on; a mixed bundle
-        // falls back to the plain arrow rather than asserting something false.
-        heads: g.edges.every((e) => e.arrow === "<->") ? "both"
-          : g.edges.every((e) => e.arrow === "--") ? "none" : "one",
-      };
+    // Lifted edges on one pair draw one arrow per thing they say: the same
+    // label merges into one arrow carrying it, different labels draw side by
+    // side, each with its own. A merged arrow keeps only the
+    // styling every member agrees on (SPEC §lifting rule 4).
+    const byLabel = new Map<string, typeof g.edges>();
+    for (const e of g.edges) {
+      const k = e.label ?? "";
+      if (!byLabel.has(k)) byLabel.set(k, []);
+      byLabel.get(k)!.push(e);
     }
+    // An unlabelled edge says only that the two talk, which a labelled arrow
+    // on the pair already says: it joins the first of those rather than
+    // drawing a bare wire beside them.
+    const bare = byLabel.get("");
+    if (bare && byLabel.size > 1) {
+      byLabel.delete("");
+      byLabel.values().next().value!.push(...bare);
+    }
+    const arrows = [...byLabel.values()].map((es, i): VEdge => {
+      if (es.length === 1) {
+        const e = es[0];
+        return {
+          id: e.id, from: g.from, to: g.to, label: e.label, async: e.arrow === "~>",
+          animate: animateOf(e), style: styleOf(e), count: 1,
+          tags: e.tags, color: e.color, heads: headsOf(e.arrow),
+        };
+      }
+      const agreedAnimate = animateOf(es[0]);
+      const agreedStyle = styleOf(es[0]);
+      return {
+        id: `agg:${g.from}|${g.to}${i ? `#${i}` : ""}`,
+        from: g.from, to: g.to,
+        label: es[0].label,
+        async: es.every((e) => e.arrow === "~>"),
+        animate: es.every((e) => animateOf(e) === agreedAnimate) ? agreedAnimate : undefined,
+        style: es.every((e) => styleOf(e) === agreedStyle) ? agreedStyle : undefined,
+        count: es.length,
+        tags: [...new Set(es.flatMap((e) => e.tags))],
+        color: es.every((e) => e.color === es[0].color) ? es[0].color : undefined,
+        // only a shape every member agrees on; a mix falls back to the plain
+        // arrow rather than asserting something false
+        heads: es.every((e) => e.arrow === "<->") ? "both"
+          : es.every((e) => e.arrow === "--") ? "none" : "one",
+      };
+    });
+    edges[slot] = arrows[0];
+    if (arrows.length > 1) after.set(slot, arrows.slice(1));
   }
-  // Drop the slots reserved for folded groups, last first so indices hold.
-  for (const i of [...folded].sort((a, b) => b - a)) edges.splice(i, 1);
+  // Drop the slots reserved for folded groups and insert the side-by-side
+  // arrows after their pair's first, last slot first so indices hold.
+  for (const i of [...new Set([...folded, ...after.keys()])].sort((a, b) => b - a)) {
+    if (folded.has(i)) edges.splice(i, 1);
+    else edges.splice(i + 1, 0, ...after.get(i)!);
+  }
 
   // Context exists to show how the scope connects outward. An edge between two
   // *outsiders* is their business, not this view's — suppress it, or zooming

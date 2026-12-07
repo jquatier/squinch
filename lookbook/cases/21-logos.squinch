@@ -48,7 +48,6 @@ view landscape {
     external   "Third-party service"
     ->         "Request"
     ~>         "Event or deploy hook"
-    aggregated "Calls merged"
   }
   layout {
     rows [dev] [gh app] [ops data stripe]

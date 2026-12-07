@@ -269,11 +269,11 @@ function wireDiagnostics(view: SView, graph: ViewGraph): Diagnostic[] {
     if (between.some((e) => !r.label || e.label === r.label)) continue;
     const miss = (fix: string) => out.push({ severity: "warning", message: `\`${said(r)}\` names no edge drawn in this view`, fix, loc: r.loc });
     if (!r.fromSide && !r.toSide) { miss("the line asks for no side, so it does nothing anywhere — drop it"); continue; }
-    // the same pair, another label: several edges lifted into one carry a count, not a label
+    // the same pair, another label
     if (between.length) {
-      const named = between.filter((e) => e.count === 1 && e.label).map((e) => `"${e.label}"`);
+      const named = between.filter((e) => e.label).map((e) => `"${e.label}"`);
       miss(between.length === 1
-        ? `the one edge between them here ${between[0].count > 1 ? `stands for ${between[0].count} edges merged into one` : named.length ? `is labelled ${named[0]}` : "has no label"} — drop the label from this line`
+        ? `the one edge between them here ${named.length ? `is labelled ${named[0]}` : "has no label"} — drop the label from this line`
         : `the edges between them here are labelled ${named.join(", ")} — name one of those`);
       continue;
     }

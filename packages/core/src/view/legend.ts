@@ -14,8 +14,7 @@ import { effectiveTagsOf } from "./resolve.js";
 type Arrow = "->" | "~>" | "<->" | "--";
 type Drawn = { nodes: PNode[]; edges: PEdge[]; frames: PFrame[] };
 
-/** The arrow an edge is drawn as. A ×n edge is its arrow too, so it matches
- *  both `aggregated` and that arrow's key. */
+/** The arrow an edge is drawn as. */
 export const arrowOf = (e: PEdge): Arrow =>
   e.async ? "~>" : e.heads === "both" ? "<->" : e.heads === "none" ? "--" : "->";
 
@@ -42,7 +41,10 @@ function swatches(model: SModel, view: SView, p: Drawn): Map<LegendKey, LegendSw
   const out = new Map<LegendKey, LegendSwatch>();
   for (const key of LEGEND_KEYS) {
     if (key === "aggregated") {
-      if (p.edges.some((e) => e.count > 1)) out.set(key, { kind: "aggregated" });
+      // lifted edges no longer merge into a ×n pill (each label draws its own
+      // arrow), so nothing is drawn for this key: left out, like any entry
+      // with nothing to point at
+      continue;
     } else if (key === "external") {
       // anything drawn hatched: leaves, cards and context cards alike
       if (p.nodes.some((n) => n.external)) out.set(key, { kind: "external" });

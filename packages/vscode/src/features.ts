@@ -139,7 +139,7 @@ export function blockStack(src: string, offset: number): BlockKind[] {
 
 const LEGEND_DETAIL: Record<string, string> = {
   "->": "solid arrows", "~>": "async arrows", "<->": "two-way arrows", "--": "undirected lines",
-  aggregated: "merged ×n edges", external: "hatched (external) nodes", context: "context cards",
+  aggregated: "nothing (retired: arrows no longer merge into ×n)", external: "hatched (external) nodes", context: "context cards",
 };
 const TOP_KEYWORDS = ["pack", "person", "system", "container", "zone", "flow", "view", "theme", "background"];
 const VIEW_KEYWORDS = [

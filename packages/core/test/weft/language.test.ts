@@ -350,10 +350,10 @@ s.y -> b "write"
     const labelled = await lay(`${twins}view v { expand s
   layout { route s -> b "write" from east } }`);
     expect(labelled.diagnostics.map((d) => d.fix)).toEqual(["`s` is open here, so the edge is drawn as `s.y -> b` — write `route s.y -> b from east`"]);
-    // collapsed, the two are one edge with a count: there is no label to name
-    const merged = await lay(`${twins}view v { include *
+    // collapsed, each keeps its label, so the line still names one of them
+    const collapsed = await lay(`${twins}view v { include *
   layout { route s -> b "write" from east } }`);
-    expect(merged.diagnostics.map((d) => d.fix)).toEqual(["the one edge between them here stands for 2 edges merged into one — drop the label from this line"]);
+    expect(collapsed.diagnostics).toEqual([]);
     // written against the edge's direction, and for an edge with no arrowhead
     const back = await lay(`a = box "A"
 b = box "B"

@@ -18,14 +18,14 @@ run `squinch render <dir> --sync`, and commit both.
   scoped to the system, so in the interactive export the system's card zooms
   into it.
 - **storefront/** — C4-style altitudes (SPEC §10.2): a landscape of system cards,
-  a zoomed service view with an aggregated edge and a context card, a `#pci`
+  a zoomed service view with merged edges and a context card, a `#pci`
   highlight view with notes, and a container frame via `expand`.
 - **microservices/** — the zoom showcase, and the source of the animation at the
   top of the root README: a storefront, an edge gateway, and three services
   (catalog with OpenSearch, orders with an async fulfillment queue, accounts).
   The landscape shows service cards; each service view opens its internals while
-  neighbours collapse to context cards; cross-service calls aggregate behind a
-  count badge.
+  neighbours collapse to context cards; cross-service calls keep their labels
+  zoomed out.
 - **payments/** — card payments across three clouds, drawn with every icon
   pack: Cloudflare and Stripe (`logos`), a Kubernetes ingress and deployment
   (`k8s`), the payment service on GKE (`gcp`), compliance on Azure (`azure`),

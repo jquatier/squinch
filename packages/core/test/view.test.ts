@@ -208,9 +208,9 @@ describe("microservices example (zoom showcase)", () => {
     const cards = g.nodes.filter((n) => n.kind === "card").map((n) => n.path).sort();
     expect(cards).toEqual(["accounts", "catalog", "orders", "web"]);
     // price check + decrement stock both lift to orders -> catalog
-    const agg = g.edges.find((e) => e.from === "orders" && e.to === "catalog")!;
-    expect(agg.count).toBe(2);
-    expect(agg.label).toBe("×2");
+    // — two things said, so two arrows, each with its own label
+    const both = g.edges.filter((e) => e.from === "orders" && e.to === "catalog");
+    expect(both.map((e) => e.label)).toEqual(["price check", "decrement stock"]);
     // every service card previews what's inside
     expect(g.nodes.find((n) => n.path === "catalog")!.preview.length).toBe(3);
   });
@@ -1535,7 +1535,7 @@ view v { scope s
     expect(g.diagnostics.some((d) => /changed nothing/.test(d.message))).toBe(true);
   });
 
-  it("with only lifted edges on a pair, the ×N trunk is unchanged", () => {
+  it("with only lifted edges on a pair, each label draws its own arrow", () => {
     const m = buildModel(`pack aws
 person c "C"
 system s "S" {
@@ -1545,7 +1545,25 @@ system s "S" {
 c -> s.a "one"
 c -> s.b "two"
 view v { include * }`).model;
-    const e = resolveView(m, m.views[0]).edges.find((x) => x.from === "c")!;
-    expect(e.label).toBe("×2");
+    const es = resolveView(m, m.views[0]).edges.filter((x) => x.from === "c");
+    expect(es.map((e) => [e.to, e.label, e.count])).toEqual([["s", "one", 1], ["s", "two", 1]]);
+  });
+
+  it("lifted edges that say the same thing merge into one arrow that says it", () => {
+    const m = buildModel(`pack aws
+person c "C"
+system s "S" {
+  a = aws/lambda "A"
+  b = aws/lambda "B"
+  d = aws/lambda "D"
+}
+c -> s.a "calls"
+c -> s.b "calls"
+c -> s.d
+view v { include * }`).model;
+    const es = resolveView(m, m.views[0]).edges.filter((x) => x.from === "c");
+    // nothing draws a count: the shared label stays, and the unlabelled edge
+    // joins it rather than drawing a bare wire beside it
+    expect(es.map((e) => [e.label, e.count])).toEqual([["calls", 3]]);
   });
 });

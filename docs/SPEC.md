@@ -615,7 +615,7 @@ may share a line (`-> "Request"  ~> "Event"`), separated by nothing, `,` or
 | Key | Shown when the view draws | Swatch |
 |---|---|---|
 | `->` `~>` `<->` `--` | an edge drawn as that arrow | the arrow's pattern and heads, in the theme's colour |
-| `aggregated` | a merged ×n edge (which also counts as its arrow) | a line with the ×n pill |
+| `aggregated` | nothing: retired when lifted edges stopped merging into a ×n pill, so the entry is always left out | — |
 | `external` | anything drawn hatched | a hatched card |
 | `context` | a context card | a dashed card |
 | `#tag` | anything this view's `color #tag hue` painted | a chip in the hue |
@@ -732,17 +732,19 @@ re-anchors them deterministically:
 2. Both endpoints lift to the same visible node → the edge is internal → hidden here.
    The open-frame variant follows the same rule: an edge between a frame and one
    of its own visible members is internal at this altitude and hidden.
-3. Edges lifting to the same visible (source, target) pair **merge into one aggregate
-   edge**: single constituent keeps its label; multiple render a count badge (`×3`).
-   In SPA/VSCode, hover/click lists the constituent relations with jump-links to the
-   view where each is native. A **native** edge on the same pair summarises them:
+3. Edges lifting to the same visible (source, target) pair draw **one arrow per
+   thing they say**: those with the same label (or none) merge into one arrow
+   carrying it, and different labels draw side by side, each with its own. A
+   merge never draws a count — `orders.api -> catalog.api "price check"` and
+   `orders.worker -> catalog.db "decrement stock"` read, zoomed out, as two
+   labelled arrows from `orders` to `catalog`, not as a `×2`. A **native** edge on the same pair summarises them:
    declare `customer -> bank "Banks using"` beside `customer -> bank.web` and
    `customer -> bank.app`, and zoomed out the two lifted edges fold into the
-   declared one, which draws with its own label and no badge. Zoomed into `bank`
+   declared one, which draws alone with its own label. Zoomed into `bank`
    the summary has no visible end and the detail draws instead — the C4 habit of
    stating each relationship at the altitude it is read.
-4. Aggregates keep styling only on unanimous agreement: when every constituent
-   shares the same arrow kind, `animate`, `style` and `color`, the trunk carries them;
+4. A merged arrow keeps styling only on unanimous agreement: when every constituent
+   shares the same arrow kind, `animate`, `style` and `color`, the arrow carries them;
    any disagreement renders style-neutral (solid, medium), and the styling
    reappears at the altitude where those edges are native. (An all-`~>` bundle
    has always kept its dashes and drift; this codifies that.)

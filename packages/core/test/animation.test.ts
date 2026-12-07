@@ -122,12 +122,12 @@ describe("animate vocabulary + edge styles", () => {
 system a "A" { x = aws/lambda "X"
   y = aws/lambda "Y" }
 system b "B" { z = aws/lambda "Z" }
-a.x ~> b.z "one"
-a.y ~> b.z "two" { animate: packets }
+a.x ~> b.z "sync"
+a.y ~> b.z "sync" { animate: packets }
 view v { include * }`;
     const r = await render(two, { theme: "light" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
-    // disagreement → the trunk claims no animation at all
+    // one label, so one merged arrow; disagreement → it claims no animation at all
     expect(r.svg).not.toContain("sq-pk");
     expect(r.svg).not.toContain(`class="sq-flow"`);
   });
