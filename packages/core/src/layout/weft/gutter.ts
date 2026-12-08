@@ -89,7 +89,15 @@ export function gutters(s: Sheet, dv: number[], fixed: (kid: Kid, wall: "e" | "w
     // lies along its wire in a downward sheet, but across it in a rightward
     // one, where it is as deep as it is long
     const deep = Math.max(0, ...loose.map((e) => e.f.label?.v ?? 0)), far = Math.max(PORT, Math.ceil((deep / 2 + 4) / 8) * 8);
-    const pitch = loose.length > 1 && lo <= hi && (loose.length - 1) * far <= hi - lo ? far : PORT;
+    // Two labels or more, each longer across the gutter than it is deep (a
+    // downward sheet's): wires a whole label apart where the walls allow it,
+    // so the labels stack in one column (below) and the gutter is as wide as
+    // the widest of them, not as all of them side by side. Turned rightward a
+    // label is as deep as it is long, and side by side is the narrower way.
+    const tagged = loose.filter((e) => e.f.label), stacked = Math.ceil((deep + 4) / 8) * 8;
+    const labelled = tagged.every((e) => e.f.label!.u > e.f.label!.v) ? tagged.length : 0;
+    const fits = (step: number) => loose.length > 1 && lo <= hi && (loose.length - 1) * step <= hi - lo;
+    const pitch = labelled > 1 && fits(stacked) ? stacked : fits(far) ? far : PORT;
     loose.forEach((e, i) => {
       const off = Math.round((i - (loose.length - 1) / 2) * pitch);
       const va = free(taken.a, clamp((mid ?? Math.round((ra[0] + ra[1]) / 2)) + off, ra), ra);

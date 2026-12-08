@@ -405,8 +405,8 @@ describe("sides", () => {
 });
 
 describe("gutter", () => {
-  const plan = (labels: number[] = []) => {
-    const p = problem([leaf("a"), leaf("b", 120, 96)], ["a>b", "b>a"], pin({ a: 0, b: 0 }));
+  const plan = (labels: number[] = [], h = 96) => {
+    const p = problem([leaf("a"), leaf("b", 120, h)], ["a>b", "b>a"], pin({ a: 0, b: 0 }));
     labels.forEach((w, i) => { p.wires[i].label = { w, h: 18 }; });
     const [root] = sheets(p);
     return { root, g: gutters(root, [16, 0], () => undefined) };
@@ -438,8 +438,15 @@ describe("gutter", () => {
     const t = cs.find((c) => c.twice)!.twice!;
     expect(t.v).toBe(56); // a level of its own, between its two
   });
-  it("asks for room for the labels: side by side where they would collide", () => {
+  it("asks for room for the labels: stacked where the walls let the wires stand a label apart", () => {
     const { root, g } = plan([60, 40]);
+    const [first, second] = root.flats.map((f) => g.of.get(f)!);
+    expect(Math.abs(first.vb - second.vb)).toBe(24); // 18 deep, 4 clear, on the 8 grid
+    expect(first.label).toBe(second.label); // one column
+    expect(g.room.get(root.flats[0].a)).toBe(12 + 60 + 12);
+  });
+  it("asks for room for the labels: side by side where the walls are too short to stack them", () => {
+    const { root, g } = plan([60, 40], 52); // the walls share 20 px: room for 16 apart, not 24
     expect(g.room.get(root.flats[0].a)).toBe(12 + 60 + 8 + 40 + 12);
   });
 });
