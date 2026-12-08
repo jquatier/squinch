@@ -43,7 +43,15 @@ export function decodeShare(fragment: string): string | undefined {
 export interface ShareState {
   source?: string;
   background?: string;
+  /** `#file=c4-model`: one of the playground's own examples, by the slug of
+   *  its name. What a page of the site links with, since it is short and
+   *  cannot drift from the example the way a pasted `s=` would. */
+  file?: string;
 }
+
+/** An example's name as `file=` spells it: "C4 model" → `c4-model`. */
+export const fileSlug = (name: string): string =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function shareFragment(source: string, background?: string): string {
   const p = new URLSearchParams();
@@ -56,7 +64,9 @@ export function readShare(fragment: string): ShareState {
   const p = new URLSearchParams(fragment.replace(/^#/, ""));
   const s = p.get("s");
   const bg = p.get("bg");
+  const file = p.get("file");
   return {
+    ...(file && /^[a-z0-9][a-z0-9-]*$/.test(file) ? { file } : {}),
     ...(s ? { source: decodeShare(s) } : {}),
     // a name, never markup: anything that is not one is ignored, and the
     // caller still checks it against the set it knows

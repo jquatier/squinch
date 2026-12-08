@@ -11,7 +11,7 @@ import { Presenter } from "./Presenter";
 import { ViewBar } from "./ViewBar";
 import { Stage, useReducedMotion, type Box, type Intent, type StageHandle } from "./Stage";
 import { ZOOM_STEP } from "@squinch/core/browser";
-import { compile, ensureRenderable, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
+import { compile, ensureRenderable, fileSlug, readShare, shareFragment, svgToPng, type Preview } from "./squinch";
 import {
   themes, exportHTML, hop, upView as upViewFor, viewForPath as viewFor, viewBar,
   backdropURL, backgroundList, type BackdropCut,
@@ -47,9 +47,17 @@ function useDebounced<T>(value: T, ms: number): T {
   return v;
 }
 
+/** The document a link opens on: the source it carries (`s=`), else the
+ *  example it names (`file=`). A name no example has opens nothing, and the
+ *  playground starts as it would have without the link. */
+function linkedSource(): string | undefined {
+  const shared = readShare(location.hash);
+  return shared.source ?? EXAMPLES.find((x) => fileSlug(x.name) === shared.file)?.source;
+}
+
 export function App() {
   const [source, setSource] = useState(
-    () => readShare(location.hash).source ?? localStorage.getItem(STORAGE_KEY) ?? EXAMPLES[0].source,
+    () => linkedSource() ?? localStorage.getItem(STORAGE_KEY) ?? EXAMPLES[0].source,
   );
   // A share link's background wins over this browser's last pick, so the
   // reader sees what the sender saw. A link with no `bg` says so too: the
@@ -57,7 +65,7 @@ export function App() {
   // pick must not be laid over their diagram.
   const [bg, setBg] = useState(() => {
     const shared = readShare(location.hash);
-    if (shared.source !== undefined) return knownBg(shared.background) ?? "auto";
+    if (linkedSource() !== undefined) return knownBg(shared.background) ?? "auto";
     return knownBg(localStorage.getItem(BG_KEY)) ?? "auto";
   });
   const [theme, setTheme] = useState<Theme>(

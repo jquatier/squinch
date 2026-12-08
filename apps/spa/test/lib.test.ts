@@ -6,7 +6,9 @@
 // invisible until someone notices the animation feels off or a share link does
 // not open, so they were pulled out of the components to be reachable.
 import { describe, it, expect } from "vitest";
-import { encodeShare, decodeShare, readShare, shareFragment } from "../src/lib/share";
+import { readFileSync, readdirSync } from "node:fs";
+import { encodeShare, decodeShare, readShare, shareFragment, fileSlug } from "../src/lib/share";
+import { EXAMPLES } from "../src/examples";
 // the scope arithmetic and the dive geometry live in core now — one
 // implementation, because the interactive HTML export performs the same
 // motion. Their tests moved with them (packages/core/test/navigate.test.ts).
@@ -97,5 +99,37 @@ describe("share fragments — the source and the background it was shown on", ()
   it("ignores a background that is not a name", () => {
     expect(readShare(`s=${encodeShare(src)}&bg=%3Cscript%3E`)).toEqual({ source: src });
     expect(readShare(`bg=Tide`)).toEqual({});
+  });
+
+  it("reads `file=`, an example by the slug of its name", () => {
+    expect(fileSlug("C4 model")).toBe("c4-model");
+    expect(readShare("#file=c4-model")).toEqual({ file: "c4-model" });
+    expect(readShare("#file=..%2Fetc")).toEqual({});
+  });
+
+  it("gives every example a slug of its own", () => {
+    const slugs = EXAMPLES.map((x) => fileSlug(x.name));
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  // The site's pages link examples by name, and a renamed example would
+  // leave the link opening whatever the visitor had last.
+  it("every `#file=` link on the site names an example", () => {
+    const root = new URL("..", import.meta.url);
+    const pages = [
+      "index.html",
+      ...readdirSync(root, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && !["node_modules", "dist", "public"].includes(d.name))
+        .map((d) => `${d.name}/index.html`),
+    ];
+    const slugs = new Set(EXAMPLES.map((x) => fileSlug(x.name)));
+    const linked: string[] = [];
+    for (const page of pages) {
+      let html: string;
+      try { html = readFileSync(new URL(page, root), "utf8"); } catch { continue; }
+      for (const m of html.matchAll(/#file=([^"&]+)/g)) linked.push(m[1]);
+    }
+    expect(linked).toContain("c4-model");
+    for (const slug of linked) expect(slugs, slug).toContain(slug);
   });
 });

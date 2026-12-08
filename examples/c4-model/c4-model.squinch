@@ -1,6 +1,6 @@
 // The Internet Banking System, the C4 model's own example
 // (c4model.com/example), redrawn in Squinch: its System Context and
-// Container diagrams. Original by Simon Brown, CC BY 4.0.
+// Container diagrams. The original is CC BY 4.0.
 //
 // How the C4 abstractions map: a `person` is a Person; a `system` is a
 // Software System, drawn as a card, and the elements inside it are its
@@ -64,13 +64,13 @@ core = sys/landmark "Core Banking System" external {
 // work. Zoomed out, the container edges lift onto the system and fold into
 // its label; zoomed in, the system has no box of its own to end on, so the
 // container edges draw instead.
-customer -> banking        "Views account balances and makes payments using"
+customer -> banking        "Views account balances and makes payments"
 customer -> banking.static "Loads the UI from"
-customer -> banking.ui     "Views account balances and makes payments using"
-banking -> email           "Sends e-mails to customers using"
-banking -> core            "Gets bank account information from and makes payments using"
+customer -> banking.ui     "Views account balances and makes payments"
+banking -> email           "Sends e-mails to customers"
+banking -> core            "Gets account information and makes payments"
 
-banking.backend -> email   "Sends e-mails to customers using" { subtitle: "AWS SES API/HTTP" }
+banking.backend -> email   "Sends e-mails to customers" { subtitle: "AWS SES API/HTTP" }
 banking.backend -> core    "Makes API requests to"            { subtitle: "XML/HTTPS" }
 email -> customer          "Sends e-mails to"
 
@@ -78,8 +78,8 @@ view context {
   title "System Context: Internet Banking System"
   include *
   about """
-    The [Internet Banking System](https://c4model.com/example), the example Simon
-    Brown uses to teach the C4 model, redrawn in Squinch. The same people, systems,
+    The [Internet Banking System](https://c4model.com/example), the example the
+    C4 model is taught with, redrawn in Squinch. The same people, systems,
     containers, descriptions and relationships, drawn by Squinch from one plain-text
     model. Set it beside the original and compare.
 

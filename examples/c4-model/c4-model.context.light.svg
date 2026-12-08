@@ -64,17 +64,17 @@
 <text x="265" y="238" font-size="11" fill="#474744">Allows customers to view information about their</text>
 <text x="265" y="251" font-size="11" fill="#474744">bank accounts and make payments via the web.</text>
 </g>
-<g><rect x="299" y="136" width="154" height="31" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="376" y="149" text-anchor="middle" font-size="11" fill="#474744">Views account balances</text><text x="376" y="162" text-anchor="middle" font-size="11" fill="#474744">and makes payments using</text></g>
-<g><rect x="114" y="295" width="189" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="209" y="308" text-anchor="middle" font-size="11" fill="#474744">Sends e-mails to customers using</text></g>
-<g><rect x="453" y="295" width="182" height="31" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="544" y="308" text-anchor="middle" font-size="11" fill="#474744">Gets bank account information</text><text x="544" y="321" text-anchor="middle" font-size="11" fill="#474744">from and makes payments using</text></g>
+<g><rect x="307" y="136" width="138" height="31" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="376" y="149" text-anchor="middle" font-size="11" fill="#474744">Views account balances</text><text x="376" y="162" text-anchor="middle" font-size="11" fill="#474744">and makes payments</text></g>
+<g><rect x="130" y="295" width="157" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="209" y="308" text-anchor="middle" font-size="11" fill="#474744">Sends e-mails to customers</text></g>
+<g><rect x="473" y="295" width="143" height="31" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="545" y="308" text-anchor="middle" font-size="11" fill="#474744">Gets account information</text><text x="545" y="321" text-anchor="middle" font-size="11" fill="#474744">and makes payments</text></g>
 <g><rect x="15" y="222" width="99" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="65" y="235" text-anchor="middle" font-size="11" fill="#474744">Sends e-mails to</text></g>
 </g>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#111111">System Context: Internet Banking System</text>
 <text x="18" y="62" font-size="12" font-kerning="none" fill="#474744">The</text>
 <a href="https://c4model.com/example" target="_blank" rel="noopener noreferrer"><text x="43.2129" y="62" font-size="12" text-decoration="underline" font-kerning="none" fill="#4C47C2">Internet Banking System</text></a>
-<text x="181.558596" y="62" font-size="12" font-kerning="none" fill="#474744">, the example Simon Brown uses to teach the C4 model, redrawn in</text>
-<text x="18" y="81" font-size="12" fill="#474744">Squinch. The same people, systems, containers, descriptions and relationships, drawn by Squinch</text>
-<text x="18" y="100" font-size="12" fill="#474744">from one plain-text model. Set it beside the original and compare.</text>
+<text x="181.558596" y="62" font-size="12" font-kerning="none" fill="#474744">, the example the C4 model is taught with, redrawn in Squinch. The</text>
+<text x="18" y="81" font-size="12" fill="#474744">same people, systems, containers, descriptions and relationships, drawn by Squinch from one</text>
+<text x="18" y="100" font-size="12" fill="#474744">plain-text model. Set it beside the original and compare.</text>
 <text x="18" y="126" font-size="12" fill="#474744">This is the System Context diagram. In the interactive version, click the Internet Banking System to</text>
 <text x="18" y="145" font-size="12" fill="#474744">zoom into its Container diagram: the two are views of one model, so nothing is drawn twice.</text>
 </svg>

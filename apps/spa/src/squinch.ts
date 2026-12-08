@@ -120,4 +120,4 @@ export async function ensureRenderable(source: string): Promise<void> {
 }
 
 // Share-link codec lives in lib/ so it can be tested without a browser.
-export { encodeShare, decodeShare, readShare, shareFragment } from "./lib/share";
+export { encodeShare, decodeShare, readShare, shareFragment, fileSlug } from "./lib/share";
