@@ -2,7 +2,7 @@
 // they hold and the theme's font. Shared by the planner (which hands sizes to
 // the engine), the annotation passes and the renderer — one source of truth,
 // so room is always reserved for the thing that is actually drawn.
-import { balancedLines, fit, measure, pillLines, PILL_TEXT_W, type FontFamily } from "../metrics.js";
+import { balancedLines, fit, measure, pillLines, PILL_TEXT_W, titleLines, wrapLines, type FontFamily } from "../metrics.js";
 import { parseProse, setProse, type ProseFont, type SetProse } from "../prose.js";
 import type { VNode, FieldRow } from "../view/resolve.js";
 import type { ThemeFont } from "../themes/index.js";
@@ -236,9 +236,49 @@ export function sizeOf(n: VNode, font: Pick<ThemeFont, "metrics" | "scale">): { 
     const fieldW = DETAIL_LEAF_TIERS.find((t) => t >= Math.max(w, rowNeed)) ?? DETAIL_LEAF_TIERS[DETAIL_LEAF_TIERS.length - 1];
     return { w: fieldW, h: LEAF_H + FIELD_ROW_H * (n.fields.length + (n.moreFields ? 1 : 0)) };
   }
+  // `show descriptions`: the description wraps under the name, up to three
+  // lines. The leaf widens a tier at a time until it is whole, and only past
+  // the widest is it cut; then the box grows down to hold it.
+  if (n.shownDescription) {
+    const person = n.kind === "person";
+    const tiers = [...LEAF_TIERS, ...LEAF_LABEL_TIERS].filter((t) => t >= Math.max(w, DESCRIBED_MIN_W));
+    // two whole lines before three: a third line of one word reads as a stray
+    const fits = (t: number, most: number) => { const d = describedLeaf(n, t, fx, fam).desc; return !d.cut && d.lines.length <= most; };
+    const dw = tiers.find((t) => fits(t, 2)) ?? tiers.find((t) => fits(t, 3)) ?? tiers[tiers.length - 1];
+    return { w: dw, h: Math.max(person ? PERSON_H : LEAF_H, describedLeaf(n, dw, fx, fam).h) };
+  }
   // An actor is shorter than a service: no description line, and its round
   // avatar reads at 34 where a service plate reads at 40.
   return { w, h: n.kind === "person" ? PERSON_H : LEAF_H };
+}
+
+/** The narrowest a leaf showing its description draws: below it the prose
+ *  runs four words to a line. */
+export const DESCRIBED_MIN_W = 240;
+/** Baselines in a leaf showing its description, from its top: the first name
+ *  line, the step between name lines, the step to the subtitle, the step to the
+ *  description, and between description lines. */
+export const DESC = { first: 27, label: 16, sub: 16, gap: 18, line: 15, lines: 3 } as const;
+
+/** How a leaf or person showing its description sets its text at width `w`:
+ *  the text column's left and room, the name lines, the subtitle, the
+ *  description lines, every baseline (from the top), and the height. Shared by
+ *  sizing and drawing so the two never disagree. */
+export function describedLeaf(
+  n: Pick<VNode, "kind" | "label" | "subtitle" | "shownDescription">, w: number,
+  fx: (px: number) => number, fam: FontFamily,
+) {
+  const left = n.kind === "person" ? PAD + 34 + PAD : PAD + PLATE + PAD;
+  const room = w - left - PAD;
+  const labelLines = titleLines(n.label, room, fx(13), "500", fam);
+  const sub = n.subtitle ? fit(n.subtitle, room, fx(11), "400", fam) : undefined;
+  const desc = wrapLines(n.shownDescription ?? "", room, fx(11), DESC.lines, "400", fam);
+  const labelY = labelLines.map((_, i) => DESC.first + i * DESC.label);
+  let y = labelY[labelY.length - 1];
+  const subY = sub ? (y += DESC.sub) : undefined;
+  const descY = desc.lines.map((_, i) => (y += i ? DESC.line : DESC.gap));
+  const h = Math.ceil((y + 4 + PAD) / 8) * 8;
+  return { left, room, labelLines, sub, subY, labelY, desc, descY, h };
 }
 
 

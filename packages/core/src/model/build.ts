@@ -2126,8 +2126,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         // it displaced. Descriptions keep their real jobs (card tagline,
         // hover); the caption slot belongs to `subtitle:`. The statement
         // still parses so the fix can be named, and never draws.
-        warn(ctx, show, "`show descriptions` no longer draws anything",
-          "descriptions are prose — they stay on a card's tagline and in hover; a leaf's short second line is `subtitle:`");
+        view.showDescriptions = true;
         continue;
       }
       const idNode = show.getChildren("Ident").pop();

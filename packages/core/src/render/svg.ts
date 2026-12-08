@@ -12,7 +12,7 @@ import { parseProse, setProse, CODE_PAD, type ProseFont, type SetProse } from ".
 import { cardTagline, pillDims, PILL_LINE, PILL_SUB_LINE, noteFont, NOTE_GUTTER, SHELF_H, ROW_H, CARD_HEAD_H, FIELD_ROW_H, CHIP_PAD, CHIP_GAP, FIELD_GAP, REF_ARROW_W } from "../layout/layout.js";
 import type { Positioned, PEdge, PNode, PZone, PFrame, LegendSwatch, PLegendEntry } from "../layout/layout.js";
 import type { EdgeAnimate, EdgeMark, Hue, SNote, ZoneKind } from "../model/types.js";
-import { MARK_HALF } from "../layout/sizes.js";
+import { MARK_HALF, describedLeaf } from "../layout/sizes.js";
 import { hueOf } from "../themes/index.js";
 import { frameFill, paintBackground } from "../backgrounds/index.js";
 import { hash8, lightness } from "../backgrounds/num.js";
@@ -624,6 +624,11 @@ function leaf(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   const px = n.x + PAD, py = n.y + PAD;
   L.push(iconTile(n.icon, px, py, rc, ctx));
   if (n.badge) L.push(badgeMarkup(n.badge, px, py, rc));
+  if (n.shownDescription && !n.fields) {
+    describedText(n, rc, ctx ? t.muted : t.ink, L);
+    L.push(`</g>`);
+    return;
+  }
   const maxLabel = n.w - PAD - PLATE - PAD - PAD;
   // The second line is the leaf's own `subtitle:` — a caption (runtime,
   // owner, region), a step quieter than the label. A description never draws
@@ -646,6 +651,20 @@ function leaf(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   if (n.fields) fieldRowsMarkup(n, rc, L);
   pushFullText(L, titleCut(lines, n.label) || (!!second && shownSub !== second), n.label, second);
   L.push(`</g>`);
+}
+
+/** `show descriptions`: the name, the subtitle, and the description wrapped
+ *  under them, set from the top of the box by the same rule that sized it. */
+function describedText(n: PNode, rc: RC, ink: string, L: string[]) {
+  const { t } = rc;
+  const d = describedLeaf(n, n.w, rc.fx, rc.fam);
+  const x = n.x + d.left;
+  L.push(title(n, x, n.y + d.labelY[0], d.labelLines, ink, rc));
+  if (d.sub) L.push(`<text x="${x}" y="${n.y + d.subY!}" font-size="${rc.fx(11)}" fill="${t.faint}">${esc(d.sub)}</text>`);
+  d.desc.lines.forEach((line, i) =>
+    L.push(`<text x="${x}" y="${n.y + d.descY[i]}" font-size="${rc.fx(11)}" fill="${t.muted}">${esc(line)}</text>`));
+  pushFullText(L, titleCut(d.labelLines, n.label) || (!!n.subtitle && d.sub !== n.subtitle) || d.desc.cut,
+    n.label, n.subtitle, n.shownDescription);
 }
 
 /** A plain leaf's height, and the head of one drawing its fields. */
@@ -783,7 +802,8 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   if (n.color) L.push(spine(n, R_CARD, hueOf(t, n.color), rc));
   // A disc, not a plate: round is the oldest shorthand for a person, and it
   // keeps the actor legible where the icon is a generic silhouette.
-  const r = 17, cx = n.x + PAD + r, cy = n.y + Math.round(n.h / 2);
+  // showing its description, the disc moves up beside the name, as a plate does
+  const r = 17, cx = n.x + PAD + r, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
   L.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.plate}"/>`);
   // The mark goes on the disc bare — `iconPlate` would draw the monochrome
   // branch's own rounded square inside it, and a square plate centred in a
@@ -794,6 +814,11 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
     L.push(
       `<g color="${t.muted}"><use href="#${symbolId(n.icon.pack, n.icon.id)}" x="${cx - 10}" y="${cy - 10}" width="20" height="20"/></g>`,
     );
+  if (n.shownDescription) {
+    describedText(n, rc, t.ink, L);
+    L.push(`</g>`);
+    return;
+  }
   const tx = n.x + PAD + r * 2 + PAD;
   const maxLabel = n.w - (tx - n.x) - PAD;
   // a name and nothing under it: an actor tile carries no caption line

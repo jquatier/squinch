@@ -139,14 +139,28 @@ describe("subtitle (2026-09)", () => {
     expect(sub).not.toContain("handles orders");
   });
 
-  it("`show descriptions` is retired: it warns, names subtitle:, and draws nothing", async () => {
-    const r = await render(doc(`{ subtitle: "Lambda · Node 20", description: "handles orders" }`, "\n show descriptions"), { theme: "light", view: "v" });
-    expect(r.ok).toBe(true);
-    const w = r.diagnostics.find((d) => d.message.includes("no longer draws"))!;
-    expect(w.severity).toBe("warning");
-    expect(w.fix).toContain("subtitle:");
-    expect(r.svg).toContain("Node 20");
-    expect(r.svg).not.toContain("handles orders");
+  it("`show descriptions` draws a leaf's description under its name and subtitle, and only where asked", async () => {
+    const src = (show: string) => doc(`{ subtitle: "Lambda · Node 20", description: "handles orders" }`, show);
+    const on = await render(src("\n show descriptions"), { theme: "light", view: "v" });
+    expect(on.ok).toBe(true);
+    expect(on.diagnostics).toEqual([]);
+    expect(on.svg).toContain("Node 20");
+    expect(on.svg).toContain("handles orders");
+    const off = await render(src(""), { theme: "light", view: "v" });
+    expect(off.svg).not.toContain("handles orders");
+  });
+
+  it("a shown description widens the leaf before it wraps, and grows it down past three lines' worth", async () => {
+    const size = async (description: string) => {
+      const { model } = buildProject([{ name: "x.squinch", src: doc(`{ description: "${description}" }`, "\n show descriptions") }]);
+      const { positioned } = await layoutView(model, model.views[0]);
+      const n = positioned.nodes.find((x) => x.path === "s.a")!;
+      return { w: n.w, h: n.h };
+    };
+    expect(await size("short")).toEqual({ w: 240, h: 64 });
+    const long = await size("Provides all of the Internet banking functionality to customers via their web browser and the app.");
+    expect(long.w).toBeGreaterThan(240);
+    expect(long.h).toBeGreaterThan(64);
   });
 
   it("widens the tier for a long subtitle, the way a card's tagline does", async () => {

@@ -107,6 +107,30 @@ export function balancedLines(
   return { lines, cut: titleCut(lines, text) };
 }
 
+/** Prose wrapped word by word into at most `maxLines` lines of `maxPx`, the
+ *  last ellipsized when the text runs past them. `cut` says it was. */
+export function wrapLines(
+  text: string, maxPx: number, sizePx: number, maxLines: number, weight: FontWeight = "400", family: FontFamily = "inter",
+): { lines: string[]; cut: boolean } {
+  const w = (t: string) => measure(t, sizePx, weight, family);
+  const words = text.split(/\s+/).filter(Boolean), lines: string[] = [];
+  let cur = "";
+  for (let i = 0; i < words.length; i++) {
+    const next = cur ? cur + " " + words[i] : words[i];
+    if (w(next) <= maxPx || !cur) { cur = next; continue; }
+    lines.push(cur); cur = words[i];
+    if (lines.length === maxLines) {
+      const rest = [lines.pop()!, ...words.slice(i)].join(" ");
+      lines.push(fit(rest, maxPx, sizePx, weight, family));
+      return { lines, cut: true };
+    }
+  }
+  if (cur) lines.push(cur);
+  const last = lines[lines.length - 1];
+  if (lines.length && w(last) > maxPx) { lines[lines.length - 1] = fit(last, maxPx, sizePx, weight, family); return { lines, cut: true }; }
+  return { lines, cut: false };
+}
+
 /** An edge label's lines: `balancedLines` in the pill's text room at 11px. */
 export function pillLines(
   text: string, sizePx: number, family: FontFamily = "inter", maxPx: number = PILL_TEXT_W,

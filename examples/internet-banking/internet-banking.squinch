@@ -8,7 +8,7 @@
 // it are not broken down, so each is a single element marked `external`.
 // A relationship's technology is the edge's `subtitle:`, drawn as a quieter
 // line under its label. C4 writes each element's description inside its
-// box; here each view's `about` lists them in the header, above the drawing.
+// box, and so does `show descriptions`.
 // Both diagrams are views of this one model, so nothing is drawn twice, and
 // in the interactive export the first zooms into the second.
 pack aws
@@ -77,13 +77,8 @@ email -> customer          "Sends e-mails to"
 view context {
   title "System Context: Internet Banking System"
   include *
-  about """
-    The system context diagram for a fictional Internet Banking System.
-
-    - **Personal Banking Customer:** a customer of the bank with one or more personal bank accounts.
-    - **Core Banking System:** handles core banking functions including customer information, bank account management, transactions, etc.
-    - **Amazon Web Services Simple Email Service:** cloud-based email service provider.
-  """
+  about "The system context diagram for a fictional Internet Banking System."
+  show descriptions
 }
 
 // Scoped to the system, so this is the view its card opens into: click
@@ -94,13 +89,6 @@ view containers {
   // The e-mail the service sends the customer is between two outside
   // systems, which a zoomed view leaves out unless they are named.
   include customer, email
-  about """
-    The container diagram for the Internet Banking System.
-
-    - **Static Content:** HTML, CSS, JavaScript, etc.
-    - **UI:** single-page app that provides Internet banking functionality to customers via their web browser.
-    - **Backend:** provides Internet banking functionality via a JSON/HTTP API.
-    - **Statement Store:** bank account statements rendered as PDF files.
-    - **Database:** user account information, access logs, etc.
-  """
+  about "The container diagram for the Internet Banking System."
+  show descriptions
 }

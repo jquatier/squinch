@@ -225,6 +225,8 @@ export interface SView {
    *  last wins when two match one element (and that is a warning). */
   colors: { tag: string; hue: Hue; loc: Loc }[];
   showFlow?: string; // flow id — render ①②③ badges on that flow's edges
+  /** `show descriptions` — leaves and people draw their description, wrapped, under the name */
+  showDescriptions?: boolean;
   /** `legend { -> "Request" … }` — the author's key, entries in written order;
    *  a view draws the ones it has marks for. `{ auto }` is the retired
    *  `legend auto` (and a bare `legend`), kept so the diagnostic can name the

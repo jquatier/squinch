@@ -33,6 +33,8 @@ export interface VNode {
    *  licence-clean vocabulary for platforms with no icon pack (SPEC §nodes). */
   badge?: { pack: string; id: string };
   tagline?: string;
+  /** A leaf's or person's description, drawn under its name: set only where the view says `show descriptions`. */
+  shownDescription?: string;
   preview: { pack: string; id: string }[];
   /** Direct children beyond the ones `preview` shows — the shelf's `+N`. */
   more?: number;
@@ -924,6 +926,7 @@ export function resolveView(model: SModel, view: SView): ViewGraph {
       tags: effectiveTags(path),
       external: n.kinds.includes("external") || undefined,
       description: n.description,
+      shownDescription: view.showDescriptions && n.description ? n.description : undefined,
       // a context leaf is scenery and drops its subtitle the way a context
       // card drops its shelf — except an external one, whose subtitle is
       // usually what it is ("Software System"), true from any altitude;
