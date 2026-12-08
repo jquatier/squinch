@@ -59,7 +59,7 @@ jobs:
       - run: node packages/cli/bin/squinch.js render examples/checkout --check
       - run: node packages/cli/bin/squinch.js render examples/payments --check
       - run: node packages/cli/bin/squinch.js render examples/assistant --check
-      - run: node packages/cli/bin/squinch.js render examples/internet-banking --check
+      - run: node packages/cli/bin/squinch.js render examples/c4-model --check
       # the playground must keep building (it embeds core via the browser entry)
       - run: pnpm --filter @squinch/spa build
       # The exported viewer is bundled ahead of time and committed, so that
@@ -128,7 +128,7 @@ jobs:
       - run: node packages/cli/bin/squinch.js render examples/checkout --check
       - run: node packages/cli/bin/squinch.js render examples/payments --check
       - run: node packages/cli/bin/squinch.js render examples/assistant --check
-      - run: node packages/cli/bin/squinch.js render examples/internet-banking --check
+      - run: node packages/cli/bin/squinch.js render examples/c4-model --check
       - run: cd packages/core && npx tsx scripts/gen-html-runtime.ts
       - run: git diff --exit-code packages/core/src/render/html/runtime.generated.ts
       # sync-examples rather than the whole SPA build: the CRLF-sensitive half is

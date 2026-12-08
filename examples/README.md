@@ -12,7 +12,7 @@ run `squinch render <dir> --sync`, and commit both.
   `place right-of`.
 - **products-api/** — the root README's hero: edge, a service inside a VPC zone,
   and a self-warming index. The smallest project here that shows zones.
-- **internet-banking/** — the C4 model's own example (c4model.com/example,
+- **c4-model/** — the C4 model's own example (c4model.com/example,
   by Simon Brown, CC BY 4.0), redrawn: one model, with its System Context and
   Container diagrams as two views of one diagram. The container view is
   scoped to the system, so in the interactive export the system's card zooms

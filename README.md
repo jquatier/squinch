@@ -100,19 +100,21 @@ Internet Banking System, as one Squinch model with two views: its System
 Context diagram and its Container diagram. They are the same diagram at two
 altitudes, so in the interactive export clicking the Internet Banking System
 card zooms into its containers, and the breadcrumb zooms back out. The source
-is [examples/internet-banking](examples/internet-banking).
+is [examples/c4-model](examples/c4-model). The original example and the C4
+model are by Simon Brown, and the example is used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.context.dark.svg">
-    <img alt="System Context diagram: the Personal Banking Customer views account balances and makes payments using the Internet Banking System, which sends e-mails to customers using Amazon Web Services Simple Email Service and gets bank account information from and makes payments using the Core Banking System; the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.context.light.svg" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="examples/c4-model/c4-model.context.dark.svg">
+    <img alt="System Context diagram: the Personal Banking Customer views account balances and makes payments using the Internet Banking System, which sends e-mails to customers using Amazon Web Services Simple Email Service and gets bank account information from and makes payments using the Core Banking System; the e-mail service sends e-mails to the customer." src="examples/c4-model/c4-model.context.light.svg" width="640">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="examples/internet-banking/internet-banking.containers.dark.svg">
-    <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI makes JSON/HTTP API requests to the Backend, and the Backend reads and writes the Statement Store and the Database. The customer, the e-mail service and the Core Banking System sit around it, and the e-mail service sends e-mails to the customer." src="examples/internet-banking/internet-banking.containers.light.svg" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="examples/c4-model/c4-model.containers.dark.svg">
+    <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI makes JSON/HTTP API requests to the Backend, and the Backend reads and writes the Statement Store and the Database. The customer, the e-mail service and the Core Banking System sit around it, and the e-mail service sends e-mails to the customer." src="examples/c4-model/c4-model.containers.light.svg" width="820">
   </picture>
 </p>
 

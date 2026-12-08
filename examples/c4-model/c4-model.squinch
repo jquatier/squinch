@@ -77,7 +77,16 @@ email -> customer          "Sends e-mails to"
 view context {
   title "System Context: Internet Banking System"
   include *
-  about "The system context diagram for a fictional Internet Banking System."
+  about """
+    The [Internet Banking System](https://c4model.com/example), the example Simon
+    Brown uses to teach the C4 model, redrawn in Squinch. The same people, systems,
+    containers, descriptions and relationships, drawn by Squinch from one plain-text
+    model. Set it beside the original and compare.
+
+    This is the System Context diagram. In the interactive version, click the
+    Internet Banking System to zoom into its Container diagram: the two are views
+    of one model, so nothing is drawn twice.
+  """
   show descriptions
 }
 
@@ -89,6 +98,10 @@ view containers {
   // The e-mail the service sends the customer is between two outside
   // systems, which a zoomed view leaves out unless they are named.
   include customer, email
-  about "The container diagram for the Internet Banking System."
+  about """
+    The Container diagram from the C4 model's [Internet Banking System](https://c4model.com/example)
+    example, redrawn: the static content, the UI, the backend and the
+    two stores inside the system, and the people and systems it talks to around it.
+  """
   show descriptions
 }
