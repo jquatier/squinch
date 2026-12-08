@@ -44,6 +44,6 @@
 <rect x="144" y="332" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-151-339-26"><rect x="151" y="339" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-151-339-26)"><use href="#sq-aws-dynamodb" x="151" y="339" width="26" height="26"/></g>
 <text x="196" y="357" font-size="13" font-weight="500" fill="#EDEDEA">Table</text>
 </g>
-<g><rect x="122" y="271" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="144" y="284" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
-<g><rect x="220" y="271" width="41" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="241" y="284" text-anchor="middle" font-size="11" fill="#9C9B94">reads</text></g>
+<g><rect x="122" y="267" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="144" y="280" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
+<g><rect x="220" y="267" width="41" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="241" y="280" text-anchor="middle" font-size="11" fill="#9C9B94">reads</text></g>
 </svg>

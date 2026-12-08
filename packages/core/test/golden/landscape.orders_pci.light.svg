@@ -63,7 +63,7 @@
 <clipPath id="clip-sq-aws-cloudfront-43-105-16"><rect x="43" y="105" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-cloudfront-43-105-16)" opacity="0.6"><use href="#sq-aws-cloudfront" x="43" y="105" width="16" height="16"/></g>
 <clipPath id="clip-sq-aws-amplify-65-105-16"><rect x="65" y="105" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-amplify-65-105-16)" opacity="0.6"><use href="#sq-aws-amplify" x="65" y="105" width="16" height="16"/></g>
 </g>
-<g opacity="0.35"><rect x="172" y="147" width="40" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="192" y="160" text-anchor="middle" font-size="11" fill="#474744">REST</text></g>
+<g opacity="0.35"><rect x="172" y="143" width="40" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="192" y="156" text-anchor="middle" font-size="11" fill="#474744">REST</text></g>
 <g data-note="right-of:orders.db">
 <line x1="296" y1="500" x2="272" y2="500" stroke="#C7C7C3" stroke-width="1" stroke-dasharray="2 3"/>
 <rect x="296" y="479" width="193" height="42" rx="4" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>

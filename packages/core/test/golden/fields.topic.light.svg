@@ -67,8 +67,8 @@
 <clipPath id="clip-sq-aws-elastic-container-service-383-257-16"><rect x="383" y="257" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-elastic-container-service-383-257-16)"><use href="#sq-aws-elastic-container-service" x="383" y="257" width="16" height="16"/></g>
 <rect x="405" y="257" width="16" height="16" rx="2" fill="#47A248"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-mongodb" x="408" y="260" width="10" height="10"/></g>
 </g>
-<g><rect x="445" y="151" width="102" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="496" y="164" text-anchor="middle" font-size="11" fill="#474744">look up customer</text></g>
-<g><rect x="161" y="151" width="62" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="192" y="164" text-anchor="middle" font-size="11" fill="#474744">publishes</text></g>
+<g><rect x="445" y="147" width="102" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="496" y="160" text-anchor="middle" font-size="11" fill="#474744">look up customer</text></g>
+<g><rect x="161" y="147" width="62" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="192" y="160" text-anchor="middle" font-size="11" fill="#474744">publishes</text></g>
 </g>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#111111">Landscape — the topic's payload</text>
 </svg>

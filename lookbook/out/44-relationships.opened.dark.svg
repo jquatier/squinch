@@ -161,7 +161,7 @@
 <g><rect x="447" y="564" width="66" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="480" y="577" text-anchor="middle" font-size="11" fill="#9C9B94">coupon_id</text></g>
 <g><rect x="349" y="348" width="54" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="376" y="361" text-anchor="middle" font-size="11" fill="#9C9B94">order_id</text></g>
 <g><rect x="599" y="348" width="67" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="633" y="361" text-anchor="middle" font-size="11" fill="#9C9B94">product_id</text></g>
-<g><rect x="250" y="115" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="272" y="128" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
+<g><rect x="250" y="111" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="272" y="124" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
 </g>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#EDEDEA">The system with its database opened — marks between tables, an arrow from the service</text>
 </svg>

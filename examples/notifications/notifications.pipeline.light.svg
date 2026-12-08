@@ -55,8 +55,8 @@
 <g color="#474744"><use href="#sq-builtin-person" x="259" y="414" width="20" height="20"/></g>
 <text x="298" y="429" font-size="13" font-weight="500" fill="#111111">customer</text>
 </g>
-<g><rect x="188" y="115" width="57" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="217" y="128" text-anchor="middle" font-size="11" fill="#474744">enqueue</text></g>
-<g><rect x="189" y="235" width="54" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="216" y="248" text-anchor="middle" font-size="11" fill="#474744">process</text></g>
-<g><rect x="119" y="355" width="50" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="144" y="368" text-anchor="middle" font-size="11" fill="#474744">archive</text></g>
-<g><rect x="269" y="355" width="38" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="288" y="368" text-anchor="middle" font-size="11" fill="#474744">push</text></g>
+<g><rect x="188" y="111" width="57" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="217" y="124" text-anchor="middle" font-size="11" fill="#474744">enqueue</text></g>
+<g><rect x="189" y="231" width="54" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="216" y="244" text-anchor="middle" font-size="11" fill="#474744">process</text></g>
+<g><rect x="119" y="351" width="50" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="144" y="364" text-anchor="middle" font-size="11" fill="#474744">archive</text></g>
+<g><rect x="269" y="351" width="38" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="288" y="364" text-anchor="middle" font-size="11" fill="#474744">push</text></g>
 </svg>

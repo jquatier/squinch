@@ -71,9 +71,9 @@
 <text x="121" y="522" font-size="11" fill="#474744">1 component</text>
 <clipPath id="clip-sq-aws-sagemaker-63-549-16"><rect x="63" y="549" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-sagemaker-63-549-16)"><use href="#sq-aws-sagemaker" x="63" y="549" width="16" height="16"/></g>
 </g>
-<g><rect x="124" y="107" width="56" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="152" y="120" text-anchor="middle" font-size="11" fill="#474744">browses</text></g>
-<g><rect x="122" y="291" width="60" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="152" y="304" text-anchor="middle" font-size="11" fill="#474744">checkout</text></g>
-<g><rect x="129" y="443" width="47" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="153" y="456" text-anchor="middle" font-size="11" fill="#474744">events</text></g>
+<g><rect x="124" y="103" width="56" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="152" y="116" text-anchor="middle" font-size="11" fill="#474744">browses</text></g>
+<g><rect x="122" y="287" width="60" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="152" y="300" text-anchor="middle" font-size="11" fill="#474744">checkout</text></g>
+<g><rect x="129" y="439" width="47" height="18" rx="2" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1"/><text x="153" y="452" text-anchor="middle" font-size="11" fill="#474744">events</text></g>
 <clipPath id="sq-chip-44-133-86-22"><rect x="44" y="133" width="86" height="22" rx="3"/></clipPath><g data-kind="zone-chip" data-zone="prod"><rect x="41" y="130" width="92" height="28" rx="4" fill="#E3E3E1"/><rect x="44" y="133" width="86" height="22" clip-path="url(#sq-chip-44-133-86-22)" fill="#62625C1F"/><rect x="44" y="133" width="86" height="22" rx="3" fill="none" stroke="#62625C59" stroke-width="1"/><text x="52" y="148" font-size="11" font-weight="500" fill="#62625C">prod account</text></g>
 </g>
 <rect x="0" y="670" width="304" height="34" fill="#E3E3E1"/><line x1="0" y1="670" x2="304" y2="670" stroke="#C7C7C3" stroke-width="1"/><rect x="26" y="681" width="12" height="12" rx="3" fill="#B5544C"/><text x="54" y="691" font-size="11" fill="#474744">Money path</text><rect x="144" y="681" width="12" height="12" rx="3" fill="#3A6EA8"/><text x="172" y="691" font-size="11" fill="#474744">Edge tier</text>

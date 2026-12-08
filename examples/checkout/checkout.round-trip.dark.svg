@@ -44,13 +44,13 @@
 <path d="M 558 592 L 552 600 L 546 592" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g>
-<path d="M 88 600 L 88 560 Q 88 552 96 552 L 208 552 Q 216 552 216 544 L 216 127 Q 216 119 224 119 L 288 119 Q 296 119 296 111 L 296 88" fill="none" stroke="#D685BB" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
-<circle r="3.5" fill="#D685BB" opacity="0" style="offset-path:path('M 88 600 L 88 560 Q 88 552 96 552 L 208 552 Q 216 552 216 544 L 216 127 Q 216 119 224 119 L 288 119 Q 296 119 296 111 L 296 88');animation:sq-comet 4.8s linear infinite"/>
+<path d="M 88 600 L 88 560 Q 88 552 96 552 L 208 552 Q 216 552 216 544 L 216 123 Q 216 115 224 115 L 288 115 Q 296 115 296 107 L 296 88" fill="none" stroke="#D685BB" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+<circle r="3.5" fill="#D685BB" opacity="0" style="offset-path:path('M 88 600 L 88 560 Q 88 552 96 552 L 208 552 Q 216 552 216 544 L 216 123 Q 216 115 224 115 L 288 115 Q 296 115 296 107 L 296 88');animation:sq-comet 4.8s linear infinite"/>
 <path d="M 290 96 L 296 88 L 302 96" fill="none" stroke="#D685BB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g>
-<path d="M 600 600 L 600 560 Q 600 552 608 552 L 704 552 Q 712 552 712 544 L 712 127 Q 712 119 704 119 L 400 119 Q 392 119 392 111 L 392 88" fill="none" stroke="#4AC4B8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
-<circle r="3.5" fill="#4AC4B8" opacity="0" style="offset-path:path('M 600 600 L 600 560 Q 600 552 608 552 L 704 552 Q 712 552 712 544 L 712 127 Q 712 119 704 119 L 400 119 Q 392 119 392 111 L 392 88');animation:sq-comet 6.29s linear infinite"/>
+<path d="M 600 600 L 600 560 Q 600 552 608 552 L 704 552 Q 712 552 712 544 L 712 123 Q 712 115 704 115 L 400 115 Q 392 115 392 107 L 392 88" fill="none" stroke="#4AC4B8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+<circle r="3.5" fill="#4AC4B8" opacity="0" style="offset-path:path('M 600 600 L 600 560 Q 600 552 608 552 L 704 552 Q 712 552 712 544 L 712 123 Q 712 115 704 115 L 400 115 Q 392 115 392 107 L 392 88');animation:sq-comet 6.29s linear infinite"/>
 <path d="M 386 96 L 392 88 L 398 96" fill="none" stroke="#4AC4B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="shop.user" data-kind="person">
@@ -94,9 +94,9 @@
 <rect x="276" y="612" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-storage-service-283-619-26"><rect x="283" y="619" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-283-619-26)"><use href="#sq-aws-simple-storage-service" x="283" y="619" width="26" height="26"/></g>
 <text x="328" y="637" font-size="13" font-weight="500" fill="#EDEDEA">analytics</text>
 </g>
-<g><rect x="314" y="127" width="60" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="344" y="140" text-anchor="middle" font-size="11" fill="#9C9B94">checkout</text></g>
+<g><rect x="314" y="123" width="60" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="344" y="136" text-anchor="middle" font-size="11" fill="#9C9B94">checkout</text></g>
 <g><rect x="416" y="335" width="38" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="435" y="348" text-anchor="middle" font-size="11" fill="#9C9B94">write</text></g>
-<g><rect x="306" y="407" width="77" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="345" y="420" text-anchor="middle" font-size="11" fill="#9C9B94">OrderPlaced</text></g>
+<g><rect x="306" y="403" width="77" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="345" y="416" text-anchor="middle" font-size="11" fill="#9C9B94">OrderPlaced</text></g>
 <g><rect x="192" y="335" width="48" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="216" y="348" text-anchor="middle" font-size="11" fill="#9C9B94">receipt</text></g>
 <g><rect x="685" y="335" width="54" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="712" y="348" text-anchor="middle" font-size="11" fill="#9C9B94">tracking</text></g>
 </svg>

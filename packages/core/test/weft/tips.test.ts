@@ -36,7 +36,9 @@ for (const [name, extensions, arranged] of [["with rooms and asked sides", true,
       if (seed % 50 === 0) expect(JSON.stringify([...solve({ root: randomProblem(seed, extensions, arranged).root, wires: p.wires.map(({ tips: _t, ...w }) => w) }).wires])).toBe(JSON.stringify([...plain.wires]));
     }
     expect(tipped).toBeGreaterThan(1000);
-    expect(before).toBeGreaterThan(100); // the audit can see what it is looking for
+    // the audit can see what it is looking for: a label band keeps clear of a
+    // head on its own, so without tips only the longer marks still reach one
+    expect(before).toBeGreaterThan(5);
     // the one of the three above that falls in these 900
     expect(worse).toEqual(arranged ? ["seed 30: label of w19 lies on the wire w16"] : []);
     expect(on, on.join("\n")).toEqual([]);

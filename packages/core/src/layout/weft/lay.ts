@@ -22,6 +22,9 @@ import type { Flat, Geo, Hook, Kid, Link, Sheet, Side, Wall } from "./types.js";
 
 type Pt = { x: number; y: number };
 const STUB = 16;
+/** Below a label band, what the head at the row below needs: its 8 px and 8 px
+ *  clear, less the 6 px every band already leaves under itself. */
+const HEAD_CLEAR = 10;
 /** Past every place on a row: where a port that heads for an end of its wall is measured from (`toEnd`). */
 const EDGE = 1e7, FAR = 1e6;
 
@@ -390,8 +393,11 @@ export function lay(s: Sheet, root: boolean): Geo {
     for (const t of c.at) c.trackV.push(first + t);
     if (bottoms.length && tracks) y += 8;
     for (const h of bottoms) { c.bottomV.push(y); y += h + 6; }
-    if (bottoms.length) y += Math.max(2, tipDown && tipDown + 4); else if (tracks) y += STUB;
-    else if (tops.length) y += Math.max(2, tipDown && tipDown + 4);
+    // under the lowest band the wire runs on into the row below, where its
+    // head is drawn: 8 px of chevron, and 8 px clear of it (the `+ 6` after a
+    // band already counts toward that)
+    if (bottoms.length) y += Math.max(HEAD_CLEAR, tipDown && tipDown + 4); else if (tracks) y += STUB;
+    else if (tops.length) y += Math.max(HEAD_CLEAR, tipDown && tipDown + 4);
     const base = k === 0 ? s.pad.n : k === R ? s.pad.s : s.gap.rank;
     c.depth = Math.max(base, y);
     // Under a parent of the other direction this sheet's ranks lie along the

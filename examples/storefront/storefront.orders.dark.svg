@@ -85,5 +85,5 @@
 <clipPath id="clip-sq-aws-cloudfront-59-105-16"><rect x="59" y="105" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-cloudfront-59-105-16)" opacity="0.6"><use href="#sq-aws-cloudfront" x="59" y="105" width="16" height="16"/></g>
 <clipPath id="clip-sq-aws-amplify-81-105-16"><rect x="81" y="105" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-amplify-81-105-16)" opacity="0.6"><use href="#sq-aws-amplify" x="81" y="105" width="16" height="16"/></g>
 </g>
-<g><rect x="188" y="147" width="40" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="208" y="160" text-anchor="middle" font-size="11" fill="#9C9B94">REST</text></g>
+<g><rect x="188" y="143" width="40" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="208" y="156" text-anchor="middle" font-size="11" fill="#9C9B94">REST</text></g>
 </svg>

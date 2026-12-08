@@ -43,8 +43,8 @@
 <rect x="256" y="335" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-queue-service-263-342-26"><rect x="263" y="342" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-263-342-26)"><use href="#sq-aws-simple-queue-service" x="263" y="342" width="26" height="26"/></g>
 <text x="308" y="360" font-size="13" font-weight="500" fill="#EDEDEA">Retries</text>
 </g>
-<g><rect x="122" y="286" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="144" y="299" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
-<g><rect x="258" y="286" width="61" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="289" y="299" text-anchor="middle" font-size="11" fill="#9C9B94">on failure</text></g>
+<g><rect x="122" y="282" width="44" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="144" y="295" text-anchor="middle" font-size="11" fill="#9C9B94">writes</text></g>
+<g><rect x="258" y="282" width="61" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="289" y="295" text-anchor="middle" font-size="11" fill="#9C9B94">on failure</text></g>
 <g data-note="above:svc.api">
 <line x1="216" y1="59" x2="216" y2="83" stroke="#3B3B40" stroke-width="1" stroke-dasharray="2 3"/>
 <rect x="178" y="32" width="76" height="27" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
@@ -70,10 +70,10 @@
 <text x="419" y="359" font-size="11" fill="#EDEDEA">right-of</text>
 </g>
 <g data-note="on:svc.api-&gt;svc.fn">
-<line x1="232" y1="175" x2="216" y2="175" stroke="#3B3B40" stroke-width="1" stroke-dasharray="2 3"/>
-<rect x="232" y="161" width="102" height="27" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
-<g fill="none" stroke="#7A796F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="249.5" cy="174.5" r="4.9"/><path d="M249.5 174 L249.5 177"/><path d="M249.5 172.2 L249.5 172.3"/></g>
-<text x="263" y="178" font-size="11" fill="#EDEDEA">on an edge</text>
+<line x1="232" y1="171" x2="216" y2="171" stroke="#3B3B40" stroke-width="1" stroke-dasharray="2 3"/>
+<rect x="232" y="157" width="102" height="27" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<g fill="none" stroke="#7A796F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="249.5" cy="170.5" r="4.9"/><path d="M249.5 170 L249.5 173"/><path d="M249.5 168.2 L249.5 168.3"/></g>
+<text x="263" y="174" font-size="11" fill="#EDEDEA">on an edge</text>
 </g>
 <g data-note="top-left">
 <rect x="16" y="16" width="82" height="27" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

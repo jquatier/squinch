@@ -68,8 +68,8 @@
 <clipPath id="clip-sq-aws-dynamodb-90-434-16"><rect x="90" y="434" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-90-434-16)"><use href="#sq-aws-dynamodb" x="90" y="434" width="16" height="16"/></g>
 <text x="119" y="446" font-size="12" font-weight="500" fill="#EDEDEA">Orders Table</text>
 </g>
-<g><rect x="164" y="107" width="56" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="120" text-anchor="middle" font-size="11" fill="#9C9B94">browses</text></g>
-<g><rect x="172" y="263" width="40" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="276" text-anchor="middle" font-size="11" fill="#9C9B94">REST</text></g>
+<g><rect x="164" y="103" width="56" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="116" text-anchor="middle" font-size="11" fill="#9C9B94">browses</text></g>
+<g><rect x="172" y="259" width="40" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="272" text-anchor="middle" font-size="11" fill="#9C9B94">REST</text></g>
 </g>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#EDEDEA">System Landscape — with a look inside</text>
 </svg>

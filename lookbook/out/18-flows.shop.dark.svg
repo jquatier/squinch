@@ -61,16 +61,16 @@
 <rect x="236" y="524" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-243-531-26"><rect x="243" y="531" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-243-531-26)"><use href="#sq-aws-lambda" x="243" y="531" width="26" height="26"/></g>
 <text x="288" y="549" font-size="13" font-weight="500" fill="#EDEDEA">Fulfilment</text>
 </g>
-<g><rect x="166" y="115" width="90" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="211" y="128" text-anchor="middle" font-size="11" fill="#9C9B94">add / checkout</text></g>
-<g><rect x="187" y="235" width="48" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="211" y="248" text-anchor="middle" font-size="11" fill="#9C9B94">charge</text></g>
-<g><rect x="116" y="355" width="46" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="139" y="368" text-anchor="middle" font-size="11" fill="#9C9B94">record</text></g>
-<g><rect x="244" y="355" width="78" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="283" y="368" text-anchor="middle" font-size="11" fill="#9C9B94">order placed</text></g>
-<g><rect x="296" y="475" width="38" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="315" y="488" text-anchor="middle" font-size="11" fill="#9C9B94">drain</text></g>
-<g data-kind="flow-step"><circle cx="153" cy="124" r="9" fill="#8B88E8"/><text x="153" y="128" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">1</text></g>
-<g data-kind="flow-step"><circle cx="174" cy="244" r="9" fill="#8B88E8"/><text x="174" y="248" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">2</text></g>
-<g data-kind="flow-step"><circle cx="103" cy="364" r="9" fill="#8B88E8"/><text x="103" y="368" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">3</text></g>
-<g data-kind="flow-step"><circle cx="231" cy="364" r="9" fill="#8B88E8"/><text x="231" y="368" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">4</text></g>
-<g data-kind="flow-step"><circle cx="283" cy="484" r="9" fill="#8B88E8"/><text x="283" y="488" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">5</text></g>
+<g><rect x="166" y="111" width="90" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="211" y="124" text-anchor="middle" font-size="11" fill="#9C9B94">add / checkout</text></g>
+<g><rect x="187" y="231" width="48" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="211" y="244" text-anchor="middle" font-size="11" fill="#9C9B94">charge</text></g>
+<g><rect x="116" y="351" width="46" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="139" y="364" text-anchor="middle" font-size="11" fill="#9C9B94">record</text></g>
+<g><rect x="244" y="351" width="78" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="283" y="364" text-anchor="middle" font-size="11" fill="#9C9B94">order placed</text></g>
+<g><rect x="296" y="471" width="38" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="315" y="484" text-anchor="middle" font-size="11" fill="#9C9B94">drain</text></g>
+<g data-kind="flow-step"><circle cx="153" cy="120" r="9" fill="#8B88E8"/><text x="153" y="124" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">1</text></g>
+<g data-kind="flow-step"><circle cx="174" cy="240" r="9" fill="#8B88E8"/><text x="174" y="244" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">2</text></g>
+<g data-kind="flow-step"><circle cx="103" cy="360" r="9" fill="#8B88E8"/><text x="103" y="364" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">3</text></g>
+<g data-kind="flow-step"><circle cx="231" cy="360" r="9" fill="#8B88E8"/><text x="231" y="364" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">4</text></g>
+<g data-kind="flow-step"><circle cx="283" cy="480" r="9" fill="#8B88E8"/><text x="283" y="484" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">5</text></g>
 </g>
 <rect x="0" y="654" width="440" height="34" fill="#161618"/><line x1="0" y1="654" x2="440" y2="654" stroke="#3B3B40" stroke-width="1"/><line x1="18" y1="671" x2="46" y2="671" stroke="#8D8C84" stroke-width="1.5"/><path d="M 46 671 L 38 677 L 38 665 Z" fill="#8D8C84"/><text x="54" y="675" font-size="11" fill="#9C9B94">Synchronous call</text><line x1="164" y1="671" x2="192" y2="671" stroke="#8B88E8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/><path d="M 184 677 L 192 671 L 184 665" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="675" font-size="11" fill="#9C9B94">Event</text>
 <text x="18" y="32" font-size="19" font-weight="600" letter-spacing="-.01em" fill="#EDEDEA">Place an order</text>
