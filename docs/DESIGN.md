@@ -108,9 +108,13 @@ it gets none of the marks that imply one.
 - **Leaf node**: height `64`, width snapped to tiers. Tile left-aligned at
   padding `12`, label 13/500, and under it one optional line at 11: the leaf's
   own `subtitle:` in `faint` — a caption (runtime, owner, region), always
-  drawn. A description never draws here: it is prose, and one line held about
-  thirty characters of it before the ellipsis, so it stays the card's tagline
-  and the hover card's text. A subtitle widens the tier the way a card's
+  drawn. A description draws here only under `show descriptions`: prose at
+  11 in `muted`, wrapped to three lines under the name and subtitle, the text
+  set from the top so the plate stays at its corner. The leaf takes the first
+  tier from 240 that holds it in two whole lines, then three, and grows down
+  past 64; past 320 the last line cuts, with the whole in a `<title>`. A
+  person draws its description the same way, the disc moved up beside the
+  name. Without the switch the description is the hover card's text. A subtitle widens the tier the way a card's
   tagline does, which is why the check nudges past 24 characters. A `link:`
   draws nothing at rest; hovering the title shows a pointer and underlines it,
   and the rest of the leaf stays grabbable. An optional

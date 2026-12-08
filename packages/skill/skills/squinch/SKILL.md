@@ -156,7 +156,7 @@ system shop "Order Service" {         // systems/containers nest arbitrarily
 
   api    = aws/api-gateway "API Gateway"        // id = pack/icon "Label"
   create = aws/lambda      "Create Handler" {
-    description: "Validates and persists"
+    description: "Validates and persists"   // hover; inside under `show descriptions`
     subtitle: "Lambda · Node 20"      // under the label: runtime, owner, region
     link: "https://runbooks.acme.dev/create"  // the title becomes a link: leaves
                                       // only, http(s), a URL you were given (bar 7)
@@ -300,7 +300,8 @@ name and which suit which occasion.
 Read `references/views.md` when the reader wants everything on one page
 (`view full { expand * }`), a landscape card that names what a system is made
 of (`preview`), a request's path numbered hop by hop (a top-level `flow`, shown
-with `show flow <id>`), or a `titleblock` chip of version, commit and owner.
+with `show flow <id>`), descriptions drawn inside the boxes (`show
+descriptions`), or a `titleblock` chip of version, commit and owner.
 
 Grouping vs. nesting: `include *` shows only *top-level* entities, so wrapping
 several services in a parent `system` purely to group them collapses them into

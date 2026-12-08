@@ -1,8 +1,9 @@
 # More lenses on a view
 
 Open this when the reader wants everything on one page, a landscape card that
-names what a system is made of, a request's path numbered hop by hop, or a
-chip of version, commit and owner under the title. The plain views in
+names what a system is made of, a request's path numbered hop by hop, each
+box's description drawn inside it, or a chip of version, commit and owner
+under the title. The plain views in
 SKILL.md cover the rest.
 
 ## Contents
@@ -10,6 +11,7 @@ SKILL.md cover the rest.
 - [Everything on one page](#everything-on-one-page) — `expand *`
 - [Detailed cards](#detailed-cards) — `preview`, between a card and an open frame
 - [Numbered flows](#numbered-flows) — `flow` and `show flow`
+- [Descriptions in the boxes](#descriptions-in-the-boxes) — `show descriptions`
 - [Title block](#title-block) — a meta chip of version, commit and owner under the title
 
 ## Everything on one page
@@ -97,6 +99,23 @@ view shop { show flow checkout }
 there, write steps as full paths (`shop.api -> shop.create`). A step may cross a
 view's `scope`. A flow is also a story: in the playground's **Present** mode the
 arrow keys walk a `show flow` view one hop at a time — nothing extra to author.
+
+## Descriptions in the boxes
+
+By default a leaf's `description:` is hover text. When the reader needs it on
+the page, as in a C4 diagram or a handout, add `show descriptions` to the view:
+each leaf and person draws its description inside, wrapped under the name and
+subtitle. The box widens, then grows taller, to hold up to three lines.
+
+```squinch
+view containers {
+  scope banking
+  show descriptions
+}
+```
+
+Keep each description to a sentence. Everything a view shows still draws, so
+on a busy landscape this makes every box bigger; use it on focused views.
 
 ## Title block
 

@@ -129,12 +129,11 @@ How the C4 abstractions map onto Squinch:
 
 The customer's relationship is stated at both altitudes, as in C4: one edge
 to the system, which the System Context view draws with its label, and the
-two edges into its containers, which fold into that one when zoomed out. A
-few differences from the original are worth knowing. Element descriptions
-show on the cards, in hover cards, and in each view's `about` header rather
-than inside every box. Zoomed in,
-the system draws as a boundary around its containers, with the people and
-systems it talks to outside it.
+two edges into its containers, which fold into that one when zoomed out.
+Both views say `show descriptions`, so each element's description draws
+inside its box, as C4 writes it. One difference from the original is worth
+knowing: zoomed in, the system draws as a boundary around its containers,
+with the people and systems it talks to outside it.
 
 ## Tables and fields
 

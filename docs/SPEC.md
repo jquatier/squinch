@@ -105,8 +105,11 @@ working tree or the clock would make two renders of one file disagree.
 
 `description` and `tags` are available on **every** node, container, and edge.
 A description is prose: it renders as a container's card tagline and in hover
-cards, and never inside a leaf — one line at 11px held about thirty characters
-of it, so the old `show descriptions` view toggle is retired and warns. A
+cards, and inside a leaf or person only where a view says `show descriptions`.
+There it wraps under the name and subtitle, up to three lines: the leaf widens
+a tier at a time until the text fits in two whole lines, then three, grows
+down to hold them, and only past 320 cuts the last line, with the whole text
+in hover. Views without the switch draw leaves as they always did. A
 tagline works like a name: one line while it fits, then two lines broken where
 they come out most even, the card widening past its usual 320 (to 360, then
 400) only when that keeps the two lines whole, and only then cut, with the
@@ -354,6 +357,7 @@ flow checkout "Checkout" {
 
 view orders {
   show flow checkout           // numbered step badges on the flow's edges
+  show descriptions            // leaves and people draw their description inside
 }
 ```
 
