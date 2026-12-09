@@ -1,11 +1,9 @@
 pack aws
 
-dispatcher = sys/workflow "Dispatcher" {
-  subtitle: "Hands out frames"
-}
+dispatcher = sys/workflow "Dispatcher" { description: "Hands frames out to the workers" }
 
 system farm "Render Workers" {
-  description: "Twelve identical EC2 machines"
+  description: "Twelve identical EC2 render workers"
   w1  = aws/ec2 "Worker 1"
   w2  = aws/ec2 "Worker 2"
   w3  = aws/ec2 "Worker 3"
@@ -18,13 +16,13 @@ system farm "Render Workers" {
   w10 = aws/ec2 "Worker 10"
   w11 = aws/ec2 "Worker 11"
   w12 = aws/ec2 "Worker 12"
+}
+
+view landscape {
+  title "Render Farm"
+  include *
+  expand farm
   layout { wrap 4 }
 }
 
 dispatcher -> farm.w1, farm.w2, farm.w3, farm.w4, farm.w5, farm.w6, farm.w7, farm.w8, farm.w9, farm.w10, farm.w11, farm.w12
-
-view full {
-  title "Render Farm"
-  include *
-  expand farm
-}

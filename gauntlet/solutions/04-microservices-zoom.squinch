@@ -4,29 +4,29 @@ gw = aws/api-gateway "API Gateway"
 
 system catalog "Catalog" {
   description: "Product listings and search"
-  api = aws/lambda "Catalog API"
-  db  = sys/database "Catalog DB" datastore
+  api = aws/lambda "Catalog API" { subtitle: "Lambda" }
+  db = sys/database "Catalog DB" datastore
   api -> db
 }
 
 system checkout "Checkout" {
   description: "Carts, orders and payment"
-  api = aws/lambda "Checkout API"
-  db  = sys/database "Checkout DB" datastore
+  api = aws/lambda "Checkout API" { subtitle: "Lambda" }
+  db = sys/database "Checkout DB" datastore
   api -> db
 }
 
 system identity "Identity" {
   description: "Accounts and sign-in"
-  api = aws/lambda "Identity API"
-  db  = sys/database "Identity DB" datastore
+  api = aws/lambda "Identity API" { subtitle: "Lambda" }
+  db = sys/database "Identity DB" datastore
   api -> db
 }
 
 gw -> catalog.api, checkout.api, identity.api
 
 view landscape {
-  title "Microservices Landscape"
+  title "System Landscape"
   include *
 }
 

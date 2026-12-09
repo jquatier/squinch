@@ -1,19 +1,19 @@
 pack aws
 
-system checkout "Order Service" {
-  description: "Checkout: orders in Postgres, carts in DynamoDB"
+system shop "Order Service" {
+  description: "Checkout on Lambda"
   svc = aws/lambda "Order Service" { subtitle: "Lambda" }
 
-  container pg "Orders DB" {
+  container db "Orders DB" {
     icon: logos/postgres
     description: "Postgres · 2 tables"
     orders = sys/table "orders" datastore {
       fields {
-        id           uuid                    pk
+        id           uuid                      pk
         customer_id  uuid
         status       enum(pending, paid, shipped)
         total_cents  bigint
-        created_at   timestamptz
+        created_at   "timestamp with time zone"
       }
     }
     order_items = sys/table "order_items" datastore {
@@ -38,32 +38,29 @@ system checkout "Order Service" {
     }
   }
 
-  svc -> pg.orders "writes orders"
-  svc -> pg.order_items "writes items"
+  svc -> db.orders "writes orders"
   svc -> carts "keeps carts"
 }
 
-events = logos/kafka "order-events" {
+orders_topic = logos/kafka "order-events" {
   subtitle: "Kafka topic"
   fields {
-    order_id       string  pk "message key"
-    type           enum(OrderPlaced, OrderPaid)
+    key           string  pk "order_id"
+    type          enum(OrderPlaced, OrderPaid)
     payload.total_cents  long
-    payload.items  array "line items"
+    payload.items        array "line items"
   }
 }
-
 analytics = aws/glue "Analytics Job" { subtitle: "Glue" }
 
-checkout.svc ~> events "publishes every order"
-events ~> analytics "consumes"
+shop.svc ~> orders_topic "publishes every order"
+orders_topic ~> analytics "consumes"
 
 view landscape {
   title "Checkout Landscape"
   include *
-  preview events
+  preview orders_topic
 }
-
-view checkout { title "Order Service" }
-view pgview { scope checkout.pg
-  title "Postgres schema" }
+view shop { title "Order Service" }
+view db { title "Postgres schema"
+  scope shop.db }

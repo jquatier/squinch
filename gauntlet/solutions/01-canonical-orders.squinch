@@ -1,8 +1,7 @@
 pack aws
 
-system api "Orders API" {
-  description: "Lambda handlers behind API Gateway"
-  gw     = aws/api-gateway "API Gateway"
+system orders "Orders API" {
+  api    = aws/api-gateway "API Gateway"
   create = aws/lambda "Create Handler"
   get    = aws/lambda "Get Handler"
   search = aws/lambda "Search Handler"
@@ -11,15 +10,15 @@ system api "Orders API" {
   idx    = aws/opensearch "OpenSearch Index" datastore
   sync   = aws/lambda "Index Sync"
 
-  gw -> create, get, search
+  api -> create, get, search
   create -> db
   create -> files
   get -> db
   search -> idx
   db ~> sync "DynamoDB stream"
-  sync -> idx
+  sync -> idx "Updates index"
 
-  layout { rows [gw] [create get search] [db files idx] [sync] }
+  layout { rows [api] [create get search] [db files idx] [sync] }
 }
 
-view api { title "Lambda API" }
+view orders { title "Orders API" }

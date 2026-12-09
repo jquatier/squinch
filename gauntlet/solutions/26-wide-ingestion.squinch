@@ -21,9 +21,8 @@ view landscape {
   title "Ingestion Estate"
   include *
   layout {
+    direction right
     density compact
-    rows [c1 c2 c3 c4 c5 c6] [norm] [wh alerts] [idx]
-    cols [wh idx]
-    channel c1, c2, c3, c4, c5, c6 -> norm
+    wrap 3
   }
 }

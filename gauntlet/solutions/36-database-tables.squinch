@@ -1,11 +1,10 @@
 pack aws
 
 system billing "Billing Service" {
-  description: "Invoicing API, database and nightly export"
-  api    = aws/fargate "Billing API" { subtitle: "ECS Fargate" }
-  export = aws/lambda "Nightly Export" { subtitle: "Lambda" }
-  files  = aws/s3 "Export File" datastore
-
+  description: "Billing API, Postgres database and nightly export"
+  api = aws/fargate "Billing API" {
+    subtitle: "ECS Fargate"
+  }
   container db "Billing Database" {
     icon: aws/rds
     description: "Postgres on RDS · 5 tables"
@@ -14,11 +13,15 @@ system billing "Billing Service" {
     invoice_lines = sys/table "invoice_lines" datastore
     payments      = sys/table "payments" datastore
     refunds       = sys/table "refunds" datastore
-    invoices      -> customers { from: many to: one }
-    invoice_lines -> invoices  { from: many to: one }
-    payments      -> invoices  { from: many to: one }
-    refunds       -> payments  { from: many to: one }
+    invoices      -> customers "belongs to"
+    invoice_lines -> invoices  "belongs to"
+    payments      -> invoices  "belongs to"
+    refunds       -> payments  "belongs to"
   }
+  export = aws/lambda "Nightly Export" {
+    subtitle: "Lambda"
+  }
+  files = aws/s3 "Export Files" datastore
 
   api -> db.invoices "writes"
   api -> db.payments "writes"
@@ -31,12 +34,13 @@ view landscape {
   include *
 }
 
-view db {
-  title "Billing Database Tables"
-  scope billing.db
-}
-
 view billing {
   title "Billing Service"
   scope billing
+  expand db
+}
+
+view tables {
+  title "Billing Database Tables"
+  scope billing.db
 }

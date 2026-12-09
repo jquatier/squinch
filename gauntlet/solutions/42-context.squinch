@@ -1,25 +1,25 @@
 pack aws
 
 person customer "Customer"
-store   = sys/app-window "Web Storefront"
-api     = aws/lambda "Orders API" { subtitle: "Lambda" }
-db      = aws/dynamodb "Orders Table" datastore
-queue   = aws/sqs "Orders Queue"
-worker  = sys/worker "Fulfilment Worker"
-partner = box "Shipping Partner API" external
+web = sys/app-window "Web Storefront"
+api = aws/lambda "Orders API" { subtitle: "Lambda" }
+db = aws/dynamodb "Orders Table" datastore
+queue = aws/sqs "Order Queue"
+worker = box "Fulfilment Worker"
+shipping = box "Shipping Partner API" external
 
-customer -> store "places orders"
-store -> api
-api -> db "writes order"
+customer -> web "places orders"
+web -> api
+api -> db "writes"
 api ~> queue "OrderPlaced"
 queue ~> worker
-worker -> partner "ships order"
+worker -> shipping
 
-view orders {
+view landscape {
   title "Order Processing"
   include *
   about """
-    Current state, **before the queue migration**.
+    This is the **current state**, before the queue migration.
 
     - Order writes are **synchronous**
     - The migration is tracked in `OPS-412`

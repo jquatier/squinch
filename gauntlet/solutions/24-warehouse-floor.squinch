@@ -1,31 +1,24 @@
 person supervisor "Shift Supervisor"
 
-system floor "Warehouse Floor" {
-  description: "Packing benches, controller and outputs"
-  b1 = sys/scan-barcode "Bench 1 Scanner"
-  b2 = sys/scan-barcode "Bench 2 Scanner"
-  b3 = sys/scan-barcode "Bench 3 Scanner"
-  ctrl = sys/cpu "Local Controller"
-  sorter = sys/conveyor "Conveyor Sorter"
-  printer = sys/printer "Label Printer"
-  board = sys/monitor "Status Board"
+scan1 = sys/scan-barcode "Bench 1 Scanner"
+scan2 = sys/scan-barcode "Bench 2 Scanner"
+scan3 = sys/scan-barcode "Bench 3 Scanner"
+ctrl = sys/server "Local Controller"
+sorter = sys/conveyor "Conveyor Sorter"
+printer = sys/printer "Label Printer"
+board = sys/monitor "Status Board"
+erp = box "ERP" external
 
-  b1 -> ctrl
-  b2 -> ctrl
-  b3 -> ctrl
-  ctrl -> sorter "drives"
-  ctrl -> printer "drives"
-  ctrl -> board
-  layout { rows [b1 b2 b3] [ctrl] [sorter printer board] }
-}
-
-erp = sys/server "ERP" external
-
-floor.ctrl ~> erp "syncs every minute" { subtitle: "site network" }
-supervisor -> floor.board "watches"
+scan1 -> ctrl
+scan2 -> ctrl
+scan3 -> ctrl
+ctrl -> sorter
+ctrl -> printer
+ctrl ~> erp "Syncs every minute" { subtitle: "Site network", animate: pulse }
+ctrl -> board
+supervisor -> board "watches"
 
 view landscape {
-  title "Warehouse Automation"
+  title "Warehouse Floor"
   include *
 }
-view floor { title "Warehouse Floor" }

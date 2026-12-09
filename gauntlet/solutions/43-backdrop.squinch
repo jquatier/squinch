@@ -1,20 +1,20 @@
 background nebula
 
-person mission "Mission Control"
+person mc "Mission Control"
 
-sats    = sys/satellite-dish "Satellites" external
-ground  = sys/radio-tower "Ground Station"
-topic   = logos/apachekafka "Telemetry Topic"
-flink   = logos/apacheflink "Flink Job"
-ch      = logos/clickhouse "ClickHouse" datastore
-grafana = logos/grafana "Grafana Dashboard"
+sats   = sys/satellite-dish "Satellites"
+ground = sys/radio-tower "Ground Station"
+kafka  = logos/apachekafka "Telemetry Topic" { subtitle: "Kafka" }
+flink  = logos/apacheflink "Aggregation Job" { subtitle: "Flink" }
+ch     = logos/clickhouse "ClickHouse" datastore
+graf   = logos/grafana "Dashboard" { subtitle: "Grafana" }
 
-sats -> ground "downlink"
-ground ~> topic "streams"
-topic ~> flink "consumed by"
+sats -> ground "downlink readings"
+ground ~> kafka "streams"
+kafka ~> flink "consumes"
 flink -> ch "writes aggregates"
-grafana -> ch "reads"
-mission -> grafana "watches"
+graf -> ch "reads"
+mc -> graf "monitors"
 
 view landscape {
   title "Satellite Telemetry Pipeline"

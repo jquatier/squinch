@@ -1,13 +1,13 @@
 pack aws
 
 system payments "Payments Service" {
-  description: "Card intake, tokenization and settlement"
+  description: "Card tokenization and settlement"
 
-  api       = aws/lambda   "Payments API" { tags: #pci }
-  tokenizer = aws/lambda   "Tokenizer"    { tags: #pci }
+  api       = aws/lambda "API" { tags: #pci }
+  tokenizer = aws/lambda "Tokenizer" { tags: #pci }
   vault     = aws/dynamodb "Card Vault" datastore { tags: #pci }
-  queue     = aws/sqs      "Settlement Queue"
-  worker    = aws/lambda   "Settlement Worker"
+  queue     = aws/sqs "Settlement Queue"
+  worker    = aws/lambda "Settlement Worker"
 
   api -> tokenizer
   tokenizer -> vault
@@ -15,8 +15,9 @@ system payments "Payments Service" {
   queue ~> worker
 }
 
-view payments {
-  title "Payments Service"
+view landscape {
+  title "Payments Landscape"
+  include *
 }
 
 view pci {

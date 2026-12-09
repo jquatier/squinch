@@ -1,11 +1,12 @@
 pack aws
 
 person customer "Customer"
-store = aws/cloudfront "Storefront" { subtitle: "CloudFront" }
-api = aws/api-gateway "API Gateway"
+cdn = aws/cloudfront "CloudFront"
+storefront = sys/app-window "Storefront"
+gw = aws/api-gateway "API Gateway"
 
 system catalog "Catalog Service" {
-  description: "Product catalogue"
+  description: "Product catalog"
   fn = aws/lambda "Catalog Lambda"
   db = sys/database "Catalog DB" datastore
   fn -> db
@@ -23,20 +24,20 @@ system payments "Payments Service" {
   db = sys/database "Payments DB" datastore
   fn -> db
 }
-
-bus = aws/eventbridge "EventBridge"
+events = aws/eventbridge "EventBridge"
 worker = sys/worker "Fulfilment Worker"
 
-customer -> store
-store -> api
-api -> catalog.fn
-api -> orders.fn
-api -> payments.fn { tags: #sensitive }
-orders.fn ~> bus "order events"
-bus ~> worker
+customer -> cdn "browses"
+cdn -> storefront
+storefront -> gw
+gw -> catalog.fn
+gw -> orders.fn
+gw -> payments.fn { tags: #sensitive }
+orders.fn ~> events "order events"
+events ~> worker
 
-zone prod "Production VPC" vpc {
-  contains api, catalog, orders, payments, bus, worker
+zone prod_vpc "Production VPC" vpc {
+  contains gw, catalog, orders, payments, events, worker
 }
 
 view landscape {

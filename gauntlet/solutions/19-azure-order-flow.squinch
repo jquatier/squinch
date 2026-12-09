@@ -9,14 +9,17 @@ bus    = azure/service-bus "Service Bus"
 fulfil = azure/functions "Fulfilment Function" { subtitle: "Azure Functions" }
 
 shopper -> apim "places order"
-apim -> orders "calls"
+apim -> orders
 orders -> cosmos "writes order"
 orders ~> bus "publishes message"
-bus ~> fulfil "picks up"
+bus ~> fulfil "delivers message"
 
 flow order "Order path" {
-  shopper -> apim -> orders -> cosmos
-  orders ~> bus ~> fulfil
+  shopper -> apim
+  apim -> orders
+  orders -> cosmos
+  orders ~> bus
+  bus ~> fulfil
 }
 
 view landscape {

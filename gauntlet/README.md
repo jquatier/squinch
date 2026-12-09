@@ -7,9 +7,9 @@ must produce a clean diagram for each. **v1 ships at ≥ 80% (36/45) with zero h
 layout fixes** (the original ≥ 8/10 bar, at the current prompt count).
 
 > **Current standing: the committed corpus scores 45/45 on the deep scorer; the
-> latest full round itself — the first with a scoped view's boundary, labelled
-> zoomed-out arrows, an edge's `subtitle:` and `show descriptions` — scored
-> 43/45, with 28 of 45 answered in one `check` call and 38 of 45 clean on the
+> latest full round itself — run on the docs pass that checked every claim
+> against the code, on the same engine as the round before — scored 43/45,
+> with 30 of 45 answered in one `check` call and 39 of 45 clean on the
 > first.** The
 > solutions those agents wrote are committed in `solutions/` and re-scored by CI
 > on every push, so the claim is inspectable rather than asserted.
@@ -73,39 +73,43 @@ nothing.
 
 ## Latest round
 
-**The round of 2026-12-08 — 43/45 from the round itself, 45/45 committed; 28 of
-45 with one `check` call, 38 of 45 clean on the first** (Sonnet). Run before
-the scope-boundary work merged: a scoped view draws its system as a boundary,
-zoomed-out arrows keep their labels in place of a ×n count, an edge takes a
-`subtitle:`, and `show descriptions` draws each box's description inside it.
-Two prompts are new, one per piece of syntax, and neither names it.
+**The round of 2026-12-09 — 43/45 from the round itself, 45/45 committed; 30 of
+45 with one `check` call, 39 of 45 clean on the first** (Sonnet). Run on the
+docs pass before it merged: every document's claims checked against the code,
+and the 0.26.0 changelog. The engine is the one the round before ran on. The
+skill's share of the pass is four corrections — `secret` is the `sys` alias
+for `lock-keyhole` (`sys/vault` is an icon of its own), `rhel` and `alpine`
+alias `logos/redhat` and `logos/alpinelinux` rather than `logos/linux`, the
+zone example in `references/icons.md` separates `contains` from `icon:` with a
+`;`, and `references/styling.md` says why `comet` works on a solid edge.
 
-**Both new prompts passed in one call.** 44 gives every call a verb and what it
-runs over ("books trips through the Trip API over HTTPS") and asks for the
-protocol to be "the quieter of the two": its agent wrote `subtitle:` on all six
-edges that name one and packed none into a label. 45 is a diagram for a printed handbook,
-"so nobody can hover over anything": its agent opened `references/views.md`,
-wrote a description on every box and added `show descriptions`. Each has a new
-expectation in the scorer, `minEdgeSubtitles` and `requireDescriptionsShown`.
+**None of the four reached an agent.** No agent opened `references/icons.md`
+(0 of 45, as round 31 measured), the two prompts that say "card vault" (08, 14)
+ask for DynamoDB and got it, no prompt names a Linux distribution, and no
+solution writes a zone with `contains` and `icon:` together. The one agent that
+opened `references/styling.md`, 21, wrote `packets` and `pulse` and passed in
+one call, as its previous answer had.
 
-**No agent hit a diagnostic about anything the branch added.** The seven first
-failures were the engine's existing messages, each fixed from its fix line:
-`channel` inside a container's block (13), a `channel` line with several
-targets (15), a fan-in written as one edge (26), chained edges (30, 32), a
-`preview` child guessed (34) and `scope` on a leaf (39). Ten more ran `check`
-again with nothing to fix.
+**The six first failures are the engine's existing messages, each fixed from
+its fix line:** a fan-in written as one edge (13 and 24, each hitting it twice
+before the third check passed), fourteen hops chained in one statement (32), a
+`preview` child guessed (34, twice), `scope` on a leaf (39) and, new to this
+list, an actor written id-first — `customer person "Customer"`, which the
+parser reads as two statements (42). Four more passed their first check with a
+warning and ran it again until it was silent: five "dashed sync edge" warnings
+on one line (15), `cols` on one rank (26), an `include` that changed nothing
+(33) and two subtitles too long (38). Five ran `check` again with nothing to
+fix (14, 28, 35, 36, 41).
 
-**Two prompts failed, and both are modelling.** 22 left the Databricks badge
-off again, and 40 marked a relationship `zero-or-many` where the prompt gives
-no optionality. Both keep their previous answers.
+**Two prompts failed, and both are modelling.** 20 drew the nightly sync job as
+an edge label rather than a node, the miss round 36 recorded for it, and 40
+marked `appointments -> doctors` `zero-or-many` where the prompt gives no
+optionality — the same line as the round before. Both keep their previous
+answers. 22, which left the Databricks badge off last time, passed.
 
-**38 keeps its previous answer too, for the layout.** This round's Online
-Boutique scored, but turned rightward it drew one off-centre port, the jog
-round 40 set aside as a follow-up for the layout engine. The corpus is this
-round's answers for the other forty-two.
-
-**One thing a zoomed view still leaves out.** In a solo run of 44 before the
-round, the agent drew Firebase pushing offers to a driver, and its scoped view
-dropped both the driver and the arrow: an outsider is drawn only when it has
-an edge into the scope. 0.25.1 draws the same picture, so it is not new; what
-is new is that `include driver, fcm` in the view brings the arrow back.
+**38 takes this round's answer.** Every view in it flows downward, so the
+off-centre port that kept the earlier answer — a jog in a rightward view — does
+not arise; one wire from Checkout to Currency jogs as it leaves the Buying
+frame, the layout engine's standing follow-up rather than a new finding. The
+corpus is this round's answers for forty-three prompts and the previous ones
+for 20 and 40.

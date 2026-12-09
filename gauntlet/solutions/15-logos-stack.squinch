@@ -1,28 +1,24 @@
-person dev "Developers"
+dev = person "Developers"
 
-gh  = logos/github "GitHub"
-k8s = logos/kubernetes "Kubernetes"
+gh   = logos/github     "GitHub"
+k8s  = logos/kubernetes "Kubernetes"
+web  = logos/nextjs     "Next.js" { subtitle: "Frontend" }
+api  = logos/nestjs     "NestJS" { subtitle: "API" }
+pg   = logos/postgresql "PostgreSQL" datastore
 
-web   = logos/nextdotjs "Next.js Frontend"
-api   = logos/nestjs "NestJS API"
-pg    = logos/postgresql "PostgreSQL" datastore
-cache = logos/redis "Redis" datastore { subtitle: "Cache" }
-bus   = logos/apachekafka "Kafka" { subtitle: "Events" }
-graf  = logos/grafana "Grafana"
+redis = logos/redis     "Redis" datastore { subtitle: "Cache" }
+kafka = logos/kafka     "Kafka" { subtitle: "Events" }
+graf  = logos/grafana   "Grafana" { subtitle: "Monitoring" }
 
 dev -> gh "push"
 gh -> k8s "deploys"
 web -> api
 api -> pg
-api -> cache "caches"
-api ~> bus "events"
-graf -> web, api, pg, cache, bus "watches" { color: teal }
+api -> redis
+api ~> kafka "events"
+graf -> web, api, pg, redis, kafka { style: dotted }
 
 view landscape {
-  title "Logos Stack"
+  title "Product Stack"
   include *
-  layout {
-    rows [web] [api] [pg cache bus]
-    place graf right-of api
-  }
 }

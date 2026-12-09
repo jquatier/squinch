@@ -1,17 +1,18 @@
 pack aws
 
-bucket = aws/s3 "Image Bucket" datastore
-fn     = aws/lambda "Label Handler"
-rek    = aws/rekognition "Rekognition"
-db     = aws/dynamodb "Metadata Table" datastore
-topic  = aws/sns "Notifications"
-subs   = box "Subscribers" external
+person subscribers "Subscribers"
 
-bucket ~> fn "upload trigger"
-fn -> rek "detect labels"
-fn -> db "write metadata"
-fn ~> topic "publish"
-topic ~> subs "notify"
+bucket  = aws/s3 "Image Bucket" datastore
+labeler = aws/lambda "Label Handler"
+rek     = aws/rekognition "Rekognition"
+meta    = aws/dynamodb "Metadata Table" datastore
+topic   = aws/sns "Notifications"
+
+bucket ~> labeler "object created"
+labeler -> rek "detect labels"
+labeler -> meta "write metadata"
+labeler ~> topic "publish"
+topic ~> subscribers "notify"
 
 view landscape {
   title "Serverless Image Pipeline"

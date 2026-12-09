@@ -1,36 +1,35 @@
-person analyst "Analyst"
+person analyst "Analysts"
 
-kafka = logos/apachekafka "Kafka" external { subtitle: "Order events" }
+kafka = logos/kafka "Kafka" external { subtitle: "Order events" }
 
-loader  = sys/stream "Auto Loader" { badge: logos/databricks }
-bronze  = logos/delta "Bronze Orders" datastore { subtitle: "Delta table"; badge: logos/databricks }
-nightly = sys/job "Nightly Merge" { subtitle: "Databricks job"; badge: logos/databricks }
-silver  = logos/delta "Silver Customers" datastore { subtitle: "Delta table"; badge: logos/databricks }
-uc      = sys/catalog "Unity Catalog" { badge: logos/databricks }
-sqlwh   = sys/warehouse "SQL Warehouse" { badge: logos/databricks }
-vsi     = sys/vector-search "Vector Search Index" datastore { badge: logos/databricks }
-serving = sys/model "Model Serving Endpoint" { badge: logos/databricks }
+loader  = sys/download     "Auto Loader"          { badge: logos/databricks }
+bronze  = logos/delta      "Bronze Orders"  datastore { subtitle: "Delta table"; badge: logos/databricks }
+job     = sys/clock        "Nightly Merge Job"    { badge: logos/databricks }
+silver  = logos/delta      "Silver Customers" datastore { subtitle: "Delta table"; badge: logos/databricks }
+uc      = sys/shield-check "Unity Catalog"        { badge: logos/databricks }
+wh      = sys/database     "SQL Warehouse"        { badge: logos/databricks }
+vs      = sys/vector-search "Vector Search Index" datastore { badge: logos/databricks }
+serving = sys/model        "Model Serving Endpoint" { badge: logos/databricks }
 
 kafka ~> loader "order events"
 loader -> bronze
-bronze -> nightly "reads"
-nightly -> silver "merge"
+job -> bronze "reads"
+job -> silver "merges into"
 uc -> silver "governs"
-analyst -> sqlwh "queries"
-sqlwh -> silver
-vsi -> serving "feeds"
+analyst -> wh "queries"
+wh -> silver "reads"
+vs ~> serving "feeds"
 
 zone dbx "Databricks" custom {
   icon: logos/databricks
-  contains loader, bronze, nightly, silver, uc, sqlwh, vsi, serving
+  contains loader, bronze, job, silver, uc, wh, vs, serving
 }
 
 view landscape {
   title "Databricks Lakehouse"
   include *
   legend {
-    ~> "Async / batch flow"
-    -> "Request"
+    ->  "Request / read"
+    ~>  "Event / feed"
   }
-  note bottom-right "Hatched = not Databricks; framed = Databricks"
 }

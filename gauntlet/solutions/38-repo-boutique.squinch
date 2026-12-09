@@ -1,62 +1,48 @@
-pack gcp
-pack logos
+person shopper "Shopper"
 
-person shopper "Shopper" { description: "Browses, fills a cart, checks out" }
+loadgen = box "Load Generator" { subtitle: "Python · Locust" }
+frontend = sys/globe "Frontend" { subtitle: "Go · HTTP" }
+currency = sys/circle "Currency Service" { subtitle: "Node.js" }
 
-loadgen = sys/activity "Load Generator" { subtitle: "Python · Locust" }
+system browse "Browsing" {
+  description: "Catalogue, recommendations, ads and the shopping assistant"
+  preview: [catalog recommend assistant]
+  catalog   = box "Product Catalog" { subtitle: "Go · JSON file" }
+  recommend = box "Recommendation Service" { subtitle: "Python" }
+  ads       = box "Ad Service" { subtitle: "Java" }
+  assistant = box "Shopping Assistant" { subtitle: "Python · optional" }
+  alloydb   = gcp/alloydb "AlloyDB" datastore { subtitle: "product vector store" }
+  gemini    = gcp/gemini "Gemini" external
+  recommend -> catalog
+  assistant -> alloydb
+  assistant -> gemini
+}
 
-fe = sys/app-window "Frontend" { subtitle: "Go · HTTP"; description: "Serves the website, generates session IDs" }
+system buying "Buying" {
+  description: "Cart, checkout, payment, shipping and email"
+  preview: [cart checkout payment]
+  cart     = box "Cart Service" { subtitle: "C#" }
+  redis    = logos/redis "Redis Cart" datastore
+  checkout = box "Checkout Service" { subtitle: "Go" }
+  payment  = box "Payment Service" { subtitle: "Node.js · mock" }
+  shipping = box "Shipping Service" { subtitle: "Go · mock" }
+  email    = box "Email Service" { subtitle: "Python · mock" }
+  cart -> redis
+  checkout -> cart, payment, shipping, email
+}
 
-ads      = sys/megaphone "Ad Service" { subtitle: "Java" }
-reco     = sys/sparkles "Recommendation Service" { subtitle: "Python" }
-assist   = sys/bot "Shopping Assistant" { subtitle: "Python · optional" }
-catalog  = sys/book-open "Product Catalog Service" { subtitle: "Go" }
-currency = sys/coins "Currency Service" { subtitle: "Node.js" }
-cart     = sys/shopping-cart "Cart Service" { subtitle: "C#" }
-checkout = sys/package-check "Checkout Service" { subtitle: "Go" }
-shipping = sys/truck "Shipping Service" { subtitle: "Go" }
-payment  = sys/credit-card "Payment Service" { subtitle: "Node.js · mock" }
-email    = sys/mail "Email Service" { subtitle: "Python · mock" }
-
-redis     = logos/redis "Redis (redis-cart)" datastore
-products  = sys/file-json "products.json" datastore { subtitle: "read at startup" }
-alloydb   = gcp/alloydb "AlloyDB" datastore { subtitle: "product vectors" }
-secrets   = gcp/secret-manager "Secret Manager" external
-gemini    = gcp/gemini "Gemini" external
-
-shopper -> fe "browses, checks out"
-loadgen -> fe "simulated shopping flows"
-
-fe -> ads
-fe -> reco
-fe -> catalog
-fe -> currency
-fe -> cart
-fe -> checkout
-fe -> shipping
-fe -> assist "HTTP"
-
-reco -> catalog
-checkout -> cart
-checkout -> catalog
-checkout -> currency
-checkout -> shipping
-checkout -> payment
-checkout -> email
-
-cart -> redis
-catalog -> products
-assist -> alloydb
-assist -> secrets
-assist -> gemini
+shopper -> frontend "browses and buys" { subtitle: "HTTP" }
+loadgen -> frontend "simulated shopping" { subtitle: "HTTP" }
+frontend -> browse.catalog, browse.recommend, browse.ads, browse.assistant
+frontend -> buying.cart, buying.checkout, buying.shipping
+frontend -> currency
+buying.checkout -> browse.catalog, currency
 
 view landscape {
   title "Online Boutique"
   include *
-  about """
-    gRPC between services, except the shopper and load generator (HTTP) and the shopping assistant (HTTP from the frontend).
-
-    - The shopping assistant is an optional add-on
-    - Cart storage defaults to Redis; Spanner and AlloyDB are alternatives in the cart service
-  """
+  preview *
+  legend { -> "gRPC call (HTTP from users)" }
 }
+view browse { title "Browsing" }
+view buying { title "Buying" }

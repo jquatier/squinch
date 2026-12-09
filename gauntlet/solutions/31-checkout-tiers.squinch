@@ -1,6 +1,6 @@
 person shopper "Shopper"
 cdn = sys/globe "CDN"
-fulfillment = box "Fulfillment" external
+fulfillment = box "Fulfillment"
 
 system checkout "Checkout" {
   description: "Takes orders and payments"
@@ -13,20 +13,19 @@ system checkout "Checkout" {
 
   api -> svc
   svc -> cache
-  svc ~> events "publishes"
-  events ~> worker "feeds"
-  svc -> orders "writes"
-  worker -> orders "writes"
-
+  svc ~> events
+  events ~> worker
+  svc -> orders
+  worker -> orders
   layout { rows [api] [svc] [cache events] [worker] [orders] }
 }
 
 shopper -> cdn
 cdn -> checkout.api
-checkout.svc -> fulfillment
+checkout.worker ~> fulfillment
 
 view landscape {
-  title "System Landscape"
+  title "Checkout Landscape"
   include *
   expand checkout
 }
