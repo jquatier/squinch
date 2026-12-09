@@ -133,9 +133,9 @@ The customer's relationship is stated at both altitudes, as in C4: one edge
 to the system, which the System Context view draws with its label, and the
 two edges into its containers, which fold into that one when zoomed out.
 Both views say `show descriptions`, so each element's description draws
-inside its box, as C4 writes it. One difference from the original is worth
-knowing: zoomed in, the system draws as a boundary around its containers,
-with the people and systems it talks to outside it.
+inside its box, as C4 writes it. Zoomed in, the system draws as a boundary
+around its containers, with the people and systems it talks to outside it,
+as C4 draws it.
 
 ## Tables and fields
 
