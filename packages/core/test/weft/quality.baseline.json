@@ -2,26 +2,26 @@
   "corpus": {
     "views": 295,
     "totals": {
-      "crossings": 24,
-      "bends": 895,
+      "crossings": 20,
+      "bends": 929,
       "kinks": 0,
       "nearMiss": 0,
-      "lopsided": 140,
+      "lopsided": 149,
       "offCentre": 0,
-      "unstraight": 9,
+      "unstraight": 8,
       "labelOnWire": 0
     }
   },
   "corpus, turned right": {
-    "views": 289,
+    "views": 288,
     "totals": {
-      "crossings": 23,
-      "bends": 1251,
+      "crossings": 22,
+      "bends": 1263,
       "kinks": 1,
       "nearMiss": 0,
-      "lopsided": 132,
+      "lopsided": 138,
       "offCentre": 0,
-      "unstraight": 4,
+      "unstraight": 6,
       "labelOnWire": 0
     }
   },
