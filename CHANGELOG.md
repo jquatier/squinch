@@ -6,6 +6,65 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
+## 0.26.0 — 2026-12-09
+
+**A view scoped to one system draws that system as a boundary around its parts.** Zoom into a system and it is now the outermost frame, with the people and systems it talks to outside it. That is the system boundary a C4 container diagram draws, and it makes a zoomed view say what it is a view of. The new [C4 model example](https://github.com/jquatier/squinch/blob/main/examples/c4-model/c4-model.squinch) redraws the C4 model's own Internet Banking System with it.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.26.0/examples/c4-model/c4-model.containers.dark.svg?raw=true"><img alt="The Container diagram of the C4 model's Internet Banking System: the system drawn as a boundary around its five containers, with the customer and the two outside systems around it." src="https://github.com/jquatier/squinch/blob/v0.26.0/examples/c4-model/c4-model.containers.light.svg?raw=true"></picture>
+
+Most existing diagrams redraw: scoped views gain their boundary, zoomed-out arrows show their labels in place of a count, and any row with a labelled arrow is a few pixels taller. Run `squinch render --sync` on each project. Re-run `squinch skill` so your agents know the new edge `subtitle:` and `show descriptions`.
+
+### Zoomed views
+
+- **The scope is drawn as a boundary.** It is only a drawing: arrows still end on the parts they name, and nothing attaches to its border. A view with nothing outside its scope draws no boundary, since a box around the whole picture separates nothing, and neither does one where a zone holds part of the interior.
+- **A person stays a person.** Zoomed in, a person outside the scope was drawn muted and dashed like any other neighbour and lost its person card. It now keeps its look at every altitude.
+- **An outside system keeps its type line.** An `external` element drawn as context keeps its subtitle, so the C4 example's outside systems still say "Software System" in the container view.
+- **Naming a neighbour brings back its arrows.** `include` of an element the view already shows as context no longer warns that it changed nothing: it draws that element's arrows to the other outsiders the view names.
+
+### Zoomed-out arrows keep their labels
+
+- **Labels in place of ×n.** Arrows that lift onto one pair of cards used to merge into a single arrow marked ×2 or ×3, with none of their labels. Each thing they say now gets an arrow: the same label merges into one arrow carrying it, and different labels draw side by side.
+- **Crowded pairs stay readable.** A pair with more than three labels draws one arrow naming the first and counting the rest ("price check +6 more"), with every label in its tooltip.
+- **A declared arrow speaks for the pair.** When the model also states an arrow between the two systems themselves, the lifted ones fold into it and it draws with its own label. That is how C4 states a relationship at each altitude, and it is how the context view below gets its wording.
+- The `aggregated` legend key has nothing left to point at. Its entry is left out, and `check` warns that it is retired.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.26.0/examples/c4-model/c4-model.context.dark.svg?raw=true"><img alt="The System Context diagram of the same model: the customer, the Internet Banking System as one card, and the two outside systems, each arrow carrying its own label." src="https://github.com/jquatier/squinch/blob/v0.26.0/examples/c4-model/c4-model.context.light.svg?raw=true"></picture>
+
+### Arrow labels
+
+- **A long label wraps to two lines.** A label was one line, cut at 240 px with nothing said. It now works like a box's name: the pill widens to 240, then the label takes a second line, broken where the two come out most even. Only past two lines is it cut, with a `check` warning and the whole label in a tooltip.
+- **An arrow takes a `subtitle:`.** It draws as a quieter line under the label: what the call runs over, such as JSON/HTTPS. A merged arrow keeps it only when every arrow in it agrees. `tech:` and `technology:` get an error that points at it.
+- **Labels sit 8 px clear of the arrowhead below them.** The lowest label in a row could touch the arrowhead drawn at the next row, most often inside a frame, where rows stand closer. There is now room for the head and 8 px more.
+- **Labels between two neighbours stack.** Two or more labelled arrows between boxes on one row now stand one above another where the facing sides have room, so the gap is as wide as the widest label and not all of them side by side.
+
+The new [edge labels case](https://github.com/jquatier/squinch/blob/main/lookbook/cases/47-edge-labels.squinch) shows a wrapped label and three arrows with a subtitle.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.26.0/lookbook/out/47-edge-labels.labels.dark.svg?raw=true"><img alt="Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, and `subtitle:` is the quieter line under it." src="https://github.com/jquatier/squinch/blob/v0.26.0/lookbook/out/47-edge-labels.labels.light.svg?raw=true"></picture>
+
+### Descriptions and titles
+
+- **`show descriptions` draws each box's description under its name.** A view that says it draws every leaf's and person's description inside the box, wrapped to at most three lines. The box widens a step at a time until the text fits, then grows down to hold it. Views without the line draw as before.
+- **A card's description takes two lines.** It is one line while it fits, then two, with the card widening from 320 to 360 and then 400 px only when that keeps them whole. Past that it is cut, with a `check` warning and the whole text on hover.
+- **A long view title no longer runs off the canvas.** The canvas widens to hold it, up to 600 px, then the title takes a second line, and only past two lines is it cut, with a warning and the whole title in a tooltip. A title block's subtitle widens the canvas the same way.
+
+### A new example
+
+- **The C4 model's Internet Banking System** ([source](https://github.com/jquatier/squinch/blob/main/examples/c4-model/c4-model.squinch)), the [C4 model's own example](https://c4model.com/example), as one Squinch model with two views: its System Context and Container diagrams. The container view is scoped to the system, so in the playground and the interactive export, clicking the system's card zooms into its containers. It is "C4 model" in the playground's examples.
+
+### Agents
+
+- The skill teaches an arrow's `subtitle:` for the protocol or technology, and `show descriptions` with a short section in the views reference on when to use it.
+- It no longer describes zoomed-out arrows as merged with a count; it says they stay labelled.
+- Two new gauntlet prompts ask for the new syntax without naming it. One gives every call a verb and what it runs over; its agent wrote a `subtitle:` on each of the six. The other is a diagram for a printed handbook, where nobody can hover; its agent wrote a description on every box and added `show descriptions`. Both checked clean in one call.
+- A full round run on this release scored 43 of 45, with 38 of 45 clean on the first `check` and 28 answered in a single call. No agent hit a diagnostic about a boundary, a label, a subtitle or a description. The misses, prompts 22 and 40, left out a badge and guessed a relationship's optionality.
+- The committed corpus is that round's answers, with three prompts keeping earlier ones, and scores 45 of 45.
+
+### Also in this release
+
+- A playground link can open on an example: `/playground/#file=c4-model` loads it by name, and any example or lookbook case in the picker works the same way. The landing page's new paragraph on C4 uses it.
+- Every folder under `examples/` has a README that says what the example shows and draws each of its views.
+- The README's and the site's animations are regenerated from this release's renders.
+
 ## 0.25.1 — 2026-12-05
 
 **The agent skill fits the Agent Skills limit.** SKILL.md was 767 lines, and the Agent Skills specification caps it at 500, so directories that lint skills against the spec turned it away. It is now 496 lines. The detail moved into four new reference files that an agent opens when a request needs them, and the rules whose breach `check` cannot catch stay in the body. Agents draw as well with it as they did before.
