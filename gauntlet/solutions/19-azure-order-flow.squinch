@@ -3,25 +3,24 @@ pack azure
 person shopper "Shopper"
 
 apim   = azure/api-management "API Management"
-create = azure/functions "Order Function" { subtitle: "Azure Functions" }
-db     = azure/cosmos "Orders" datastore { subtitle: "Cosmos DB" }
-bus    = azure/service-bus "Order Messages" { subtitle: "Service Bus" }
+orders = azure/functions "Order Function" { subtitle: "Azure Functions" }
+cosmos = azure/cosmos "Orders" datastore { subtitle: "Cosmos DB" }
+bus    = azure/service-bus "Service Bus"
 fulfil = azure/functions "Fulfilment Function" { subtitle: "Azure Functions" }
 
 shopper -> apim "places order"
-apim -> create
-create -> db "writes order"
-create ~> bus "publishes message"
-bus ~> fulfil
+apim -> orders "calls"
+orders -> cosmos "writes order"
+orders ~> bus "publishes message"
+bus ~> fulfil "picks up"
 
 flow order "Order path" {
-  shopper -> apim -> create -> db
-  create ~> bus ~> fulfil
+  shopper -> apim -> orders -> cosmos
+  orders ~> bus ~> fulfil
 }
 
 view landscape {
   title "How an order travels"
   include *
   show flow order
-  layout { rows [shopper] [apim] [create] [db bus] [fulfil] }
 }

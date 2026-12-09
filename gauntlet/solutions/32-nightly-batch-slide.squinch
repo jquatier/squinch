@@ -29,7 +29,7 @@ upload -> catalog
 catalog -> verify
 verify -> notify
 
-view landscape {
+view batch {
   title "Nightly Batch Job"
   include *
   layout { wrap 4 }

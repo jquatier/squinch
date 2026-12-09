@@ -1,28 +1,34 @@
-system cluster "Kubernetes Cluster" {
-  description: "Ingress, three deployments, Postgres and Redis"
+pack k8s
+
+ingress = logos/nginx "NGINX Ingress" { subtitle: "Ingress controller" }
+
+web_svc    = k8s/svc "web" { subtitle: "Service" }
+api_svc    = k8s/svc "api" { subtitle: "Service" }
+worker_svc = k8s/svc "worker" { subtitle: "Service" }
+
+web    = k8s/deploy "web" { subtitle: "Deployment" }
+api    = k8s/deploy "api" { subtitle: "Deployment" }
+worker = k8s/deploy "worker" { subtitle: "Deployment" }
+
+postgres = logos/postgres "Postgres" datastore { subtitle: "StatefulSet" }
+redis    = logos/redis "Redis" datastore { subtitle: "Cache" }
+prune    = k8s/cronjob "Prune old records" { subtitle: "CronJob · nightly" }
+
+ingress -> web_svc, api_svc, worker_svc
+web_svc -> web
+api_svc -> api
+worker_svc -> worker
+api -> postgres "reads / writes"
+api -> redis "caches"
+prune -> postgres "prunes"
+
+zone cluster "Kubernetes cluster" custom {
   icon: logos/kubernetes
-
-  ing = k8s/ing "nginx Ingress" { badge: logos/nginx }
-
-  web_svc = k8s/svc "web Service"
-  api_svc = k8s/svc "api Service"
-  worker_svc = k8s/svc "worker Service"
-
-  web = k8s/deploy "web"
-  api = k8s/deploy "api"
-  worker = k8s/deploy "worker"
-
-  pg = k8s/sts "Postgres" datastore { badge: logos/postgres }
-  redis = logos/redis "Redis" datastore
-  prune = k8s/cronjob "Nightly Prune" { subtitle: "CronJob · nightly" }
-
-  ing -> web_svc, api_svc, worker_svc
-  web_svc -> web
-  api_svc -> api
-  worker_svc -> worker
-  api <-> pg "reads / writes"
-  api -> redis "caches"
-  prune -> pg "prunes old records"
+  contains ingress, web_svc, api_svc, worker_svc, web, api, worker, postgres, redis, prune
 }
 
-view cluster { title "Kubernetes Cluster" }
+view landscape {
+  title "Kubernetes Cluster"
+  include *
+  layout { rows [ingress] [web_svc api_svc worker_svc] [web api worker] [postgres redis prune] }
+}

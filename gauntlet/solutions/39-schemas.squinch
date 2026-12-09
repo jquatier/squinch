@@ -1,17 +1,15 @@
 pack aws
 
-system checkout "Checkout" {
-  description: "Order Service with its own stores"
-  icon: aws/lambda
-
+system checkout "Order Service" {
+  description: "Checkout: orders in Postgres, carts in DynamoDB"
   svc = aws/lambda "Order Service" { subtitle: "Lambda" }
 
-  container orders_db "Orders Database" {
+  container pg "Orders DB" {
     icon: logos/postgres
     description: "Postgres · 2 tables"
     orders = sys/table "orders" datastore {
       fields {
-        id           uuid                      pk
+        id           uuid                    pk
         customer_id  uuid
         status       enum(pending, paid, shipped)
         total_cents  bigint
@@ -20,8 +18,8 @@ system checkout "Checkout" {
     }
     order_items = sys/table "order_items" datastore {
       fields {
-        order_id    uuid            pk fk ref orders
-        sku         text            pk
+        order_id    uuid           pk ref orders
+        sku         text           pk
         quantity    int
         unit_price  numeric(10,2)
       }
@@ -33,43 +31,39 @@ system checkout "Checkout" {
     subtitle: "single-table design"
     fields {
       pk         string  hash "CART#<cartId>"
-      sk         string  pk "ITEM#<sku>"
+      sk         string  range "ITEM#<sku>"
       gsi1pk     string  index gsi1 "CUSTOMER#<customerId>"
       qty        number
       expires_at number  ttl
     }
   }
 
-  svc -> orders_db.orders "writes orders"
+  svc -> pg.orders "writes orders"
+  svc -> pg.order_items "writes items"
   svc -> carts "keeps carts"
 }
 
-topic = logos/kafka "order-events" {
+events = logos/kafka "order-events" {
   subtitle: "Kafka topic"
   fields {
-    key            string  pk "order_id"
+    order_id       string  pk "message key"
     type           enum(OrderPlaced, OrderPaid)
     payload.total_cents  long
-    payload.items        array "line items"
+    payload.items  array "line items"
   }
 }
+
 analytics = aws/glue "Analytics Job" { subtitle: "Glue" }
 
-checkout.svc ~> topic "publishes every order"
-topic ~> analytics "consumes"
+checkout.svc ~> events "publishes every order"
+events ~> analytics "consumes"
 
 view landscape {
   title "Checkout Landscape"
   include *
-  preview topic
+  preview events
 }
-view checkout { title "Order Service and its stores" }
-view orders_db {
-  title "Postgres schema"
-  scope checkout.orders_db
-}
-view carts_schema {
-  title "Carts table schema"
-  scope checkout
-  only svc, carts
-}
+
+view checkout { title "Order Service" }
+view pgview { scope checkout.pg
+  title "Postgres schema" }

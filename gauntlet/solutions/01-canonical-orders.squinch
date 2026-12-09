@@ -1,22 +1,25 @@
 pack aws
 
-api    = aws/api-gateway "API Gateway"
-create = aws/lambda "Create Handler"
-get    = aws/lambda "Get Handler"
-search = aws/lambda "Search Handler"
-db     = aws/dynamodb "DynamoDB Table" datastore
-files  = aws/s3 "S3 Bucket" datastore
-idx    = aws/opensearch "OpenSearch Index" datastore
-sync   = aws/lambda "Index Sync Lambda"
+system api "Orders API" {
+  description: "Lambda handlers behind API Gateway"
+  gw     = aws/api-gateway "API Gateway"
+  create = aws/lambda "Create Handler"
+  get    = aws/lambda "Get Handler"
+  search = aws/lambda "Search Handler"
+  db     = aws/dynamodb "DynamoDB Table" datastore
+  files  = aws/s3 "S3 Bucket" datastore
+  idx    = aws/opensearch "OpenSearch Index" datastore
+  sync   = aws/lambda "Index Sync"
 
-api -> create, get, search
-create -> db, files
-get -> db, files
-search -> idx
-db ~> sync "DynamoDB stream"
-sync -> idx "updates index"
+  gw -> create, get, search
+  create -> db
+  create -> files
+  get -> db
+  search -> idx
+  db ~> sync "DynamoDB stream"
+  sync -> idx
 
-view landscape {
-  title "Lambda API"
-  include *
+  layout { rows [gw] [create get search] [db files idx] [sync] }
 }
+
+view api { title "Lambda API" }

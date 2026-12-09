@@ -1,0 +1,52 @@
+pack aws
+
+person creator "Creator" {
+  description: "Uploads videos to be transcoded."
+}
+person viewer "Viewer" {
+  description: "Watches the finished videos."
+}
+
+api = aws/api-gateway "Upload API" {
+  description: "Accepts a video and hands back a job id."
+}
+raw = aws/s3 "Originals Bucket" datastore {
+  subtitle: "S3"
+  description: "Keeps the raw uploaded files for thirty days."
+}
+queue = aws/sqs "Job Queue" {
+  subtitle: "SQS"
+  description: "Holds work until a transcoder is free."
+}
+transcoder = aws/ecs "Transcoder" {
+  subtitle: "ECS"
+  description: "Turns each original into three resolutions."
+}
+renditions = aws/s3 "Renditions Bucket" datastore {
+  subtitle: "S3"
+  description: "Holds the finished renditions."
+}
+catalog = aws/dynamodb "Catalog" datastore {
+  subtitle: "DynamoDB"
+  description: "Records every video and the state of its job."
+}
+cdn = aws/cloudfront "CloudFront" {
+  description: "Serves the renditions to viewers."
+}
+
+creator -> api "uploads video"
+api -> raw "stores original"
+api ~> queue "queues job"
+api -> catalog "records video"
+queue ~> transcoder "delivers job"
+transcoder -> raw "reads original"
+transcoder -> renditions "writes renditions"
+transcoder -> catalog "updates job state"
+cdn -> renditions "reads renditions"
+viewer -> cdn "watches"
+
+view landscape {
+  title "Video Transcoding Service"
+  include *
+  show descriptions
+}

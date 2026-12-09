@@ -7,7 +7,7 @@ gw = sys/api "Gateway"
 account = sys/server "Account Service"
 billing = sys/server "Billing Service"
 main_db = logos/postgres "Main Postgres" datastore
-billing_db = sys/database "Billing Database" datastore
+billing_db = logos/postgres "Billing Database" datastore
 stripe = logos/stripe "Stripe" external
 export = aws/s3 "Nightly Export" datastore
 
@@ -17,10 +17,10 @@ mobile -> gw
 web -> gw
 gw -> account
 gw -> billing
-account -> main_db "writes"
+account -> main_db
 billing -> billing_db
 billing -> stripe
-main_db ~> export "nightly export"
+main_db ~> export "nightly"
 data_team -> export "reads"
 
 view landscape {

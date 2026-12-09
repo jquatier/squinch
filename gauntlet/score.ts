@@ -33,6 +33,10 @@ interface Expect {
   minSystems?: number;
   minViews?: number;
   minAsync?: number;
+  /** At least this many edges carry `subtitle:` — the prompt gave each call a
+   *  verb and, as a lesser detail, what it runs over, and the second belongs
+   *  on the quieter line rather than packed into the label. */
+  minEdgeSubtitles?: number;
   minNotes?: number;
   minZones?: number;
   minFlows?: number;
@@ -87,6 +91,10 @@ interface Expect {
   /** Some view — declared or a container's auto view — lays out a leaf with
    *  its field rows: the schema can be seen, not just written. */
   requireFieldsShown?: boolean;
+  /** A declared view says `show descriptions`, and at least three leaves or
+   *  people have one to draw: the prompt wanted each box's sentence printed
+   *  on the diagram, where hover is no use. */
+  requireDescriptionsShown?: boolean;
   /** No leaf may declare fields: the prompt asked for tables, not columns,
    *  and an unasked schema is noise (the negative half of the probe). */
   forbidFields?: boolean;
@@ -306,6 +314,17 @@ for (const p of prompts) {
     problems.push(`views ${explicit.length} < ${e.minViews}`);
   if (e.minAsync && asyncEdges.length < e.minAsync)
     problems.push(`async edges ${asyncEdges.length} < ${e.minAsync}`);
+  if (e.minEdgeSubtitles) {
+    const subtitled = m.edges.filter((ed) => ed.attrs.subtitle).length;
+    if (subtitled < e.minEdgeSubtitles)
+      problems.push(`edges with a subtitle ${subtitled} < ${e.minEdgeSubtitles}`);
+  }
+  if (e.requireDescriptionsShown) {
+    const described = nodes.filter((n) => n.description).length;
+    if (described < 3) problems.push(`descriptions ${described} < 3`);
+    if (!m.views.some((v) => !v.auto && v.showDescriptions))
+      problems.push("no declared view draws descriptions (`show descriptions`)");
+  }
   if (e.minNotes) {
     const notes = m.views.reduce((acc, v) => acc + v.notes.length, 0);
     if (notes < e.minNotes) problems.push(`notes ${notes} < ${e.minNotes}`);

@@ -1,28 +1,26 @@
-exchange = sys/landmark "Exchange" external
-clearing = sys/building-2 "Clearing House" external
-
-feed    = sys/radio-tower "Feed Handler" { subtitle: "Ingests and normalises" }
-pricing = sys/chart-line "Pricing Engine"
-ui      = sys/app-window "Trading UI"
-risk    = sys/shield-check "Risk Service"
-recon   = sys/clock "Overnight Reconciliation" { subtitle: "Nightly batch" }
-
-exchange ~> feed "price stream" { tags: #stream animate: packets }
-feed ~> pricing "ticks" { tags: #stream animate: packets }
-pricing ~> ui "subscription" { tags: #stream animate: packets }
-recon ~> clearing "fills reconciliation" { tags: #nightly animate: slow }
-risk -> pricing "health poll" { tags: #poll animate: pulse }
-
 view landscape {
   title "Market Data Path"
   include *
-  color #stream blue
+  color #continuous blue
   color #nightly amber
   color #poll violet
   legend {
-    #stream "Continuous stream"
+    #continuous "Continuous stream"
     #nightly "Nightly batch"
     #poll "Poll every few seconds"
   }
-  layout { rows [exchange recon] [feed clearing] [pricing] [ui risk] }
 }
+
+exchange = sys/building-2 "Exchange" external
+feed     = sys/radio-tower "Feed Handler" { subtitle: "Ingest and normalise" }
+pricing  = sys/cpu "Pricing Engine"
+ui       = sys/app-window "Trading UI"
+risk     = sys/shield-check "Risk Service"
+recon    = sys/clock "Reconciliation Batch" { subtitle: "Overnight" }
+clearing = sys/building-2 "Clearing House" external
+
+exchange ~> feed "price stream" { tags: #continuous, animate: packets }
+feed ~> pricing "ticks" { tags: #continuous, animate: packets }
+pricing ~> ui "subscription" { tags: #continuous, animate: packets }
+recon ~> clearing "reconcile fills" { tags: #nightly, animate: slow }
+risk -> pricing "health signal" { tags: #poll, animate: pulse, style: dotted }

@@ -1,22 +1,25 @@
+pack aws
+
 system reporting "Reporting Service" {
-  description: "Nightly rollups and CSV exports"
   rollup = aws/lambda "Rollup Job" { subtitle: "nightly" }
   export = aws/lambda "Export Job"
-  csv    = aws/s3 "CSV Exports" datastore
-  container db "Reporting DB" {
+  files  = aws/s3 "CSV Exports" datastore
+
+  container db "Reporting Database" {
     icon: logos/postgres
     description: "Postgres · 4 tables"
-    events        = sys/table "events" datastore
-    sessions      = sys/table "sessions" datastore
-    daily_totals  = sys/table "daily_totals" datastore
-    exports       = sys/table "exports" datastore
+    events       = sys/table "events" datastore
+    sessions     = sys/table "sessions" datastore
+    daily_totals = sys/table "daily_totals" datastore
+    exports      = sys/table "exports" datastore
   }
+
   rollup -> db.events "reads"
   rollup -> db.sessions "reads"
   rollup -> db.daily_totals "writes"
   export -> db.daily_totals "reads"
-  export -> db.exports "records files"
-  export -> csv "writes CSV"
+  export -> files "writes CSV"
+  export -> db.exports "records each file"
 }
 
 view landscape {
@@ -24,7 +27,8 @@ view landscape {
   include *
 }
 
-view reporting {
+view db {
   title "Reporting Database"
-  expand db
+  scope reporting.db
+  detail reporting.rollup, reporting.export
 }

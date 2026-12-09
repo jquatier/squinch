@@ -1,6 +1,6 @@
-req      = sys/server "Request Service"
+req      = sys/server   "Request Service"
 policy   = sys/shield-check "Policy Engine"
-approver = sys/server "Approver Service"
+approver = sys/server   "Approver Service"
 audit    = sys/database "Audit Log" datastore
 
 req -> policy "hands off"

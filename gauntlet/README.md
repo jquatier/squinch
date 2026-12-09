@@ -1,16 +1,16 @@
 # The gauntlet (end-to-end acceptance)
 
-Forty-two architecture prompts — forty-one in prose, and one that hands
+Forty-five architecture prompts — forty-four in prose, and one that hands
 the agent a real repository. An agent, armed with only
 [`packages/skill/skills/squinch/SKILL.md`](../packages/skill/skills/squinch/SKILL.md) and the `squinch` CLI,
 must produce a clean diagram for each. **v1 ships at ≥ 16/20 with zero human
 layout fixes** (the original ≥ 8/10 bar, at the current prompt count).
 
-> **Current standing: the committed corpus scores 43/43 on the deep scorer; the
-> latest full round itself — the first with `about` and formatted prose — scored
-> 41/42, with 31 of 42 answered in one `check` call. Prompt 43 (a backdrop asked
-> for by feel) has had one solo run so far: the agent opened
-> `references/backgrounds.md` and picked `orbit`.** The
+> **Current standing: the committed corpus scores 45/45 on the deep scorer; the
+> latest full round itself — the first with a scoped view's boundary, labelled
+> zoomed-out arrows, an edge's `subtitle:` and `show descriptions` — scored
+> 43/45, with 28 of 45 answered in one `check` call and 38 of 45 clean on the
+> first.** The
 > solutions those agents wrote are committed in `solutions/` and re-scored by CI
 > on every push, so the claim is inspectable rather than asserted.
 >
@@ -72,38 +72,39 @@ nothing.
 
 ## Latest round
 
-**Round 40 — 41/42 from the round itself, 42/42 committed; 32 of 42 with one
-`check` call** (2026-11-25, Sonnet). Run after the icon packs grew: `logos/`
-from 147 marks to 283 (Simple Icons 16.38.1), `sys/` from 195 icons to 200
-with aliases for the concept words agents kept guessing (`api`, `worker`,
-`process`, `device`, `scheduler`, `scanner`…), a few vendor aliases
-(`aws/aws`, `azure/synapse`, `azure/power-bi`), and a skill line showing a
-third party keeping its mark (`logos/stripe "Stripe" external`).
+**The round of 2026-12-08 — 43/45 from the round itself, 45/45 committed; 28 of
+45 with one `check` call, 38 of 45 clean on the first** (Sonnet). Run before
+the scope-boundary work merged: a scoped view draws its system as a boundary,
+zoomed-out arrows keep their labels in place of a ×n count, an edge takes a
+`subtitle:`, and `show descriptions` draws each box's description inside it.
+Two prompts are new, one per piece of syntax, and neither names it.
 
-**No agent hit an unknown icon** in 213 CLI calls. Across every earlier log on
-disk, `sys/api` alone had missed 15 times (its nearest suggestion was
-`sys/ads`), with `worker`, `scanner`, `upload` and `download` behind it. This
-round's answers use `sys/api` 20 times, `sys/worker` 9 and `sys/download` 6;
-the monorepo prompt (35) drew Firebase and Metabase with their marks where
-earlier rounds drew boxes, and Stripe appears as `logos/stripe` three times
-with no `box "Stripe"` left. SendGrid is still a box: it has no mark
-anywhere we can ship.
+**Both new prompts passed in one call.** 44 gives every call a verb and what it
+runs over ("books trips through the Trip API over HTTPS") and asks for the
+protocol to be "the quieter of the two": its agent wrote `subtitle:` on all six
+edges that name one and packed none into a label. 45 is a diagram for a printed handbook,
+"so nobody can hover over anything": its agent opened `references/views.md`,
+wrote a description on every box and added `show descriptions`. Each has a new
+expectation in the scorer, `minEdgeSubtitles` and `requireDescriptionsShown`.
 
-**One engine finding, set aside for its own change.** Round 40's answer to 38
-(Online Boutique) drew the Frontend → Recommendation wire with an 8px jog
-where it enters the Catalog & Discovery frame, just right of the title — a
-wall port slid off the wire's line. It is the first `kinks` (and, turned
-rightward, the first `offCentre`) the corpus has produced on `weft`, so the
-quality gate caught it. That answer is not committed; 38 keeps its previous
-answer, and the jog is a follow-up for the layout engine.
+**No agent hit a diagnostic about anything the branch added.** The seven first
+failures were the engine's existing messages, each fixed from its fix line:
+`channel` inside a container's block (13), a `channel` line with several
+targets (15), a fan-in written as one edge (26), chained edges (30, 32), a
+`preview` child guessed (34) and `scope` on a leaf (39). Ten more ran `check`
+again with nothing to fix.
 
-**First failures were the engine's existing messages**, each fixed from its fix
-line: a fan-in written as one edge (24), a chained edge list (32), a
-`preview` child guessed (34). Seven more ran `check` again with nothing to fix
-but one colour-lens warning (16, the same `color #sensitive` pasted into a
-view without the tag as in rounds 38 and 39).
+**Two prompts failed, and both are modelling.** 22 left the Databricks badge
+off again, and 40 marked a relationship `zero-or-many` where the prompt gives
+no optionality. Both keep their previous answers.
 
-**One prompt failed, and it is modelling, not the tool.** 20 drew the nightly
-sync job as an edge again; the committed answer is round 36's re-run. 30 read
-outside its sandbox and is discarded. The corpus is round 40's answers for
-the other thirty-nine.
+**38 keeps its previous answer too, for the layout.** This round's Online
+Boutique scored, but turned rightward it drew one off-centre port, the jog
+round 40 set aside as a follow-up for the layout engine. The corpus is this
+round's answers for the other forty-two.
+
+**One thing a zoomed view still leaves out.** In a solo run of 44 before the
+round, the agent drew Firebase pushing offers to a driver, and its scoped view
+dropped both the driver and the arrow: an outsider is drawn only when it has
+an edge into the scope. 0.25.1 draws the same picture, so it is not new; what
+is new is that `include driver, fcm` in the view brings the arrow back.

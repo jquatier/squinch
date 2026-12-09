@@ -1,19 +1,19 @@
 pack aws
 
-bus       = aws/eventbridge "Order Events"
-notifier  = aws/lambda "Email Notifier"
-sns       = aws/sns "Email Topic"
-analytics = aws/lambda "Analytics Writer"
-lake      = aws/s3 "Data Lake" datastore
-dlq       = aws/sqs "Dead-Letter Queue"
+bus      = aws/eventbridge "Order Events"
+notifier = aws/lambda "Email Notifier"
+email    = aws/sns "Email Notifications"
+writer   = aws/lambda "Analytics Writer"
+lake     = aws/s3 "Data Lake" datastore
+dlq      = aws/sqs "Dead-Letter Queue"
 
-bus ~> notifier "order event"
-notifier ~> sns "notify"
-bus ~> analytics "order event"
-analytics -> lake "write"
-bus ~> dlq "failed events"
+bus ~> notifier "order events"
+bus ~> writer "order events"
+notifier ~> email "publishes"
+writer ~> lake "writes"
+bus ~> dlq "failed events" { color: red }
 
-view events {
-  title "Order Event Flow"
+view landscape {
+  title "Event-Driven Order Flow"
   include *
 }

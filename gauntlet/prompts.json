@@ -910,5 +910,27 @@
         "constellation"
       ]
     }
+  },
+  {
+    "id": "44-protocols",
+    "prompt": "Draw our ride-hailing dispatch backend for the on-call handbook. Riders use the mobile app, which books trips through the Trip API over HTTPS. The Trip API asks the Pricing service for a fare over gRPC, stores trips in a PostgreSQL database over the Postgres wire protocol, and publishes trip events to RabbitMQ over AMQP. A Dispatch worker consumes those events, also over AMQP, and sends job offers to drivers' phones through Firebase Cloud Messaging, which is Google's and not ours, over HTTP/2. On each arrow I want to read what the call does first; what it runs over is a detail, so show it too but make it the quieter of the two.",
+    "expect": {
+      "minNodes": 6,
+      "requirePerson": true,
+      "requireExternal": true,
+      "minAsync": 1,
+      "minEdgeSubtitles": 4
+    }
+  },
+  {
+    "id": "45-printed-descriptions",
+    "prompt": "I need a one-page diagram of our video transcoding service for the new-starter handbook, which gets printed, so nobody can hover over anything: each box has to say on the page what it does. Creators upload through the Upload API, which accepts a video and hands back a job id. It puts the raw file in an S3 bucket that keeps originals for thirty days, and queues a job on SQS, which holds work until a transcoder is free. The Transcoder, on ECS, turns each original into three resolutions and writes them to a second S3 bucket that holds the finished renditions. A Catalog table on DynamoDB records every video and the state of its job, and CloudFront serves the renditions to viewers.",
+    "expect": {
+      "minNodes": 7,
+      "requirePerson": true,
+      "minAsync": 1,
+      "requirePack": "aws",
+      "requireDescriptionsShown": true
+    }
   }
 ]

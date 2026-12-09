@@ -1,20 +1,30 @@
 pack aws
-dispatcher = sys/workflow "Dispatcher"
-w1 = aws/ec2 "Render Worker 1"
-w2 = aws/ec2 "Render Worker 2"
-w3 = aws/ec2 "Render Worker 3"
-w4 = aws/ec2 "Render Worker 4"
-w5 = aws/ec2 "Render Worker 5"
-w6 = aws/ec2 "Render Worker 6"
-w7 = aws/ec2 "Render Worker 7"
-w8 = aws/ec2 "Render Worker 8"
-w9 = aws/ec2 "Render Worker 9"
-w10 = aws/ec2 "Render Worker 10"
-w11 = aws/ec2 "Render Worker 11"
-w12 = aws/ec2 "Render Worker 12"
-dispatcher -> w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12 "frames"
-view farm {
+
+dispatcher = sys/workflow "Dispatcher" {
+  subtitle: "Hands out frames"
+}
+
+system farm "Render Workers" {
+  description: "Twelve identical EC2 machines"
+  w1  = aws/ec2 "Worker 1"
+  w2  = aws/ec2 "Worker 2"
+  w3  = aws/ec2 "Worker 3"
+  w4  = aws/ec2 "Worker 4"
+  w5  = aws/ec2 "Worker 5"
+  w6  = aws/ec2 "Worker 6"
+  w7  = aws/ec2 "Worker 7"
+  w8  = aws/ec2 "Worker 8"
+  w9  = aws/ec2 "Worker 9"
+  w10 = aws/ec2 "Worker 10"
+  w11 = aws/ec2 "Worker 11"
+  w12 = aws/ec2 "Worker 12"
+  layout { wrap 4 }
+}
+
+dispatcher -> farm.w1, farm.w2, farm.w3, farm.w4, farm.w5, farm.w6, farm.w7, farm.w8, farm.w9, farm.w10, farm.w11, farm.w12
+
+view full {
   title "Render Farm"
   include *
-  layout { wrap 4 }
+  expand farm
 }

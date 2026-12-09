@@ -4,7 +4,7 @@ person admins "Administrators"
 
 erp    = box "Legacy ERP" external { subtitle: "On-premises" }
 worker = aws/lambda "Sync Worker"
-db     = aws/rds "Admin Database" datastore
+db     = aws/rds "RDS Database" datastore
 dash   = sys/app-window "Admin Dashboard" { subtitle: "Web app" }
 
 erp ~> worker "sync"
@@ -12,10 +12,7 @@ worker -> db "writes"
 dash -> db "reads"
 admins -> dash "use"
 
-zone onprem "On-premises" onprem { contains erp }
-zone cloud "AWS" cloud { contains worker, db }
-
 view landscape {
-  title "Legacy ERP Sync"
+  title "Legacy ERP to Admin Dashboard"
   include *
 }

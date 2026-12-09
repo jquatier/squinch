@@ -1,22 +1,27 @@
 pack aws
 
 system payments "Payments Service" {
-  description: "Card tokenization, vaulting and settlement"
+  description: "Card intake, tokenization and settlement"
 
   api       = aws/lambda   "Payments API" { tags: #pci }
-  tokenizer = aws/lambda   "Tokenizer" { tags: #pci }
+  tokenizer = aws/lambda   "Tokenizer"    { tags: #pci }
   vault     = aws/dynamodb "Card Vault" datastore { tags: #pci }
   queue     = aws/sqs      "Settlement Queue"
   worker    = aws/lambda   "Settlement Worker"
 
   api -> tokenizer
-  tokenizer -> vault "stores tokens"
+  tokenizer -> vault
   api ~> queue
   queue ~> worker
 }
 
 view payments {
+  title "Payments Service"
+}
+
+view pci {
   title "PCI Surface"
+  scope payments
   highlight #pci
   note right-of vault "Tokens are stored in the Card Vault (DynamoDB)"
 }

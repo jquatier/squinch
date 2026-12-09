@@ -1,0 +1,24 @@
+person rider "Rider"
+person driver "Driver"
+
+app     = sys/smartphone    "Mobile App"
+trip    = sys/api           "Trip API"
+pricing = sys/server        "Pricing Service"
+db      = logos/postgresql  "Trips Database" datastore
+mq      = logos/rabbitmq    "RabbitMQ"
+worker  = sys/worker        "Dispatch Worker"
+fcm     = logos/firebase    "Firebase Cloud Messaging" external
+
+rider -> app "Books rides"
+app -> trip "Books trips" { subtitle: "HTTPS" }
+trip -> pricing "Asks for a fare" { subtitle: "gRPC" }
+trip -> db "Stores trips" { subtitle: "Postgres wire protocol" }
+trip ~> mq "Publishes trip events" { subtitle: "AMQP" }
+mq ~> worker "Delivers trip events" { subtitle: "AMQP" }
+worker ~> fcm "Sends job offers" { subtitle: "HTTP/2" }
+fcm ~> driver "Pushes job offers to phone"
+
+view landscape {
+  title "Dispatch Backend"
+  include *
+}

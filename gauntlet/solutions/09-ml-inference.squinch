@@ -1,25 +1,21 @@
 pack aws
 
-clients = sys/app-window "Client Apps"
+clients = sys/smartphone "Client Apps"
 api     = aws/api-gateway "API Gateway"
-fn      = aws/lambda "Front-end Lambda"
-ep      = aws/sagemaker "SageMaker Endpoint"
-feat    = aws/dynamodb "Feature Store" datastore
-train   = aws/s3 "Training Data" datastore
-job     = aws/batch "Nightly Retraining Job" { subtitle: "Batch, nightly" }
+fn      = aws/lambda "Front End" { subtitle: "Lambda" }
+sm      = aws/sagemaker "Inference Endpoint" { subtitle: "SageMaker" }
+feat    = aws/dynamodb "Feature Store" datastore { subtitle: "DynamoDB" }
+batch   = aws/batch "Nightly Retrain Job"
+train   = aws/s3 "Training Data" datastore { subtitle: "S3" }
 
-clients -> api "request"
+clients -> api "request" { subtitle: "HTTPS" }
 api -> fn
-fn -> ep "predict"
+fn -> sm "predict"
 fn -> feat "get features"
-train -> job "read data"
-job ~> ep "retrain model"
+train -> batch "training data"
+batch ~> sm "retrain model" { subtitle: "nightly" }
 
 view landscape {
   title "Realtime ML Inference"
   include *
-  legend {
-    -> "Request"
-    ~> "Async"
-  }
 }
