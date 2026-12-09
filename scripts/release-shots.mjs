@@ -7,7 +7,8 @@
 // (`examples/<dir>/`) added since the last tag. Both have their renders
 // committed beside them, so a picture is a link to a file in the tagged tree —
 // `blob/v<version>/…svg?raw=true`, the form 0.21.0's notes were written in by
-// hand — and nothing new has to be produced or uploaded.
+// hand — and nothing new has to be produced or uploaded. Each is a `<picture>`
+// of the light and dark pair, so the notes follow the reader's colour scheme.
 //
 // `release.mjs` embeds each one in the draft under the commit that added its
 // case or example — the line that announces the feature, so a picture is where
@@ -71,14 +72,24 @@ export function screenshots(root, files) {
   return shots;
 }
 
-/** One picture as the notes carry it: the SVG, embedded as an image. */
-export const shotMarkdown = (repo, version, s) => `![${s.alt}](${repo}/blob/v${version}/${s.path}?raw=true)`;
+/** One picture as the notes carry it: the light and dark renders as a
+ *  `<picture>`, so the reader's own colour scheme picks, as the README's do.
+ *  It is one line, so it indents into a draft bullet and pastes whole. */
+export function shotMarkdown(repo, version, s) {
+  const url = (path) => `${repo}/blob/v${version}/${path}?raw=true`;
+  const alt = s.alt.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${url(darkOf(s.path))}"><img alt="${alt}" src="${url(s.path)}"></picture>`;
+}
+
+/** A light render's dark twin: every committed render is a pair. */
+export const darkOf = (path) => path.replace(/\.light\.svg$/, ".dark.svg");
 
 /** What is wrong with the pictures in one version's notes: each must point at
- *  that version's tag and at a file the tree has. */
+ *  that version's tag and at a file the tree has — both halves of a
+ *  `<picture>`, and a plain Markdown image the same. */
 export function shotProblems(root, version, notes) {
   const problems = [];
-  for (const [, ref, path] of notes.matchAll(/\/blob\/([^/\s)]+)\/([^?\s)]+)\?raw=true/g)) {
+  for (const [, ref, path] of notes.matchAll(/\/blob\/([^/\s)"]+)\/([^?\s)"]+)\?raw=true/g)) {
     if (ref !== `v${version}`) problems.push(`${path} is linked at ${ref}, not v${version}`);
     if (!existsSync(join(root, path))) problems.push(`${path} does not exist`);
   }

@@ -170,8 +170,9 @@ a dry run, and shows them to you. It runs `pnpm release` only after you say go.
 
 The draft also **embeds the SVG of every new feature** where it is announced:
 each lookbook case (`lookbook/cases/`) and example project (`examples/`) added
-since the last tag is embedded — its committed light render, linked at the new
-tag, `blob/v<version>/…svg?raw=true` — under the commit that added it, indented
+since the last tag is embedded — its committed light and dark renders as one
+`<picture>`, so the notes follow the reader's colour scheme, each linked at the
+new tag, `blob/v<version>/…svg?raw=true` — under the commit that added it, indented
 into that bullet so it stays with the feature as the draft is rewritten into
 prose. Notes given with `--notes` are placed by their author: the command names
 any new feature they show no picture of, with the line to paste. So a feature

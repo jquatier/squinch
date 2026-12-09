@@ -31,7 +31,8 @@ until the maintainer has read the notes and said to go ahead.**
 ## 2. Read what changed
 
 - The draft, images placed: `pnpm release <version> --dry-run --no-edit`.
-  Keep every `![…](…?raw=true)` line it prints: those are the pictures.
+  Keep every `<picture>…</picture>` line it prints: those are the pictures,
+  each a light and dark pair the reader's colour scheme picks between.
 - The commits whole, not only subjects: `git log --no-merges <lastTag>..HEAD`.
   Skim the diffs of the big ones. The notes describe what a user can now do,
   not what was refactored.
@@ -58,9 +59,11 @@ model. In short:
   result if one ran in the range.
 - `### Also in this release` — the rest, briefly.
 - **Every picture beside the paragraph that announces its feature**, as its
-  own line. Use the image lines from the dry run as they are — the alt text
-  and the `blob/v<version>/…?raw=true` URL are already right. Never gather
-  them at the end, and never link a picture at another tag.
+  own line. Use the `<picture>` lines from the dry run as they are — the alt
+  text and both `blob/v<version>/…?raw=true` URLs are already right. A picture
+  the dry run does not print (an existing view that changed) is written the
+  same way, light and dark. Never gather them at the end, and never link a
+  picture at another tag.
 - Link a new lookbook case or example at `blob/main/…` (the case's source),
   as 0.21.0 does.
 - **No code blocks.** The picture shows the feature and the docs show the

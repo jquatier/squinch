@@ -428,10 +428,14 @@ describe("the workspace ships one version", () => {
     expect(shots.length).toBe(lights("lookbook/out", cases[cases.length - 1].replace(/\.squinch$/, ".")) + examples.reduce((n, d) => n + lights(`examples/${d}`, ""), 0));
     for (const s of shots) { expect(s.alt.length, s.path).toBeGreaterThan(0); expect(added).toContain(s.source); }
     const md = shots.map((s: unknown) => shotMarkdown(repoUrl(root), "9.9.9", s)).join("\n\n");
-    expect(md.split("\n\n")[0]).toBe(`![${shots[0].alt}](https://github.com/jquatier/squinch/blob/v9.9.9/${shots[0].path}?raw=true)`);
+    // the light and dark pair, picked by the reader's colour scheme
+    const at = (path: string) => `https://github.com/jquatier/squinch/blob/v9.9.9/${path}?raw=true`;
+    expect(md.split("\n\n")[0]).toBe(`<picture><source media="(prefers-color-scheme: dark)" srcset="${at(shots[0].path.replace(/\.light\.svg$/, ".dark.svg"))}"><img alt="${shots[0].alt.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}" src="${at(shots[0].path)}"></picture>`);
+    for (const s of shots) expect(existsSync(join(root, s.path.replace(/\.light\.svg$/, ".dark.svg"))), s.path).toBe(true);
     expect(shotProblems(root, "9.9.9", md)).toEqual([]);
     expect(shotProblems(root, "9.9.8", md)[0]).toMatch(/is linked at v9\.9\.9, not v9\.9\.8$/);
     expect(shotProblems(root, "9.9.9", "![x](https://github.com/o/r/blob/v9.9.9/lookbook/out/nope.svg?raw=true)")).toEqual(["lookbook/out/nope.svg does not exist"]);
+    expect(shotProblems(root, "9.9.9", `<img src="https://github.com/o/r/blob/v9.9.9/lookbook/out/nope.dark.svg?raw=true">`)).toEqual(["lookbook/out/nope.dark.svg does not exist"]);
     // and both scripts are wired to it
     expect(readFileSync(join(root, "scripts/release.mjs"), "utf8")).toContain("screenshots(root, added)");
     expect(readFileSync(join(root, "scripts/release-notes.mjs"), "utf8")).toContain("shotProblems(root, version, notes)");
