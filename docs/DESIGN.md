@@ -41,7 +41,7 @@
 ## 2. Tokens
 
 - **Grid**: base unit `8px`, and it governs the numbers *we* choose: node
-  dimensions (tiers `120/160/200/240`, plus `280/320` a leaf's label can earn, and `200/240/280/320`, heights `64` leaf,
+  dimensions (tiers `120/160/200/240`, plus `280/320` a leaf's label can earn, and `200/240/280/320`, plus `360/400` a card's description can earn, heights `64` leaf,
   `96` card, `56` actor), padding, radii, stroke widths, and the `16` minimum
   edge stub. Positions are the layout engine's — centre lines on the same
   8px grid, corners whole pixels; see §1.4.
@@ -57,12 +57,13 @@
   which is why a chip and a card never share one.
 - **Strokes**: `1 / 1.5 / 2` (hairline dividers / edges & node borders / emphasis).
   Odd widths get half-pixel alignment (§8).
-- **Type scale**: `10.5 / 11 / 11.5 / 13 / 15 / 19` — chip segments & wordmark /
+- **Type scale**: `10.5 / 11 / 11.5 / 13 / 15 / 19` — chip segments /
   taglines, pills, shelf / header subtitle / node labels / card titles / the
   header's diagram name. Weights 400/500, plus 600 for the header name alone.
   Labels never bold; hierarchy comes from size and colour, not weight shouting.
-  One mono face (IBM Plex Mono 400) exists for exactly two jobs — a commit hash
-  and a zone's `detail:` — where digits have to line up between diagrams.
+  One mono face (IBM Plex Mono 400) exists for the places where characters
+  have to line up — a commit hash, a zone's `detail:`, a field's type and
+  markers, and `code` in prose.
 - **Depth**: a 4% top-to-bottom gradient on every lit surface, over a 1px
   contact shadow. It is the whole of the depth system: no elevation ladder, no
   blur beyond `stdDeviation="1"`. Two details are load-bearing rather than
@@ -212,7 +213,7 @@ it gets none of the marks that imply one.
   — never stacked into a single point. A port may slide along its side to
   where its wire then runs straight, keeping its order. A side's only edge
   meets it in the middle. Order chosen to minimize crossings, deterministically.
-- **Crossing hops**: where two edges cross, the minor edge takes a small gap (`6`)
+- **Crossing hops**: where two edges cross, the minor edge takes a small gap (`8`)
   — the strongest "drawn by a person who cared" signal there is.
 - **Arrowheads**: filled chevron `8×6`, matched to stroke color; open chevron for
   `~>` async. Small, sharp, consistent — never SVG default markers.
@@ -245,7 +246,10 @@ it gets none of the marks that imply one.
   its reservation. A label can never collide with a node or another label, or
   detach; the corpus invariant sweep enforces it geometrically. The policy and
   the rejected approaches: `docs/notes/edge-labels.md`.
-- **Aggregate edges** (from lifting): medium weight, neutral, count badge as pill.
+- **Aggregate edges** (from lifting): one arrow per thing the lifted edges say —
+  the same label merges into one arrow carrying it, different labels draw side
+  by side, and past three one arrow names the first and counts the rest
+  (`+6 more`), every label in its tooltip. There is no ×n count pill.
 - **Animation** (`~>`, and opted-in sync edges): CSS `stroke-dashoffset`,
   constant speed in px/s (not per-edge duration — long edges must not "flow
   faster"), subtle: motion you notice peripherally, not a marquee.
@@ -346,8 +350,7 @@ Every theme is the full token set of §2 — never a palette swap on top of ligh
   surfaces, restrained accent, AAA-contrast ink. Dark is designed, not inverted:
   icon plates lighten, borders drop contrast, canvas is near-black not gray.
 - Meaning never rests on hue: async is dashed with an open chevron, context is
-  dashed, zones are dashed and kind-tinted, boundary crossings change colour
-  *and* keep their pattern. Colour is reinforcement; shape and pattern are the
+  dashed, zones are dashed and kind-tinted. Colour is reinforcement; shape and pattern are the
   encoding. That rule is what made a dedicated high-contrast theme redundant.
   An author's `color:` (SPEC §3) lives inside the same rule: it paints the part
   of an element that is already its mark — a node's spine, an edge
@@ -410,7 +413,9 @@ deep nesting, gradient-era chrome.
   Exports embed the subsetted faces via `@font-face` data-URIs, so text renders
   identically in sandboxed viewers (GitHub `<img>`) and on machines without the
   font installed — what layout measured is what every viewer draws.
-- Export parity: SVG and PNG (resvg) must be visually identical; PNG at 2x default.
+- Export parity: SVG and PNG (resvg) must be visually identical; the playground
+  exports PNG at 2x, the CLI at the diagram's own size unless `--scale` or
+  `--width` says otherwise.
 - **The interactive export carries the altitudes, not just one of them.** A
   single self-contained HTML file with every view pre-rendered and the same
   anchored dive between them (§11) — because a diagram you can only zoom in the
@@ -419,7 +424,7 @@ deep nesting, gradient-era chrome.
 
 ## 9. Quality gates (how "very good" stays true)
 
-- **The lookbook**: ~15 curated reference diagrams (small, dense, deep-nested,
+- **The lookbook**: 47 curated reference diagrams (small, dense, deep-nested,
   zone-heavy, flow-heavy, worst-case labels) rendered in every theme. Each release is
   eyeballed against it; snapshots lock it. The lookbook is the beauty bar the same
   way the agent gauntlet is the correctness bar — and it ships in the repo as the
@@ -447,7 +452,8 @@ product that costs money.
 - Details that read "expensive": real keyboard shortcuts surfaced in tooltips, Cmd-K
   everywhere, buttery zoom/pan (trackpad-native), exact-pixel icon alignment, an
   empty state that renders a beautiful example diagram instead of a blank pane.
-- shadcn/ui stays as the component base — themed to this language, not its defaults.
+- No component library: the chrome is hand-built on Tailwind and the site's
+  tokens, themed to this language.
 
 ## 11. Altitudes on screen
 

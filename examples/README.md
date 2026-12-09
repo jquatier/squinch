@@ -1,7 +1,8 @@
 # Examples
 
-Icons come from [@squinch/pack-aws](../packages/pack-aws) — Amazon's official
-Architecture Icons, redistributed verbatim under CC-BY-ND 2.0.
+Most icons come from [@squinch/pack-aws](../packages/pack-aws) — Amazon's official
+Architecture Icons, redistributed verbatim under CC-BY-ND 2.0. Several also draw on
+the other packs (**payments/** uses all six); each pack's NOTICE has its terms.
 
 Each subdirectory is a Squinch project. The `.svg` files are committed renders
 kept in sync by CI (`squinch render <dir> --check`) — edit the `.squinch` source,
@@ -20,8 +21,8 @@ run `squinch render <dir> --sync`, and commit both.
 - **storefront/** — C4-style altitudes (SPEC §10.2): a landscape of system cards,
   a zoomed service view with merged edges and a context card, a `#pci`
   highlight view with notes, and a container frame via `expand`.
-- **microservices/** — the zoom showcase, and the source of the animation at the
-  top of the root README: a storefront, an edge gateway, and three services
+- **microservices/** — the zoom showcase, and the source of the zoom animation in
+  the root README: a storefront, an edge gateway, and three services
   (catalog with OpenSearch, orders with an async fulfillment queue, accounts).
   The landscape shows service cards; each service view opens its internals while
   neighbours collapse to context cards; cross-service calls keep their labels
@@ -33,6 +34,13 @@ run `squinch render <dir> --sync`, and commit both.
   goes out to the side: `route … from east` sends audit and key calls out of
   the side of each box, past its row-mates and through the service's frame
   and the Google Cloud boundary — two of them out of one side.
+- **checkout/** — a checkout's round trip, drawn so that motion carries
+  meaning: a `fast` dotted spine, an event sent to the bus as `packets` and
+  fanning out to three consumers at three cadences (`fast`, `slow`, `flow`), and
+  two `comet`s riding long loops home.
+- **notifications/** — a small notification pipeline whose motion says what
+  each edge carries: `packets` into the queue, a `slow` dashed archive job, and a `comet`
+  for the push to the customer.
 - **assistant/** — a support assistant on a language model, drawn almost
   entirely with `logos` marks: the chat app and its agent (Next.js, Keycloak,
   LangChain), retrieval over the help centre (Postgres, Hugging Face

@@ -3,7 +3,7 @@
 Forty-five architecture prompts — forty-four in prose, and one that hands
 the agent a real repository. An agent, armed with only
 [`packages/skill/skills/squinch/SKILL.md`](../packages/skill/skills/squinch/SKILL.md) and the `squinch` CLI,
-must produce a clean diagram for each. **v1 ships at ≥ 16/20 with zero human
+must produce a clean diagram for each. **v1 ships at ≥ 80% (36/45) with zero human
 layout fixes** (the original ≥ 8/10 bar, at the current prompt count).
 
 > **Current standing: the committed corpus scores 45/45 on the deep scorer; the
@@ -40,7 +40,8 @@ npx tsx gauntlet/run.ts
 ```
 
 One cold agent per prompt, each in a sandbox holding nothing but
-`SKILL.md`, the prompt, and a `squinch` binary — the repo is not reachable from
+`SKILL.md` and its `references/`, the prompt, and a `squinch` binary (and, for
+the prompt that names a `repo`, that checkout) — this repo is not reachable from
 inside, so there are no examples and no previous answers to copy. Takes a few
 minutes and costs real money; it is maintainer-only and never runs in CI.
 

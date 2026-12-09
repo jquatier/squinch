@@ -5,7 +5,10 @@
 >
 > **What is not built.** Everything here parses and renders today *except*
 > `import` and `expose` (federation, **[v2]** — §10.4), which are errors rather
-> than no-ops (§12). Anything without such a marker ships.
+> than no-ops (§12). Anything without such a marker ships. One more is not
+> built: a local pack's path (`pack corp from "./icons/corp"`) parses and
+> warns that it is not read — only the registered packs resolve, and any other
+> name is an `unknown pack` error.
 >
 > Companion docs: [DESIGN.md](DESIGN.md) (design language),
 > [ENGINEERING.md](ENGINEERING.md) (budgets, verification).
@@ -17,8 +20,8 @@
 2. **Structure and layout never mix.** The model reads clean; layout lives in `layout`
    blocks — a container's block arranges its own interior, a view's block arranges the
    view. Deleting every `layout` block always yields a valid render.
-3. **Forgiving surface, strict core.** Trailing commas; `//` and
-   `#` comments; newline- or comma-separated lists. But unknown identifiers are errors
+3. **Forgiving surface, strict core.** Trailing commas; `//`
+   comments; newline- or comma-separated lists. But unknown identifiers are errors
    (with did-you-mean suggestions) — silent typos make lying diagrams.
 4. **Ids are the API.** `api = aws/api-gateway "API Gateway"` — the id `api` is what
    edges, layouts, views, and other teams' imports reference. Labels are free to change.
@@ -30,7 +33,7 @@
 ```squinch
 // order-service.squinch
 pack aws                          // icon packs used
-pack corp from "./icons/corp"     // local in-repo pack
+pack corp from "./icons/corp"     // local in-repo pack — not built: warns, and `corp` is an unknown pack (top)
 
 import "../payments/payments.squinch" as pay   // [v2] federation
 
@@ -47,19 +50,20 @@ shop.api -> pay.gateway "charge"            // [v2] only exposed nodes reference
 
 // ---- views ----
 view overview { include * }
-view shop { scope shop  /* + layout */ }
+view shop { scope shop }          // + layout
 ```
 
-A file with only a model and no `view` gets an implicit default view of everything.
+A file with only a model and no `view` still renders: every container's auto view
+(§5) stands in, the first is the default, and a file with no container gets a default
+view of everything.
 
 ### Projects (multi-file)
 
 A directory is a project: all `.squinch` files in it merge into one model namespace
 (ids must be unique project-wide; cross-file references just work). Views may live in
 different files than the model they project — e.g. `model.squinch` + `views.squinch`, or a
-team keeping `pci-views.squinch` separate. `squinch.config` (JSON) at the project root sets
-shared defaults: packs, theme, lint rules. The CLI and SPA accept either a single file
-or a project directory.
+team keeping `pci-views.squinch` separate. The CLI accepts either a single file or a
+project directory; the SPA and the VS Code preview work on one file.
 
 ## 3. Nodes
 
@@ -139,10 +143,13 @@ did-you-mean — `tech:` and `technology:` point at `subtitle:`, `url:` and
 takes one value, `style: warning`.
 
 - `external` is drawn (hatched surface, DESIGN §3) and may sit on a whole
-  `system`/`container` as well as a node. `person` and `datastore` are
-  semantic only — they are compared by `squinch diff` and read by humans, and
-  do not change the drawing; the icon is what shows a human or a database.
-- `person customer "Customer"` is sugar for `customer = builtin/person "Customer"`,
+  `system`/`container` as well as a node. `datastore` is semantic only — it
+  is compared by `squinch diff` and read by humans, and does not change the
+  drawing; the icon is what shows a database. `person` is set by
+  `person id "Label"` or `id = person "Label"`, and draws as an actor tile
+  (DESIGN §3); `id = builtin/person "Label"` is an ordinary leaf wearing the
+  person icon.
+- `person customer "Customer"` is the same node as `customer = person "Customer"`,
   and takes the same trailing tags and attr block — one declaration, two word
   orders, one code path.
 
@@ -210,7 +217,7 @@ A view's own hints win, per container and all or nothing: when a view's
 `rows`/`cols`/`place` relate two or more of a container's members, they replace that
 container's block in that view; naming a single member only ranks the container from
 outside and leaves the block in charge within. A view scoped to the container replaces
-the block the moment it declares any `rows`, `cols`, `place` or `direction` of its own —
+the block the moment it declares any `rows`, `cols`, `place`, `direction` or `wrap` of its own —
 the same rule that makes `view <path>` the customization of the auto view rather than an
 overlay on it. Bands from two blocks are never merged.
 
@@ -514,7 +521,7 @@ to them is deliberate future work, waiting on evidence anyone hits this.)
 A view is a projection of the model. Zooming in the UI = navigating between views.
 
 ```squinch
-view overview {                 // name is the URL anchor: #/view/overview
+view overview {                 // name is the HTML export's URL anchor: #overview
   title "System Landscape"
   theme dark
   include *                     // all top-level systems, collapsed
@@ -528,8 +535,7 @@ view shop {
                                 //   `preview:` names as rows, still one card
   layout { ... }                // §6
 
-  highlight #pci                // spotlight matching elements, dim the rest;
-                                // SPA renders tag chips for interactive toggling
+  highlight #pci                // spotlight matching elements, dim the rest
   color #pci red                // colour everything carrying the tag (§3 Colour);
                                 // one tag per line, repeat for more
   show flow checkout            // ①②③ badges along a declared flow
@@ -594,7 +600,7 @@ suggests `about` (the note is still drawn in full). `docs/notes/prose.md` has
 the rejected alternatives.
 
 - Every `system`/`container` gets an auto-generated default view (`view <path>`), so
-  double-click-to-zoom always works even with zero `view` blocks written. Declaring
+  click-to-zoom always works even with zero `view` blocks written. Declaring
   `view <path>` explicitly *is* the customization of that auto view.
 - `only`/`include`/`exclude` accept ids, paths, and tags (`only #pci`) — tag
   targets match every element whose *effective* (inherited) tags qualify;
@@ -747,11 +753,11 @@ A deterministic rule stack, evaluated in fixed order:
    scope, only, context, expand, detail, and include.
 7. **Derived content follows visibility, never drives it**: edges render iff both
    lifted endpoints are visible and distinct; zone frames wrap only visible members
-   (none visible → no frame); a note anchored to an invisible element is suppressed
-   with a lint warning; context neighbors must *earn* inclusion via a surviving edge.
+   (none visible → no frame); a note anchored to an invisible element is suppressed;
+   context neighbors must *earn* inclusion via a surviving edge.
 
-`highlight` and the SPA's tag chips are orthogonal to all of this — they dim and
-spotlight but never change the visible set. Visibility is structure; highlight is
+`highlight` is orthogonal to all of this — it dims and spotlights but never
+changes the visible set. Visibility is structure; highlight is
 attention.
 
 ### Edge lifting (what makes zoom work)
@@ -807,10 +813,11 @@ lifting and that rule 2 did not hide: it is left out with a warning,
 
 ### Zoom navigation
 
-SPA/VSCode: double-click a card → that node's view; breadcrumb & browser-back go up;
-every view is a deep link (`#/view/orders.handlers`). Static renders: `render --sync`
-emits one SVG per view, and system cards carry plain `<a href>` links to sibling view
-SVGs — click-to-zoom works in committed SVGs on GitHub with zero JavaScript.
+SPA and the interactive HTML export (`render -o diagram.html`): click a card → that
+node's view; the breadcrumb goes back up. In the export every view is a deep link
+(`diagram.html#orders.handlers`). The VS Code preview switches views from a picker.
+Static renders: `render --sync` emits one SVG per view and theme; they carry no zoom
+links.
 
 ## 6. Layout (the three tiers)
 
@@ -896,14 +903,15 @@ layout {
   `rows [a b] [c]` + `cols [a c] [b]` is a 2×2 with the bottom-right empty.
   (The once-planned `grid` statement was dropped as redundant on that basis.)
 - Hints are per-view, keyed by node id (semantic + diffable). A hint referencing a
-  removed/renamed id is a *warning*, never a silent relayout.
+  removed/renamed id is an *error* (with a did-you-mean when one is close), never a
+  silent relayout.
 - **Nothing is dropped in silence.** Hints that contradict each other are errors:
   `place a right-of b` + `place b right-of a`, a `place` that puts a banded element
   somewhere its band does not, an element listed in `rows` twice, a second `rows` line,
   `wrap` beside `rows`. A hint that is consistent but cannot be given in this view is
   a warning that names it: the `align`/`cols` cases above, a `route` side that cannot
-  be used or a `route` that names no edge the view draws (Tier 2), a `wrap` that folds nothing, a `channel` whose edges are not all
-  visible. A silently dropped hint would strand the agent loop; a diagnostic gets
+  be used or a `route` that names no edge the view draws (Tier 2), a `wrap` that folds nothing, a `channel` whose target is out of view
+  or with fewer than two of its edges drawn. A silently dropped hint would strand the agent loop; a diagnostic gets
   fixed in one iteration.
 
 ### Tier 2 — edge routing
@@ -985,14 +993,15 @@ records why, so the case does not get reopened from memory.
 
 ```squinch
 pack aws                     // resolved from the registered packs (@squinch/pack-aws or a vendored copy)
-pack corp from "./icons"     // local: directory with pack.json + svgs
+pack corp from "./icons"     // local pack — not built: warns, and `corp` is an unknown pack (top)
 
 theme light                  // file-level default; views override. Unset: dark
 background aurora            // the background behind every view; no view sets its own. Unset: none
 expose api, db               // [v2] this file's public surface for importers
 ```
 
-Missing pack/icon never fails a render: placeholder box + warning diagnostic.
+A missing pack or icon is a check error (with a did-you-mean when a near match
+exists, otherwise an `icons search` hint for an icon; §9), and the render does not run.
 
 Themes come in pairs that can share one file. `light`/`dark` draw the same
 geometry — a pair must share a font, because type metrics drive layout — so a
@@ -1033,11 +1042,13 @@ file        = { statement } ;
 statement   = pack | import | node | container | edge | view | theme | background
             | expose | zone | flow ;
 
-zone        = "zone" ident [ label ] [ ident ] "{" "contains" pathlist "}" ;
+zone        = "zone" ident [ label ] [ ident ] "{" { "contains" pathlist
+                                               | ident ":" value } "}" ;
+                          (* zone attrs: icon, label, color, detail *)
 flow        = "flow" ident [ label ] "{" { chain } "}" ;
 chain       = path { arrow path } ;
 
-pack        = "pack" ident [ "from" string ] ;
+pack        = "pack" ident [ "from" string ] ;          (* not built: warns, path not read *)
 import      = "import" string "as" ident ;               (* v2, not built *)
 container   = ("system" | "container") ident [ label ] { kind | tag } "{"
                 { ident ":" value      (* card attrs: description, icon, glyph,
@@ -1046,12 +1057,13 @@ container   = ("system" | "container") ident [ label ] { kind | tag } "{"
                 | node | container | edge | interior } "}" ;
 interior    = "layout" "{" { "rows" rank { rank } | "cols" rank { rank }
                            | "place" path relpos path
-                           | "direction" ("down"|"right") } "}" ;   (* §3 *)
+                           | "direction" ("down"|"right")
+                           | "wrap" number } "}" ;   (* §3 *)
 node        = ident "=" iconref [ label ] { kind | tag | attrs }
-                          (* leaf attrs: description, subtitle, tags, color, badge,
+                          (* leaf attrs: description, subtitle, link, tags, color, badge,
                              preview (none|auto|rank of field names) *)
             | "person" ident [ label ] { tag | attrs } ;
-iconref     = ident "/" ident | "box" ;
+iconref     = ident "/" ident | "box" | "person" ;
 kind        = "external" | "datastore" ;   (* `person` comes from the
                                               declaration forms, not a keyword *)
 edge        = path arrow pathlist [ label ] { tag | attrs } ;
@@ -1071,7 +1083,7 @@ viewstmt    = "title" string | "theme" ident | "scope" path
             | "context" ( "auto" | "off" )
             | "highlight" tag { tag }
             | "color" tag ident
-            | "show" "flow" ident
+            | "show" ( "descriptions" | "flow" ident )
             | "legend" "{" { legendkey [ ":" ] string } "}"
             | "titleblock" attrs
             | "about" string
@@ -1086,7 +1098,7 @@ layoutstmt  = "direction" ("down"|"right") | "lines" ident | "density" ident
             | "wrap" number
             | "rows" rank { rank } | "cols" rank { rank }
             | "place" path relpos path | "align" path [","] path { [","] path }
-            | "route" path arrow path { routemod }
+            | "route" path arrow path [ label ] { routemod }
             | "channel" pathlist arrow path ;
 rank        = "[" path { [","] path } "]" ;
 relpos      = "right-of" | "left-of" | "above" | "below" ;
@@ -1151,41 +1163,43 @@ Errors are written for the agent loop — every diagnostic states location, prob
 the most likely fix:
 
 ```
-order-service.squinch:12:10  unknown icon `aws/lambd`
-  did you mean `aws/lambda`? (pack `aws` has 312 icons; run `squinch icons search lambda`)
+order-service.squinch:12:10  error: unknown icon `aws/lambd`
+  did you mean `aws/lambda`?
 
-order-service.squinch:31:3   `place synch right-of db` references unknown id `synch`
-  did you mean `sync` (defined at line 9)?
+order-service.squinch:31:9   error: unknown id `synch`
+  did you mean `sync`?
 
-order-service.squinch:44:3   `rows` lists `files` twice
+order-service.squinch:44:21  error: `files` appears in `rows` twice
   a node can hold only one rank position; remove one occurrence
 
-order-service.squinch:18:5   `lines` describes a view, not a container's interior
+order-service.squinch:18:5   error: `lines` describes a view, not a container's interior
   move it to the view's `layout { }`; inside `shop` only rows, cols, place, direction and wrap apply
 
-order-service.squinch:19:11  `workers.sync` is inside `workers`, not a direct member of `shop`
+order-service.squinch:19:11  error: `workers.sync` is inside `workers`, not a direct member of `shop`
   arrange it in `workers`'s own layout block: `container workers { … layout { rows [sync] } }`
 
-order-service.squinch:21:5   `rows` appears twice in this block — one `rows` line assigns every band
+order-service.squinch:21:5   error: `rows` appears twice in this block — one `rows` line assigns every band
   merge the bands into one line
 
-order-service.squinch:23:5   `wrap 5` and `rows` both assign bands in this view
+order-service.squinch:23:5   error: `wrap 5` and `rows` both assign bands in this view
   keep one: `wrap` folds the chain or fan-out for you; `rows`/`cols` spell the bands by hand
 ```
 
-Lint (non-fatal): duplicate edges, labels over ~40 chars, view filters that match
-nothing (`only`/`include`/`exclude` by tag). Layout hints naming nodes a view has
-filtered out are silently skipped — hints are per-view advice, not assertions — and a
+Lint (non-fatal): duplicate edges, labels that will be cut off, view filters that match
+nothing (`only`/`include`/`exclude` by tag). `rows`, `cols`, `place` and `align` entries
+naming nodes a view has filtered out are silently skipped — hints are per-view advice,
+not assertions (a `route` or `channel` left with no edge to steer warns, §6) — and a
 node with no edges renders as a floating card without comment: islands are a real
 topology, not a mistake.
 
-`squinch check --format json` emits structured diagnostics (location, code, message,
+`squinch check --format json` emits structured diagnostics (location, severity, message,
 suggested fix) — agents parse that, humans get the pretty version. Both carry the same
 information from day one.
 
-**Live-preview semantics**: while the source is mid-edit/invalid, the SPA and VSCode
-preview keep rendering the **last valid** diagram with error markers in the editor —
-never a blank or flashing pane (Lezer error recovery + model caching).
+**Live-preview semantics**: while the source is mid-edit/invalid, the SPA keeps
+rendering the **last valid** diagram with error markers in the editor — never a blank
+or flashing pane (Lezer error recovery + model caching). The VS Code preview shows the
+diagnostics in the diagram's place until the source is valid again.
 
 ## 10. Worked examples
 
@@ -1267,8 +1281,8 @@ view orders.handlers {          // altitude 3: inside the container
 }
 ```
 
-In the SPA/VSCode preview, double-clicking `orders` in `overview` navigates to `view
-orders`; breadcrumb navigates back up.
+In the SPA and the interactive HTML export, clicking `orders` in `overview` navigates
+to `view orders`; the breadcrumb navigates back up.
 
 ### 10.3 Layout rescue (all three tiers on a messy graph)
 
@@ -1351,7 +1365,7 @@ Shipped as a skill for coding agents:
 
 1. Write or edit the `.squinch` file (grammar + examples are in the skill).
 2. `squinch check file.squinch` — parse + lint; machine-readable diagnostics.
-3. `squinch render file.squinch --png -o out.png` — deterministic render.
+3. `squinch render file.squinch -o out.png` — deterministic render.
 4. Look at the PNG; if a label overlaps or an edge crosses badly, add Tier 1/2 hints
    (the skill includes a "layout cookbook" of before/after fixes).
 5. Repeat until clean. Success bar for v1: the §10.1 prompt reaches a clean diagram with
@@ -1361,7 +1375,8 @@ Shipped as a skill for coding agents:
 
 - Every construct used in §10 examples appears in §3–7 and the §8 grammar.
 - A construct that is not built is a parse error, never a silent no-op, and the
-  grammar sketch in §8 says so inline — reading the EBNF alone must not imply
+  grammar sketch in §8 says so inline. The one exception is `pack … from`, which
+  parses so its warning can name the clause — reading the EBNF alone must not imply
   something works. They are listed at the top of this document.
 - A construct that was considered and **rejected** is removed from this spec
   outright rather than carried as a "not built" entry; the reasoning lives in

@@ -129,7 +129,7 @@ describe("subtitle (2026-09)", () => {
   const doc = (attrs: string, view = "") =>
     `pack aws\nsystem s "S" {\n a = aws/lambda "API" ${attrs}\n b = aws/dynamodb "DB" { description: "single table" }\n a -> b\n}\nview v {\n scope s${view}\n}`;
 
-  it("draws under the label in the faint tone; a description never draws inside a leaf", async () => {
+  it("draws under the label in the faint tone; a description does not draw inside a leaf unless the view says `show descriptions`", async () => {
     const [plain, sub] = await allDistinct("subtitle", {
       plain: doc(""),
       sub: doc(`{ subtitle: "Lambda · Node 20", description: "handles orders" }`),
@@ -320,6 +320,8 @@ describe("declaration forms that nothing else exercises", () => {
     );
     expect(r.diagnostics.filter((d) => d.severity === "error")).toEqual([]);
     expect(r.ok).toBe(true);
+    // …and says the path is not read, rather than ignoring it in silence.
+    expect(r.diagnostics.map((d) => d.message).join("\n")).toMatch(/local packs are not built yet/);
   });
 
   it("a file-level `theme` changes the render, and an explicit one still wins", async () => {

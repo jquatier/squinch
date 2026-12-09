@@ -163,8 +163,8 @@ export async function exportHTML(
     const r = await renderProject(files, {
       // the implicit view has no name to ask for; renderProject builds it
       ...(implicit ? {} : { view }), theme: th, embedFonts: false, collectDefs: defs,
-      // the one theme-dependent def (`sq-hatch`) needs a distinct id per
-      // palette, or a dark view would draw with the light texture
+      // the theme-dependent defs (`sq-hatch`, the ramps, the shadow) need a
+      // distinct id per palette, or a dark view would draw with light colours
       defsScope: `-${th}`,
       // passed whatever it is, so an unknown name fails here as it does in
       // `render`

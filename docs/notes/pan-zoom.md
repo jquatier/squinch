@@ -101,8 +101,10 @@ meaning; the dive still *starts* from exactly what was on screen.
   through a handle, the percentage is written into its element directly, and
   only "is it fitted?" comes back as state. The camera div, the ghost and the
   live layer carry no `style` prop.
-- **The dot grid moves with the camera**, its spacing folding back by powers of
-  two so the density reads the same from 10% to 400%.
+- **The dot grid moved with the camera**, its spacing folding back by powers of
+  two so the density read the same from 10% to 400%. The stage has since
+  dropped it: it floods with the diagram's canvas colour, or paints the
+  background still behind the camera (`backgrounds.md`).
 
 ## Rejected
 

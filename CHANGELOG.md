@@ -33,7 +33,7 @@ Most existing diagrams redraw: scoped views gain their boundary, zoomed-out arro
 ### Arrow labels
 
 - **A long label wraps to two lines.** A label was one line, cut at 240 px with nothing said. It now works like a box's name: the pill widens to 240, then the label takes a second line, broken where the two come out most even. Only past two lines is it cut, with a `check` warning and the whole label in a tooltip.
-- **An arrow takes a `subtitle:`.** It draws as a quieter line under the label: what the call runs over, such as JSON/HTTPS. A merged arrow keeps it only when every arrow in it agrees. `tech:` and `technology:` get an error that points at it.
+- **An arrow takes a `subtitle:`.** It draws as a quieter line under the label: what the call runs over, such as JSON/HTTPS. A merged arrow keeps it only when every arrow in it agrees. `tech:` and `technology:` get a warning that points at it.
 - **Labels sit 8 px clear of the arrowhead below them.** The lowest label in a row could touch the arrowhead drawn at the next row, most often inside a frame, where rows stand closer. There is now room for the head and 8 px more.
 - **Labels between two neighbours stack.** Two or more labelled arrows between boxes on one row now stand one above another where the facing sides have room, so the gap is as wide as the widest label and not all of them side by side.
 

@@ -424,7 +424,7 @@ When the render shows a shape you cannot name the hint for, the cookbook in
 ## Icons
 
 **Read `references/icons.md` when you need an icon id outside the AWS basics**,
-before you write the node: it has every pack's ids and aliases in full.
+before you write the node: it has the ids and aliases to reach for in each pack.
 
 When the request names a **specific product**, search for it: `check` only
 tells you an id exists, so a plausible-but-wrong mark passes silently. Watch
@@ -487,7 +487,7 @@ Six packs, and the ids you'll reach for in each:
   `shopping-cart` `credit-card` `wallet` `receipt-text` `truck`
   `package-check` `barcode`; shapes `box` `circle` `square` `hexagon`
   `diamond` `star`. Aliases: `gear`→`cog`, `db`→`database`,
-  `rack`/`vm`/`host`→`server`, `firewall`→`shield`, `vault`→`lock-keyhole`,
+  `rack`/`vm`/`host`→`server`, `firewall`→`shield`, `secret`→`lock-keyhole`,
   `cron`→`clock`, `lb`→`share-2`, `cart`, `payment`, `order`, `shipping`.
 
 Pick one cloud's pack and stay with it — don't draw the same concept as

@@ -73,16 +73,16 @@ vocabulary. Each file opens with what it decides and why.
 |---|---|---|
 | `tree.ts` | ~70 | the containers each wire passes; wires that cannot be drawn |
 | `rank.ts` | ~160 | ranks of one container: pins exact, the rest least total length |
-| `sheet.ts` | ~440 | slots, links, trunks, labels' places, which wall each wire uses |
+| `sheet.ts` | ~460 | slots, links, trunks, labels' places, which wall each wire uses |
 | `count.ts` | ~260 | how many crossings an order will draw — exactly, and incrementally |
-| `order.ts` | ~570 | the order of every row |
+| `order.ts` | ~590 | the order of every row |
 | `project.ts` | ~70 | positions on a line under gaps, nearest to what each wants |
 | `place.ts` | ~250 | where each slot stands along its row: balance first |
 | `ports.ts` | ~120 | ports on a leaf's wall: ordered, even, sliding to meet |
-| `sides.ts` | ~240 | where wires stand along a wall (`Rank`: a hook at an end, nested; the rest by where they go — `comesAt` reads it for a container's inside); what is settled once the order is final (`settleWays`, `laneOrder`); a leaf's side wall placed whole (`placeSideWall`) |
-| `gutter.ts` | ~130 | a wire straight across between two neighbours; its label |
+| `sides.ts` | ~270 | where wires stand along a wall (`Rank`: a hook at an end, nested; the rest by where they go — `comesAt` reads it for a container's inside); what is settled once the order is final (`settleWays`, `laneOrder`); a leaf's side wall placed whole (`placeSideWall`) |
+| `gutter.ts` | ~170 | a wire straight across between two neighbours; its label |
 | `tracks.ts` | ~125 | track order and spacing in a channel |
-| `lay.ts` | ~620 | rows, fit, channel depths, the polylines |
+| `lay.ts` | ~650 | rows, fit, channel depths, the polylines |
 | `engine.ts` | ~120 | the stages in order; sheets onto the page; pieces joined |
 
 ## The rules, and where each is kept

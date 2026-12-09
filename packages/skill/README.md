@@ -5,12 +5,14 @@ author Squinch diagrams. `SKILL.md` is the body — the check-render-fix loop,
 the hand-over, the quality bar, the grammar, the views and the layout hints —
 and `references/` holds the lookup material it points at, one level deep:
 `cookbook.md` (symptom → fix, opened when a diagnostic is not
-self-explanatory) and `icons.md` (the ids per pack in full, opened when an
-icon is outside the AWS basics). The split is the Agent Skills guidance on
+self-explanatory), `icons.md` (the ids to reach for in each pack, opened when
+an icon is outside the AWS basics), and `backgrounds.md`, `layout.md`,
+`styling.md`, `tables.md` and `views.md`, each opened on the condition
+`SKILL.md` names. The split is the Agent Skills guidance on
 size — a harness keeps only the first few thousand tokens of an invoked skill
 after context compaction. The body still carries compact id runs per pack,
 because the gauntlet measured that a cold agent writes from the lists it can
-see and never opens a sibling file (round 31 in the gauntlet README). The
+see and never opens a sibling file (round 31 in the [CHANGELOG](../../CHANGELOG.md)). The
 directory is the *only* thing the cold agents in the
 [gauntlet](../../gauntlet/) are given, alongside the `squinch` binary — so if
 something an agent needs isn't in here, the gauntlet is where that shows up.

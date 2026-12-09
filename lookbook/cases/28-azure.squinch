@@ -1,6 +1,6 @@
 // The azure pack: Microsoft's official Architecture Icons, drawn full-colour
-// like aws and k8s. Long marketing names alias to the short forms people type
-// (`azure/vnet`, `azure/aks`, `azure/cosmos`). A virtual network draws as a
+// like aws and k8s. The short forms people type (`azure/vnet`, `azure/aks`,
+// `azure/cosmos`) alias to Microsoft's longer names. A virtual network draws as a
 // zone with `icon: azure/vnet`.
 pack azure
 

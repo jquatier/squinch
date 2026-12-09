@@ -1,6 +1,6 @@
 # Orders
 
-A single service, and the smallest complete project here: an API Gateway in
+A single service, and one of the smallest complete projects here: an API Gateway in
 front of three Lambda handlers, a DynamoDB table and an S3 bucket behind them,
 and a stream-driven Lambda that keeps an OpenSearch index in step with the
 table.

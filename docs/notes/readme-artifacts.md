@@ -50,7 +50,7 @@ their reasons.
 Requires `ffmpeg`, which is why it is a maintainer-machine step and never runs
 in CI: a gate that cannot run in CI is a gate that does not exist, so this stays
 a ritual rather than a check. It is also the only README artefact that reads the
-SPA's motion constants (`apps/spa/src/lib/dive.ts`) rather than just the
+dive's motion constants (`packages/core/src/view/dive.ts`) rather than just the
 renderer — a change to the dive can stale the GIF without touching a single SVG.
 
 **Regenerate it when any of these move:** node or card styling, the wordmark,

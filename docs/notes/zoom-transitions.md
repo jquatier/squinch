@@ -16,7 +16,8 @@ Both diagrams animate about **one shared anchor: the card being zoomed through**
 That card is the only element the two altitudes have in common, so it is the only
 honest thing to pivot on.
 
-Going down (`apps/spa/src/Stage.tsx`):
+Going down (`diveTransforms` in `packages/core/src/view/dive.ts`, applied by
+`apps/spa/src/Stage.tsx` and the export's runtime):
 
 - the outgoing diagram scales up about the clicked card's centre, translated so
   that centre lands on the middle of the screen — the card grows to fill the
@@ -75,7 +76,7 @@ Numbers that were tuned by eye, not derived:
   the decision. Deleted.
 - **Anchoring a lateral hop.** Two views at the same altitude (`orders` and
   `orders-pci`) share no card. There is nothing to fly through, so those get a
-  240ms depth cut instead — still in `Stage.tsx`, but as an internal fallback
+  240ms depth cut instead — still in `view/dive.ts` (`CUT`), but as an internal fallback
   rather than a user choice.
 - **Animating the layout between altitudes** (morphing each node from its
   landscape position to its detail position). The two layouts are computed

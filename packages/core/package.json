@@ -1,7 +1,7 @@
 {
   "name": "@squinch/core",
   "version": "0.26.0",
-  "description": "The Squinch engine: parse, model, layout and deterministic rendering for architecture diagrams as code, exported as SVG, PNG or interactive HTML — the engine behind the agent skill, the CLI and the playground.",
+  "description": "The Squinch engine: parse, model, layout and deterministic rendering for architecture diagrams as code, exported as SVG or interactive HTML — the engine behind the agent skill, the CLI and the playground.",
   "keywords": [
     "architecture",
     "architecture-diagrams",

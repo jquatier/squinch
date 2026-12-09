@@ -6,7 +6,7 @@ does.
 
 ## Landscape
 
-Five participants and how they talk. Calls between services keep their labels
+Six participants and how they talk. Calls between services keep their labels
 at this altitude.
 
 <p align="center">

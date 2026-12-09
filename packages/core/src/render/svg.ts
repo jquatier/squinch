@@ -140,8 +140,9 @@ const GLYPH_CHIP = 26;
  *  Emitted only when a diagram actually owns an external node, which keeps
  *  every other render byte-identical. */
 const HATCH = "sq-hatch";
-/** The one def whose content depends on the theme, which is why it is the one
- *  that takes a scope suffix when several palettes share a document. */
+/** One of the few defs whose content depends on the theme (with the card and
+ *  actor ramps and the contact shadow), which is why it takes a scope suffix
+ *  when several palettes share a document. */
 const hatchPattern = (t: Theme, id: string) =>
   `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" ` +
   `patternTransform="rotate(45)">` +

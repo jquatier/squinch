@@ -127,7 +127,7 @@ How the C4 abstractions map onto Squinch:
 | Container | an element inside the system, with its technology as `subtitle:` |
 | Relationship | `ui -> backend "Makes API requests to" { subtitle: "JSON/HTTP" }`, the technology drawn as a quieter line under the label; one declared on the system itself labels the arrow zoomed out |
 | System Context diagram | `view context { include * }` |
-| Container diagram | `view containers { scope banking  include customer, email }`, the view the system's card zooms into; naming the two outside systems keeps the e-mail between them |
+| Container diagram | `view containers { scope banking  include customer, email }`, the view the system's card zooms into; naming the customer and the e-mail system keeps the e-mail between them |
 
 The customer's relationship is stated at both altitudes, as in C4: one edge
 to the system, which the System Context view draws with its label, and the
@@ -195,7 +195,7 @@ the [Relationships case](lookbook/cases/44-relationships.squinch) all six marks.
   [skill](packages/skill) and ask for a diagram of your system. The language was
   designed for agents to author rather than retrofitted for them, so what comes
   back is a correct diagram, not one you have to redraw.
-- **1,358 real vendor icons.** AWS, Azure, Google Cloud, Kubernetes and product logos, not
+- **1,519 real vendor icons.** AWS, Azure, Google Cloud, Kubernetes and product logos, not
   grey boxes with labels on them.
 - **Auto-layout that gets it right, and lets you overrule it.** Good diagrams
   with no hints at all; when you disagree, steer it with `rows`,
@@ -385,7 +385,8 @@ conflict.squinch:9:5  error: contradictory place hints: `s.a` vs `s.b` reference
 
 ## What it can draw
 
-Every picture below is a committed render from [lookbook/](lookbook/), rebuilt
+Every picture below is a committed render from [lookbook/](lookbook/) or
+[examples/](examples/), rebuilt
 and byte-compared on every push — so none of them can quietly stop being true.
 
 <table>
@@ -519,24 +520,26 @@ agent needs — `npx squinch skill` installs it for every skills-compatible agen
 (or paste it into whatever your harness calls context), then ask for a diagram
 in plain language; [the package README](packages/skill/) has the details.
 
-The **gauntlet** is the acceptance test: thirty-eight architecture prompts —
-thirty-seven in plain language and one that hands the agent a real repository — each solved *cold* by a fresh agent given only SKILL.md
-and the CLI —
+The **gauntlet** is the acceptance test: forty-five architecture prompts —
+forty-four in plain language and one that hands the agent a real repository — each solved *cold* by a fresh agent given only SKILL.md
+(with its `references/`) and the CLI —
 no examples, no human layout fixes, no coaching. A deterministic scorer checks
 the structure, icons, tags and views of every solution, and CI regression-tests
 the whole corpus on every push.
 
 The agents are kept genuinely cold, and physically so: each one runs in a
-sandbox holding nothing but SKILL.md, its prompt and a `squinch` binary (and,
+sandbox holding nothing but SKILL.md and its `references/`, its prompt and a `squinch` binary (and,
 for the repository prompt, that repository at a pinned commit), with
 this repository unreachable from inside — no examples, no docs, no engine
 source, and no previous answers to copy. Every prompt is re-run from scratch as
 the language grows, and the bar rises with it — the corpus has gone
-10 → 16 → 20 → 29 → 33 → 35 → 37 → 38 prompts as zones, flows, tag lenses,
-channels, more packs, the positional-tag grammar, large-system prompts,
-database tables and a real repository landed.
+10 → 16 → 20 → 29 → 33 → 35 → 37 → 38 → 39 → 41 → 42 → 43 → 45 prompts as
+zones, flows, tag lenses, channels, more packs, the positional-tag grammar,
+large-system prompts, database tables, a real repository, table schemas and
+relationships, context sections, backdrops, edge subtitles and printed
+descriptions landed.
 
-The committed corpus scores **38/38** with zero human layout fixes. Every round is
+The committed corpus scores **45/45** with zero human layout fixes. Every round is
 written up in [gauntlet/README.md](gauntlet/README.md) — what was asked, how it
 was run, and what came back.
 
@@ -621,13 +624,13 @@ never carry meaning: cards stay opaque on top. The playground's picker shows
 them all. This is not the CLI's `--background`,
 which is the colour a PNG is flattened onto.
 
-The [lookbook](lookbook/) renders 35 deliberately awkward cases — dense meshes,
-long labels, deep nesting, coplanar rows — to 86 committed SVGs across the
+The [lookbook](lookbook/) renders 47 deliberately awkward cases — dense meshes,
+long labels, deep nesting, coplanar rows — to 134 committed SVGs across the
 themes, and CI fails if any of them changes unintentionally.
 
 ## Icons
 
-**1,358 marks across six packs**, five chosen because they can be
+**1,519 marks across six packs**, five chosen because they can be
 redistributed and one shipped on Google's stated purpose for it:
 
 | Pack | Count | Terms |
@@ -677,7 +680,7 @@ which block you're in, live diagnostics with quick fixes, hover, document
 symbols, and a preview pane that re-renders as you type.
 
 The **playground** is the app in the zoom animation above: click a system to
-dive into it, walk a flow one hop at a time, ⌘K to search 1,358 icons, and
+dive into it, walk a flow one hop at a time, ⌘K to search 1,519 icons, and
 full-screen the declared views as a presentation deck. It lives at
 [squinch.cc/playground](https://squinch.cc/playground/) — nothing you draw
 leaves your browser — or run it locally with `pnpm --filter @squinch/spa dev`.

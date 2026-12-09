@@ -81,7 +81,7 @@ view context {
     The [Internet Banking System](https://c4model.com/example), the example the
     C4 model is taught with, redrawn in Squinch. The same people, systems,
     containers, descriptions and relationships, drawn by Squinch from one plain-text
-    model. Set it beside the original and compare.
+    model.
 
     This is the System Context diagram. In the interactive version, click the
     Internet Banking System to zoom into its Container diagram: the two are views

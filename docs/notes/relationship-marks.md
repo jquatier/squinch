@@ -23,7 +23,8 @@ it into the label ("1:N"), which no two wrote the same way.
   table outward: bar, foot, then a second bar or a ring for the four that
   state optionality. `->` keeps its meaning for layout direction.
 - **Only between two tables, on a plain edge.** Both ends leaves, `->` or
-  `--`, no `style:` or `animate:`. Everything else is a check error that
+  `--`, no `style:` but `solid` and no `animate:` but `false`. Everything
+  else is a check error that
   writes the line to use.
 - **Only where both tables are drawn.** An edge with either end lifted draws
   as it always did. A `channel` or `wrap` trunk carries one mark per shared

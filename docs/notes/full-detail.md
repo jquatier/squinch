@@ -78,7 +78,7 @@ frames are border + label.
 
 - **Frame header chrome** (2026-09): built, narrowly. The concern recorded
   above was that the full page is *made of* frames, so any header addition
-  multiplies into DESIGN §8's "container soup". Measured against the
+  multiplies into DESIGN §7's "container soup". Measured against the
   microservices full view (four frames, fourteen leaves) the answer was to
   keep it to one thing: the container's own mark on a 24px chip beside its
   name in ink — the face its collapsed card has, so a dive keeps what was

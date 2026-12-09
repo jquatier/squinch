@@ -126,7 +126,7 @@ Source: [`cases/12-lifted-aggregate.squinch`](cases/12-lifted-aggregate.squinch)
 
 ## Descriptions
 
-`description:` is prose — a sentence about what a thing does. It shows as a system's tagline on its collapsed card and never draws inside a leaf, whose second line is `subtitle:`. The landscape shows the taglines; the scoped view shows the same leaves with their subtitles.
+`description:` is prose — a sentence about what a thing does. It shows as a system's tagline on its collapsed card, and draws inside a leaf only in a view that says `show descriptions`; a leaf's second line is `subtitle:`. The landscape shows the taglines; the scoped view shows the same leaves with their subtitles.
 
 Source: [`cases/13-descriptions.squinch`](cases/13-descriptions.squinch)
 
@@ -328,7 +328,7 @@ Source: [`cases/27-k8s.squinch`](cases/27-k8s.squinch)
 
 ## Azure
 
-The azure pack: Microsoft's official Architecture Icons, drawn full-colour like aws and k8s. Long marketing names alias to the short forms people type (`azure/vnet`, `azure/aks`, `azure/cosmos`). A virtual network draws as a zone with `icon: azure/vnet`.
+The azure pack: Microsoft's official Architecture Icons, drawn full-colour like aws and k8s. The short forms people type (`azure/vnet`, `azure/aks`, `azure/cosmos`) alias to Microsoft's longer names. A virtual network draws as a zone with `icon: azure/vnet`.
 
 Source: [`cases/28-azure.squinch`](cases/28-azure.squinch)
 

@@ -42,8 +42,8 @@ engine, CLI, playground and extension all ship (see §Where things stand).
   whose jitter hashed the source; it is gone, the rule is not.) Line endings are
   normalized in exactly
   one place — `normalizeSource` in `src/model/source.ts`, applied at the top of
-  `buildProject` *and* `renderProject` (the second because the seed is computed
-  there, past the first). Do not normalize anywhere else. A host that maps core's
+  `buildProject` *and* `renderProject` (the second because it is a public entry
+  point, so whatever it reads from the source sees LF too). Do not normalize anywhere else. A host that maps core's
   `Loc` offsets back into its own buffer must normalize that buffer first —
   `packages/vscode/src/server.ts` is the one that does, and its `offsetAt` must
   be measured against the same string. Line and character are unaffected by the
@@ -162,14 +162,15 @@ row — cart, payment, order, shipping — that round 26 agents reached for and
 missed) plus plain shapes as a last resort. Also `monochrome: true`. It is the `sys/*` prefix, and like `builtin` it
 resolves with **no `pack` statement** — which is a property of being registered,
 not of the DSL: `model.packs` is recorded and never read, so `pack` is a
-declaration of intent. Registration is hardcoded in seven places, all one-liners:
+declaration of intent. Registration is hardcoded in six places, all one-liners:
 `core/src/packs/node-fs.ts`, `apps/spa/scripts/sync-packs.ts` +
 `apps/spa/src/squinch.ts`, `packages/vscode/scripts/bundle.mjs` (miss it and
 `packExists` is false in the bundled extension), `gauntlet/run.ts` (miss
 it and cold agents silently run without the pack), and `SHELF` in
 `apps/spa/site-shell.ts` — the landing's icon card, a row per pack with seven
-picked marks, where a pick the pack no longer has fails the build — plus the `PUBLIC` allowlist
-in `guardrails.test.ts`. The guardrails test asserts all of them agree.
+picked marks, where a pick the pack no longer has fails the build. The guardrails test
+asserts the six agree, and a seventh line, the `PUBLIC` allowlist in the same test
+file, is checked against the packages that would publish to npm.
 A pack name must never appear in **both** `BUILTIN_GLYPHS` and the pack registry:
 `iconIds` short-circuits on the former, so the disk icons would vanish from
 search, completions and `squinch icons` while `hasIcon` still accepted them.
@@ -257,12 +258,17 @@ visibility/lifting → layout → themed SVG), the CLI (check/render/diff/icons/
 init/watch + sync/check model + Actions), the SPA playground, the VS Code
 extension + language server, six icon packs, and the light/dark pair. The acceptance
 bar — an agent producing clean diagrams from prose using only the skill + CLI —
-is certified at **42/42
+is certified at **45/45
 by independent cold agents** on the committed corpus; the latest full round scored
-41/42 with **32/42 answered in one `check` call** (round 40, after the icon
+43/45 with **28/45 answered in one `check` call** and 38/45 clean on the first
+(2026-12-08, the first with a scoped view's boundary, labelled zoomed-out
+arrows, an edge's `subtitle:` and `show descriptions`: both new prompts passed
+in one call, the two misses, 22 and 40, are modelling, and 38 keeps its earlier
+answer for the jog round 40 set aside, `gauntlet/README.md`); round 40 before
+it, 41/42 with 32/42 clean on the first `check`, after the icon
 packs grew: no agent hit an unknown icon, where `sys/api` alone had missed 15
 times; its one engine finding, an 8px jog where a wire enters a frame, is held
-out of the corpus as a follow-up, `gauntlet/README.md`); round 39 before it,
+out of the corpus as a follow-up; round 39 before it,
 41/42 and 30/42, the third on the legend overhaul (no legend diagnostic fired,
 and the two its predecessors surfaced — a key on a highlighted tag, a cadence
 the scorer could not see — are fixed; the miss is 20 again); round 36 before it,
@@ -439,9 +445,11 @@ Layout and renderer read one wrap (`setProse`); runs on one line are measured in
 their own face and drawn unkerned. `docs/notes/prose.md` has the rejected shapes.
 **The legend** (2026-11): `legend { #money "Payment path"  -> "Request" }` —
 a list of what the marks mean, written by the author; squinch draws each swatch
-from the picture (the arrow's own dash and heads, the ×n pill, hatched and
-dashed cards, a chip in a tag's hue). Keys are the four arrows, `aggregated`,
-`external`, `context` and any tag a view colours; every line needs a label and
+from the picture (the arrow's own dash and heads, hatched and
+dashed cards, a chip in a tag's hue). Keys are the four arrows,
+`external`, `context` and any tag a view colours (`aggregated` still parses,
+to warn that it is retired: lifted arrows keep their labels and draw no ×n
+pill); every line needs a label and
 none is written for you. A view shows the entries it draws and silently leaves
 the rest, so one block goes in every view — matched on the *laid-out* view
 (`view/legend.ts`), stored theme-free on `Positioned`. One band under the
@@ -483,9 +491,11 @@ substituting colour literals — pack artwork shares hexes with the theme, so a
 search-and-replace would recolour someone else's trademark. Only themes with the
 same font can pair (`Theme.pairsWith`); type metrics drive layout.
 
-The **docs/design restyle** (2026-08) is the current visual language, and
-`docs/design/README.md` is its source of truth — DESIGN.md §§2-5 were rewritten
-to match and the reference render lives beside it. What it changed, in one
+The **docs/design restyle** (2026-08) is the current visual language.
+`docs/design/README.md` is the handoff it was built from, and the reference render
+lives beside it; DESIGN.md §§2-5 were rewritten to match, and the values have
+moved on since — `src/themes/index.ts` and `src/render/svg.ts` are the authority
+now. What it changed, in one
 place: cards are a gradient surface with a contact shadow, a 3px brand spine, a
 40px icon tile, a bordered glyph chip and a 30px shelf (child icons, `+N`, an
 optional `domain:` tag); two stacked sheets sit behind every container, drawn
@@ -623,7 +633,7 @@ in `layout-engine-spike.md`; `coplanar.md`, `wrap.md`, `edge-labels.md` and
 - `pnpm -r test` — every package. Core suite covers model diagnostics, golden SVG
   byte-compare, XML validity, determinism, corpus geometry. `UPDATE_GOLDEN=1`
   to rebless goldens after an *intentional* visual change.
-- `pnpm -r typecheck` — tsc across packages (CI runs this first).
+- `pnpm -r typecheck` — tsc across packages (CI runs this after the build, before the tests).
 - `cd packages/core && npx vitest run test/weft/` — the layout engine's own
   suites: module and whole-Problem unit tests, a legality audit over seeded
   random Problems, the language suites (hints drawn as asked), and
@@ -663,7 +673,7 @@ in `layout-engine-spike.md`; `coplanar.md`, `wrap.md`, `edge-labels.md` and
 - `pnpm -r build` — everything, in dependency order. `--filter @squinch/core`
   alone does *not* make the CLI binary runnable: `bin/` runs `packages/cli/dist`,
   which only the CLI's own build writes.
-- `node packages/cli/bin/squinch.js <cmd>` — the CLI (check/render/icons/init/watch).
+- `node packages/cli/bin/squinch.js <cmd>` — the CLI (check/render/icons/init/skill/watch/diff).
   `render -o x.png` rasterizes via resvg (`src/raster.ts`); rebuild the CLI
   (`pnpm --filter squinch build`) before testing the binary — `bin/` runs `dist/`.
 - `node packages/cli/bin/squinch.js render examples/orders --check` — dogfood gate;
@@ -673,7 +683,7 @@ in `layout-engine-spike.md`; `coplanar.md`, `wrap.md`, `edge-labels.md` and
   which version last drew them until a picture actually changes.
 - `cd packages/core && npm run grammar` — regenerate Lezer parser from
   `src/grammar/squinch.grammar`.
-- `pnpm --filter @squinch/core bench` — PLAN §2 budgets, plus drift against
+- `pnpm --filter @squinch/core bench` — the docs/ENGINEERING.md budgets, plus drift against
   `scripts/bench.baseline.json`: medians recorded **per machine** (timings do not
   compare across them), >25% over your own recorded number fails, sub-5ms
   measurements report but never gate. `npx tsx scripts/bench.ts

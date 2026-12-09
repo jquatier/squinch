@@ -98,4 +98,4 @@ their own level, and the level the card stands for is its own.
 - An empty shelf on a detailed card: three or fewer children and no
   `domain:`. It stays on purpose — see above.
 - A card wider than its neighbours: the widest row set the tier
-  (`sizeOf`, layout.ts). Shorten the caption, or accept the tier.
+  (`sizeOf`, sizes.ts). Shorten the caption, or accept the tier.

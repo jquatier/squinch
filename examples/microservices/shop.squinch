@@ -1,6 +1,6 @@
 // A microservices storefront — built to show what zoom is for.
 //
-// At landscape altitude you see five participants and how they talk. Zoom into
+// At landscape altitude you see six participants and how they talk. Zoom into
 // any service and its API/datastore/search internals appear, with its neighbours
 // collapsing into muted context cards. Nothing about the model changes between
 // altitudes; only the view does.
@@ -76,8 +76,8 @@ orders.api    -> accounts.api "verify identity"
 
 // ── a numbered walk over edges that already exist ──────────────────────────
 // A flow annotates the model, it never adds to it: every step below is one of
-// the connections declared above. `squinch present` (or the playground) walks
-// these one at a time.
+// the connections declared above. The view below numbers them with
+// `show flow checkout`, and the playground's presenter walks them one at a time.
 flow checkout "Placing an order" {
   customer -> web.cdn -> gw -> orders.api
   orders.api -> orders.db

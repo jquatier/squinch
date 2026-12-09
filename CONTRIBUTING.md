@@ -26,7 +26,7 @@ alias squinch="node $PWD/packages/cli/bin/squinch.js"
 ```
 
 `pnpm install` also installs the git hooks, via [husky](https://typicode.github.io/husky/)
-— [`.husky/pre-commit`](.husky/pre-commit) only regenerates two
+— [`.husky/pre-commit`](.husky/pre-commit) only regenerates three
 committed-but-generated files when their sources are staged (see below), and
 does nothing at all on an unrelated commit. `git commit --no-verify` skips it
 once; `HUSKY=0` disables husky entirely, including the install step, if you
@@ -52,14 +52,14 @@ Works with the same two commands, and CI runs a Windows job. Two things to know:
   `sh -e`, so the file needs no mode of its own.
 
 Maintainer tooling that is macOS/Linux only, deliberately: `gauntlet/run.ts`
-(POSIX PATH shim, spawns `claude`), `packages/pack-*/scripts/fetch.ts` (needs
-`unzip`), and `scripts/hero-gif.mts` (needs ffmpeg). Each says so in its header.
+(POSIX PATH shim, spawns `claude`), the AWS, Azure and GCP packs'
+`scripts/fetch.ts` (needs `unzip`), and `scripts/hero-gif.mts` (needs ffmpeg). Each says so in its header.
 
 ## The gates
 
 ```bash
 pnpm -r test        # every package
-pnpm -r typecheck   # CI runs this first
+pnpm -r typecheck   # CI runs this before the tests
 ```
 
 To reproduce a Windows checkout without Windows — the one recipe that catches
@@ -88,6 +88,7 @@ commit the result in the same change:
 | `examples/**/*.svg` | `node packages/cli/bin/squinch.js render examples/<project> --sync` |
 | `apps/spa/src/examples.ts` | `pnpm --filter @squinch/spa sync-examples` |
 | `packages/core/src/render/html/runtime.generated.ts` | `cd packages/core && npx tsx scripts/gen-html-runtime.ts` |
+| `packages/cli/src/skill.generated.ts` | `node scripts/gen-skill.mjs` |
 | `packages/core/src/grammar/parser.js` | `cd packages/core && npm run grammar` |
 | `packages/core/src/metrics.generated.ts`, `fonts.generated.ts` | `npm run gen-metrics` / `npm run gen-fonts` in core |
 
@@ -128,7 +129,8 @@ Every pack under `packages/pack-*/icons/` is third-party artwork redistributed
 treatment happens at render time. See [NOTICE](NOTICE) for what binds you.
 
 Adding a pack means registering it in six places — a guardrail test lists them
-and fails if they disagree.
+and fails if they disagree — and adding it to the `PUBLIC` list of packages
+that publish to npm, in the same test file (`guardrails.test.ts`).
 
 ## Where things live
 
@@ -197,9 +199,9 @@ only right before cutting a release.
 
 If CI fails, no release exists — fix and release the next patch number.
 
-After the **first** release publishes, uncomment the npm badges in
-[README.md](README.md) — they are parked there because an unpublished package
-renders as a red "not found".
+Once shields.io has indexed npm download stats, uncomment the downloads badge in
+[README.md](README.md) — it is parked there because a freshly published package
+renders as a red "package not found or too new".
 
 Two failures that are the process working: a hand-made tag that doesn't match
 the workspace version, and a missing CHANGELOG section for the tagged version.

@@ -19,7 +19,7 @@
 //   <!--foot-meta-->    version · licence, the inside of a footer's
 //                       .foot-meta — the CTA beside it is the page's own.
 //   <!--rail-spy-->     src/rail.js as an inline script.
-//   <!--icon-count-->   marks across every installed pack ("1,358").
+//   <!--icon-count-->   marks across every installed pack ("1,519").
 //   <!--icon-shelf-->   the landing's icon card: a row per pack with seven
 //                       of its marks.
 //   <!--case-count-->   lookbook cases.

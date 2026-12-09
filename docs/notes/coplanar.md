@@ -24,7 +24,7 @@ ends on the leaf it names.
 at that field. The planner tells the engine how much of the side walls may
 take a wire (`Box.face`), `checkLayout` asserts it on every wire's own end
 ("lands on a field row"), and `packages/core/examples/fields-wires.squinch` is
-the fixture. A 64 px face holds three wires at 16 px pitch, exactly as a plain
+the fixture. A 64 px face holds four wires at 16 px pitch, exactly as a plain
 leaf does. In a row that holds a table, boxes are top-aligned so heads line
 up and a same-row wire can run head to head.
 

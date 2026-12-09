@@ -60,7 +60,7 @@ What survived the rounds, and why:
 - **Pitches and fields.** A *pitch* is composed for the canvas (Aurora, Halo,
   Horizon, Dusk): it is placed in fractions of the width and height, and sizes
   its glows from `min(W, H)` so a tall or wide canvas does not stretch them. A
-  *field* is a texture (Grid, Hex, the camos): it is drawn from absolute
+  *field* is a texture (Grid, Hex, Micro camo): it is drawn from absolute
   coordinates and hashed noise on absolute cells, so a canvas that grows only
   gains at its edge, and a diagram edit that adds a row does not reshuffle the
   whole background. A test holds fields to that.

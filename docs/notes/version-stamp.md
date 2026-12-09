@@ -40,7 +40,7 @@ version was already an input.
   byte-identical. Core never reads its own version: it is isomorphic and has
   no manifest, and a guardrail asserts `packages/core/src` never mentions
   `package.json`. Omit the option and the output is what it was before the
-  option existed — which is what keeps the 8 goldens, the 92 lookbook
+  option existed — which is what keeps the 23 goldens, the 170 lookbook
   snapshots, the gif and gallery scripts and the gauntlet scorer unstamped.
 - **Every host stamps**: the CLI from its manifest, the playground from a
   Vite `define` of the workspace version, the extension from its own

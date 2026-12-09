@@ -1,6 +1,6 @@
 # Note — why `around` and `via` are not implemented
 
-Engineering note, not a requirement. SPEC §6 Tier 2 lists three routing
+Engineering note, not a requirement. SPEC §6 Tier 2 once listed three routing
 constructs. `channel` shipped. `around` and `via` did not, and this records why
 so the next person does not implement them twice.
 

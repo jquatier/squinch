@@ -81,7 +81,7 @@ diagnostic that writes the fix.
     page and silently drop its main diagram (`cli/src/index.ts`, `viewNames`);
   - a hover card that exists in neither surface;
   - static `<a href>` dive links — assumed to exist for system cards; they do
-    not (`svg.ts` emits no `<a>` but a leaf's `link:`).
+    not (`svg.ts` emits no `<a>` but a leaf's `link:` and a link in prose).
 
   And it was a click nobody could see (DESIGN §3: nothing carries an affordance
   it cannot honour), giving the GitHub reader nothing. The probe settled it:

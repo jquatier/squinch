@@ -61,8 +61,10 @@ The policy, in `layout/annotate.ts`, engine-independent:
   nearest the wire and hands the remainder back as the pill's `labelRect`, so
   the renderer and every obstacle set still see one rect meaning "the pill
   draws here".
-- **An edge without a pill** reserves nothing. Its badge is a bead drawn
-  centred *on* the wire, half-way along its own run.
+- **An edge without a pill** reserves nothing, except on a wire with
+  relationship marks, where the bead needs a place clear of both marks. Its
+  badge is a bead drawn centred *on* the wire, half-way along its own run (or,
+  where the wire has a reservation, at the point of the wire nearest it).
 - The badge is sized from the **full** flow's numbers, so stepping a flow one
   hop at a time cannot move it.
 - Anchoring is to a point **along** the polyline, not the nearest vertex — a

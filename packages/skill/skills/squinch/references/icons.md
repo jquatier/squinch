@@ -76,7 +76,7 @@ and `gcp/secret-manager` the Security one; `gcp/cloud-build` and
 now, so it is not a shortfall to work around — **put the product name in the
 label** and let the icon say the category; don't borrow a look-alike from
 `aws/` or `azure/`. A VPC is a boundary: `zone net "prod-vpc" network {
-contains …, icon: gcp/vpc }`. The same one-cloud rule applies, and composing
+contains …; icon: gcp/vpc }`. The same one-cloud rule applies, and composing
 with `logos` is normal. Use `gcp/*` when the diagram is about what runs
 *inside* Google Cloud; use `logos/googlecloud` when Google Cloud is one box in
 a wider estate. `squinch icons search --pack gcp <term>` scopes the search;
@@ -97,7 +97,7 @@ short names, and the long names alias to them, so both spellings check clean:
 Use `k8s/*` when the diagram is about what runs *inside* a cluster; use
 `logos/kubernetes` when the cluster is one box in a wider estate. A namespace
 is a boundary, not a workload — prefer `zone team-a "team-a" custom { contains
-…, icon: k8s/ns }` over a `k8s/ns` node. Composing with a cloud pack is normal:
+…; icon: k8s/ns }` over a `k8s/ns` node. Composing with a cloud pack is normal:
 `azure/aks` or `aws/eks` as the managed control plane, `k8s/*` for what it runs.
 
 ## Logos — products and open source
@@ -112,7 +112,8 @@ their brand colour): `logos/postgres` · `logos/mysql` · `logos/mongodb` ·
 `logos/react` · `logos/python` · `logos/nodedotjs` (`node`) · `logos/go` ·
 `logos/rust` · `logos/graphql` · `logos/firebase` · `logos/metabase` ·
 `logos/airbyte` · `logos/trino` · `logos/pulumi` · `logos/keycloak` ·
-`logos/haproxy` · `logos/linux` (`rhel`, `alpine`) · `logos/vmware` ·
+`logos/haproxy` · `logos/linux` · `logos/redhat` (`rhel`) ·
+`logos/alpinelinux` (`alpine`) · `logos/vmware` ·
 `logos/anthropic` · `logos/huggingface` (`hf`) · `logos/pytorch` ·
 `logos/temporal` · `logos/notion`. `squinch icons search` finds the rest.
 Some brands (Slack, Twilio, Salesforce, Heroku, gRPC…) have no icon upstream —
@@ -141,7 +142,7 @@ last resort when nothing else fits. Ids are Lucide's own names:
 
 Short aliases exist for words you would type instead: `gear`→`cog`,
 `cube`→`box`, `db`→`database`, `rack`/`vm`/`host`→`server`, `disk`→`hard-drive`,
-`firewall`→`shield`, `vault`→`lock-keyhole`, `cron`→`clock`, `lb`→`share-2`,
+`firewall`→`shield`, `secret`→`lock-keyhole`, `cron`→`clock`, `lb`→`share-2`,
 `cart`→`shopping-cart`, `checkout`→`shopping-bag`, `payment`→`credit-card`,
 `order`/`invoice`→`receipt-text`, `shipping`→`truck`, `ads`→`megaphone`,
 `api`→`braces`, `worker`→`cog`, `process`→`workflow`, `analytics`/`chart`→`chart-bar`,

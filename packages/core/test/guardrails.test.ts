@@ -138,8 +138,8 @@ describe("determinism is structural, not hoped for", () => {
   });
 });
 
-describe("pack registration stays consistent across its five sites", () => {
-  // CLAUDE.md: registration is hardcoded in five one-liner places, and the
+describe("pack registration stays consistent across its six sites", () => {
+  // CLAUDE.md: registration is hardcoded in six one-liner places, and the
   // failures are all remote from the mistake: miss the vscode bundle and
   // `packExists` is false only in a packaged install; miss the gauntlet
   // planter and cold agents silently run without the pack — which is exactly
@@ -149,7 +149,7 @@ describe("pack registration stays consistent across its five sites", () => {
     return new Set([...src.matchAll(re)].map((m) => m[1]));
   };
 
-  it("all five sites register the same packs", () => {
+  it("all six sites register the same packs", () => {
     const sites: Record<string, Set<string>> = {
       "core/src/packs/node-fs.ts": namesIn(
         "packages/core/src/packs/node-fs.ts", /registerPackFromDisk\("@squinch\/pack-([\w-]+)"\)/g),

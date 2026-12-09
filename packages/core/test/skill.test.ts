@@ -237,6 +237,9 @@ describe("the skill — diagnostic coverage", () => {
     "unknown density", "unknown lines style", "duplicate id", "duplicate flow",
     "duplicate zone", "duplicate edge", "syntax error near", "ambiguous flow step",
     "contradictory place hints", "flow", "theme", "zone", "zones", "exclude #",
+    // `pack … from` (local packs are not built): the fix is "drop `from …`",
+    // and the skill never teaches the clause, so there is nothing to add.
+    "from …` — local packs are not built yet, so the path is not read",
     // Newly visible once the extractor stopped reading only the prefix. Each
     // carries a fix that names the exact substitution — the members to copy,
     // the themes that pair, the `detail` to write — so a cookbook row would

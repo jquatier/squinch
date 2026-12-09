@@ -165,9 +165,9 @@ const JSON_OUT = args.includes("--json");
 const positional = args.find((a) => !a.startsWith("--"));
 const solutionsDir = positional ? resolve(positional) : join(here, "solutions");
 
-/** The bar a cold *run* is judged against. Not the exit
- *  condition — see the header. */
-const BAR = 16;
+/** The bar a cold *run* is judged against: the original 8/10, kept at 80%
+ *  of however many prompts there are. Not the exit condition — see the header. */
+const BAR = Math.ceil(prompts.length * 0.8);
 let passed = 0;
 const lines: string[] = [];
 const results: { id: string; pass: boolean; problems: string[] }[] = [];

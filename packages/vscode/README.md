@@ -5,7 +5,7 @@ Language support and a live preview for `.squinch` architecture diagrams.
 - **Diagnostics** as you type — the same checks `squinch check` runs, including
   hint conflicts that only appear once a view is laid out.
 - **Quick fixes** — every `did you mean …?` is one click.
-- **Completion** — all 1,302 icons (`aws/`, `azure/`, `logos/`, `sys/`, `k8s/`, `builtin/`), node paths after
+- **Completion** — all 1,521 icons (`aws/`, `azure/`, `gcp/`, `logos/`, `sys/`, `k8s/`, `builtin/`), node paths after
   an arrow, and the keywords legal in the block you're editing.
 - **Hover** — icon titles, node labels, descriptions and tags.
 - **Outline** — systems and their children, plus zones, flows and views.
@@ -39,7 +39,7 @@ Then reload VS Code. (No `code` command? In VS Code: <kbd>⌘⇧P</kbd> → *She
 Command: Install 'code' command in PATH*. Or install from the UI: Extensions
 view → `…` menu → *Install from VSIX…*.)
 
-The package is self-contained — the bundle inlines the engine and all five icon
+The package is self-contained — the bundle inlines the engine and all six icon
 packs ship beside it, so an installed copy needs nothing from this repo.
 Uninstall with `code --uninstall-extension squinch.squinch-vscode`.
 

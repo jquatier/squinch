@@ -424,8 +424,9 @@ deleted (git history, under `packages/core/spike/`).
 | Random: jogs under 16 px | — | 41 | 32 | 59 | 10 |
 | Time, 80 random views | — | 180 s | 51 s | 1.9 s | 1.4 s |
 
-(After a fix made once weft was accepted its corpus stands at 705 bends and
-no jog under 16 px.) Timings are one machine's and only compare within a
+(After a fix made once weft was accepted its corpus stood at 705 bends and
+no jog under 16 px; the corpus has grown since, and
+`packages/core/test/weft/quality.baseline.json` holds today's totals.) Timings are one machine's and only compare within a
 column's own era; ELK against weft on the 259 corpus views, warmed up, was
 2.5 s against 0.25 s.
 

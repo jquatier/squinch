@@ -559,8 +559,10 @@ shaped still live.
 | Time, 80 random views | — | 180 s | 51 s | 1.9 s | 1.4 s |
 
 Those are the numbers at the moment each engine was last measured. After the
-post-acceptance fix above, weft's corpus stands at 705 bends and 0 jogs under
-16 px, with 0 almost-aligned pairs (ELK: 9).
+post-acceptance fix above, weft's corpus stood at 705 bends and 0 jogs under
+16 px, with 0 almost-aligned pairs (ELK: 9). The corpus has grown since, and
+the current totals are in `test/weft/quality.baseline.json`, which also counts
+the auto views (§7).
 
 `grid`, `loom` and `braid` are deleted. They are in git history under
 `packages/core/spike/`; `7ff8eb6` is the commit that removed them, and
@@ -591,9 +593,9 @@ middle of the boxes their wires fan out to), off-centre wires (a wall's only
 wire 1–7 px off the wall's middle), unstraight wires (bent although their ends
 face each other), wire length and area.
 
-**The diagram sets** (`test/weft/sets.ts`), 409 views in all:
+**The diagram sets** (`test/weft/sets.ts`), 445 views in all:
 
-- **corpus** (259 views) — every `.squinch` file the repo owns: examples,
+- **corpus** (295 views) — every `.squinch` file the repo owns: examples,
   lookbook cases, gauntlet solutions, core's fixtures, auto views included;
 - **trial** (35 views) — twenty diagrams written after the first engine, on
   purpose unlike the corpus: a hub with ten services, a saga, a lattice, a
@@ -943,7 +945,8 @@ Written down at acceptance, less what has been fixed since.
 
 1. **A wider ordering search for dense diagrams**: more starts, or a
    perturbation step when the descent stalls. The count is exact and
-   incremental and a restart is cheap (80 random views take 1.4 s in all), so
+   incremental and a restart is cheap (80 random views took 1.4 s in all on the
+machine the table above was measured on), so
    there is room. Judge it on the random set's crossings and on time; the
    corpus will barely move.
 2. **Count gutter crossings** — a new unit in `count.ts`.
@@ -1005,7 +1008,7 @@ instance.
 ```
 git worktree add ../squinch-before HEAD        # before you start
 # … make the change in the main checkout, then in each: pnpm -r build
-node packages/cli/bin/squinch.js render <file.squinch> -o out/        # both trees
+node packages/cli/bin/squinch.js render <file.squinch> -o out.svg     # both trees
 ```
 
 and, for the whole corpus at once, `npx tsx lookbook/build.ts` followed by

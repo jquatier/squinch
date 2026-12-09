@@ -10,7 +10,7 @@ The bundled `.dc.html` file is a **design reference built in HTML** — it rende
 
 Recreate the values below in those files' existing patterns; don't copy HTML/CSS wholesale.
 
-> **Light palette superseded (2026-09).** The light hexes below are the handoff's original near-white palette, which read washed out. The shipping light theme is now the "graphite" ground — `#E3E3E1` neutral grey canvas under white cards, `#C7C7C3` borders, darker muted/edge ink, the gray hue deepened to match — and `packages/core/src/themes/index.ts` is the authority for every light value. Geometry, and every dark value, is unchanged.
+> **Light palette superseded (2026-09).** The light hexes below are the handoff's original near-white palette, which read washed out. The shipping light theme is now the "graphite" ground — `#E3E3E1` neutral grey canvas under white cards, `#C7C7C3` borders, darker muted/edge ink, the gray hue deepened to match — and `packages/core/src/themes/index.ts` is the authority for every light value. Several dark values have moved since too (sync and async edges, the icon plate, the flow beads), so it is the authority for every dark value as well.
 
 ## Fidelity
 **High-fidelity.** Every value below (colors, radii, stroke widths, gradients, spacing) is final. Implement pixel-for-pixel where the renderer's coordinate system allows.
@@ -38,6 +38,7 @@ Recreate the values below in those files' existing patterns; don't copy HTML/CSS
 - Sync edges: solid line, 1.5px stroke, `#57564F` light / `#9C9B94` dark, round caps/joins, arrow marker.
 - Async edges: dashed, `#7C74D9` light / `#968EE8` dark. Pattern as shipped: `4 7` with round caps (beads) — the 2026-09 node/edge pass superseded the `6 5` butt-cap dashes this handoff specified.
 - Boundary-crossing edges: solid, `#B5544C` light / `#D08078` dark (the one deliberate warm/red accent in the palette, reserved exclusively for this meaning).
+  > **Not shipped.** The renderer gives an edge that crosses a zone boundary no colour of its own; those two reds are now `hueRed`, one of the author's `color:` words.
 - **Do not** draw a perpendicular tick/hop mark where an edge crosses into a zone outline — this was tried and explicitly removed for looking wrong. Edges should cross zone boundaries with no interruption mark.
 - Flow beads: numbered circles (19px, `#5A57C9` fill, white text) sequence a specific flow (e.g. "checkout") across multiple edges. Only number edges that are part of the highlighted sequence — partial numbering across a diagram is fine and intentional, it scopes the sequence rather than covering every edge.
 - Edge labels: plain rect chip — white/dark plate, 1px hairline border (`#EAE9E5` / `#3B3B40`), 2px radius, `11px Inter`, text colored `#57564F` / `#9C9B94`. (Nine alternative treatments were explored — icon-tab chips, tinted-by-meaning chips, mono pills, halo knockouts, router-gapped labels — and the plain baseline was the one kept. Do not "upgrade" edge labels to the zone-chip grammar; that was tried and rejected as too heavy at high repeat counts.)
@@ -62,7 +63,7 @@ Mirrors light exactly in structure. Every light token above has a listed dark eq
 
 ## Open / explored but not decided
 - Depth ramp beyond the 1px contact shadow (turn 23–24 explored gradient strength 2%–7% on card fills; 4% ramp + contact shadow, `linear-gradient` top-lighter in dark, was the version taken into the full render — confirm this is still the desired final strength before shipping, it was accepted but not separately re-confirmed after the note/fold follow-up changes).
-- The two purples (`#7C74D9` async vs `#5A57C9` flow beads) were flagged as too similar and not yet resolved — pick one before implementing if this matters to you; currently both values above are correct as last rendered, but a designer follow-up was pending.
+- The two purples (`#7C74D9` async vs `#5A57C9` flow beads) were flagged as too similar. Resolved since: each theme uses one purple for both. Async edges (`asyncEdge`) and flow beads (`accent`) hold the same value (`themes/index.ts`).
 - Storefront-orders and nested-frames example diagrams have not yet been restyled — this package only covers the microservices landscape.
 
 ## Assets

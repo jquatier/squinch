@@ -1061,6 +1061,11 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       const identNode = p.getChild("Ident"); // `pack` alone, mid-typing
       if (!identNode) continue;
       const name = ctx.text(identNode);
+      // A local pack (`pack corp from "./icons"`) is not built: the clause
+      // parses so the warning can name it, and the path is never read.
+      if (p.getChild("from"))
+        warn(ctx, p, `\`pack ${name} from …\` — local packs are not built yet, so the path is not read`,
+          "drop `from …`; only the installed packs resolve");
       if (!packExists(name)) {
         const s = suggest(name, allPackNames());
         error(ctx, p, `unknown pack \`${name}\``, s ? `did you mean \`${s}\`?` : undefined);
@@ -2120,12 +2125,12 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     for (const show of body.getChildren("ShowStmt")) {
       const flowKw = show.getChild("flow");
       if (!flowKw) {
-        // Retired (2026-09): a description is prose, and a leaf's one line
-        // under its label held about thirty characters of it before the
-        // ellipsis — "Single-table d…" told the reader less than the subtitle
-        // it displaced. Descriptions keep their real jobs (card tagline,
-        // hover); the caption slot belongs to `subtitle:`. The statement
-        // still parses so the fix can be named, and never draws.
+        // `show descriptions`: draw each leaf's description (not a table's)
+        // under its name and subtitle in this view. Retired in 2026-09, when it squeezed a
+        // description into the one caption line (now `subtitle:`'s) and cut it
+        // at about thirty characters; it came back in 0.26.0 as its own block
+        // of up to three wrapped lines, so the caption slot still belongs to
+        // `subtitle:`.
         view.showDescriptions = true;
         continue;
       }

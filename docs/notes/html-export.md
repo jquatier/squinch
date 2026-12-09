@@ -66,10 +66,13 @@ Two consequences worth knowing:
 - **The export needs no `isolateIds`.** The playground still does — it compiles
   per view and hoists nothing, so its two transition layers would otherwise
   resolve each other's artwork. That is why `isolate.ts` stayed in the SPA.
-- **`sq-hatch` is the only theme-dependent def**, because it bakes `t.border`
-  into its pattern. Symbols, clip paths and `sq-accent` are theme-free by
-  construction (`iconDefs` takes only `Positioned`, never a `Theme`). So the
-  hoist needs exactly one scoped exception, `defsScope`, rather than a general
+- **Only a handful of defs are theme-dependent**: `sq-hatch` bakes `t.border`
+  into its pattern, and the card and actor ramps (the actor's glass ramp over
+  a background included) and the contact shadow (`sq-surface`, `sq-actor`,
+  `sq-actor-glass`, `sq-shadow`) bake theme colours. Symbols, clip
+  paths and `sq-accent` are theme-free by construction (`iconDefs` reads only
+  `Positioned`, never the theme). So the hoist needs exactly one scoped
+  exception, `defsScope`, a suffix those few take, rather than a general
   scheme — and `collectDefs` **throws** if an id is ever recorded twice with
   different markup, which turns "these defs are theme-free" into a build-time
   assertion that fires the day someone themes one.
@@ -178,10 +181,11 @@ rests on, and neither jsdom nor happy-dom lays out or resolves SVG references �
 so a completely broken hoist passes every one of them, and every icon in the
 delivered file is an empty hole.
 
-`npm run test:e2e` in core: Playwright, chromium **and webkit**, six tests over
+`npm run test:e2e` in core: Playwright, chromium **and webkit**, thirty tests over
 `file://` (the origin this artifact is actually opened from, and a stricter one
 than http). Its own CI job, since ~180 MB of browsers does not belong on every
-push's critical path. What it covers, in order of why it exists:
+push's critical path. What it covers, grouped in the order the checks were added
+and why each exists (the pan, zoom and link tests that came later are not listed):
 
 1. **The sprite resolves** — a `<use>` in the live view instantiates, has a
    box, and the card it sits in screenshots to more than a blank plate's worth

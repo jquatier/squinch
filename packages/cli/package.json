@@ -38,6 +38,9 @@
     "LICENSE"
   ],
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "bin": {
     "squinch": "./bin/squinch.js"
   },

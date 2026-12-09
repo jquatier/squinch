@@ -53,7 +53,8 @@ layout.
 ## Performance budgets
 
 Acceptance criteria, not aspirations. Enforced by `pnpm --filter @squinch/core
-bench`, which runs in CI:
+bench`, which runs in CI (all but the playground row, which nothing measures
+automatically):
 
 | Measure | Budget |
 |---|---|
@@ -83,7 +84,9 @@ commit as the change that earned the cost.
   (corpus, two hand-written sets made to be unlike it, seeded random
   diagrams), zero violations; and a quality baseline that fails when the
   totals get worse. [notes/layout-engine.md](notes/layout-engine.md) §7.
-- **Golden SVG snapshots** for every SPEC example across themes: determinism
+- **Golden SVG snapshots** of selected views of the engine's example models
+  (the `CASES` list in `test/golden.test.ts`, drawn from
+  `packages/core/examples/`), each in one or both themes: determinism
   and regression in one gate. `UPDATE_GOLDEN=1` to rebless after an
   *intentional* visual change.
 - **Corpus invariant sweep** — geometric assertions (no wire through a box it
@@ -93,7 +96,7 @@ commit as the change that earned the cost.
   improvements, never drift. The checklist is DESIGN.md §9: no near-misses, no
   label collisions, no port pile-ups.
 - **Benchmarks** in CI against the budgets above.
-- **The agent gauntlet** as the end-to-end acceptance suite — thirty-seven
+- **The agent gauntlet** as the end-to-end acceptance suite — forty-five
   natural-language prompts answered by cold agents with only the skill and the
   CLI. It is **maintainer-only and never runs in CI**: a round spends real
   money on live agents. What CI runs on every push is the free half, the
@@ -106,5 +109,5 @@ Recorded so they stop being relitigated: `route … around` / `via` waypoints
 ([notes/routing-hints.md](notes/routing-hints.md) — no wire passes through a
 node it does not end on, so there is nothing to steer around),
 the `grid` statement (`rows` and `cols` compose to the same thing), and
-federation (`import` / `expose`), which parse to a clear error rather than a
+federation (`import` / `expose`), which are syntax errors rather than a
 silent no-op (SPEC §12).
