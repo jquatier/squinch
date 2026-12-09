@@ -133,7 +133,7 @@ const stems = [
   ...readdirSync(examples).sort().flatMap((d) => statSync(join(examples, d)).isDirectory()
     ? readdirSync(join(examples, d)).filter((f) => f.endsWith(".dark.svg")).sort() : []),
 ].map((f) => f.replace(/\.dark\.svg$/, ""));
-if (stems.length !== 79) throw new Error(`expected 79 committed views, found ${stems.length} — the wall's tiling assumes it; check lookbook/out and examples/`);
+if (stems.length !== 86) throw new Error(`expected 86 committed views, found ${stems.length} — the wall's tiling assumes it; check lookbook/out and examples/`);
 
 function svgFor(stem: string, theme: string): string {
   for (const p of [join(lookbook, `${stem}.${theme}.svg`), join(examples, stem.split(".")[0], `${stem}.${theme}.svg`)]) {
