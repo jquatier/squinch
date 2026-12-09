@@ -38,7 +38,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "lucide-static": "^1.78.0",
+    "lucide-static": "^1.79.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
