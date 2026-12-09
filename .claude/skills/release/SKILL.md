@@ -48,6 +48,13 @@ until the maintainer has read the notes and said to go ahead.**
 Read the last two sections of `CHANGELOG.md` before writing; they are the
 model. In short:
 
+- **Write for someone who installed Squinch yesterday.** They know what a
+  diagram is and what they typed to get one, and nothing of this repo.
+- **Explain Squinch's own names the first time they appear** — the lookbook,
+  the gauntlet, the skill — in a few words, in the sentence that first uses
+  them.
+- **Mention C4 only where a feature is about it.** It is one model a diagram
+  can follow, not the frame every feature is described in.
 - **Open with the headline feature**: one bold sentence saying what a user can
   now do, a sentence or two on why it matters, then its picture.
 - Then the redraw line and, if the skill changed, the `squinch skill` line.
@@ -71,6 +78,10 @@ model. In short:
   fine. (0.21.0 opened with one — that part of it is not the model.)
 - No commit hashes, no internal names (`weft` internals, test files), no
   "refactor" entries. Plain English, present tense, no hype words.
+- **The CHANGELOG and the GitHub release say the same thing.** If the GitHub
+  release was edited by hand after it was published, copy those edits back
+  into `CHANGELOG.md` — the file is the record, and the next release's notes
+  are modelled on it.
 
 Write the notes to a file outside the repo (the scratchpad), not to
 CHANGELOG.md — `pnpm release` writes that.
