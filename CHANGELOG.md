@@ -6,6 +6,25 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
+## 0.26.1 — 2026-12-09
+
+**A maintenance release.** Four fixes, no new features, and nothing draws differently.
+
+No existing diagram redraws. Re-run `squinch skill` so your AI agent gets the fixed skill.
+
+### Fixed
+
+- **`pack corp from "./icons"` was accepted and ignored.** `check` now warns that local packs are not built and the path is not read. Only the six installed packs resolve.
+- **The agent skill, the guide `squinch skill` installs, named two icon aliases wrong.** It said `vault` was the short name for the padlock; `sys/vault` is an icon of its own, and the padlock's short name is `secret`. It said `rhel` and `alpine` were names for the generic Linux mark; they are `logos/redhat` and `logos/alpinelinux`.
+- **The skill's zone example did not parse.** It separated a zone's `contains` list from its `icon:` with a comma, which `check` rejects. It now uses a `;`.
+- **The CLI declares that it needs Node 22 or later**, so an older Node is told at install time instead of failing on the first command.
+
+### Also in this release
+
+- **The gauntlet scored 43 of 45 on the fixed skill**, with 30 of 45 requests needing one `check` call and 39 clean on the first (28 and 38 for 0.26.0). The gauntlet is Squinch's end-to-end test: 45 diagram requests, each given to a fresh agent with only the skill and the CLI.
+- The documentation was checked claim by claim against the code, and what had drifted was corrected: counts, commands, paths and a few descriptions of behaviour that had moved on.
+- fontkit 3 and lucide-static 1.79 as development dependencies. Nothing that ships changes.
+
 ## 0.26.0 — 2026-12-09
 
 **Zooming in on a system now draws that system as a frame around its parts.** In a view that zooms in on one system, the system becomes a labelled frame around what is inside it, and the people and systems it talks to sit outside the frame. You can see at a glance what the view is a picture of and where its edge is. The new [C4 model example](https://github.com/jquatier/squinch/blob/main/examples/c4-model/c4-model.squinch) shows it on the C4 model's well-known Internet Banking System.
