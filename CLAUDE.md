@@ -260,12 +260,17 @@ extension + language server, six icon packs, and the light/dark pair. The accept
 bar — an agent producing clean diagrams from prose using only the skill + CLI —
 is certified at **45/45
 by independent cold agents** on the committed corpus; the latest full round scored
-43/45 with **28/45 answered in one `check` call** and 38/45 clean on the first
-(2026-12-08, the first with a scoped view's boundary, labelled zoomed-out
-arrows, an edge's `subtitle:` and `show descriptions`: both new prompts passed
-in one call, the two misses, 22 and 40, are modelling, and 38 keeps its earlier
-answer for the jog round 40 set aside, `gauntlet/README.md`); round 40 before
-it, 41/42 with 32/42 clean on the first `check`, after the icon
+43/45 with **30/45 answered in one `check` call** and 39/45 clean on the first
+(2026-12-09, run on the docs pass that checked every claim against the code,
+on the engine the round before ran on: none of the pass's four skill
+corrections reached an agent, the two misses, 20 and 40, are modelling and
+keep their earlier answers, and 38 takes this round's, which flows downward,
+`gauntlet/README.md`); the round of 2026-12-08 before it, 43/45 with 28/45 in
+one call and 38/45 clean on the first, the first with a scoped view's
+boundary, labelled zoomed-out arrows, an edge's `subtitle:` and `show
+descriptions`: both new prompts passed in one call, the two misses, 22 and 40,
+were modelling, and 38 kept its earlier answer for the jog round 40 set aside;
+round 40 before it, 41/42 with 32/42 clean on the first `check`, after the icon
 packs grew: no agent hit an unknown icon, where `sys/api` alone had missed 15
 times; its one engine finding, an 8px jog where a wire enters a frame, is held
 out of the corpus as a follow-up; round 39 before it,
