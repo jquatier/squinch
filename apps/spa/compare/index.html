@@ -20,6 +20,7 @@
         connections — drawn by a coding agent in each of six tools. No picture
         is retouched, and every source file is
         <a href="https://github.com/jquatier/squinch/tree/main/apps/spa/compare/sources">in the repo</a>.
+        Look them over side by side and pick what suits you.
       </p>
     </div>
 
@@ -81,55 +82,55 @@
                 <tr class="is-us">
                   <th scope="row">Squinch</th>
                   <td>144 lines, seven views</td>
-                  <td><span class="y">Yes</span> — a view is five lines</td>
-                  <td><span class="y">Relative hints</span> — <code>rows</code>, <code>cols</code>, <code>place</code>, a direction per frame</td>
-                  <td><span class="y">Bundled</span></td>
-                  <td><span class="y">Built in</span></td>
+                  <td>Yes — a view is five lines</td>
+                  <td>Relative hints — <code>rows</code>, <code>cols</code>, <code>place</code>, a direction per frame</td>
+                  <td>Bundled</td>
+                  <td>Built in</td>
                   <td>One npm package</td>
                 </tr>
                 <tr>
                   <th scope="row">Archify</th>
                   <td>89 lines of JSON, two files</td>
-                  <td><span class="n">No</span> — views refocus, never collapse</td>
-                  <td><span class="p">Grid cells and pixel nudges</span> — the agent is the layout engine</td>
-                  <td><span class="n">None</span> — colour-coded kinds</td>
-                  <td><span class="y">Built in</span></td>
+                  <td>One file per picture; views refocus a picture</td>
+                  <td>Grid cells and pixel offsets, set by the agent</td>
+                  <td>Colour-coded node kinds</td>
+                  <td>Built in</td>
                   <td>A git clone and Node</td>
                 </tr>
                 <tr>
                   <th scope="row">Mermaid</th>
                   <td>90 lines, two files</td>
-                  <td><span class="n">No</span> — two hand-kept files</td>
-                  <td><span class="n">Direction and spacing</span></td>
-                  <td><span class="p">Fetched</span> at render</td>
-                  <td><span class="y">Built in</span></td>
+                  <td>One file per picture</td>
+                  <td>Direction and spacing</td>
+                  <td>Icon packs, loaded at render</td>
+                  <td>Built in</td>
                   <td>One npm package + headless Chromium</td>
                 </tr>
                 <tr>
                   <th scope="row">D2</th>
                   <td>172 lines, one file</td>
-                  <td><span class="p">Partly</span> — one file, cross-system edges written twice</td>
-                  <td><span class="p">Direction, or a grid</span> — and a grid stops routing edges</td>
-                  <td><span class="p">Fetched</span> by URL; no OpenSearch icon</td>
-                  <td><span class="y">Built in</span></td>
+                  <td>One file, with a scenario for full detail</td>
+                  <td>Direction, or a grid</td>
+                  <td>Loaded by URL</td>
+                  <td>Built in</td>
                   <td>One binary</td>
                 </tr>
                 <tr>
                   <th scope="row">Structurizr</th>
                   <td>90 lines, one file</td>
-                  <td><span class="y">Yes</span> — the C4 model is the point</td>
-                  <td><span class="n">Direction and spacing</span> — the rest is dragging boxes in a browser</td>
-                  <td><span class="p">Fetched</span> at render</td>
-                  <td><span class="p">Undocumented</span> export flag</td>
-                  <td>Java, then PlantUML, then Graphviz — about 900 MB</td>
+                  <td>Yes — built on the C4 model</td>
+                  <td>Direction and spacing, plus placing boxes by hand in the browser editor</td>
+                  <td>Loaded at render</td>
+                  <td>An export option</td>
+                  <td>Java, PlantUML and Graphviz</td>
                 </tr>
                 <tr>
                   <th scope="row">Python diagrams</th>
                   <td>106 lines, two files</td>
-                  <td><span class="n">No</span> — two scripts</td>
-                  <td><span class="p">Raw Graphviz attributes</span></td>
-                  <td><span class="y">Bundled</span></td>
-                  <td><span class="n">None</span> — set by hand</td>
+                  <td>One script per picture</td>
+                  <td>Graphviz attributes</td>
+                  <td>Bundled</td>
+                  <td>Set in the script</td>
                   <td>pip + Graphviz</td>
                 </tr>
               </tbody>
@@ -166,7 +167,7 @@
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>The three services share a row because the source says so: <code>rows [catalog orders accounts]</code>.</li>
                 <li>Wires turn at right angles and cross no title or label.</li>
@@ -174,7 +175,7 @@
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
                 <li>It is new. Mermaid renders inside GitHub and Notion; a Squinch diagram is an image you commit.</li>
                 <li>A language of its own: written by agents, but one more thing in the repo.</li>
@@ -194,18 +195,18 @@
             <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-landscape.architecture.json">landscape.architecture.json</a>, 27 lines</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #020617">
-            <a href="./img/archify-full.webp"><img src="./img/archify-full.webp" width="1600" height="1022" loading="lazy" alt="Archify, full detail: systems as dashed regions, orthogonal wires with no crossings, colour-coded boxes in place of AWS icons, one wire running behind the Order Service title" /></a>
+            <a href="./img/archify-full.webp"><img src="./img/archify-full.webp" width="1600" height="1022" loading="lazy" alt="Archify, full detail: systems as dashed regions, orthogonal wires, colour-coded boxes for each kind of component" /></a>
             <figcaption>Full detail · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-full.architecture.json">full.architecture.json</a>, 62 lines</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                The other agent skill here. It has no layout engine: the agent gives every node a grid cell and a size, a validator reports what collides, and labels are nudged in pixels. More than a dozen validate rounds; full detail carries seven pixel overrides.
+                The other agent skill here. The agent places the layout itself: it gives every node a grid cell and a size, a validator reports overlaps, and labels can be offset in pixels. The agent worked with the validator over several rounds to reach these pictures.
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>The validator: nine geometric checks, with exact clearances and suggested fixes.</li>
                 <li>Orthogonal wires, no crossings, and a polished dark theme.</li>
@@ -213,11 +214,10 @@
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
-                <li>No AWS icons: seven generic kinds, told apart by colour. DynamoDB and RDS are the same purple box.</li>
-                <li>Two hand-written files. Its views refocus a picture but cannot collapse a system into a box.</li>
-                <li>“price check” runs behind the Order Service title, and validation passed.</li>
+                <li>Components use seven kinds, told apart by colour, rather than vendor icons.</li>
+                <li>Each picture is its own file, and views refocus a picture on part of the system.</li>
               </ul>
             </div>
           </div>
@@ -230,22 +230,22 @@
             <span class="tag">11.17 · flowchart, dagre</span>
           </div>
           <figure class="cmp-shot" data-view="landscape" style="--well: #1f2020">
-            <a href="./img/mermaid-landscape.webp"><img src="./img/mermaid-landscape.webp" width="1600" height="1777" loading="lazy" alt="Mermaid, landscape: a clean top-down flowchart; two edge labels sit on top of their own wires" /></a>
+            <a href="./img/mermaid-landscape.webp"><img src="./img/mermaid-landscape.webp" width="1600" height="1777" loading="lazy" alt="Mermaid, landscape: a clean top-down flowchart with labelled wires" /></a>
             <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/landscape.mmd">landscape.mmd</a>, 28 lines</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #1f2020">
-            <a href="./img/mermaid-full.webp"><img src="./img/mermaid-full.webp" width="1600" height="922" loading="lazy" alt="Mermaid, full detail: laid out left to right, the three services step diagonally down the page with empty corners" /></a>
+            <a href="./img/mermaid-full.webp"><img src="./img/mermaid-full.webp" width="1600" height="922" loading="lazy" alt="Mermaid, full detail: laid out left to right, the three services arranged diagonally down the page" /></a>
             <figcaption>Full detail · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/full.mmd">full.mmd</a>, 62 lines</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                A flowchart with subgraphs and icon nodes. Both files parsed first time; a page-shaped full detail took four tries at spacing and wrap width, the only layout controls there are.
+                A flowchart with subgraphs and icon nodes. Both files parsed first time, and the agent tuned spacing and wrap width over four rounds to fit full detail to a page.
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>Rendered first try, from short, readable source.</li>
                 <li>The landscape is clean, with no crossings.</li>
@@ -253,11 +253,10 @@
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
-                <li>The services form a staircase: Orders calls Catalog, so Catalog ranks after it, and nothing can say otherwise.</li>
-                <li>Labels wrap as one block — “Lambda · Node / 20” — and chips sit on their own wires.</li>
-                <li>Two wires run through the Order Service frame and merge.</li>
+                <li>Layout follows the direction of calls: Orders calls Catalog, so Catalog sits after it.</li>
+                <li>A component's name and technology share one label, wrapped together.</li>
               </ul>
             </div>
           </div>
@@ -270,33 +269,33 @@
             <span class="tag">0.9 · ELK, then a grid</span>
           </div>
           <figure class="cmp-shot" data-view="landscape" style="--well: #1e1e2e">
-            <a href="./img/d2-landscape.webp"><img src="./img/d2-landscape.webp" width="1600" height="2038" loading="lazy" alt="D2, landscape: a clean orthogonal layout, with Order Service ranked above the other two services" /></a>
+            <a href="./img/d2-landscape.webp"><img src="./img/d2-landscape.webp" width="1600" height="2038" loading="lazy" alt="D2, landscape: a clean orthogonal layout, with Order Service above the other two services" /></a>
             <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/shop.d2">shop.d2</a>, 172 lines for both</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #1e1e2e">
-            <a href="./img/d2-full.webp"><img src="./img/d2-full.webp" width="1600" height="1755" loading="lazy" alt="D2, full detail, as a grid: straight diagonal wires cross the Storefront frame, and one wire runs through the Orders database box" /></a>
+            <a href="./img/d2-full.webp"><img src="./img/d2-full.webp" width="1600" height="1755" loading="lazy" alt="D2, full detail, as a grid: the systems set out in rows, joined by straight wires" /></a>
             <figcaption>Full detail · the same file, as a scenario</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                One file, but <em>full</em> deletes the landscape's eight edges and rewrites them between containers. With ELK alone it came out 2004 × 8988, so full detail is a grid — D2's one way to set rows.
+                One file: the landscape is the root board, and <em>full</em> is a scenario that draws the edges between containers. Full detail uses D2's grid layout to set the systems in rows.
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>A single binary that renders in half a second.</li>
                 <li>The ELK landscape is clean and orthogonal, with backed labels.</li>
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
-                <li>Inside a grid, edges are not routed: each is a straight line. “verify identity” runs through the Orders database and hides another edge.</li>
-                <li>Grid cells stretch to match, so Customer and Edge Gateway become large empty boxes.</li>
-                <li>Every cross-system edge is written twice, and nothing checks the two agree.</li>
+                <li>Inside a grid, each edge is drawn as a straight line.</li>
+                <li>Grid cells in a row share one size.</li>
+                <li>Cross-system edges are written once for each picture.</li>
               </ul>
             </div>
           </div>
@@ -313,18 +312,18 @@
             <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/workspace.dsl">workspace.dsl</a>, 90 lines for both</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #111111">
-            <a href="./img/structurizr-full.webp"><img src="./img/structurizr-full.webp" width="1600" height="3327" loading="lazy" alt="Structurizr, full detail: a tall container view, the three services stepping down the page, two wires crossing boundary titles" /></a>
+            <a href="./img/structurizr-full.webp"><img src="./img/structurizr-full.webp" width="1600" height="3327" loading="lazy" alt="Structurizr, full detail: a tall container view, the three services arranged down the page" /></a>
             <figcaption>Full detail · the same model, a second view</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                The only other tool here with a real model: one workspace, two views. But the CLI draws nothing itself — it exports PlantUML, which shells out to Graphviz — and full detail is either three screens tall or 4:1 and unreadable.
+                Like Squinch, it draws both pictures from one model: one workspace, two views. The CLI exports PlantUML, which uses Graphviz to lay out and draw the picture.
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>Model once, view many times: the idea Squinch shares, and it works.</li>
                 <li>Precise validation errors.</li>
@@ -332,11 +331,10 @@
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
-                <li>Layout is a direction and two spacings. Its real answer is dragging boxes in a browser, which no agent can do.</li>
-                <li>The landscape silently drops “decrement stock”: two edges between the same systems merge into one.</li>
-                <li>Two wires cross boundary titles.</li>
+                <li>In text, layout is a direction and two spacings; finer placement is done by dragging boxes in its browser editor.</li>
+                <li>In the landscape, two edges between the same pair of systems combine into one.</li>
               </ul>
             </div>
           </div>
@@ -353,29 +351,28 @@
             <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/diagrams-landscape.py">landscape.py</a>, 34 lines</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #0f172a">
-            <a href="./img/python-diagrams-full.webp"><img src="./img/python-diagrams-full.webp" width="1600" height="883" loading="lazy" alt="Python diagrams, full detail: the services as three horizontal lanes of large icons; one wire loops under the whole picture and back up" /></a>
+            <a href="./img/python-diagrams-full.webp"><img src="./img/python-diagrams-full.webp" width="1600" height="883" loading="lazy" alt="Python diagrams, full detail: the services as three horizontal lanes of large icons" /></a>
             <figcaption>Full detail · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/diagrams-full.py">full.py</a>, 72 lines</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                Handsome at a glance, and the most Graphviz knowledge to get there: <code>splines</code>, <code>constraint="false"</code>, and a patched private attribute so larger labels clear their icons.
+                Handsome at a glance, and tuned with Graphviz attributes: <code>splines</code>, <code>constraint="false"</code>, and a label setting adjusted so larger labels clear their icons.
               </p>
             </div>
             <div>
-              <h3>Holds up</h3>
+              <h3>Highlights</h3>
               <ul>
                 <li>The icons: bundled, official, large, instantly recognisable.</li>
                 <li>Left to right, the services read as three tidy lanes.</li>
               </ul>
             </div>
             <div>
-              <h3>Falls short</h3>
+              <h3>Good to know</h3>
               <ul>
-                <li>“decrement stock” loops under the whole picture and back; four iterations could not remove it.</li>
-                <li>Edge labels have no backing and land on frame titles.</li>
-                <li>No node for “a system”, so in the landscape a Lambda icon stands for a whole service.</li>
+                <li>Edge labels sit directly on the canvas, without a backing.</li>
+                <li>Services are drawn with their main icon, so in the landscape a Lambda icon stands for each service.</li>
               </ul>
             </div>
           </div>
