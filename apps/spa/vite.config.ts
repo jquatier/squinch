@@ -67,6 +67,23 @@ const analytics = (): Plugin => ({
   },
 });
 
+/** /compare/ wraps each render in a link to the picture itself, so a reader
+ *  can open it full size. Vite rewrites and hashes the img's src but leaves an
+ *  <a href> alone, and compare/img is not copied to dist, so the link would
+ *  point at a file the site does not serve. Pointing the link at the img's own
+ *  (rewritten) src keeps the source plain and the link working. */
+const pictureLinks = (): Plugin => ({
+  name: "squinch-picture-links",
+  transformIndexHtml: {
+    order: "post",
+    handler: (html) =>
+      html.replace(
+        /<a href="\.\/img\/[^"]+">(\s*<img\b[^>]*?\bsrc="([^"]+)")/g,
+        (_, img: string, src: string) => `<a href="${src}">${img}`,
+      ),
+  },
+});
+
 // The playground is fully static: no server, and sources never leave the
 // browser (share links carry them in the URL fragment; the site pages carry
 // Cloudflare pageviews, the playground carries none).
@@ -81,7 +98,7 @@ export default defineConfig({
   // hands it over; the footer's copy only reaches the HTML, never the
   // bundle. Declared for tsc in src/globals.d.ts.
   define: { __SQUINCH_VERSION__: JSON.stringify(VERSION) },
-  plugins: [react(), tailwind(), siteShell({ version: VERSION }), inlineMark(), analytics()],
+  plugins: [react(), tailwind(), siteShell({ version: VERSION }), inlineMark(), pictureLinks(), analytics()],
   // AWS icons are served as static files and fetched on demand per diagram.
   publicDir: resolve(__dirname, "public"),
   server: { port: 5180, strictPort: true },

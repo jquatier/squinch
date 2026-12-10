@@ -114,6 +114,14 @@ test("the compare page shows every tool's render, and one switch flips all six",
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
+  // each picture links to itself full size, at a URL the site actually serves
+  const links = page.locator(".cmp-shot > a");
+  await expect(links).toHaveCount(12);
+  for (const a of await links.all()) {
+    const [href, src] = await a.evaluate((el: HTMLAnchorElement) => [el.href, el.querySelector("img")!.src]);
+    expect(href).toBe(src);
+    expect((await page.request.get(href)).status()).toBe(200);
+  }
   // it opens on the landscape; the switch takes all six to full detail
   await expect(page.locator('.cmp-shot[data-view="landscape"]:visible')).toHaveCount(6);
   await page.getByRole("button", { name: "Full detail" }).click();
