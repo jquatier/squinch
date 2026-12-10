@@ -1,62 +1,72 @@
 ---
-title: Storefront — full detail
+title: "Storefront — full detail"
 config:
-  themeVariables:
-    fontSize: 20px
+  layout: grid
   flowchart:
-    rankSpacing: 15
-    nodeSpacing: 100
-    wrappingWidth: 160
+    wrappingWidth: 220
+  grid:
+    rowGap: 40
+    columnGap: 110
+    cellGap: 6
+    verticalAlign: top
+    containerPadding: 14
 ---
-flowchart LR
-  customer@{ shape: stadium, label: "Customer" }
+flowchart TB
+  customer@{ row: 1, column: 2 }
+  customer(["<b>Customer</b><br>person"])
 
-  subgraph web["Storefront"]
-    cdn@{ icon: "logos:aws-cloudfront", form: "square", label: "CloudFront<br/>CDN · edge cache", pos: "b", h: 48 }
-    bucket@{ icon: "logos:aws-s3", form: "square", label: "React SPA<br/>S3 static site", pos: "b", h: 48 }
-    cdn -->|origin| bucket
+  subgraph storefront["<b>Storefront</b><br>React SPA on S3 behind CloudFront"]
+    cf@{ icon: "logos:aws-cloudfront", form: "rounded", label: "<b>CloudFront</b><br>CDN · edge cache", row: 1, column: 1 }
+    spa@{ icon: "logos:aws-s3", form: "rounded", label: "<b>React SPA</b><br>S3 static site", row: 1, column: 2 }
   end
 
-  gw@{ icon: "logos:aws-api-gateway", form: "square", label: "Edge Gateway<br/>API Gateway · REST", pos: "b", h: 48 }
+  gw@{ icon: "logos:aws-api-gateway", form: "rounded", label: "<b>Edge Gateway</b><br>API Gateway · REST", row: 3, column: 2 }
 
-  subgraph catalog["Catalog Service  #public"]
-    capi@{ icon: "logos:aws-lambda", form: "square", label: "Catalog API<br/>Lambda · Node 20", pos: "b", h: 48 }
-    cdb@{ icon: "logos:aws-dynamodb", form: "square", label: "Products<br/>DynamoDB", pos: "b", h: 48 }
-    cidx@{ icon: "logos:aws-open-search", form: "square", label: "Product Index<br/>OpenSearch", pos: "b", h: 48 }
-    csync@{ icon: "logos:aws-lambda", form: "square", label: "Index Sync<br/>Lambda · stream consumer", pos: "b", h: 48 }
-    capi --> cdb
-    capi -->|search| cidx
-    cdb -.->|product stream| csync
-    csync -->|reindex| cidx
+  subgraph catalog["<b>Catalog Service</b> · PUBLIC<br>Products, browse and search"]
+    capi@{ icon: "logos:aws-lambda", form: "rounded", label: "<b>Catalog API</b><br>Lambda · Node 20", row: 1, column: 1 }
+    products@{ icon: "logos:aws-dynamodb", form: "rounded", label: "<b>Products</b><br>DynamoDB", row: 2, column: 1 }
+    isync@{ icon: "logos:aws-lambda", form: "rounded", label: "<b>Index Sync</b><br>Lambda · stream consumer", row: 3, column: 1 }
+    pindex@{ icon: "logos:aws-open-search", form: "rounded", label: "<b>Product Index</b><br>OpenSearch", row: 4, column: 1 }
   end
 
-  subgraph orders["Order Service  #pci"]
-    oapi@{ icon: "logos:aws-lambda", form: "square", label: "Orders API<br/>Lambda · Node 20", pos: "b", h: 48 }
-    odb@{ icon: "logos:aws-dynamodb", form: "square", label: "Orders<br/>DynamoDB", pos: "b", h: 48 }
-    oqueue@{ icon: "logos:aws-sqs", form: "square", label: "Fulfillment Queue<br/>SQS FIFO", pos: "b", h: 48 }
-    oworker@{ icon: "logos:aws-lambda", form: "square", label: "Fulfillment Worker<br/>Lambda · batch 10", pos: "b", h: 48 }
-    oapi --> odb
-    oapi -.->|enqueue| oqueue
-    oqueue -.-> oworker
-    oworker -->|mark shipped| odb
+  subgraph order["<b>Order Service</b> · PCI<br>Cart, checkout, fulfillment"]
+    oapi@{ icon: "logos:aws-lambda", form: "rounded", label: "<b>Orders API</b><br>Lambda · Node 20", row: 1, column: 1 }
+    fq@{ icon: "logos:aws-sqs", form: "rounded", label: "<b>Fulfillment Queue</b><br>SQS FIFO", row: 2, column: 1 }
+    fw@{ icon: "logos:aws-lambda", form: "rounded", label: "<b>Fulfillment Worker</b><br>Lambda · batch 10", row: 3, column: 1 }
+    orders@{ icon: "logos:aws-dynamodb", form: "rounded", label: "<b>Orders</b><br>DynamoDB", row: 4, column: 1 }
   end
 
-  subgraph accounts["Account Service  #pci"]
-    aapi@{ icon: "logos:aws-lambda", form: "square", label: "Accounts API<br/>Lambda · Node 20", pos: "b", h: 48 }
-    adb@{ icon: "logos:aws-rds", form: "square", label: "Accounts DB<br/>RDS Postgres 16", pos: "b", h: 48 }
-    aapi --> adb
+  subgraph account["<b>Account Service</b> · PCI<br>Identity and profiles"]
+    aapi@{ icon: "logos:aws-lambda", form: "rounded", label: "<b>Accounts API</b><br>Lambda · Node 20", row: 1, column: 1 }
+    adb@{ icon: "logos:aws-rds", form: "rounded", label: "<b>Accounts DB</b><br>RDS Postgres 16", row: 2, column: 1 }
   end
 
-  customer -->|browses| cdn
-  cdn -->|REST /api| gw
-  gw -->|browse| capi
-  gw -->|checkout| oapi
-  gw -->|profile| aapi
-  oapi -->|price check| capi
-  oworker -->|decrement stock| capi
-  oapi -->|verify identity| aapi
+  storefront@{ row: 2, column: 2 }
+  catalog@{ row: 4, column: 1 }
+  order@{ row: 4, column: 2 }
+  account@{ row: 4, column: 3 }
 
-  classDef pci stroke:#c0392b,stroke-width:2px
-  classDef public stroke:#2e86c1,stroke-width:2px
-  class orders,accounts pci
+  cf -- origin --> spa
+  capi --> products
+  capi -- search --> pindex
+  products -. "product stream" .-> isync
+  isync -- reindex --> pindex
+  oapi --> orders
+  oapi -. enqueue .-> fq
+  fq -.-> fw
+  fw -- "mark shipped" --> orders
+  aapi --> adb
+
+  customer -- browses --> cf
+  cf -- "REST /api" --> gw
+  gw -- browse --> capi
+  gw -- checkout --> oapi
+  gw -- profile --> aapi
+  oapi -- "price check" --> capi
+  fw -- "decrement stock" --> capi
+  oapi -- "verify identity" --> aapi
+
+  classDef public fill:#16302a,stroke:#3ecf8e,stroke-width:2px
+  classDef pci fill:#3a1e24,stroke:#f0716f,stroke-width:2px
   class catalog public
+  class order,account pci

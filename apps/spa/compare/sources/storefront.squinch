@@ -1,0 +1,97 @@
+// Storefront — a microservices web shop on AWS
+pack aws
+
+person customer "Customer"
+
+system storefront "Storefront" {
+  description: "React SPA on S3 behind CloudFront"
+  icon: aws/cloudfront
+  cdn = aws/cloudfront "CloudFront" { subtitle: "CDN · edge cache" }
+  spa = aws/s3 "React SPA" { subtitle: "S3 static site" }
+  cdn -> spa "origin"
+  layout { direction right }
+}
+
+gateway = aws/api-gateway "Edge Gateway" { subtitle: "API Gateway · REST" }
+
+system catalog "Catalog Service" {
+  description: "Products, browse and search"
+  icon: aws/lambda
+  tags: #public
+  api   = aws/lambda "Catalog API" { subtitle: "Lambda · Node 20" }
+  products = aws/dynamodb "Products" datastore { subtitle: "DynamoDB" }
+  index = aws/opensearch "Product Index" datastore { subtitle: "OpenSearch" }
+  sync  = aws/lambda "Index Sync" { subtitle: "Lambda · stream consumer" }
+  api -> products
+  api -> index "search"
+  products ~> sync "product stream"
+  sync -> index "reindex"
+  layout { rows [api] [products] [sync] [index] }
+}
+
+system orders "Order Service" {
+  description: "Cart, checkout, fulfillment"
+  icon: aws/lambda
+  tags: #pci
+  api    = aws/lambda "Orders API" { subtitle: "Lambda · Node 20" }
+  db     = aws/dynamodb "Orders" datastore { subtitle: "DynamoDB" }
+  queue  = aws/sqs "Fulfillment Queue" { subtitle: "SQS FIFO" }
+  worker = aws/lambda "Fulfillment Worker" { subtitle: "Lambda · batch 10" }
+  api -> db
+  api ~> queue "enqueue"
+  queue ~> worker
+  worker -> db "mark shipped"
+  layout { rows [api] [queue] [worker] [db] }
+}
+
+system accounts "Account Service" {
+  description: "Identity and profiles"
+  icon: aws/lambda
+  tags: #pci
+  api = aws/lambda "Accounts API" { subtitle: "Lambda · Node 20" }
+  db  = aws/rds "Accounts DB" datastore { subtitle: "RDS Postgres 16" }
+  api -> db
+  layout { rows [api] [db] }
+}
+
+customer -> storefront.cdn "browses"
+storefront.cdn -> gateway "REST /api"
+gateway -> catalog.api "browse"
+gateway -> orders.api "checkout"
+gateway -> accounts.api "profile"
+orders.api -> catalog.api "price check"
+orders.worker -> catalog.api "decrement stock"
+orders.api -> accounts.api "verify identity"
+
+view landscape {
+  title "Storefront — landscape"
+  include *
+  color #public green
+  color #pci red
+  layout {
+    rows [customer] [storefront] [gateway] [catalog orders accounts]
+    density spacious
+  }
+  legend {
+    #public "Public"
+    #pci "PCI scope"
+    -> "Request"
+    ~> "Async"
+  }
+}
+
+view full {
+  title "Storefront — full detail"
+  expand *
+  color #public green
+  color #pci red
+  layout {
+    rows [customer] [storefront] [gateway] [catalog orders accounts]
+  }
+  legend {
+    #public "Public"
+    #pci "PCI scope"
+    -> "Request"
+    ~> "Async"
+  }
+}

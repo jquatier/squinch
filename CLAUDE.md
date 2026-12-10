@@ -107,9 +107,9 @@ from `lookbook/README.md` by `scripts/sync-lookbook.ts`. What the documents shar
 — the head's og block, the header nav, the footer's version line, the rail's
 scroll-spy (`src/rail.js`) and the icon and case counts — is written once in
 `site-shell.ts` and substituted at build time for placeholders like
-`<!--site-header-->`; never paste it back into a page. `/compare/` sets one system beside
-five other tools' renders of it; theirs are committed under `compare/` with their
-sources, because the build cannot run five toolchains. Everything the site
+`<!--site-header-->`; never paste it back into a page. `/compare/` sets one system drawn
+in six tools side by side; all six renders, Squinch's included, are committed under
+`compare/` with their sources, because the build cannot run five toolchains. Everything the site
 serves out of `public/` is build output — pack icons (`scripts/sync-packs.ts`),
 the demo videos and the brand marks (`scripts/sync-media.ts`) — gitignored, never
 committed; only `og.png`, `apple-touch-icon.png`, `robots.txt` and `sitemap.xml`

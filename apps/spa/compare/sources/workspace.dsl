@@ -1,90 +1,146 @@
-workspace "Shop" "A microservices storefront" {
+workspace "Storefront" "A microservices web shop on AWS" {
 
     !identifiers hierarchical
+    !impliedRelationships false
 
     model {
         customer = person "Customer"
 
-        web = softwareSystem "Storefront" "React SPA on S3 behind CloudFront" {
-            cdn    = container "CloudFront" "CDN, edge cache" "Amazon CloudFront" "Amazon Web Services - CloudFront"
-            bucket = container "React SPA" "Static site" "Amazon S3" "Amazon Web Services - Simple Storage Service"
-            cdn -> bucket "origin"
+        storefront = softwareSystem "Storefront" "React SPA on S3 behind CloudFront" {
+            cdn = container "CloudFront" "CDN · edge cache" "AWS CloudFront" {
+                tags "Amazon Web Services - CloudFront"
+            }
+            spa = container "React SPA" "S3 static site" "AWS S3" {
+                tags "Amazon Web Services - Simple Storage Service"
+            }
         }
 
-        // A single component with no internals: in C4 that is still a software system.
-        gw = softwareSystem "Edge Gateway" "API Gateway, REST" "Amazon Web Services - API Gateway"
-
-        catalog = softwareSystem "Catalog Service" "Products, browse and search" "Public" {
-            api  = container "Catalog API" "" "Lambda, Node 20" "Amazon Web Services - Lambda"
-            db   = container "Products" "" "DynamoDB" "Amazon Web Services - DynamoDB"
-            idx  = container "Product Index" "" "OpenSearch" "Amazon Web Services - OpenSearch Service"
-            sync = container "Index Sync" "" "Lambda, stream consumer" "Amazon Web Services - Lambda"
-
-            api -> db
-            api -> idx "search"
-            db -> sync "product stream" "" "Async"
-            sync -> idx "reindex"
+        gateway = element "Edge Gateway" "Component" "API Gateway · REST" {
+            tags "Amazon Web Services - API Gateway"
         }
 
-        orders = softwareSystem "Order Service" "Cart, checkout, fulfillment" "PCI" {
-            api    = container "Orders API" "" "Lambda, Node 20" "Amazon Web Services - Lambda"
-            db     = container "Orders" "" "DynamoDB" "Amazon Web Services - DynamoDB"
-            queue  = container "Fulfillment Queue" "" "SQS FIFO" "Amazon Web Services - Simple Queue Service"
-            worker = container "Fulfillment Worker" "" "Lambda, batch 10" "Amazon Web Services - Lambda"
+        # Top of the picture (defined before the services: the exporter writes elements
+        # in the order of their internal ids, which follow definition order)
+        customer -> storefront.cdn "browses"
+        storefront.cdn -> storefront.spa "origin"
+        storefront.cdn -> gateway "REST /api"
+        customer -> storefront "browses"
+        storefront -> gateway "REST /api"
 
-            api -> db
-            api -> queue "enqueue" "" "Async"
-            queue -> worker "" "" "Async"
-            worker -> db "mark shipped"
+        catalog = softwareSystem "Catalog Service" "Products, browse and search" {
+            tags "public"
+            api = container "Catalog API" "Lambda · Node 20" "AWS Lambda" {
+                tags "Amazon Web Services - Lambda"
+            }
+            products = container "Products" "DynamoDB" "AWS DynamoDB" {
+                tags "Amazon Web Services - DynamoDB"
+            }
+            sync = container "Index Sync" "Lambda · stream consumer" "AWS Lambda" {
+                tags "Amazon Web Services - Lambda"
+            }
+            index = container "Product Index" "OpenSearch" "AWS OpenSearch" {
+                tags "Amazon Web Services - OpenSearch Service"
+            }
         }
 
-        accounts = softwareSystem "Account Service" "Identity and profiles" "PCI" {
-            api = container "Accounts API" "" "Lambda, Node 20" "Amazon Web Services - Lambda"
-            db  = container "Accounts DB" "" "RDS Postgres 16" "Amazon Web Services - RDS"
-            api -> db
+        orders = softwareSystem "Order Service" "Cart, checkout, fulfillment" {
+            tags "PCI"
+            api = container "Orders API" "Lambda · Node 20" "AWS Lambda" {
+                tags "Amazon Web Services - Lambda"
+            }
+            db = container "Orders" "DynamoDB" "AWS DynamoDB" {
+                tags "Amazon Web Services - DynamoDB"
+            }
+            queue = container "Fulfillment Queue" "SQS FIFO" "AWS SQS" {
+                tags "Amazon Web Services - Simple Queue Service"
+            }
+            worker = container "Fulfillment Worker" "Lambda · batch 10" "AWS Lambda" {
+                tags "Amazon Web Services - Lambda"
+            }
         }
 
-        // cross-service wiring
-        customer -> web.cdn "browses"
-        web.cdn -> gw "REST /api"
+        accounts = softwareSystem "Account Service" "Identity and profiles" {
+            tags "PCI"
+            api = container "Accounts API" "Lambda · Node 20" "AWS Lambda" {
+                tags "Amazon Web Services - Lambda"
+            }
+            db = container "Accounts DB" "RDS Postgres 16" "AWS RDS" {
+                tags "Amazon Web Services - RDS"
+            }
+        }
 
-        gw -> catalog.api "browse"
-        gw -> orders.api "checkout"
-        gw -> accounts.api "profile"
+        # Inside Catalog Service
+        catalog.api -> catalog.products
+        catalog.api -> catalog.index "search"
+        catalog.products -> catalog.sync "product stream" {
+            tags "async"
+        }
+        catalog.sync -> catalog.index "reindex"
 
+        # Inside Order Service
+        orders.api -> orders.db
+        orders.api -> orders.queue "enqueue" {
+            tags "async"
+        }
+        orders.queue -> orders.worker "" {
+            tags "async"
+        }
+        orders.worker -> orders.db "mark shipped"
+
+        # Inside Account Service
+        accounts.api -> accounts.db
+
+        # Between systems (detail level)
+        gateway -> catalog.api "browse"
+        gateway -> orders.api "checkout"
+        gateway -> accounts.api "profile"
         orders.api -> catalog.api "price check"
         orders.worker -> catalog.api "decrement stock"
         orders.api -> accounts.api "verify identity"
+
+        # Between systems (landscape level, written out because implied relationships are off)
+        gateway -> catalog "browse"
+        gateway -> orders "checkout"
+        gateway -> accounts "profile"
+        orders -> catalog "price check, decrement stock"
+        orders -> accounts "verify identity"
     }
 
     views {
-        systemLandscape "landscape" "Storefront - landscape" {
-            include *
-            autoLayout tb 100 600
+        systemLandscape "landscape" {
+            title "Storefront — landscape"
+            include customer storefront gateway catalog orders accounts
+            autoLayout tb 100 900
         }
 
-        // A container view is scoped to one system, but may include containers of others.
-        container orders "full" "Storefront - full detail" {
-            include customer gw
-            include element.type==container
+        container orders "full" {
+            title "Storefront — full detail"
+            include customer storefront.cdn storefront.spa gateway
+            include catalog.api catalog.products catalog.sync catalog.index
+            include orders.api orders.queue orders.worker orders.db
+            include accounts.api accounts.db
             autoLayout tb 100 900
         }
 
         styles {
-            element "Person" {
-                shape person
+            # Tag colours: green = public, red = PCI (border and title text)
+            element "public" {
+                stroke #43a047
+                color #81c784
             }
             element "PCI" {
-                stroke #d13212
+                stroke #e53935
+                color #ef9a9a
             }
             relationship "Relationship" {
                 style solid
             }
-            relationship "Async" {
+            relationship "async" {
                 style dashed
             }
         }
 
-        theme https://static.structurizr.com/themes/amazon-web-services-2023.01.31/theme.json
+        # Structurizr's bundled AWS theme, served locally by render.sh
+        theme http://127.0.0.1:8765/amazon-web-services-2023.01/theme.json
     }
 }

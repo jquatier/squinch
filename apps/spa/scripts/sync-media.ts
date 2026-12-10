@@ -54,11 +54,6 @@ for (const [from, to] of FILES) copyFileSync(join(assetsDir, from), join(publicD
 // sync already copies both.
 const EXAMPLES: [string, string][] = [
   ["checkout/checkout.round-trip.dark.svg", "checkout-round-trip-dark.svg"],
-  // /compare/ sets these beside five other tools' renders of the same system.
-  // Theirs are committed (apps/spa/compare/img) because the build cannot
-  // regenerate them; ours is the committed example, as ever.
-  ["microservices/microservices.landscape.dark.svg", "compare-squinch-landscape.svg"],
-  ["microservices/microservices.full.dark.svg", "compare-squinch-full.svg"],
 ];
 for (const [from, to] of EXAMPLES)
   copyFileSync(join(root, "examples", from), join(publicDir, to));

@@ -3,60 +3,354 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Storefront — full detail",
+    "output": "full.html",
     "locale": "en",
     "quality_profile": "showcase"
   },
-  "layout": { "mode": "grid", "origin": [90, 80], "cols": 5, "cellW": 150, "cellH": 64, "gapX": 120, "gapY": 100 },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      40,
+      40
+    ],
+    "cols": 5,
+    "gapX": 0,
+    "gapY": 96,
+    "cellW": 175,
+    "cellH": 64
+  },
   "components": [
-    { "id": "customer", "type": "external", "label": "Customer", "row": 1, "col": 0, "size": [150, 64] },
-
-    { "id": "web_cdn", "type": "cloud", "label": "CloudFront", "sublabel": "CDN · edge cache", "row": 2, "col": 0, "size": [150, 64] },
-    { "id": "web_bucket", "type": "frontend", "label": "React SPA", "sublabel": "S3 static site", "brand": "react", "row": 3, "col": 0, "size": [150, 64] },
-
-    { "id": "gw", "type": "cloud", "label": "Edge Gateway", "sublabel": "API Gateway · REST", "row": 2, "col": 1, "size": [150, 64] },
-
-    { "id": "catalog_idx", "type": "database", "label": "Product Index", "sublabel": "OpenSearch", "brand": "opensearch", "row": 0, "col": 2, "size": [150, 64] },
-    { "id": "catalog_api", "type": "backend", "label": "Catalog API", "sublabel": "Lambda · Node 20", "row": 1, "col": 2, "size": [150, 64] },
-    { "id": "catalog_db", "type": "database", "label": "Products", "sublabel": "DynamoDB", "row": 1, "col": 3, "size": [150, 64] },
-    { "id": "catalog_sync", "type": "backend", "label": "Index Sync", "sublabel": "Lambda · stream consumer", "row": 0, "col": 3, "size": [150, 64] },
-
-    { "id": "orders_api", "type": "backend", "label": "Orders API", "sublabel": "Lambda · Node 20", "row": 2, "col": 2, "size": [150, 64] },
-    { "id": "orders_queue", "type": "messagebus", "label": "Fulfillment Queue", "sublabel": "SQS FIFO", "row": 2, "col": 3, "size": [150, 64] },
-    { "id": "orders_worker", "type": "backend", "label": "Fulfillment Worker", "sublabel": "Lambda · batch 10", "row": 2, "col": 4, "size": [150, 64] },
-    { "id": "orders_db", "type": "database", "label": "Orders", "sublabel": "DynamoDB", "row": 3, "col": 3, "size": [150, 64] },
-
-    { "id": "accounts_api", "type": "backend", "label": "Accounts API", "sublabel": "Lambda · Node 20", "row": 4, "col": 2, "size": [150, 64] },
-    { "id": "accounts_db", "type": "database", "label": "Accounts DB", "sublabel": "RDS Postgres 16", "brand": "postgresql", "row": 4, "col": 3, "size": [150, 64] }
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Customer",
+      "sublabel": "person",
+      "icon": "person",
+      "row": 0,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "cloudfront",
+      "type": "cloud",
+      "label": "CloudFront",
+      "sublabel": "CDN · edge cache",
+      "row": 1,
+      "col": 1,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "React SPA",
+      "sublabel": "S3 static site",
+      "row": 1,
+      "col": 3,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "cloud",
+      "label": "Edge Gateway",
+      "sublabel": "API Gateway · REST",
+      "row": 2,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "catalog-api",
+      "type": "backend",
+      "label": "Catalog API",
+      "sublabel": "Lambda · Node 20",
+      "row": 3,
+      "col": 0,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "products",
+      "type": "database",
+      "label": "Products",
+      "sublabel": "DynamoDB",
+      "row": 4,
+      "col": 0,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "index-sync",
+      "type": "backend",
+      "label": "Index Sync",
+      "sublabel": "Lambda · stream consumer",
+      "row": 5,
+      "col": 0,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "product-index",
+      "type": "database",
+      "label": "Product Index",
+      "sublabel": "OpenSearch",
+      "row": 6,
+      "col": 0,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "orders-api",
+      "type": "backend",
+      "label": "Orders API",
+      "sublabel": "Lambda · Node 20",
+      "row": 3,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "fulfillment-queue",
+      "type": "messagebus",
+      "label": "Fulfillment Queue",
+      "sublabel": "SQS FIFO",
+      "row": 4,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "fulfillment-worker",
+      "type": "backend",
+      "label": "Fulfillment Worker",
+      "sublabel": "Lambda · batch 10",
+      "row": 5,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "orders",
+      "type": "database",
+      "label": "Orders",
+      "sublabel": "DynamoDB",
+      "row": 6,
+      "col": 2,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "accounts-api",
+      "type": "backend",
+      "label": "Accounts API",
+      "sublabel": "Lambda · Node 20",
+      "row": 3,
+      "col": 4,
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "accounts-db",
+      "type": "database",
+      "label": "Accounts DB",
+      "sublabel": "RDS Postgres 16",
+      "row": 4,
+      "col": 4,
+      "size": [
+        220,
+        64
+      ]
+    }
   ],
   "boundaries": [
-    { "kind": "region", "label": "Storefront", "wraps": ["web_cdn", "web_bucket"], "pad": 30 },
-    { "kind": "region", "label": "Catalog Service · #public", "wraps": ["catalog_api", "catalog_db", "catalog_idx", "catalog_sync"], "pad": 30 },
-    { "kind": "region", "label": "Order Service · #pci", "wraps": ["orders_api", "orders_db", "orders_queue", "orders_worker"], "pad": 30 },
-    { "kind": "region", "label": "Account Service · #pci", "wraps": ["accounts_api", "accounts_db"], "pad": 30 }
+    {
+      "kind": "region",
+      "label": "Storefront · React SPA on S3 behind CloudFront",
+      "wraps": [
+        "cloudfront",
+        "spa"
+      ],
+      "pad": 40
+    },
+    {
+      "kind": "region",
+      "label": "Catalog Service · public",
+      "wraps": [
+        "catalog-api",
+        "products",
+        "index-sync",
+        "product-index"
+      ],
+      "pad": 40
+    },
+    {
+      "kind": "security-group",
+      "label": "Order Service · PCI",
+      "wraps": [
+        "orders-api",
+        "fulfillment-queue",
+        "fulfillment-worker",
+        "orders"
+      ],
+      "pad": 40
+    },
+    {
+      "kind": "security-group",
+      "label": "Account Service · PCI",
+      "wraps": [
+        "accounts-api",
+        "accounts-db"
+      ],
+      "pad": 40
+    }
   ],
   "connections": [
-    { "from": "customer", "to": "web_cdn", "label": "browses", "labelAt": [165, 343] },
-    { "from": "web_cdn", "to": "web_bucket", "label": "origin", "labelAt": [165, 522] },
-    { "from": "web_cdn", "to": "gw", "label": "REST /api" },
-
-    { "from": "gw", "to": "catalog_api", "label": "browse" },
-    { "from": "gw", "to": "orders_api", "label": "checkout", "labelDx": 30 },
-    { "from": "gw", "to": "accounts_api", "label": "profile" },
-
-    { "from": "catalog_api", "to": "catalog_db" },
-    { "from": "catalog_api", "to": "catalog_idx", "label": "search" },
-    { "from": "catalog_db", "to": "catalog_sync", "label": "product stream", "variant": "dashed" },
-    { "from": "catalog_sync", "to": "catalog_idx", "label": "reindex" },
-
-    { "from": "orders_api", "to": "orders_db" },
-    { "from": "orders_api", "to": "orders_queue", "label": "enqueue", "variant": "dashed" },
-    { "from": "orders_queue", "to": "orders_worker", "variant": "dashed" },
-    { "from": "orders_worker", "to": "orders_db", "label": "mark shipped" },
-
-    { "from": "accounts_api", "to": "accounts_db" },
-
-    { "from": "orders_api", "to": "catalog_api", "label": "price check", "labelDy": -40, "labelDx": -42 },
-    { "from": "orders_worker", "to": "catalog_api", "label": "decrement stock", "fromSide": "top", "toSide": "bottom" },
-    { "from": "orders_api", "to": "accounts_api", "label": "verify identity", "fromSide": "bottom", "toSide": "left" }
+    {
+      "id": "browses",
+      "from": "customer",
+      "to": "cloudfront",
+      "label": "browses",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "origin",
+      "from": "cloudfront",
+      "to": "spa",
+      "label": "origin"
+    },
+    {
+      "id": "rest-api",
+      "from": "cloudfront",
+      "to": "gateway",
+      "label": "REST /api"
+    },
+    {
+      "id": "gw-catalog",
+      "from": "gateway",
+      "to": "catalog-api",
+      "label": "browse",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "gw-orders",
+      "from": "gateway",
+      "to": "orders-api",
+      "label": "checkout"
+    },
+    {
+      "id": "gw-accounts",
+      "from": "gateway",
+      "to": "accounts-api",
+      "label": "profile",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "catalog-products",
+      "from": "catalog-api",
+      "to": "products"
+    },
+    {
+      "id": "catalog-search",
+      "from": "catalog-api",
+      "to": "product-index",
+      "label": "search",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "product-stream",
+      "from": "products",
+      "to": "index-sync",
+      "label": "product stream",
+      "variant": "dashed"
+    },
+    {
+      "id": "reindex",
+      "from": "index-sync",
+      "to": "product-index",
+      "label": "reindex"
+    },
+    {
+      "id": "orders-write",
+      "from": "orders-api",
+      "to": "orders",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "enqueue",
+      "from": "orders-api",
+      "to": "fulfillment-queue",
+      "label": "enqueue",
+      "variant": "dashed"
+    },
+    {
+      "id": "dequeue",
+      "from": "fulfillment-queue",
+      "to": "fulfillment-worker",
+      "variant": "dashed"
+    },
+    {
+      "id": "mark-shipped",
+      "from": "fulfillment-worker",
+      "to": "orders",
+      "label": "mark shipped"
+    },
+    {
+      "id": "accounts-db-rw",
+      "from": "accounts-api",
+      "to": "accounts-db"
+    },
+    {
+      "id": "price-check",
+      "from": "orders-api",
+      "to": "catalog-api",
+      "label": "price check"
+    },
+    {
+      "id": "decrement-stock",
+      "from": "fulfillment-worker",
+      "to": "catalog-api",
+      "label": "decrement stock",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "verify-identity",
+      "from": "orders-api",
+      "to": "accounts-api",
+      "label": "verify identity"
+    }
   ]
 }

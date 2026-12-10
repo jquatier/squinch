@@ -1,28 +1,39 @@
 ---
-title: Storefront — landscape
+title: "Storefront — landscape"
 config:
-  themeVariables:
-    fontSize: 20px
+  layout: grid
   flowchart:
-    rankSpacing: 20
-    nodeSpacing: 110
-    wrappingWidth: 340
+    wrappingWidth: 260
+  grid:
+    rowGap: 110
+    columnGap: 110
 ---
 flowchart TB
-  customer@{ shape: stadium, label: "Customer" }
-  web["<b>Storefront</b><br/>React SPA on S3 behind CloudFront"]
-  gw@{ icon: "logos:aws-api-gateway", form: "square", label: "Edge Gateway<br/>API Gateway · REST", pos: "b", h: 48 }
-  catalog["<b>Catalog Service</b><br/>Products, browse and search<br/>#public"]:::public
-  orders["<b>Order Service</b><br/>Cart, checkout, fulfillment<br/>#pci"]:::pci
-  accounts["<b>Account Service</b><br/>Identity and profiles<br/>#pci"]:::pci
+  customer(["<b>Customer</b><br>person"])
+  storefront["<b>Storefront</b><br>React SPA on S3 behind CloudFront"]
+  gw@{ icon: "logos:aws-api-gateway", form: "rounded", label: "<b>Edge Gateway</b><br>API Gateway · REST" }
+  catalog["<b>Catalog Service</b><br>Products, browse and search<br><i>tag: PUBLIC</i>"]
+  order["<b>Order Service</b><br>Cart, checkout, fulfillment<br><i>tag: PCI</i>"]
+  account["<b>Account Service</b><br>Identity and profiles<br><i>tag: PCI</i>"]
 
-  customer -->|browses| web
-  web -->|REST /api| gw
-  gw -->|browse| catalog
-  gw -->|checkout| orders
-  gw -->|profile| accounts
-  orders -->|price check, decrement stock| catalog
-  orders -->|verify identity| accounts
+  customer@{ row: 1, column: 2 }
+  storefront@{ row: 2, column: 2 }
+  gw@{ row: 3, column: 2 }
+  catalog@{ row: 4, column: 1 }
+  order@{ row: 4, column: 2 }
+  account@{ row: 4, column: 3 }
 
-  classDef pci stroke:#c0392b,stroke-width:2px
-  classDef public stroke:#2e86c1,stroke-width:2px
+  customer -- browses --> storefront
+  storefront -- "REST /api" --> gw
+  gw -- browse --> catalog
+  gw -- checkout --> order
+  gw -- profile --> account
+  order -- "price check,<br>decrement stock" --> catalog
+  order -- "verify identity" --> account
+
+  classDef system fill:#2b2d30,stroke:#9aa4b2,stroke-width:2px
+  classDef public fill:#16302a,stroke:#3ecf8e,stroke-width:2px
+  classDef pci fill:#3a1e24,stroke:#f0716f,stroke-width:2px
+  class storefront system
+  class catalog public
+  class order,account pci

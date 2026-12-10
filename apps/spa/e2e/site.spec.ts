@@ -109,7 +109,7 @@ test("the compare page shows every tool's render, and one switch flips all six",
   await page.goto("/compare/");
   const shown = page.locator(".cmp-shot:visible img");
   await expect(shown).toHaveCount(6);
-  // every picture loaded — ours from public/, theirs hashed by the build
+  // every picture loaded — all six are committed in compare/img and hashed by the build
   for (const img of await shown.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);

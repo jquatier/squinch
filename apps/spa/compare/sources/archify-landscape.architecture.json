@@ -3,25 +3,146 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "Storefront — landscape",
+    "output": "landscape.html",
     "locale": "en",
     "quality_profile": "showcase"
   },
-  "layout": { "mode": "grid", "cols": 4, "cellW": 200, "cellH": 72, "gapX": 110, "gapY": 150 },
+  "layout": {
+    "mode": "grid",
+    "origin": [
+      40,
+      40
+    ],
+    "cols": 5,
+    "gapX": 0,
+    "gapY": 110,
+    "cellW": 220,
+    "cellH": 76
+  },
   "components": [
-    { "id": "customer", "type": "external", "label": "Customer", "row": 1, "col": 0, "size": [200, 72] },
-    { "id": "web", "type": "frontend", "label": "Storefront", "sublabel": "React SPA on S3 + CloudFront", "row": 1, "col": 1, "size": [200, 72] },
-    { "id": "gw", "type": "cloud", "label": "Edge Gateway", "sublabel": "API Gateway · REST", "row": 1, "col": 2, "size": [200, 72] },
-    { "id": "catalog", "type": "backend", "label": "Catalog Service", "sublabel": "Products, browse and search", "tag": "#public", "row": 0, "col": 3, "size": [200, 72] },
-    { "id": "orders", "type": "backend", "label": "Order Service", "sublabel": "Cart, checkout, fulfillment", "tag": "#pci", "row": 1, "col": 3, "size": [200, 72] },
-    { "id": "accounts", "type": "backend", "label": "Account Service", "sublabel": "Identity and profiles", "tag": "#pci", "row": 2, "col": 3, "size": [200, 72] }
+    {
+      "id": "customer",
+      "type": "external",
+      "label": "Customer",
+      "sublabel": "person",
+      "icon": "person",
+      "row": 0,
+      "col": 2,
+      "size": [
+        240,
+        76
+      ]
+    },
+    {
+      "id": "storefront",
+      "type": "frontend",
+      "label": "Storefront",
+      "sublabel": "React SPA on S3 behind CloudFront",
+      "row": 1,
+      "col": 2,
+      "size": [
+        240,
+        76
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "cloud",
+      "label": "Edge Gateway",
+      "sublabel": "API Gateway · REST",
+      "row": 2,
+      "col": 2,
+      "size": [
+        240,
+        76
+      ]
+    },
+    {
+      "id": "catalog",
+      "type": "backend",
+      "label": "Catalog Service",
+      "sublabel": "Products, browse and search",
+      "tag": "public",
+      "row": 3,
+      "col": 0,
+      "size": [
+        240,
+        76
+      ]
+    },
+    {
+      "id": "order",
+      "type": "backend",
+      "label": "Order Service",
+      "sublabel": "Cart, checkout, fulfillment",
+      "tag": "PCI",
+      "row": 3,
+      "col": 2,
+      "size": [
+        240,
+        76
+      ]
+    },
+    {
+      "id": "account",
+      "type": "backend",
+      "label": "Account Service",
+      "sublabel": "Identity and profiles",
+      "tag": "PCI",
+      "row": 3,
+      "col": 4,
+      "size": [
+        240,
+        76
+      ]
+    }
   ],
   "connections": [
-    { "from": "customer", "to": "web", "label": "browses" },
-    { "from": "web", "to": "gw", "label": "REST /api" },
-    { "from": "gw", "to": "catalog", "label": "browse" },
-    { "from": "gw", "to": "orders", "label": "checkout", "labelDx": 30 },
-    { "from": "gw", "to": "accounts", "label": "profile" },
-    { "from": "orders", "to": "catalog", "label": "price check · decrement stock", "labelAt": [1070, 231] },
-    { "from": "orders", "to": "accounts", "label": "verify identity", "labelAt": [1070, 452] }
+    {
+      "id": "browses",
+      "from": "customer",
+      "to": "storefront",
+      "label": "browses"
+    },
+    {
+      "id": "rest-api",
+      "from": "storefront",
+      "to": "gateway",
+      "label": "REST /api"
+    },
+    {
+      "id": "gw-catalog",
+      "from": "gateway",
+      "to": "catalog",
+      "label": "browse",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "gw-order",
+      "from": "gateway",
+      "to": "order",
+      "label": "checkout"
+    },
+    {
+      "id": "gw-account",
+      "from": "gateway",
+      "to": "account",
+      "label": "profile",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "order-catalog",
+      "from": "order",
+      "to": "catalog",
+      "label": "price check · decrement stock"
+    },
+    {
+      "id": "order-account",
+      "from": "order",
+      "to": "account",
+      "label": "verify identity"
+    }
   ]
 }

@@ -1,0 +1,186 @@
+# Storefront — one model, two boards.
+# Root board = full detail. Scenario "landscape" inherits it, deletes the parts
+# (null) and adds system-level connections.
+#
+# Render with D2 0.11.0:
+#   d2 --target='' --scale 0.7 storefront.d2 full.png
+#   d2 --target='scenarios.landscape' storefront.d2 landscape.png
+
+vars: {
+  d2-config: {
+    theme: 200
+    layout-engine: elk
+  }
+  # AWS icons from icons.terrastruct.com. It has no OpenSearch icon, so
+  # Product Index uses its predecessor, Amazon Elasticsearch Service.
+  icons: https://icons.terrastruct.com
+  lambda: ${icons}/aws%2FCompute%2FAWS-Lambda.svg
+  dynamodb: ${icons}/aws%2FDatabase%2FAmazon-DynamoDB.svg
+  rds: ${icons}/aws%2FDatabase%2FAmazon-RDS.svg
+  sqs: ${icons}/aws%2FApplication%20Integration%2FAmazon-Simple-Queue-Service-SQS.svg
+  s3: ${icons}/aws%2FStorage%2FAmazon-Simple-Storage-Service-S3.svg
+  cloudfront: ${icons}/aws%2FNetworking%20&%20Content%20Delivery%2FAmazon-CloudFront.svg
+  apigateway: ${icons}/aws%2FNetworking%20&%20Content%20Delivery%2FAmazon-API-Gateway.svg
+  opensearch: ${icons}/aws%2FAnalytics%2FAmazon-Elasticsearch-Service.svg
+}
+
+classes: {
+  spacer: {
+    label: ""
+    style.opacity: 0
+  }
+  system: {
+    style.font-size: 22
+    style.stroke-width: 2
+  }
+  public: {
+    style.stroke: "#4ade80"
+    style.stroke-width: 4
+  }
+  pci: {
+    style.stroke: "#f87171"
+    style.stroke-width: 4
+  }
+  part: {
+    icon.near: center-left
+    label.near: center-right
+    style.font-size: 16
+  }
+  async: {
+    style.stroke-dash: 6
+  }
+}
+
+title: "Storefront — full detail" {
+  shape: text
+  near: top-center
+  style.font-size: 36
+  style.bold: true
+}
+
+legend: "dashed arrow = async · green border = tagged public · red border = tagged PCI" {
+  shape: text
+  near: bottom-center
+  style.font-size: 18
+}
+
+# The root is a 4 x 3 grid: the top three rows use only the middle column.
+grid-rows: 4
+grid-columns: 3
+horizontal-gap: 150
+vertical-gap: 120
+
+s1.class: spacer
+customer: Customer {shape: person}
+s2.class: spacer
+
+s3.class: spacer
+storefront: "Storefront\nReact SPA on S3 behind CloudFront" {
+  class: system
+  label.near: top-right
+  grid-columns: 2
+  horizontal-gap: 60
+  cloudfront: "CloudFront\nCDN · edge cache" {
+    class: part
+    icon: ${cloudfront}
+  }
+  spa: "React SPA\nS3 static site" {
+    class: part
+    icon: ${s3}
+  }
+  cloudfront -> spa: origin
+}
+s4.class: spacer
+
+s5.class: spacer
+gateway: "Edge Gateway\nAPI Gateway · REST" {
+  class: part
+  label.near: center-center
+  icon: ${apigateway}
+}
+s6.class: spacer
+
+catalog: "Catalog Service\nProducts, browse and search\n[public]" {
+  class: [system; public]
+  label.near: top-left
+  api: "Catalog API\nLambda · Node 20" {class: part; icon: ${lambda}}
+  products: "Products\nDynamoDB" {class: part; icon: ${dynamodb}}
+  sync: "Index Sync\nLambda · stream consumer" {class: part; icon: ${lambda}}
+  index: "Product Index\nOpenSearch" {class: part; icon: ${opensearch}}
+
+  api -> products
+  api -> index: search
+  products -> sync: product stream {class: async}
+  sync -> index: reindex
+}
+
+order: "Order Service\nCart, checkout, fulfillment\n[PCI]" {
+  class: [system; pci]
+  label.near: top-right
+  api: "Orders API\nLambda · Node 20" {class: part; icon: ${lambda}}
+  queue: "Fulfillment Queue\nSQS FIFO" {class: part; icon: ${sqs}}
+  worker: "Fulfillment Worker\nLambda · batch 10" {class: part; icon: ${lambda}}
+  orders: "Orders\nDynamoDB" {class: part; icon: ${dynamodb}}
+
+  api -> orders
+  api -> queue: enqueue {class: async}
+  queue -> worker {class: async}
+  worker -> orders: mark shipped
+}
+
+account: "Account Service\nIdentity and profiles\n[PCI]" {
+  class: [system; pci]
+  label.near: top-right
+  api: "Accounts API\nLambda · Node 20" {class: part; icon: ${lambda}}
+  db: "Accounts DB\nRDS Postgres 16" {class: part; icon: ${rds}}
+
+  api -> db
+}
+
+# Between systems
+customer -> storefront.cloudfront: browses
+storefront.cloudfront -> gateway: REST /api
+gateway -> catalog.api: browse
+gateway -> order.api: checkout
+gateway -> account.api: profile
+order.api -> catalog.api: price check
+order.worker -> catalog.api: decrement stock
+order.api -> account.api: verify identity
+
+scenarios: {
+  landscape: {
+    title.label: "Storefront — landscape"
+    horizontal-gap: 130
+    vertical-gap: 110
+    legend.label: "green border = tagged public · red border = tagged PCI"
+
+    # Closed systems: labels back in the middle of the box.
+    storefront.label.near: center-center
+    catalog.label.near: center-center
+    order.label.near: center-center
+    account.label.near: center-center
+
+    # Close every system: deleting the parts also deletes their connections.
+    storefront.cloudfront: null
+    storefront.spa: null
+    storefront.grid-columns: null
+    catalog.api: null
+    catalog.products: null
+    catalog.sync: null
+    catalog.index: null
+    order.api: null
+    order.queue: null
+    order.worker: null
+    order.orders: null
+    account.api: null
+    account.db: null
+
+    customer -> storefront: browses
+    storefront -> gateway: REST /api
+    gateway -> catalog: browse
+    gateway -> order: checkout
+    gateway -> account: profile
+    order -> catalog: "price check,\ndecrement stock"
+    order -> account: verify identity
+  }
+}
