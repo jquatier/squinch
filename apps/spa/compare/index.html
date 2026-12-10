@@ -92,7 +92,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Archify</th>
-                  <td>89 lines of JSON, two files</td>
+                  <td>91 lines of JSON, two files</td>
                   <td>One file per picture; a node can link to another picture</td>
                   <td>Automatic, or grid cells and pixel offsets set by the agent</td>
                   <td>Colour-coded node kinds</td>
@@ -190,21 +190,21 @@
           <div class="card-head">
             <span class="n">04</span>
             <h2 id="archify-h">Archify</h2>
-            <span class="tag">2.17-dev · agent skill, JSON → HTML</span>
+            <span class="tag">3.3 · agent skill, JSON → HTML</span>
           </div>
           <figure class="cmp-shot" data-view="landscape" style="--well: #020617">
-            <a href="./img/archify-landscape.webp"><img src="./img/archify-landscape.webp" width="1600" height="878" loading="lazy" alt="Archify, landscape: a clean left-to-right spine into a column of three services, colour-coded by kind, with a legend" /></a>
-            <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-landscape.architecture.json">landscape.architecture.json</a>, 27 lines</figcaption>
+            <a href="./img/archify-landscape.webp"><img src="./img/archify-landscape.webp" width="1600" height="996" loading="lazy" alt="Archify, landscape: a clean left-to-right spine into a column of three services, colour-coded by kind, with a legend" /></a>
+            <figcaption>Landscape · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-landscape.architecture.json">landscape.architecture.json</a>, 28 lines</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #020617">
-            <a href="./img/archify-full.webp"><img src="./img/archify-full.webp" width="1600" height="1022" loading="lazy" alt="Archify, full detail: systems as dashed regions, orthogonal wires, colour-coded boxes for each kind of component" /></a>
-            <figcaption>Full detail · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-full.architecture.json">full.architecture.json</a>, 62 lines</figcaption>
+            <a href="./img/archify-full.webp"><img src="./img/archify-full.webp" width="1600" height="1116" loading="lazy" alt="Archify, full detail: systems as outlined regions, orthogonal wires, colour-coded boxes for each kind of component" /></a>
+            <figcaption>Full detail · <a href="https://github.com/jquatier/squinch/blob/main/apps/spa/compare/sources/archify-full.architecture.json">full.architecture.json</a>, 63 lines</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                The other agent skill here. In this run the agent placed the layout itself: it gave every node a grid cell and a size, a validator reported overlaps, and labels were offset in pixels. The agent worked with the validator over several rounds to reach these pictures. Since 3.3, Archify can also place components automatically.
+                The other agent skill here. In this run the agent placed the layout itself: it gave every node a grid cell and a size, a validator reported overlaps, and labels were offset in pixels. The agent worked with the validator over several rounds; in December the same files, plus one field 3.3 requires, rendered again and passed every check. Since 3.3, Archify can also place components automatically.
               </p>
             </div>
             <div>

@@ -4,7 +4,8 @@
   "meta": {
     "title": "Storefront — full detail",
     "locale": "en",
-    "quality_profile": "showcase"
+    "quality_profile": "showcase",
+    "output": "archify-full.html"
   },
   "layout": { "mode": "grid", "origin": [90, 80], "cols": 5, "cellW": 150, "cellH": 64, "gapX": 120, "gapY": 100 },
   "components": [

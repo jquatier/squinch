@@ -4,7 +4,8 @@
   "meta": {
     "title": "Storefront — landscape",
     "locale": "en",
-    "quality_profile": "showcase"
+    "quality_profile": "showcase",
+    "output": "archify-landscape.html"
   },
   "layout": { "mode": "grid", "cols": 4, "cellW": 200, "cellH": 72, "gapX": 110, "gapY": 150 },
   "components": [
