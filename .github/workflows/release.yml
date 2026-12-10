@@ -37,6 +37,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     # A release is a deployment to npm: declaring the environment lists every
     # release in the repo's Deployments panel beside the Pages deploys, each
     # linking to the version it published, and makes a reviewer gate a settings
@@ -120,3 +122,79 @@ jobs:
       # should be published"), so re-running a release does not fail on "you
       # cannot publish over a published version".
       - run: pnpm -r publish --no-git-checks
+
+  # The Awesome Copilot listing (github/awesome-copilot, approved in #6826)
+  # pins a version and a tag, so each release leaves it one behind until
+  # someone bumps it. This opens that bump as a pull request from the
+  # maintainer's fork, the way their CONTRIBUTING.md takes updates to an
+  # approved listing; their bot re-runs the quality gates on it and a
+  # maintainer merges it. scripts/awesome-copilot.mjs makes the edit.
+  #
+  # One branch, `squinch-release`, rebuilt from their main each time: a
+  # release while the last bump is still open updates that pull request
+  # instead of opening a second one.
+  #
+  # It needs AWESOME_COPILOT_TOKEN: a classic personal access token with the
+  # `public_repo` scope, from the account whose fork the pull request comes
+  # from. A fine-grained token cannot open a pull request on a repository its
+  # owner does not own. Without the secret the job says so and passes, so a
+  # release never reddens over a directory listing. It runs after npm on
+  # purpose: the listing installs the published release.
+  awesome-copilot:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.AWESOME_COPILOT_TOKEN }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - id: token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No AWESOME_COPILOT_TOKEN secret, so the Awesome Copilot listing was not bumped to $VERSION. Open that pull request by hand."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.token.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          login="$(gh api user --jq .login)"
+          id="$(gh api user --jq .id)"
+          fork="$login/awesome-copilot"
+          branch=squinch-release
+
+          # The fork, made once and kept level with upstream so the branch
+          # below starts from their main.
+          gh repo fork github/awesome-copilot --clone=false --default-branch-only || true
+          for i in 1 2 3 4 5 6; do gh repo view "$fork" >/dev/null 2>&1 && break; sleep 10; done
+          gh repo sync "$fork" --branch main
+
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${fork}.git" "$RUNNER_TEMP/ac"
+          cd "$RUNNER_TEMP/ac"
+          git checkout -B "$branch"
+          result="$(node "$GITHUB_WORKSPACE/scripts/awesome-copilot.mjs" . "$VERSION")"
+          if [ "$result" = unchanged ]; then
+            echo "::notice::The Awesome Copilot listing is already at $VERSION."
+            exit 0
+          fi
+          git -c user.name="$login" -c user.email="${id}+${login}@users.noreply.github.com" \
+            commit -qam "Update squinch external plugin to $VERSION"
+          git push --force origin "$branch"
+
+          title="Update squinch external plugin to $VERSION"
+          notes="https://github.com/${GITHUB_REPOSITORY}/releases/tag/v${VERSION}"
+          body="$(printf '%s\n\n%s\n' \
+            "Updates the approved squinch listing (#6826) to the [$VERSION release]($notes): version and source.ref in plugins/external.json and the generated .github/plugin/marketplace.json. Nothing else in the listing changes." \
+            "Opened by squinch's release workflow.")"
+          pr="$(gh pr list --repo github/awesome-copilot --author "$login" --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo github/awesome-copilot --title "$title" --body "$body"
+            echo "::notice::Updated https://github.com/github/awesome-copilot/pull/$pr to $VERSION."
+          else
+            gh pr create --repo github/awesome-copilot --base main --head "$login:$branch" --title "$title" --body "$body"
+          fi

@@ -109,3 +109,10 @@ printf 'y\n' | pnpm release <version> --notes-file <file>
 `main` and the tag; give them the Actions link it prints. If the workflow
 fails, no release exists: fix on `main` and cut the next patch number, never
 re-tag.
+
+When the run is green, its last job opens or updates the pull request that
+bumps squinch's Awesome Copilot listing to this version. Give them that link
+too. If the job left a notice that the `AWESOME_COPILOT_TOKEN` secret is
+missing, say the listing still points at the last version and offer the
+commands to open the bump by hand (`node scripts/awesome-copilot.mjs
+<checkout> <version>` makes the edit).

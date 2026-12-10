@@ -197,6 +197,16 @@ the `npm` environment. A green run is a shipped release. A newly created
 publisher expires if it has not published within 48 hours, so (re)create one
 only right before cutting a release.
 
+Last, a second job points the [Awesome Copilot](https://github.com/github/awesome-copilot)
+listing at the new release. That listing pins a version and a tag, so it opens
+(or, if the last one is still open, updates) a pull request from the
+maintainer's fork that changes only those two fields
+([`scripts/awesome-copilot.mjs`](scripts/awesome-copilot.mjs)); their bot runs
+its checks and a maintainer there merges it. It needs the
+`AWESOME_COPILOT_TOKEN` secret, a classic token with the `public_repo` scope
+from the account that owns the fork. Without it the job leaves a notice and
+passes, and the bump is yours to open by hand.
+
 If CI fails, no release exists — fix and release the next patch number.
 
 Once shields.io has indexed npm download stats, uncomment the downloads badge in
