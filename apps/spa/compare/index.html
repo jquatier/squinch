@@ -49,7 +49,9 @@
             <p>
               Each tool got its own agent, which saw neither the others' work
               nor Squinch's render, and was told to do the tool justice.
-              Run in September 2026.
+              Run in September 2026; every claim rechecked in December 2026.
+              Each tag names the version that drew the pictures, and Squinch's
+              are drawn by its current release.
             </p>
             <ul class="cmp-rules">
               <li><b>Two pictures.</b> The <em>landscape</em> — the systems as single boxes — and <em>full detail</em>, with every system opened up. From one model if the tool can.</li>
@@ -63,7 +65,7 @@
           <div class="card-head">
             <span class="n">02</span>
             <h2 id="glance-h">At a glance</h2>
-            <span class="tag">From the runs below</span>
+            <span class="tag">As of December 2026</span>
           </div>
           <div class="cmp-table-scroll">
             <table class="cmp-table">
@@ -83,7 +85,7 @@
                   <th scope="row">Squinch</th>
                   <td>144 lines, seven views</td>
                   <td>Yes — a view is five lines</td>
-                  <td>Relative hints — <code>rows</code>, <code>cols</code>, <code>place</code>, a direction per frame</td>
+                  <td>Relative hints — <code>rows</code>, <code>cols</code>, <code>place</code>, <code>align</code>, edge <code>route</code>s, a direction per frame</td>
                   <td>Bundled</td>
                   <td>Built in</td>
                   <td>One npm package</td>
@@ -91,17 +93,17 @@
                 <tr>
                   <th scope="row">Archify</th>
                   <td>89 lines of JSON, two files</td>
-                  <td>One file per picture; views refocus a picture</td>
-                  <td>Grid cells and pixel offsets, set by the agent</td>
+                  <td>One file per picture; a node can link to another picture</td>
+                  <td>Automatic, or grid cells and pixel offsets set by the agent</td>
                   <td>Colour-coded node kinds</td>
                   <td>Built in</td>
-                  <td>A git clone and Node</td>
+                  <td>An npx skills install and Node</td>
                 </tr>
                 <tr>
                   <th scope="row">Mermaid</th>
                   <td>90 lines, two files</td>
                   <td>One file per picture</td>
-                  <td>Direction and spacing</td>
+                  <td>Direction, spacing and a choice of layouts</td>
                   <td>Icon packs, loaded at render</td>
                   <td>Built in</td>
                   <td>One npm package + headless Chromium</td>
@@ -149,28 +151,28 @@
           <div class="card-head">
             <span class="n">03</span>
             <h2 id="squinch-h">Squinch</h2>
-            <span class="tag">0.8 · one model, seven views</span>
+            <span class="tag">0.26 · one model, seven views</span>
           </div>
           <figure class="cmp-shot" data-view="landscape" style="--well: #161618">
-            <a href="/compare-squinch-landscape.svg"><img src="/compare-squinch-landscape.svg" width="1070" height="582" alt="Squinch, landscape: the customer, storefront and gateway in a column above the three services in one row" /></a>
+            <a href="/compare-squinch-landscape.svg"><img src="/compare-squinch-landscape.svg" width="1104" height="592" alt="Squinch, landscape: the customer, storefront and gateway in a column above the three services in one row" /></a>
             <figcaption>Landscape</figcaption>
           </figure>
           <figure class="cmp-shot" data-view="full" style="--well: #161618">
-            <a href="/compare-squinch-full.svg"><img src="/compare-squinch-full.svg" width="1166" height="1151" loading="lazy" alt="Squinch, full detail: every system opened into a frame, the three services side by side, wires routed at right angles between them" /></a>
+            <a href="/compare-squinch-full.svg"><img src="/compare-squinch-full.svg" width="1224" height="1070" loading="lazy" alt="Squinch, full detail: every system opened into a frame, the three services side by side, wires routed at right angles between them" /></a>
             <figcaption>Full detail</figcaption>
           </figure>
           <div class="cmp-notes">
             <div>
               <h3>What it took</h3>
               <p>
-                One <a href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch">144-line file</a> that also holds five more views. <em>Full detail</em> is the landscape plus one line, <code>expand *</code>.
+                One <a href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch">144-line file</a> that also holds five more views. <em>Full detail</em> is the landscape with <code>include *</code> changed to <code>expand *</code>.
               </p>
             </div>
             <div>
               <h3>Highlights</h3>
               <ul>
                 <li>The three services share a row because the source says so: <code>rows [catalog orders accounts]</code>.</li>
-                <li>Wires turn at right angles and cross no title or label.</li>
+                <li>Wires turn at right angles and cross no label.</li>
                 <li>Name and technology are separate lines; tags are part of the language.</li>
               </ul>
             </div>
@@ -202,7 +204,7 @@
             <div>
               <h3>What it took</h3>
               <p>
-                The other agent skill here. The agent places the layout itself: it gives every node a grid cell and a size, a validator reports overlaps, and labels can be offset in pixels. The agent worked with the validator over several rounds to reach these pictures.
+                The other agent skill here. In this run the agent placed the layout itself: it gave every node a grid cell and a size, a validator reported overlaps, and labels were offset in pixels. The agent worked with the validator over several rounds to reach these pictures. Since 3.3, Archify can also place components automatically.
               </p>
             </div>
             <div>
@@ -216,8 +218,8 @@
             <div>
               <h3>Good to know</h3>
               <ul>
-                <li>Components use seven kinds, told apart by colour, rather than vendor icons.</li>
-                <li>Each picture is its own file, and views refocus a picture on part of the system.</li>
+                <li>Components use seven kinds, told apart by colour, with optional brand badges rather than AWS icons.</li>
+                <li>Each picture is its own file, and since 3.3 a node can link to a more detailed picture.</li>
               </ul>
             </div>
           </div>
@@ -257,6 +259,7 @@
               <ul>
                 <li>Layout follows the direction of calls: Orders calls Catalog, so Catalog sits after it.</li>
                 <li>A component's name and technology share one label, wrapped together.</li>
+                <li>Since Mermaid 12, ELK is the default layout; these pictures used dagre, the default in 11.17.</li>
               </ul>
             </div>
           </div>
@@ -293,8 +296,8 @@
             <div>
               <h3>Good to know</h3>
               <ul>
-                <li>Inside a grid, each edge is drawn as a straight line.</li>
-                <li>Grid cells in a row share one size.</li>
+                <li>With ELK or dagre, edges inside a grid are straight lines; TALA routes them around cells.</li>
+                <li>Cells in a grid row share one height, and in a column one width.</li>
                 <li>Cross-system edges are written once for each picture.</li>
               </ul>
             </div>
