@@ -14,10 +14,24 @@
 // declaration-order dependent and deliberately not "improved" here.
 
 import type { SModel } from "../model/types.js";
+import { DEFAULT_VIEW_TYPE, VIEW_TYPE_SPECS, type ViewType } from "./types.js";
 
 /** A view as a zoom target: what it is called, and the container it looks at.
- *  `flow` is the label of the flow it narrates, when it shows one. */
-export interface NavView { name: string; scope?: string; title?: string; auto?: boolean; flow?: string }
+ *  `flow` is the label of the flow it narrates, when it shows one. `type` is
+ *  which drawing it is (view/types.ts), present when it isn't the default;
+ *  `altitude: false` marks a type with no altitude (`ViewTypeSpec.altitude`),
+ *  which is never a zoom target — it is reached by name, from the view list
+ *  or the Flows menu. Both are data, so the export's runtime decides nothing
+ *  by type name. */
+export interface NavView {
+  name: string; type?: ViewType; altitude?: false;
+  scope?: string; title?: string; auto?: boolean; flow?: string;
+}
+
+/** Whether a view has an altitude: a scope (or none, the top) and cards that
+ *  zoom. A view without one is a drawing of its own, entered by name and left
+ *  by a cut, never by a dive. */
+export const hasAltitude = (v: NavView): boolean => v.altitude !== false;
 
 /**
  * The one card that stands for `inner` inside a view scoped to `outer` — the
@@ -40,8 +54,14 @@ export function stepToward(
 export function navViews(model: Pick<SModel, "views" | "flows">): NavView[] {
   return model.views.map((v) => {
     const f = v.showFlow ? model.flows.find((x) => x.id === v.showFlow) : undefined;
+    const spec = VIEW_TYPE_SPECS[v.type];
+    // A drawing that is its flow is titled by it when it writes no title of
+    // its own (render/drawers.ts), so the bar and the page title say the same.
+    const title = v.title ?? (spec.flow === "one" && v.showFlow ? f?.label ?? v.showFlow : undefined);
     return {
-      name: v.name, scope: v.scope, title: v.title, auto: v.auto,
+      name: v.name, scope: v.scope, title, auto: v.auto,
+      ...(v.type !== DEFAULT_VIEW_TYPE ? { type: v.type } : {}),
+      ...(spec.altitude ? {} : { altitude: false as const }),
       ...(v.showFlow ? { flow: f?.label ?? v.showFlow } : {}),
     };
   });
@@ -66,7 +86,7 @@ export function viewForPath(
   activeView: string | undefined,
   path: string,
 ): NavView | undefined {
-  return views.find((v) => v.scope === path && v.name !== activeView);
+  return views.find((v) => hasAltitude(v) && v.scope === path && v.name !== activeView);
 }
 
 /**
@@ -81,8 +101,14 @@ export function hop(
   activeView: string | undefined,
   target: string,
 ): { dir: "in" | "out"; anchor?: string } {
-  const from = views.find((v) => v.name === activeView)?.scope;
-  const to = views.find((v) => v.name === target)?.scope;
+  const a = views.find((v) => v.name === activeView);
+  const b = views.find((v) => v.name === target);
+  // A sequence shares no cards with any altitude, so a move to or from one
+  // has nothing to dive on: it cuts. (Its heads carry `data-path` for the
+  // click that leaves it, not as anchors.)
+  if ((a && !hasAltitude(a)) || (b && !hasAltitude(b))) return { dir: "in" };
+  const from = a?.scope;
+  const to = b?.scope;
   const down = stepToward(from, to);
   if (down) return { dir: "in", anchor: down };
   const up = stepToward(to, from);
@@ -96,7 +122,7 @@ export function crumbs(
   activeScope: string | undefined,
 ): { label: string; view?: string }[] {
   const trail: { label: string; view?: string }[] = [];
-  const root = views.find((v) => !v.scope);
+  const root = views.find((v) => hasAltitude(v) && !v.scope);
   if (root) trail.push({ label: "landscape", view: root.name });
   if (!activeScope) return trail;
   const parts = activeScope.split(".");
@@ -169,7 +195,8 @@ function afterPrefix(title: string, prefix: string): string {
 export function viewBar(views: NavView[], activeView: string | undefined): ViewBar {
   const active = views.find((v) => v.name === activeView) ?? views[0];
   const paths = views.filter((v) => !v.flow);
-  const home = (paths.find((v) => !v.scope) ?? views.find((v) => !v.scope) ?? views[0])?.name;
+  const home = (paths.find((v) => hasAltitude(v) && !v.scope)
+    ?? views.find((v) => hasAltitude(v) && !v.scope) ?? views[0])?.name;
   if (!active) return { home, atHome: false, segments: [], flows: [] };
 
   // The first-match rule: the first view at a scope stands for that container.

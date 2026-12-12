@@ -5,6 +5,7 @@
 // The load-bearing distinction is structural vs cosmetic: re-ordering rows is
 // not the same event as opening a path into the payment vault, and a reviewer
 // must never have to squint to tell them apart.
+import { VIEW_TYPE_SPECS } from "../view/types.js";
 import type { SModel, SNode, SContainer, SEdge, SZone, SFlow, SView } from "../model/types.js";
 
 export type ChangeKind = "added" | "removed" | "changed";
@@ -379,6 +380,9 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
       exclude: targets(v.exclude),
       expand: [...v.expand].sort(), expandStar: v.expandStar,
       detail: [...v.detail].sort(), context: v.context,
+      // a view drawn from a flow shows that flow's participants and nothing
+      // else, so for it the flow *is* the selection
+      ...(VIEW_TYPE_SPECS[v.type].flow === "one" ? { flow: v.showFlow } : {}),
     });
   // Deliberately loc-free: hints and notes carry source offsets, and every
   // edit above them shifts those. Comparing raw objects would report a
@@ -388,7 +392,8 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
     JSON.stringify({
       title: v.title, theme: v.theme, highlight: [...v.highlight].sort(),
       colors: (v.colors ?? []).map((c) => [c.tag, c.hue]),
-      showFlow: v.showFlow,
+      // where the flow is the selection, it was compared above as structure
+      ...(VIEW_TYPE_SPECS[v.type].flow === "one" ? {} : { showFlow: v.showFlow }),
       legend: !v.legend ? null : "auto" in v.legend ? "auto" : v.legend.entries.map((e) => [e.key, e.label]),
       titleblock: v.titleblock, about: v.about,
       notes: v.notes.map((n) => ({ anchor: n.anchor, text: n.text, style: n.style })),
@@ -416,6 +421,15 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
   for (const [name, b] of bv) {
     const a = av.get(name);
     if (!a) continue;
+    // A different drawing of the same name: one change, said as one. The
+    // fingerprints below compare like with like, so they wait for it.
+    if (b.type !== a.type) {
+      add({
+        kind: "changed", weight: "structural", subject: "view", id: name,
+        detail: `view ${name} type`, before: b.type, after: a.type,
+      });
+      continue;
+    }
     if (visibility(b) !== visibility(a))
       add({
         kind: "changed", weight: "structural", subject: "view", id: name,

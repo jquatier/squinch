@@ -15,9 +15,9 @@ run `squinch render <dir> --sync`, and commit both.
   and a self-warming index. The smallest project here that shows zones.
 - **c4-model/** — the C4 model's own example (c4model.com/example,
   by Simon Brown, CC BY 4.0), redrawn: one model, with its System Context and
-  Container diagrams as two views of one diagram. The container view is
-  scoped to the system, so in the interactive export the system's card zooms
-  into it.
+  Container diagrams as two views of one diagram, and its Dynamic diagram as
+  a `type: sequence` view of one flow. The container view is scoped to the
+  system, so in the interactive export the system's card zooms into it.
 - **storefront/** — C4-style altitudes (SPEC §10.2): a landscape of system cards,
   a zoomed service view with merged edges and a context card, a `#pci`
   highlight view with notes, and a container frame via `expand`.

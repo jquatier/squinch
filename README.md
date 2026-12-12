@@ -96,10 +96,11 @@ drift — see [examples/microservices](examples/microservices) for the source.
 ## The C4 model, in Squinch
 
 Here is the [C4 model's own example](https://c4model.com/example), the
-Internet Banking System, as one Squinch model with two views: its System
-Context diagram and its Container diagram. They are the same diagram at two
-altitudes, so in the interactive export clicking the Internet Banking System
-card zooms into its containers, and the breadcrumb zooms back out. The source
+Internet Banking System, as one Squinch model. Its System Context diagram and
+its Container diagram are the same diagram at two altitudes, so in the
+interactive export clicking the Internet Banking System card zooms into its
+containers, and the breadcrumb zooms back out. A third view draws its Dynamic
+diagram as a sequence, from the same relationships. The source
 is [examples/c4-model](examples/c4-model). The original example and the C4
 model are by Simon Brown, and the example is used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

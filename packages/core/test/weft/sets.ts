@@ -77,6 +77,8 @@ export async function draw(source: Source, opts: { auto?: boolean; right?: boole
   const out: Drawn[] = [];
   for (const original of built.model.views) {
     if (original.auto && !opts.auto) continue;
+    // the architecture layout is what this judges; a sequence has no wires to route
+    if (original.type !== "architecture") continue;
     // a view that already flows rightward is counted where it lives
     if (opts.right && original.layout.direction === "right") continue;
     const view: SView = opts.right ? { ...original, layout: { ...original.layout, direction: "right" } } : original;

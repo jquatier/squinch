@@ -372,6 +372,10 @@ Presentation mode walks the same construct one hop at a time (`flowStep`),
 counted over the hops *visible in that view* rather than the flow's declared
 numbering — a scoped view can lift the opening steps out.
 
+A flow can also be the whole drawing: a view with `type: sequence` draws one
+flow as a sequence diagram, a lifeline per participant and an arrow per step
+(§5 View types). The flow is declared once and drawn either way.
+
 ### Built-in packs
 
 Available without a `pack` statement: `builtin` (`box`, `person` — language
@@ -633,6 +637,77 @@ the rejected alternatives.
   wins), and a tag nothing visible carries is a warning, as with `highlight`.
   A legend can key the tag (`#pci "Card data"`, below); an element-level
   colour is never keyed — a hue name is not a label.
+
+### View types
+
+A view draws the model as boxes and wires unless it says otherwise. It says so
+with an attribute, because which drawing a view is is a fact about the view
+itself, not a statement in its list:
+
+```squinch
+flow checkout "Placing an order" {
+  shopper -> web.app -> orders.api
+  orders.api -> payments
+  orders.api ~> events
+}
+
+view checkout-steps {
+  type: sequence                // the drawing; architecture is the default
+  show flow checkout            // the one flow it draws
+  legend { -> "Request"  ~> "Event" }
+}
+```
+
+| `type:` | draws | needs |
+|---|---|---|
+| `architecture` (default) | the model at the altitude `scope` sets | nothing; may number one flow |
+| `sequence` | one flow: a lifeline per participant, a numbered arrow per step, top to bottom | exactly one `show flow` |
+
+- **A type names a drawing, never a C4 level.** Altitude is `scope` and a
+  filter is `only`. `type: container`, `type: dynamic` and the other level
+  words are errors whose fix is the statement that does that job, so the
+  level taxonomy Squinch replaced cannot come back through this attribute.
+  `deployment` is left free: a deployment map is a drawing, and may be a type.
+- **A sequence view draws one flow, with steps.** None is an error naming the
+  flows there are, an empty flow is an error at the `show flow`, and so is a
+  second `show flow`. In an architecture view a second `show flow` warns and
+  the last still wins, as it silently did before. The view takes its title
+  from the flow's label (else its id) when it writes none.
+- **Arrows keep their edge's meaning.** `<->` points both ways, `--` neither,
+  `~>` is dashed, and an edge's `color:` and `style:` are drawn; a step over a
+  `<->` or `--` edge declared the other way round still reads its label. A
+  step from a node to itself is a loop on its lifeline, so the check's "a
+  self-edge is not drawn" stays quiet for an edge a sequence view walks. A
+  label is set clear of the lifelines its arrow crosses, and a cut one keeps
+  its whole text in a tooltip.
+- **What a type does not draw warns.** A sequence draws exactly the
+  participants its flow names, in order of first appearance, so `scope`,
+  `only`, `include`, `exclude`, `detail`, `expand`, `preview`, `context`,
+  `highlight`, `color`, `note`, `layout` and `show descriptions` each warn
+  "has no effect in a sequence view" with the fix, and none of them counts
+  as part of what the view shows (the diff and the legend check ignore
+  them). `title`, `about`, `theme`, `titleblock` and `legend` work as in any
+  view; the legend keys the arrows it draws and `external`. As in any view, a
+  legend entry the drawing has no mark for is left out, so one block can be
+  pasted into every view.
+- **A typed view is not a place.** The auto view of a system or container is
+  the place a click dives into, so a sequence view cannot take a container's
+  name, and it is not on the zoom path: the view bar files it with the flow
+  views, and moving to or from it is a cut, not a zoom.
+- Participants are drawn as the flow names them: `orders.api` is a lifeline of
+  its own even where the architecture would show it inside `orders`. Presentation
+  mode (§3 Flows) steps through the arrows as it steps through the badges.
+- `type:` is the only view attribute. Any other `key:` in a view is an error
+  (a misspelt `typ:` that only warned would render a different drawing),
+  `type` twice is an error, a quoted value is an error naming the word, and a
+  statement written with a colon (`title: "x"`) is an error naming the
+  statement.
+- Adding a type is a row in the registry (`packages/core/src/view/types.ts`:
+  whether it needs a flow, whether it has an altitude, whether it draws
+  self-edges, which statements it draws), a drawer, and its docs. The
+  checker, navigation, completions, the diff and the CLI read the registry,
+  so none of them names a type. `docs/notes/view-types.md` has the decision
+  and the rejected alternatives.
 
 ### Legend
 
@@ -1075,7 +1150,8 @@ background  = "background" ident ;                     (* a name from the set; �
 expose      = "expose" pathlist ;                       (* v2, not built *)
 
 view        = "view" path "{" { viewstmt } "}" ;
-viewstmt    = "title" string | "theme" ident | "scope" path
+viewstmt    = ident ":" value          (* view attrs: type (architecture|sequence); §5 *)
+            | "title" string | "theme" ident | "scope" path
             | "only" targets
             | "include" targets | "exclude" targets
             | "detail" pathlist | "expand" ( "*" | pathlist )
@@ -1153,6 +1229,11 @@ added, dropped or retyped, a marker or a `ref` changed, each reports on its own
 line. A field's caption and a leaf's `preview:` pick are cosmetic. An edge's
 relationship marks are structure too: `to: one` becoming `to: zero-or-one` is
 a claim about the data changing, as is adding or removing the pair.
+
+A view's `type:` changing is one structural line ("view v type", before and
+after), not a cascade of everything the two drawings disagree on. The flow a
+sequence view draws is part of what it shows, so changing it is structural
+too.
 
 Renames are reported as a removal plus an addition, with a *possible rename*
 note when the icon and neighbours match — a hint, never a silent assumption.
@@ -1378,6 +1459,8 @@ Shipped as a skill for coding agents:
   grammar sketch in §8 says so inline. The one exception is `pack … from`, which
   parses so its warning can name the clause — reading the EBNF alone must not imply
   something works. They are listed at the top of this document.
+- A statement a view's type does not draw warns, naming the type and the fix
+  (§5 View types) — the same rule as any other dropped hint.
 - A construct that was considered and **rejected** is removed from this spec
   outright rather than carried as a "not built" entry; the reasoning lives in
   `docs/notes/` so it stays findable without implying the door is open.

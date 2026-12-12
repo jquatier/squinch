@@ -1516,19 +1516,21 @@ function def(rc: RC, id: string, markup: string): string {
 
 /** One <symbol> per distinct icon used in this render, in stable order. */
 function iconDefs(p: Positioned, rc: RC): string {
-  const used = new Map<string, { pack: string; id: string }>();
-  const note = (icon?: { pack: string; id: string }) => {
-    if (icon) used.set(`${icon.pack}/${icon.id}`, icon);
-  };
-  for (const n of p.nodes) {
-    note(n.icon);
-    note(n.glyph);
-    note(n.badge);
-    for (const prev of n.preview) note(prev);
-  }
-  for (const z of p.zones ?? []) note(z.icon);
+  const icons: (IconRef | undefined)[] = [];
+  for (const n of p.nodes) icons.push(n.icon, n.glyph, n.badge, ...n.preview);
+  for (const z of p.zones ?? []) icons.push(z.icon);
   // an authored `icon:` no leaf uses would otherwise draw a blank <use>
-  for (const f of p.frames) note(f.icon);
+  for (const f of p.frames) icons.push(f.icon);
+  return iconSymbolDefs(icons, rc);
+}
+
+type IconRef = { pack: string; id: string };
+
+/** The <symbol>s for any list of icons — `iconDefs` for a drawing that is not
+ *  a laid-out architecture view. Stable order, one per distinct icon. */
+function iconSymbolDefs(icons: readonly (IconRef | undefined)[], rc: RC): string {
+  const used = new Map<string, IconRef>();
+  for (const icon of icons) if (icon) used.set(`${icon.pack}/${icon.id}`, icon);
   const symbols: string[] = [];
   for (const key of [...used.keys()].sort()) {
     const { pack, id } = used.get(key)!;
@@ -1644,7 +1646,10 @@ function iconPlate(
   );
 }
 
-export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): string {
+/** The emit context for one render: theme, font scale, the faces it used, the
+ *  ids its shared definitions go by, and the background it sits on. Every
+ *  view type draws through one (render/drawers.ts). */
+function makeRC(t: Theme, opts: Pick<RenderOpts, "defsScope" | "collectDefs" | "background"> = {}): RC {
   const rc: RC = {
     t,
     fam: t.font.metrics,
@@ -1661,6 +1666,11 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     rc.background = { name: opts.background, frame: frameFill(opts.background, t), knock: [], dark };
     rc.actorGrad = `${ACTOR_GLASS}${opts.defsScope ?? ""}`;
   }
+  return rc;
+}
+
+export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): string {
+  const rc = makeRC(t, opts);
   const hl = opts.highlight ?? [];
   const byPath = new Map(p.nodes.map((n) => [n.path, n]));
 
@@ -1952,10 +1962,6 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   // Grow the canvas to fit, and shift everything right/down when a note went
   // negative, since an SVG cannot draw left of its own origin.
   let padX = 0, padY = 0, width = p.width;
-  // The header sits above everything, so the body shifts down by its height —
-  // the same padY machinery notes already use for a diagram that grew upward.
-  const hd = headerDims(rc, opts.title, opts.titleblock ?? {}, p.width);
-  let headerH = hd.h ? hd.h + 22 : 0;
   if (opts.notes?.length) {
     // Notes are placed on the body alone. The header and the legend band sit
     // outside it — the body shifts down under one, the other is appended below
@@ -1967,67 +1973,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     height = Math.max(height, Math.ceil(ext.maxY) + (ext.maxY > height ? 8 : 0)) + padY;
   }
 
-  // Chrome — the header above the diagram, the footer band below it — is drawn
-  // in canvas coordinates, not the body's. The body is translated (a note can
-  // push it right and down), and chrome that rode along would slide with it: a
-  // full-width band starting 8px in, a header 8px off the corner.
-  const chrome: string[] = [];
-  const contentH = height;
-  if (headerH) {
-    header(rc, 18, 14, opts.title, opts.titleblock ?? {}, hd, chrome);
-    width = Math.max(width, hd.chipW + 36, hd.w);
-  }
-  // `about` sets under the header, at a measure that follows the canvas: the
-  // canvas widens to the narrowest measure rather than squeezing the prose
-  const about = opts.about ? parseProse(opts.about) : undefined;
-  if (about?.blocks.length) {
-    const f = aboutFont(rc), col = Math.min(ABOUT_MAX, Math.max(ABOUT_MIN, width - 36));
-    const set = setProse(about, col, f), top = 14 + (hd.h ? hd.h + 12 : 0);
-    drawProse(set, 18, top, f, t.muted, rc, chrome);
-    width = Math.max(width, col + 36);
-    headerH = top - 14 + set.height + 19;
-  }
 
-  // The legend band sits under the drawing, under a hairline, and only when
-  // the view draws something its legend names. `legend auto` draws nothing
-  // now (layout says so); a legend never earns its own entries.
-  let bandH = 0;
-  const entries = p.legend && "entries" in p.legend ? p.legend.entries : [];
-  if (entries.length) {
-    const bandY = headerH + contentH;
-    const lg = legendBand(entries, rc, bandY, width);
-    width = lg.w;
-    bandH = lg.h;
-    // Unshifted so the band's ground lands under its entries, and the whole of
-    // chrome lands over the body.
-    chrome.unshift(
-      // over a background the band is the background itself, under its hairline
-      (rc.background ? "" : `<rect x="0" y="${bandY}" width="${width}" height="${bandH}" fill="${t.canvas}"/>`) +
-      `<line x1="0" y1="${bandY}" x2="${width}" y2="${bandY}" stroke="${t.border}" stroke-width="1"/>` +
-      lg.markup,
-    );
-  }
-  height = headerH + contentH + bandH;
-
-  // A view that resolves to nothing laid out to 0×0, and `<svg width="0">` is
-  // not a picture — resvg rejects it outright ("SVG has an invalid size"), so
-  // `render` returned ok and `render -o x.png` then failed. An empty system is
-  // the easy way in: `system p "P" { }` is legal, gets an auto view, and that
-  // view has nothing in it. Emit a real (if blank) canvas instead, so the
-  // output is always a valid image and the *diagnostic* is what tells you the
-  // view is empty.
-  width = Math.max(width, 64);
-  height = Math.max(height, 64);
-
-  const L: string[] = [];
-  // The stamp goes last: three scripts read `width="…" height="…"` as an
-  // adjacent pair off this tag, and everything else reads through `<svg[^>]*`.
-  // Appending leaves the unstamped prefix byte-identical.
-  const stamp = opts.toolVersion ? ` data-squinch="${esc(opts.toolVersion)}"` : "";
-  L.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="${t.font.css}"${stamp}>`,
-  );
-  if (opts.embedFonts !== false) L.push(fontDefs(t, rc.faces));
+  let style: string | undefined;
   {
     // One rule per animate value in use, one keyframe per distinct motion, all
     // inside the single reduced-motion gate. Emission is by fixed order so the
@@ -2088,12 +2035,148 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
         rules.push(`.sq-pulse{animation:sq-pulse 1.8s ease-in-out infinite}`);
         frames.set("sq-pulse", `@keyframes sq-pulse{0%,100%{opacity:1}50%{opacity:.3}}`);
       }
-      L.push(
+      style =
         `<style>@media (prefers-reduced-motion: no-preference){` +
-          rules.join("") + [...frames.values()].join("") + `}</style>`,
-      );
+          rules.join("") + [...frames.values()].join("") + `}</style>`;
     }
   }
+  // Called back after the background's own definition, so a collecting
+  // host's shared map takes them in the order it always has.
+  const defs = (): string[] => {
+    // only when something references it — a diagram of plain nodes should not
+    // carry a gradient it never draws
+    // A collected def comes back "" and lands in the caller's map instead; the
+    // wrapping <defs> is only ours to emit when we are keeping them.
+    const inline: string[] = [];
+    if (p.nodes.some((n) => n.kind === "card" || n.kind === "context-card"))
+      inline.push(def(rc, ACCENT_GRAD, accentGradient()));
+    // Every lit surface shares one gradient and one shadow; a diagram of only
+    // context cards draws neither, and pays for neither.
+    const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
+    if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
+    if (p.nodes.some((n) => n.kind === "person"))
+      inline.push(def(rc, rc.actorGrad, rc.background ? actorGlass(rc.actorGrad, rc.background.dark) : actorGradient(rc.t, rc.actorGrad)));
+    if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
+      inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
+    if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));
+    if (p.nodes.some((n) => n.link)) inline.push(def(rc, "sq-link-css", LINK_CSS));
+    const out = inline.filter(Boolean).map((d) => `<defs>${d}</defs>`);
+    const icons = iconDefs(p, rc);
+    if (icons) out.push(icons);
+    return out;
+  };
+  const entries = p.legend && "entries" in p.legend ? p.legend.entries : [];
+  return composeSVG(rc, {
+    body, underEnd, bodyW: p.width, width, height, padX, padY, legend: entries, style, defs,
+  }, opts);
+}
+
+/** A drawing's body and what the chrome needs to know about it. */
+export interface Drawing {
+  /** The body's markup, in its own coordinates (the header shifts it down). */
+  body: string[];
+  /** Where in `body` the drawing that a background's knock mask covers ends:
+   *  the mask's group closes there, and whatever follows sits on top. */
+  underEnd: number;
+  /** The width the drawing laid itself out to, which the header measures its
+   *  title against — before anything (a note) widened the canvas. */
+  bodyW: number;
+  /** The body's extent, including any shift for content drawn left of or
+   *  above its origin. */
+  width: number;
+  height: number;
+  padX: number;
+  padY: number;
+  /** The legend band's entries; none, no band. */
+  legend: PLegendEntry[];
+  /** A `<style>` the drawing needs, emitted after the fonts. */
+  style?: string;
+  /** The drawing's own definitions, already wrapped, in emission order.
+   *  Called after the background's, so a shared defs map fills in a fixed
+   *  order. */
+  defs: () => string[];
+}
+
+/** The parts of a render every view type shares: the header and `about`, the
+ *  legend band, the background and its knockouts, the fonts, the canvas and
+ *  the version stamp. A view type draws its body; this sets it in the page,
+ *  so a new type gets all of it, and every view of every type agrees on it.
+ */
+export function composeSVG(
+  rc: RC,
+  d: Drawing,
+  opts: Pick<RenderOpts, "title" | "titleblock" | "about" | "embedFonts" | "defsScope" | "toolVersion" | "backgroundBehind">,
+): string {
+  const { t } = rc;
+  const { body, underEnd, padX, padY } = d;
+  let { width } = d;
+  let height: number;
+  // The header sits above everything, so the body shifts down by its height —
+  // the same padY machinery notes already use for a diagram that grew upward.
+  const hd = headerDims(rc, opts.title, opts.titleblock ?? {}, d.bodyW);
+  let headerH = hd.h ? hd.h + 22 : 0;
+  // Chrome — the header above the diagram, the footer band below it — is drawn
+  // in canvas coordinates, not the body's. The body is translated (a note can
+  // push it right and down), and chrome that rode along would slide with it: a
+  // full-width band starting 8px in, a header 8px off the corner.
+  const chrome: string[] = [];
+  const contentH = d.height;
+  if (headerH) {
+    header(rc, 18, 14, opts.title, opts.titleblock ?? {}, hd, chrome);
+    width = Math.max(width, hd.chipW + 36, hd.w);
+  }
+  // `about` sets under the header, at a measure that follows the canvas: the
+  // canvas widens to the narrowest measure rather than squeezing the prose
+  const about = opts.about ? parseProse(opts.about) : undefined;
+  if (about?.blocks.length) {
+    const f = aboutFont(rc), col = Math.min(ABOUT_MAX, Math.max(ABOUT_MIN, width - 36));
+    const set = setProse(about, col, f), top = 14 + (hd.h ? hd.h + 12 : 0);
+    drawProse(set, 18, top, f, t.muted, rc, chrome);
+    width = Math.max(width, col + 36);
+    headerH = top - 14 + set.height + 19;
+  }
+
+  // The legend band sits under the drawing, under a hairline, and only when
+  // the view draws something its legend names. `legend auto` draws nothing
+  // now (layout says so); a legend never earns its own entries.
+  let bandH = 0;
+  const entries = d.legend;
+  if (entries.length) {
+    const bandY = headerH + contentH;
+    const lg = legendBand(entries, rc, bandY, width);
+    width = lg.w;
+    bandH = lg.h;
+    // Unshifted so the band's ground lands under its entries, and the whole of
+    // chrome lands over the body.
+    chrome.unshift(
+      // over a background the band is the background itself, under its hairline
+      (rc.background ? "" : `<rect x="0" y="${bandY}" width="${width}" height="${bandH}" fill="${t.canvas}"/>`) +
+      `<line x1="0" y1="${bandY}" x2="${width}" y2="${bandY}" stroke="${t.border}" stroke-width="1"/>` +
+      lg.markup,
+    );
+  }
+  height = headerH + contentH + bandH;
+
+  // A view that resolves to nothing laid out to 0×0, and `<svg width="0">` is
+  // not a picture — resvg rejects it outright ("SVG has an invalid size"), so
+  // `render` returned ok and `render -o x.png` then failed. An empty system is
+  // the easy way in: `system p "P" { }` is legal, gets an auto view, and that
+  // view has nothing in it. Emit a real (if blank) canvas instead, so the
+  // output is always a valid image and the *diagnostic* is what tells you the
+  // view is empty.
+  width = Math.max(width, 64);
+  height = Math.max(height, 64);
+
+  const L: string[] = [];
+  // The stamp goes last: three scripts read `width="…" height="…"` as an
+  // adjacent pair off this tag, and everything else reads through `<svg[^>]*`.
+  // Appending leaves the unstamped prefix byte-identical.
+  const stamp = opts.toolVersion ? ` data-squinch="${esc(opts.toolVersion)}"` : "";
+  L.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="${t.font.css}"${stamp}>`,
+  );
+  if (opts.embedFonts !== false) L.push(fontDefs(t, rc.faces));
+  if (d.style) L.push(d.style);
   if (rc.background) {
     // Painted behind by the host (`backgroundBehind`), the canvas stays clear.
     if (!opts.backgroundBehind) {
@@ -2116,26 +2199,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       body.unshift(`<g mask="url(#${id})">`);
     }
   } else L.push(`<rect width="${width}" height="${height}" fill="${t.canvas}"/>`);
-  // only when something references it — a diagram of plain nodes should not
-  // carry a gradient it never draws
-  // A collected def comes back "" and lands in the caller's map instead; the
-  // wrapping <defs> is only ours to emit when we are keeping them.
-  const inline: string[] = [];
-  if (p.nodes.some((n) => n.kind === "card" || n.kind === "context-card"))
-    inline.push(def(rc, ACCENT_GRAD, accentGradient()));
-  // Every lit surface shares one gradient and one shadow; a diagram of only
-  // context cards draws neither, and pays for neither.
-  const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
-  if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
-  if (p.nodes.some((n) => n.kind === "person"))
-    inline.push(def(rc, rc.actorGrad, rc.background ? actorGlass(rc.actorGrad, rc.background.dark) : actorGradient(rc.t, rc.actorGrad)));
-  if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
-    inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
-  if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));
-  if (p.nodes.some((n) => n.link)) inline.push(def(rc, "sq-link-css", LINK_CSS));
-  for (const d of inline) if (d) L.push(`<defs>${d}</defs>`);
-  const defs = iconDefs(p, rc);
-  if (defs) L.push(defs);
+  for (const x of d.defs()) L.push(x);
   if (padX || padY || headerH) L.push(`<g transform="translate(${padX}, ${padY + headerH})">`);
   L.push(...body);
   if (padX || padY || headerH) L.push(`</g>`);
@@ -2143,3 +2207,12 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   L.push(`</svg>`);
   return L.join("\n") + "\n";
 }
+
+// The marks a view type other than architecture draws with (render/sequence.ts),
+// so a head card, an arrowhead and a bead there are the very marks drawn here.
+export {
+  esc, box, head, iconTile, iconSymbolDefs, makeRC, def, hatched, hatchPattern,
+  surfaceRect, actorGradient, actorGlass, surfaceGradient, shadowFilter,
+  DASHED, DASHED_CAPS, DIM, R_NODE, R_CARD, PLATE,
+};
+export type { RC };

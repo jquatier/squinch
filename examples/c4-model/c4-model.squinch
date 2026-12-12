@@ -1,6 +1,6 @@
 // The Internet Banking System, the C4 model's own example
-// (c4model.com/example), redrawn in Squinch: its System Context and
-// Container diagrams. The original is CC BY 4.0.
+// (c4model.com/example), redrawn in Squinch: its System Context, Container
+// and Dynamic diagrams. The original is CC BY 4.0.
 //
 // How the C4 abstractions map: a `person` is a Person; a `system` is a
 // Software System, drawn as a card, and the elements inside it are its
@@ -9,8 +9,10 @@
 // A relationship's technology is the edge's `subtitle:`, drawn as a quieter
 // line under its label. C4 writes each element's description inside its
 // box, and so does `show descriptions`.
-// Both diagrams are views of this one model, so nothing is drawn twice, and
-// in the interactive export the first zooms into the second.
+// C4's Dynamic diagram is a flow: the steps are the relationships above,
+// named once in `flow balances`, and `type: sequence` draws them in order.
+// All three diagrams are views of this one model, so nothing is drawn twice,
+// and in the interactive export the first zooms into the second.
 pack aws
 
 person customer "Personal Banking Customer" {
@@ -104,4 +106,27 @@ view containers {
     two stores inside the system, and the people and systems it talks to around it.
   """
   show descriptions
+}
+
+// The one step a C4 Dynamic diagram adds is the order. The flow names the
+// relationships in the order they happen; nothing here is a new fact.
+flow balances "Viewing account balances" {
+  customer -> banking.static
+  customer -> banking.ui -> banking.backend -> banking.db
+  banking.backend -> core
+}
+
+view balances {
+  title "Dynamic: Viewing account balances"
+  type: sequence
+  show flow balances
+  about """
+    The C4 model's Dynamic diagram, drawn as a sequence: the order in which the
+    customer's request moves through the containers. Each arrow is a
+    relationship from the Container diagram, so a change there shows up here.
+  """
+  legend {
+    ->       "Request"
+    external "Outside the bank's system"
+  }
 }

@@ -300,8 +300,8 @@ name and which suit which occasion.
 Read `references/views.md` when the reader wants everything on one page
 (`view full { expand * }`), a landscape card that names what a system is made
 of (`preview`), a request's path numbered hop by hop (a top-level `flow`, shown
-with `show flow <id>`), descriptions drawn inside the boxes (`show
-descriptions`), or a `titleblock` chip of version, commit and owner.
+with `show flow <id>`) or drawn down the page (`type: sequence`), descriptions
+inside the boxes (`show descriptions`), or a `titleblock` of version and owner.
 
 Grouping vs. nesting: `include *` shows only *top-level* entities, so wrapping
 several services in a parent `system` purely to group them collapses them into
