@@ -99,15 +99,15 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="584" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="613" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="603" y="50" width="20" height="20"/></g>
-<text x="642" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
+<circle cx="616" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="606" y="50" width="20" height="20"/></g>
+<text x="648" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
 </g>
 <g data-path="reviewer" data-kind="person">
 <rect x="792" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="821" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="811" y="50" width="20" height="20"/></g>
-<text x="850" y="65" font-size="13" font-weight="500" fill="#111111">Support lead</text>
+<circle cx="824" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="814" y="50" width="20" height="20"/></g>
+<text x="856" y="65" font-size="13" font-weight="500" fill="#111111">Support lead</text>
 </g>
 <g data-path="app.web" data-kind="leaf">
 <rect x="604" y="188" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>

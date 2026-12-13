@@ -55,9 +55,9 @@
 </g>
 <g data-path="shop.user" data-kind="person">
 <rect x="264" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="293" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="283" y="50" width="20" height="20"/></g>
-<text x="322" y="65" font-size="13" font-weight="500" fill="#111111">shopper</text>
+<circle cx="296" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="286" y="50" width="20" height="20"/></g>
+<text x="328" y="65" font-size="13" font-weight="500" fill="#111111">shopper</text>
 </g>
 <g data-path="shop.api" data-kind="leaf">
 <rect x="264" y="168" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>

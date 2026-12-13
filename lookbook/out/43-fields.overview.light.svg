@@ -121,9 +121,9 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="440" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="469" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="459" y="50" width="20" height="20"/></g>
-<text x="498" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
+<circle cx="472" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="462" y="50" width="20" height="20"/></g>
+<text x="504" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
 </g>
 <g data-path="crm" data-kind="context-card" opacity="0.75">
 <rect x="276" y="806" width="200" height="96" rx="8" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1.5" stroke-dasharray="4 3"/>

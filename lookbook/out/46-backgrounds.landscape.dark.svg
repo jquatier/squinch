@@ -50,15 +50,15 @@
 </g>
 <g data-path="photographer" data-kind="person">
 <rect x="268" y="32" width="200" height="56" rx="8" fill="url(#sq-actor-glass)" filter="url(#sq-shadow)"/>
-<circle cx="297" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="287" y="50" width="20" height="20"/></g>
-<text x="326" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Photographer</text>
+<circle cx="300" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="290" y="50" width="20" height="20"/></g>
+<text x="332" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Photographer</text>
 </g>
 <g data-path="viewer" data-kind="person">
 <rect x="36" y="164" width="120" height="56" rx="8" fill="url(#sq-actor-glass)" filter="url(#sq-shadow)"/>
-<circle cx="65" cy="192" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="55" y="182" width="20" height="20"/></g>
-<text x="94" y="197" font-size="13" font-weight="500" fill="#EDEDEA">Viewer</text>
+<circle cx="68" cy="192" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="58" y="182" width="20" height="20"/></g>
+<text x="100" y="197" font-size="13" font-weight="500" fill="#EDEDEA">Viewer</text>
 </g>
 <g data-path="cdn" data-kind="leaf">
 <rect x="36" y="312" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

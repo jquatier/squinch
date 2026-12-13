@@ -30,9 +30,9 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="240" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="269" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="259" y="50" width="20" height="20"/></g>
-<text x="298" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
+<circle cx="272" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="262" y="50" width="20" height="20"/></g>
+<text x="304" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
 </g>
 <g data-path="events" data-kind="leaf">
 <rect x="36" y="296" width="280" height="160" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

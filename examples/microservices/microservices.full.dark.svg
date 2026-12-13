@@ -98,9 +98,9 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="592" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="621" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="611" y="50" width="20" height="20"/></g>
-<text x="650" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
+<circle cx="624" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="614" y="50" width="20" height="20"/></g>
+<text x="656" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
 </g>
 <g data-path="gw" data-kind="leaf">
 <rect x="620" y="430" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

@@ -54,9 +54,9 @@
 </g>
 <g data-path="dev" data-kind="person">
 <rect x="32" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="61" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="51" y="50" width="20" height="20"/></g>
-<text x="90" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Developers</text>
+<circle cx="64" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="54" y="50" width="20" height="20"/></g>
+<text x="96" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Developers</text>
 </g>
 <g data-path="gh" data-kind="leaf">
 <rect x="52" y="160" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

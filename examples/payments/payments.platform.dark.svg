@@ -80,9 +80,9 @@
 </g>
 <g data-path="shopper" data-kind="person">
 <rect x="184" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="213" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="203" y="50" width="20" height="20"/></g>
-<text x="242" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
+<circle cx="216" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="206" y="50" width="20" height="20"/></g>
+<text x="248" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
 </g>
 <g data-path="stripe" data-kind="leaf">
 <rect x="36" y="400" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>

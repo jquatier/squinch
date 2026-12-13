@@ -73,9 +73,10 @@ export function titleCut(lines: string[], text: string): boolean {
 
 /** Text room at each kind's widest tier, for the check that warns when a label
  *  will really be cut. `test/long-labels.test.ts` holds them to what the renderer
- *  draws: a leaf or person is 320 less its plate and padding, a card 320 less
- *  its plate, inset and glyph chip. */
-export const WIDEST_TITLE_ROOM = { leaf: 244, person: 250, card: 202 } as const;
+ *  draws: a leaf or person is 320 less its plate and padding (a person's disc
+ *  sits in the plate's column), a card 320 less its plate, inset and glyph
+ *  chip. */
+export const WIDEST_TITLE_ROOM = { leaf: 244, person: 244, card: 202 } as const;
 
 /** Whether a label survives its kind's widest box: two lines for a leaf or
  *  person, one for a card. */

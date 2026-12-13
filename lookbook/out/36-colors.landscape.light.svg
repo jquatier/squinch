@@ -31,9 +31,9 @@
 <g data-path="user" data-kind="person">
 <rect x="72" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
 <clipPath id="sq-clip-8-160-56"><rect x="0" y="0" width="160" height="56" rx="8"/></clipPath><g transform="translate(72,32)" clip-path="url(#sq-clip-8-160-56)"><rect x="0" y="0" width="3" height="56" fill="#B04A8A"/></g>
-<circle cx="101" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="91" y="50" width="20" height="20"/></g>
-<text x="130" y="65" font-size="13" font-weight="500" fill="#111111">Shopper</text>
+<circle cx="104" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="94" y="50" width="20" height="20"/></g>
+<text x="136" y="65" font-size="13" font-weight="500" fill="#111111">Shopper</text>
 </g>
 <path d="M76 268 V272 A8 8 0 0 0 84 280 H220 A8 8 0 0 0 228 272 V268 Z" fill="#E9E9E6" filter="url(#sq-shadow)"/><path d="M76 268 V272 A8 8 0 0 0 84 280 H220 A8 8 0 0 0 228 272 V268" fill="none" stroke="#BDBDB8" stroke-width="1"/><path d="M64.25 268 A8 8 0 0 0 72 274 H232 A8 8 0 0 0 239.75 268 Z" fill="#F3F3F1" filter="url(#sq-shadow)"/><path d="M64.25 268 A8 8 0 0 0 72 274 H232 A8 8 0 0 0 239.75 268" fill="none" stroke="#BDBDB8" stroke-width="1"/>
 <g data-path="web" data-kind="card">

@@ -135,7 +135,9 @@ it gets none of the marks that imply one.
   never changes: it is the inverse of the chip on purpose, so it is the mark
   that yields.
 - **Actor tile** (`person`): height `56`, filled rather than outlined and with
-  no border at all, holding a `34` round avatar. The human who starts the story
+  no border at all, holding a `34` round avatar centred in the column a leaf's
+  `40` tile takes, so its name starts where a leaf's does and an actor over a
+  service reads as one column of marks and one of names. The human who starts the story
   should read as a different sort of thing before the icon is read, and shape
   is the fastest way to say so.
 - **System card** (collapsed container): height `96`. A `3px` spine down the
@@ -151,10 +153,10 @@ it gets none of the marks that imply one.
 - **Detailed card** (`preview <path>`, SPEC §5): the same card, taller, never
   wider. The head keeps its `66`, so the two altitudes of one card line up
   head to head in a rank. Under it, one `32` row per previewed child (up to
-  three), each under a hairline in the shelf's tone: a `22` plate holding the
-  child's mark at `16`, its name at 12/500 in ink, then its caption at 11
+  three), each under a hairline in the shelf's tone: a `22` plate in the head's
+  own icon column, holding the child's mark at `16`, its name at 12/500 in ink, then its caption at 11
   in `faint` on the same baseline — a leaf's `subtitle:`, a container's
-  `description:`. The shelf stays — `+N more` and the domain chip when there
+  `description:`. The shelf stays — `+N more`, in the rows' column, and the domain chip when there
   are any, a bare base when not, so a rank of detailed cards lines up along the
   bottom — and carries no chips: the rows have named them. Three rows and the
   shelf make `192`, exactly twice the small card. Wires

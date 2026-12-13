@@ -810,7 +810,10 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // A disc, not a plate: round is the oldest shorthand for a person, and it
   // keeps the actor legible where the icon is a generic silhouette.
   // showing its description, the disc moves up beside the name, as a plate does
-  const r = 17, cx = n.x + PAD + r, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
+  // The disc sits centred in the column a leaf's 40 plate takes, and the name
+  // starts where a leaf's does: an actor over a service reads as one column of
+  // marks and one of names, not two that miss by six pixels.
+  const r = 17, cx = n.x + PAD + PLATE / 2, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
   L.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.plate}"/>`);
   // The mark goes on the disc bare — `iconPlate` would draw the monochrome
   // branch's own rounded square inside it, and a square plate centred in a
@@ -826,7 +829,7 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
     L.push(`</g>`);
     return;
   }
-  const tx = n.x + PAD + r * 2 + PAD;
+  const tx = n.x + PAD + PLATE + PAD;
   const maxLabel = n.w - (tx - n.x) - PAD;
   // a name and nothing under it: an actor tile carries no caption line
   const lines = titleLines(n.label, maxLabel, rc.fx(13), "500", rc.fam);
@@ -996,7 +999,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
       const top = CARD_HEAD_H + i * ROW_H;
       const ry = n.y + top;
       L.push(inCard(`<line x1="3" y1="${top}" x2="${n.w}" y2="${top}" stroke="${t.shelfLine}" stroke-width="1"/>`));
-      const rpx = n.x + CARD_INSET + 4;
+      // the plates stand in the head's own icon column, so tile and rows
+      // share one left edge
+      const rpx = px;
       L.push(`<rect x="${rpx}" y="${ry + 5}" width="${ROW_PLATE}" height="${ROW_PLATE}" rx="4" fill="${t.plate}"/>`);
       L.push(iconPlate(r.icon, rpx + 3, ry + 8, 16, rc, ctx));
       const lx = rpx + ROW_PLATE + 10;
@@ -1017,7 +1022,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // Shelf contents. The bed itself went down with the surface, above.
   if (hasShelf) {
     const sy = n.y + n.h - SHELF_H;
-    let ix = n.x + CARD_INSET;
+    // Under rows, `+N more` is the list's last line and keeps their column;
+    // a shelf of chips keeps the shelf's own inset.
+    let ix = rows.length ? px : n.x + CARD_INSET;
     // the rows have already named these; the chips would say it twice
     for (const icon of rows.length ? [] : n.preview) {
       L.push(iconPlate(icon, ix, sy + 7, 16, rc, ctx));

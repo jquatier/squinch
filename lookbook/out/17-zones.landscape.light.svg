@@ -36,9 +36,9 @@
 </g>
 <g data-path="ops" data-kind="person">
 <rect x="280" y="64" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="309" cy="92" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="299" y="82" width="20" height="20"/></g>
-<text x="338" y="97" font-size="13" font-weight="500" fill="#111111">Operators</text>
+<circle cx="312" cy="92" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="302" y="82" width="20" height="20"/></g>
+<text x="344" y="97" font-size="13" font-weight="500" fill="#111111">Operators</text>
 </g>
 <g data-path="erp" data-kind="leaf">
 <rect x="72" y="60" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>

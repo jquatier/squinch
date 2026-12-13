@@ -57,9 +57,9 @@
 </g>
 <g data-path="ops" data-kind="person">
 <rect x="176" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="205" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="195" y="50" width="20" height="20"/></g>
-<text x="234" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Operator</text>
+<circle cx="208" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="198" y="50" width="20" height="20"/></g>
+<text x="240" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Operator</text>
 </g>
 <g data-path="ledger" data-kind="context-card" opacity="0.75">
 <rect x="148" y="584" width="280" height="96" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>

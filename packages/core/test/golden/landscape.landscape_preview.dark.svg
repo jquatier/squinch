@@ -26,9 +26,9 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="112" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="141" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="131" y="50" width="20" height="20"/></g>
-<text x="170" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
+<circle cx="144" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="134" y="50" width="20" height="20"/></g>
+<text x="176" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
 </g>
 <path d="M56 240 V244 A8 8 0 0 0 64 252 H320 A8 8 0 0 0 328 244 V240 Z" fill="#1B1B1E" filter="url(#sq-shadow)"/><path d="M56 240 V244 A8 8 0 0 0 64 252 H320 A8 8 0 0 0 328 244 V240" fill="none" stroke="#33333A" stroke-width="1"/><path d="M44.25 240 A8 8 0 0 0 52 246 H332 A8 8 0 0 0 339.75 240 Z" fill="#202023" filter="url(#sq-shadow)"/><path d="M44.25 240 A8 8 0 0 0 52 246 H332 A8 8 0 0 0 339.75 240" fill="none" stroke="#33333A" stroke-width="1"/>
 <g data-path="web" data-kind="card">
@@ -56,17 +56,17 @@
 <rect x="275" y="306" width="26" height="26" rx="5" fill="#212124" stroke="#3B3B40" stroke-width="1"/>
 <g color="#9C9B94"><use href="#sq-sys-code" x="280" y="311" width="16" height="16"/></g>
 <g transform="translate(72,296)" clip-path="url(#sq-cardclip-240-192)"><line x1="3" y1="66" x2="240" y2="66" stroke="#2E2E33" stroke-width="1"/></g>
-<rect x="87" y="367" width="22" height="22" rx="4" fill="#2F2F34"/>
-<clipPath id="clip-sq-aws-api-gateway-90-370-16"><rect x="90" y="370" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-90-370-16)"><use href="#sq-aws-api-gateway" x="90" y="370" width="16" height="16"/></g>
-<text x="119" y="382" font-size="12" font-weight="500" fill="#EDEDEA">API Gateway</text>
+<rect x="89" y="367" width="22" height="22" rx="4" fill="#2F2F34"/>
+<clipPath id="clip-sq-aws-api-gateway-92-370-16"><rect x="92" y="370" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-92-370-16)"><use href="#sq-aws-api-gateway" x="92" y="370" width="16" height="16"/></g>
+<text x="121" y="382" font-size="12" font-weight="500" fill="#EDEDEA">API Gateway</text>
 <g transform="translate(72,296)" clip-path="url(#sq-cardclip-240-192)"><line x1="3" y1="98" x2="240" y2="98" stroke="#2E2E33" stroke-width="1"/></g>
-<rect x="87" y="399" width="22" height="22" rx="4" fill="#2F2F34"/>
-<clipPath id="clip-sq-aws-lambda-90-402-16"><rect x="90" y="402" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-90-402-16)"><use href="#sq-aws-lambda" x="90" y="402" width="16" height="16"/></g>
-<text x="119" y="414" font-size="12" font-weight="500" fill="#EDEDEA">API Handlers</text>
+<rect x="89" y="399" width="22" height="22" rx="4" fill="#2F2F34"/>
+<clipPath id="clip-sq-aws-lambda-92-402-16"><rect x="92" y="402" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-92-402-16)"><use href="#sq-aws-lambda" x="92" y="402" width="16" height="16"/></g>
+<text x="121" y="414" font-size="12" font-weight="500" fill="#EDEDEA">API Handlers</text>
 <g transform="translate(72,296)" clip-path="url(#sq-cardclip-240-192)"><line x1="3" y1="130" x2="240" y2="130" stroke="#2E2E33" stroke-width="1"/></g>
-<rect x="87" y="431" width="22" height="22" rx="4" fill="#2F2F34"/>
-<clipPath id="clip-sq-aws-dynamodb-90-434-16"><rect x="90" y="434" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-90-434-16)"><use href="#sq-aws-dynamodb" x="90" y="434" width="16" height="16"/></g>
-<text x="119" y="446" font-size="12" font-weight="500" fill="#EDEDEA">Orders Table</text>
+<rect x="89" y="431" width="22" height="22" rx="4" fill="#2F2F34"/>
+<clipPath id="clip-sq-aws-dynamodb-92-434-16"><rect x="92" y="434" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-92-434-16)"><use href="#sq-aws-dynamodb" x="92" y="434" width="16" height="16"/></g>
+<text x="121" y="446" font-size="12" font-weight="500" fill="#EDEDEA">Orders Table</text>
 </g>
 <g><rect x="164" y="103" width="56" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="116" text-anchor="middle" font-size="11" fill="#9C9B94">browses</text></g>
 <g><rect x="172" y="259" width="40" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="192" y="272" text-anchor="middle" font-size="11" fill="#9C9B94">REST</text></g>

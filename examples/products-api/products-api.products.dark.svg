@@ -47,9 +47,9 @@
 </g>
 <g data-path="shopper" data-kind="person">
 <rect x="112" y="36" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="141" cy="64" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="131" y="54" width="20" height="20"/></g>
-<text x="170" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
+<circle cx="144" cy="64" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="134" y="54" width="20" height="20"/></g>
+<text x="176" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
 </g>
 <g data-path="cdn" data-kind="leaf">
 <rect x="400" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
