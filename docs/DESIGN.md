@@ -233,12 +233,16 @@ it gets none of the marks that imply one.
   a trunk's shared port carries it once.
 - **Async dashes** are `4 7` with round caps — beads on a string rather than
   chopped line. Each cap adds half the stroke to a dash, so at 1.5px the beads
-  read as about 5.5 on, 5.5 off; dotted and `packets` keep butt caps, or a 3px
-  gap would close. The drift animation's offset must then be a whole number of
+  read as about 5.5 on, 5.5 off. Every pattern is round-capped: dotted is
+  `0.01 4.99` at 2px, so each near-zero dash draws as a round dot, and
+  `packets` are `5 19` capsules at 2.4px riding a faint 1px rail (the route at
+  28% opacity). The drift animation's offset must then be a whole number of
   dash *periods* (4+7 = 11 — caps do not move the period) or the pattern jumps
   each time it loops, so one shared keyframe uses the LCM of the periods it
   serves (dashed 11, dotted 5 → 55) and the durations are derived from the px/s
-  the vocabulary promises. Adding a pattern means revisiting that number.
+  the vocabulary promises: `flow`/`reverse` 16, `slow` 7, `fast` 40. `packets`
+  has its own keyframe, one 24px period every 0.8s (30 px/s). Adding a pattern
+  means revisiting those numbers.
 - **Edge labels**: pill chips (11px, surface bg, radius 2, 1px border) with a canvas
   halo — a label never sits raw on a line, and never collides with another chip.
   Placement: space is **reserved at layout** — a label is an item in the row
@@ -257,15 +261,22 @@ it gets none of the marks that imply one.
   bar: `reverse` (a response flowing against the arrow), `slow`/`fast`
   (cadence as meaning), `packets` (sparse dashes — discrete messages, not a
   stream), `pulse` (the whole edge breathes; a heartbeat or healthcheck), and
-  `comet` (a `3.5`px dot in the edge colour rides the route — a single request
+  `comet` (a `3.2`px dot in the edge colour with a smooth tapering streak rides
+  the route, and a thin ring opens at the target as it lands — a single request
   making its way through, and the only motion available to a plain solid call).
+  `pulse` is a heartbeat: two quick beats over 1.6s, then rest at half strength.
   The comet travels at the same constant `150`px/s the dash values hold to, but
   it cannot get that from a shared keyframe: duration is length ÷ speed, per
-  edge. Below roughly `60`px a floor of `0.4`s takes over and a very short edge
-  runs slightly fast — the one place motion here is not constant-speed, taken
-  deliberately because the alternative was silently drawing nothing where the
-  author asked for a comet. One value per edge; anything marquee-like stays
-  out.
+  edge. The trip takes the first 72% of the cycle and the rest is a pause, so
+  each trip reads as one request. The streak is ten stacked dashes of the
+  route itself (`pathLength` 1000, so dash units match the head's
+  offset-distance), longest thinnest, all ending under the head: it bends with
+  every corner and never steps the way a row of dots does. The ring runs on the
+  same cycle so it stays in step. Below roughly `60`px a
+  floor of `0.4`s takes over and a very short edge runs slightly fast — the one
+  place motion here is not constant-speed, taken deliberately because the
+  alternative was silently drawing nothing where the author asked for a comet.
+  One value per edge; anything marquee-like stays out.
 
 ## 5. Containers, zones, notes, chrome
 

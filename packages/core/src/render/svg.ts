@@ -22,6 +22,16 @@ const PAD = 12;
 /** comet travel speed. Fast enough to read as motion on a short hop, slow
  *  enough that a long cross-diagram edge is not a bullet. */
 const COMET_PX_S = 150;
+/** The share of a comet's cycle spent travelling. The rest is a pause with
+ *  nothing on the wire, so each trip reads as one request rather than an
+ *  endless loop; the speed while travelling is still COMET_PX_S. */
+const COMET_TRAVEL = 0.72;
+/** The comet's tail: one continuous streak drawn as stacked dashes on the
+ *  route itself, each ending at the head. The longest is the thinnest, so
+ *  together they taper smoothly, and because they are dashes of the route they
+ *  bend with every corner instead of stepping like a row of dots. */
+const COMET_STREAK_LAYERS = 10;
+const COMET_STREAK_PX = 44;
 /** Duration floor. Below roughly 60px the constant-speed rule would produce a
  *  twitch rather than a journey, so very short edges run slightly fast — the
  *  one place in this renderer where px/s is not constant, and a deliberate
@@ -39,6 +49,17 @@ const R_EDGE = 8;
  *  caps: round ones would close a 3px gap entirely. */
 const DASHED = "4 7";
 const DASHED_CAPS = ' stroke-linecap="round"';
+/** Dotted: round dots, one every 5px. A near-zero dash with a round cap is a
+ *  dot the width of the stroke, so dotted draws a touch heavier (2px) to keep
+ *  the dots as present as the beads of a dashed line. The period stays 5, the
+ *  number the shared drift keyframe is built on. */
+const DOTTED = "0.01 4.99";
+const DOTTED_EXTRA = 0.5;
+/** packets: rounded capsules (5 on, 19 off, round caps) riding a faint rail
+ *  of the same route, so the path reads even between messages. Period 24. */
+const PACKETS = "5 19";
+const PACKETS_EXTRA = 0.9;
+const RAIL_OPACITY = "0.28";
 const DIM = "0.35";
 
 export interface RenderOpts {
@@ -530,8 +551,6 @@ function markAt(p: { x: number; y: number }, q: { x: number; y: number }, kind: 
     + (ring === undefined ? "" : `<circle cx="${p.x + dx * ring}" cy="${p.y + dy * ring}" r="${RING_R}" fill="none" stroke="${col}" stroke-width="1.5"/>`);
 }
 
-/** class per animate value — `sq-flow` predates the vocabulary and keeps its
- *  name so flow-only output stays byte-identical to every committed render */
 /** Stroke class per animate value. Partial on purpose: `comet` animates a
  *  separate travelling element and leaves the stroke alone, so it has no entry
  *  and the lookup must be allowed to miss. */
@@ -1155,10 +1174,11 @@ function swatch(sw: LegendSwatch, x: number, cy: number, rc: RC): string {
     case "arrow": {
       const async = sw.arrow === "~>";
       const col = async ? t.asyncEdge : t.edge;
-      const pattern = sw.style === "dashed" ? DASHED : sw.style === "dotted" ? "2 3" : undefined;
-      const dash = pattern ? ` stroke-dasharray="${pattern}"${pattern === DASHED ? DASHED_CAPS : ""}` : "";
+      const pattern = sw.style === "dashed" ? DASHED : sw.style === "dotted" ? DOTTED : undefined;
+      const dash = pattern ? ` stroke-dasharray="${pattern}"${DASHED_CAPS}` : "";
       const a = { x, y: cy }, b = { x: x + SWATCH_W, y: cy };
-      return `<line x1="${a.x}" y1="${cy}" x2="${b.x}" y2="${cy}" stroke="${col}" stroke-width="1.5"${dash}/>` +
+      const w = pattern === DOTTED ? 1.5 + DOTTED_EXTRA : 1.5;
+      return `<line x1="${a.x}" y1="${cy}" x2="${b.x}" y2="${cy}" stroke="${col}" stroke-width="${w}"${dash}/>` +
         (sw.arrow === "--" ? "" : head(b, a, col, async)) +
         (sw.arrow === "<->" ? head(a, b, col, async) : "");
     }
@@ -1799,10 +1819,12 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     // draws its own sparse pattern; otherwise the resolved style decides
     // (async edges resolve to `dashed` by default, so their output here is
     // byte-identical to when this line only knew about `e.async`).
-    const pattern = e.animate === "packets" ? "3 15"
+    const pattern = e.animate === "packets" ? PACKETS
       : e.style === "dashed" ? DASHED
-      : e.style === "dotted" ? "2 3" : undefined;
-    const dash = pattern ? ` stroke-dasharray="${pattern}"${pattern === DASHED ? DASHED_CAPS : ""}` : "";
+      : e.style === "dotted" ? DOTTED : undefined;
+    // every pattern has round caps: beads, dots and capsules
+    const dash = pattern ? ` stroke-dasharray="${pattern}"${DASHED_CAPS}` : "";
+    const strokeW = pattern === DOTTED ? weight + DOTTED_EXTRA : pattern === PACKETS ? weight + PACKETS_EXTRA : weight;
     // Animation: dashes drift at constant px/s (shared keyframes with a fixed
     // dash period, so long edges never "flow faster"); CSS only, and
     // prefers-reduced-motion turns it all off. One class per animate value.
@@ -1843,8 +1865,11 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     }
     for (const { pts, skip } of pieces) {
       const d = edgePath(pts, p.lines);
+      // packets ride a rail: the route itself, faint, under the capsules
+      if (pattern === PACKETS)
+        body.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="1" stroke-opacity="${RAIL_OPACITY}"/>`);
       body.push(
-        `<path${anim} d="${d}" fill="none" stroke="${col}" stroke-width="${weight}"${skip ? ` stroke-dasharray="${skip}"` : dash}/>`,
+        `<path${anim} d="${d}" fill="none" stroke="${col}" stroke-width="${skip ? weight : strokeW}"${skip ? ` stroke-dasharray="${skip}"` : dash}/>`,
       );
     }
     if (e.animate === "comet") {
@@ -1861,12 +1886,39 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       let len = 0;
       for (let i = 1; i < e.points.length; i++)
         len += Math.hypot(e.points[i].x - e.points[i - 1].x, e.points[i].y - e.points[i - 1].y);
-      const secs = Math.max(COMET_MIN_S, Math.round((len / COMET_PX_S) * 100) / 100);
+      // The cycle is the trip plus a pause (COMET_TRAVEL), so the trip itself
+      // still runs at COMET_PX_S.
+      const travel = Math.max(COMET_MIN_S, len / COMET_PX_S);
+      const secs = Math.round((travel / COMET_TRAVEL) * 100) / 100;
       // opacity as a presentation attribute, not CSS: resvg reads those and
       // ignores CSS, so a PNG export gets no stray dot parked at the origin.
+      // The streak first, so the head is drawn on top. pathLength makes the
+      // dash units the same fraction of the route that offset-distance moves
+      // the head by, so the streak's leading end sits under the head on every
+      // edge. The pattern opens with a zero dash and a long gap: sliding the
+      // offset from 2000 to 1000 then carries the dash's end from the source
+      // to the target whatever the dash's length, so one keyframe serves
+      // every edge and only the length is per edge (a fixed number of px).
+      for (let k = 0; k < COMET_STREAK_LAYERS; k++) {
+        const f = k / (COMET_STREAK_LAYERS - 1);
+        const px = COMET_STREAK_PX - 40 * f, w = (1.4 + 4 * f).toFixed(2);
+        const T = Math.round(Math.min(900, (px / Math.max(len, 1)) * 1000) * 100) / 100;
+        body.push(
+          `<path d="${road}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="0.1" stroke-linecap="round"` +
+            ` pathLength="1000" stroke-dasharray="0 ${Math.round((2000 - T) * 100) / 100} ${T} 3000" opacity="0"` +
+            ` style="animation:sq-tail ${secs}s linear infinite"/>`,
+        );
+      }
       body.push(
-        `<circle r="3.5" fill="${col}" opacity="0"` +
+        `<circle r="3.2" fill="${col}" opacity="0"` +
           ` style="offset-path:path('${road}');animation:sq-comet ${secs}s linear infinite"/>`,
+      );
+      // It lands: a thin ring opens at the end of the route as the head
+      // arrives, on the same cycle so it stays in step with every trip.
+      const end = e.points[e.points.length - 1];
+      body.push(
+        `<circle cx="${end.x}" cy="${end.y}" r="6" fill="none" stroke="${col}" stroke-width="1.5" opacity="0"` +
+          ` style="transform-box:fill-box;transform-origin:center;animation:sq-land ${secs}s linear infinite"/>`,
       );
     }
     // pulse breathes the whole edge, arrowhead included; travel animations
@@ -2031,21 +2083,19 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   {
     // One rule per animate value in use, one keyframe per distinct motion, all
     // inside the single reduced-motion gate. Emission is by fixed order so the
-    // string is deterministic — and when only `flow` is used, byte-identical
-    // to what this block emitted before the vocabulary existed, which is what
-    // keeps every already-committed render untouched.
+    // string is deterministic.
     //
     // The drift offset must be a whole number of dash periods, or the pattern
     // visibly jumps each time the animation loops. One class carries every
     // pattern (a dashed edge and a dotted one can both be `animate: flow`), so
     // the offset is the least common multiple of the periods it has to serve:
-    // dashed 4+7=11 and dotted 2+3=5 → 55. Shifting by five dashed periods
+    // dashed 4+7=11 and dotted 0.01+4.99=5 → 55. Shifting by five dashed periods
     // looks exactly like shifting by one, so the longer cycle is invisible;
     // what it buys is a seamless loop for both patterns from one keyframe.
     // Durations are then derived from the speed the vocabulary promises rather
     // than restated — px/s is the constant, so a long edge never appears to
     // flow faster than a short one. Adding a pattern means revisiting DRIFT.
-    // `packets` keeps its own keyframe (period 18, its own sparse rhythm), and
+    // `packets` keeps its own keyframe (period 24, its own sparse rhythm), and
     // `pulse` animates `opacity` (not stroke-opacity) because a sync arrowhead
     // is a filled path and has to breathe with its wire.
     const used = new Set(p.edges.map((e) => e.animate).filter(Boolean));
@@ -2058,35 +2108,44 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       const secs = (pxPerSec: number) => (Math.round((DRIFT / pxPerSec) * 100) / 100).toFixed(2);
       const flowKF = `@keyframes sq-flow{to{stroke-dashoffset:-${DRIFT}}}`;
       if (used.has("flow")) {
-        rules.push(`.sq-flow{animation:sq-flow ${secs(11.11)}s linear infinite}`);
+        rules.push(`.sq-flow{animation:sq-flow ${secs(16)}s linear infinite}`);
         frames.set("sq-flow", flowKF);
       }
       if (used.has("reverse")) {
-        rules.push(`.sq-flow-r{animation:sq-flow-r ${secs(11.11)}s linear infinite}`);
+        rules.push(`.sq-flow-r{animation:sq-flow-r ${secs(16)}s linear infinite}`);
         frames.set("sq-flow-r", `@keyframes sq-flow-r{to{stroke-dashoffset:${DRIFT}}}`);
       }
       if (used.has("slow")) {
-        rules.push(`.sq-flow-s{animation:sq-flow ${secs(3.85)}s linear infinite}`);
+        rules.push(`.sq-flow-s{animation:sq-flow ${secs(7)}s linear infinite}`);
         frames.set("sq-flow", flowKF);
       }
       if (used.has("fast")) {
-        rules.push(`.sq-flow-f{animation:sq-flow ${secs(26.32)}s linear infinite}`);
+        rules.push(`.sq-flow-f{animation:sq-flow ${secs(40)}s linear infinite}`);
         frames.set("sq-flow", flowKF);
       }
       if (used.has("packets")) {
-        rules.push(`.sq-pk{animation:sq-pk 1.1s linear infinite}`);
-        frames.set("sq-pk", `@keyframes sq-pk{to{stroke-dashoffset:-18}}`);
+        // one 24px period (PACKETS) every 0.8s: 30 px/s
+        rules.push(`.sq-pk{animation:sq-pk .8s linear infinite}`);
+        frames.set("sq-pk", `@keyframes sq-pk{to{stroke-dashoffset:-24}}`);
       }
       if (used.has("comet")) {
         // No rule — the per-edge inline style names this keyframe. Gating the
         // *definition* is what makes reduced-motion work: with the keyframe
         // undefined the inline animation resolves to nothing, and the dot stays
         // at opacity 0.
-        frames.set("sq-comet", `@keyframes sq-comet{0%{offset-distance:0%;opacity:0}6%{opacity:1}94%{opacity:1}100%{offset-distance:100%;opacity:0}}`);
+        // travel over the first COMET_TRAVEL (72%) of the cycle, fading in at
+        // the source and out just short of the head, then rest unseen
+        frames.set("sq-comet", `@keyframes sq-comet{0%{offset-distance:0%;opacity:0}4%{opacity:1}68%{opacity:1}72%{offset-distance:100%;opacity:0}to{offset-distance:100%;opacity:0}}`);
+        // the streak's end rides with the head: 2000 → 1000 over the same 72%
+        frames.set("sq-tail", `@keyframes sq-tail{0%{stroke-dashoffset:2000;opacity:0}4%{opacity:1}68%{opacity:1}72%{stroke-dashoffset:1000;opacity:0}to{stroke-dashoffset:1000;opacity:0}}`);
+        // the landing ring: hidden and small until the head arrives (69%), then
+        // it widens and fades out well before the next trip starts
+        frames.set("sq-land", `@keyframes sq-land{0%,69%{opacity:0;transform:scale(.4);animation-timing-function:ease-out}71%{opacity:.8}90%,to{opacity:0;transform:scale(2.2)}}`);
       }
       if (used.has("pulse")) {
-        rules.push(`.sq-pulse{animation:sq-pulse 1.8s ease-in-out infinite}`);
-        frames.set("sq-pulse", `@keyframes sq-pulse{0%,100%{opacity:1}50%{opacity:.3}}`);
+        // a heartbeat: two quick beats, then rest at half strength
+        rules.push(`.sq-pulse{animation:sq-pulse 1.6s ease-out infinite}`);
+        frames.set("sq-pulse", `@keyframes sq-pulse{0%{opacity:.5}6%{opacity:1}13%{opacity:.62}20%{opacity:1}40%,to{opacity:.5}}`);
       }
       L.push(
         `<style>@media (prefers-reduced-motion: no-preference){` +
