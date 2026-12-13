@@ -61,43 +61,43 @@
 <path d="M 648 272 L 654 264 L 642 264 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="identity" data-kind="leaf">
-<rect x="32" y="272" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="272" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="284" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="51" y="291" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-lock" x="56" y="296" width="16" height="16"/></g>
 <text x="96" y="309" font-size="13" font-weight="500" fill="#111111">Identity</text>
 </g>
 <g data-path="bus" data-kind="leaf">
-<rect x="304" y="492" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="304" y="492" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="316" y="504" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="323" y="511" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database" x="328" y="516" width="16" height="16"/></g>
 <rect x="341" y="529" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#231F20" fill="#231F20"><use href="#sq-logos-apachekafka" x="345" y="533" width="14" height="14"/></g>
 <text x="368" y="529" font-size="13" font-weight="500" fill="#111111">Event Bus</text>
 </g>
 <g data-path="catalog" data-kind="leaf">
-<rect x="240" y="272" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="240" y="272" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="252" y="284" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="259" y="291" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-search" x="264" y="296" width="16" height="16"/></g>
 <text x="304" y="309" font-size="13" font-weight="500" fill="#111111">Catalog</text>
 </g>
 <g data-path="commerce" data-kind="leaf">
-<rect x="496" y="152" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="496" y="152" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="508" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="515" y="171" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-store" x="520" y="176" width="16" height="16"/></g>
 <text x="560" y="189" font-size="13" font-weight="500" fill="#111111">Commerce</text>
 </g>
 <g data-path="fulfilment" data-kind="leaf">
-<rect x="576" y="272" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="576" y="272" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="588" y="284" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="595" y="291" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-package" x="600" y="296" width="16" height="16"/></g>
 <text x="640" y="309" font-size="13" font-weight="500" fill="#111111">Fulfilment</text>
 </g>
 <g data-path="engagement" data-kind="leaf">
-<rect x="200" y="612" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="200" y="612" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="212" y="624" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="219" y="631" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-mail" x="224" y="636" width="16" height="16"/></g>
 <text x="264" y="649" font-size="13" font-weight="500" fill="#111111">Engagement</text>
 </g>
 <g data-path="analytics" data-kind="leaf">
-<rect x="408" y="612" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="408" y="612" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="420" y="624" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="427" y="631" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-chart-line" x="432" y="636" width="16" height="16"/></g>
 <text x="472" y="649" font-size="13" font-weight="500" fill="#111111">Analytics</text>
 </g>
 <g data-path="gw" data-kind="leaf">
-<rect x="368" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="368" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="380" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="387" y="51" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-router" x="392" y="56" width="16" height="16"/></g>
 <text x="432" y="69" font-size="13" font-weight="500" fill="#111111">API Gateway</text>
 </g>

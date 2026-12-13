@@ -55,7 +55,7 @@
 <text x="594" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
 </g>
 <g data-path="gw" data-kind="leaf">
-<rect x="516" y="144" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="516" y="144" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="528" y="156" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-api-gateway-535-163-26"><rect x="535" y="163" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-535-163-26)"><use href="#sq-aws-api-gateway" x="535" y="163" width="26" height="26"/></g>
 <text x="580" y="175" font-size="13" font-weight="500" fill="#111111">Edge Gateway</text>
 <text x="580" y="191" font-size="11" fill="#6A6A66">API Gateway · REST</text>

@@ -29,7 +29,13 @@ const COMET_PX_S = 150;
  *  is worse: the author wrote `animate: comet` and silently dropping it is the
  *  failure mode this project refuses everywhere else. */
 const COMET_MIN_S = 0.4;
-const R_NODE = 4;
+/** Every node surface — leaf, actor and card alike — and every boundary drawn
+ *  around them (frames, zones) shares this radius. Leaves were drawn at 4 from
+ *  the first slice, which left a 64px leaf sharper than the 56px actor beside it
+ *  and sharper than the 6px icon tile inside it: an inner shape rounder than its
+ *  container reads as a mistake. The restyle handoff (docs/design) already
+ *  drew leaves on the card's 8; this is that, carried through. */
+const R_NODE = 8;
 const R_EDGE = 8;
 /** The dashed pattern: 4 on, 7 off, round caps. Each cap adds half the stroke
  *  to a dash's visible length, so at 1.5px the beads read as ~5.5 on ~5.5 off
@@ -116,10 +122,10 @@ export interface RenderOpts {
  *  height rather than sampling a slice of one diagram-wide gradient — a short
  *  card and a tall one should look like the same object. */
 const ACCENT_GRAD = "sq-accent";
-/** Card/actor corner radius. Leaves use R_NODE; a container is the larger,
- *  softer shape, and the sheets behind it share the radius so the stack reads
- *  as three of the same object. */
-const R_CARD = 8;
+/** Card/actor corner radius: the same as a leaf's, so a card reads as a leaf
+ *  with an inside rather than as a different sort of shape. The sheets behind
+ *  it share the radius so the stack reads as three of the same object. */
+const R_CARD = R_NODE;
 /** The artwork inside a PLATE-sized tile. The ring of tile around it is the
  *  point: it separates vendor art from whatever surface the node is drawn on. */
 const ICON_ART = 26;
@@ -1894,6 +1900,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     if (n.kind === "card" || n.kind === "context-card") card(n, rc, dimmed, body);
     else if (n.kind === "person") person(n, rc, dimmed, body);
     else leaf(n, rc, dimmed, body);
+    // The ring stands 3 off the node, so its radius is the node's plus 3: a
+    // concentric outline, never one sharper than the shape it rings.
     if (!dimmed && hl.length > 0)
       body.push(
         `<rect x="${n.x - 3}" y="${n.y - 3}" width="${n.w + 6}" height="${n.h + 6}" rx="${R_NODE + 3}" fill="none" stroke="${t.accent}" stroke-width="1.5" opacity="0.8"/>`,

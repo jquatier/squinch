@@ -197,8 +197,9 @@ view v { scope s\n show flow f }`;
   it("a coloured leaf and person wear the card's spine, clipped to their own radius", async () => {
     const src = `pack aws\nu = person "U" { color: pink }\nx = aws/lambda "X" { color: teal }\nview v { include * }`;
     const svg = await svgOf(src, "light", "v");
-    // leaf radius 4, actor radius 8 — each gets its own clip, and a 3px bar
-    expect(svg).toMatch(/<clipPath id="sq-clip-4-\d+-64">/);
+    // leaf and actor share radius 8, but each gets a clip of its own height,
+    // and a 3px bar
+    expect(svg).toMatch(/<clipPath id="sq-clip-8-\d+-64">/);
     expect(svg).toMatch(/<clipPath id="sq-clip-8-\d+-56">/);
     expect(svg).toContain(`<rect x="0" y="0" width="3" height="64" fill="${hueOf(themes.light, "teal")}"/>`);
     expect(svg).toContain(`<rect x="0" y="0" width="3" height="56" fill="${hueOf(themes.light, "pink")}"/>`);

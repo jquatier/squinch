@@ -58,62 +58,62 @@
 <path d="M 1016 338 L 1022 330 L 1010 330 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="estate.hub" data-kind="leaf">
-<rect x="652" y="32" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="652" y="32" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="664" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-eventbridge-671-51-26"><rect x="671" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-eventbridge-671-51-26)"><use href="#sq-aws-eventbridge" x="671" y="51" width="26" height="26"/></g>
 <text x="716" y="69" font-size="13" font-weight="500" fill="#111111">Bus</text>
 </g>
 <g data-path="estate.plain" data-kind="leaf">
-<rect x="32" y="218" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="218" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="230" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-51-237-26"><rect x="51" y="237" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-51-237-26)"><use href="#sq-aws-lambda" x="51" y="237" width="26" height="26"/></g>
 <text x="96" y="255" font-size="13" font-weight="500" fill="#111111">request</text>
 </g>
 <g data-path="estate.dashed" data-kind="leaf">
-<rect x="288" y="218" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="288" y="218" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="300" y="230" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-307-237-26"><rect x="307" y="237" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-307-237-26)"><use href="#sq-aws-lambda" x="307" y="237" width="26" height="26"/></g>
 <text x="352" y="255" font-size="13" font-weight="500" fill="#111111">backfill</text>
 </g>
 <g data-path="estate.dotted" data-kind="leaf">
-<rect x="632" y="218" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="632" y="218" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="644" y="230" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-651-237-26"><rect x="651" y="237" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-651-237-26)"><use href="#sq-aws-lambda" x="651" y="237" width="26" height="26"/></g>
 <text x="696" y="255" font-size="13" font-weight="500" fill="#111111">optional call</text>
 </g>
 <g data-path="estate.flow" data-kind="leaf">
-<rect x="1012" y="218" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="1012" y="218" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="1024" y="230" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-1031-237-26"><rect x="1031" y="237" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-1031-237-26)"><use href="#sq-aws-lambda" x="1031" y="237" width="26" height="26"/></g>
 <text x="1076" y="255" font-size="13" font-weight="500" fill="#111111">stream</text>
 </g>
 <g data-path="estate.rev" data-kind="leaf">
-<rect x="1236" y="218" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="1236" y="218" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="1248" y="230" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-queue-service-1255-237-26"><rect x="1255" y="237" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-1255-237-26)"><use href="#sq-aws-simple-queue-service" x="1255" y="237" width="26" height="26"/></g>
 <text x="1300" y="255" font-size="13" font-weight="500" fill="#111111">acks</text>
 </g>
 <g data-path="estate.slowfn" data-kind="leaf">
-<rect x="120" y="338" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="120" y="338" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="132" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-storage-service-139-357-26"><rect x="139" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-139-357-26)"><use href="#sq-aws-simple-storage-service" x="139" y="357" width="26" height="26"/></g>
 <text x="184" y="375" font-size="13" font-weight="500" fill="#111111">nightly batch</text>
 </g>
 <g data-path="estate.fastfn" data-kind="leaf">
-<rect x="328" y="338" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="328" y="338" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="340" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-347-357-26"><rect x="347" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-347-357-26)"><use href="#sq-aws-lambda" x="347" y="357" width="26" height="26"/></g>
 <text x="392" y="375" font-size="13" font-weight="500" fill="#111111">click stream</text>
 </g>
 <g data-path="estate.pkts" data-kind="leaf">
-<rect x="536" y="338" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="536" y="338" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="548" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-555-357-26"><rect x="555" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-555-357-26)"><use href="#sq-aws-lambda" x="555" y="357" width="26" height="26"/></g>
 <text x="600" y="375" font-size="13" font-weight="500" fill="#111111">telemetry</text>
 </g>
 <g data-path="estate.beat" data-kind="leaf">
-<rect x="744" y="338" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="744" y="338" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="756" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-763-357-26"><rect x="763" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-763-357-26)"><use href="#sq-aws-lambda" x="763" y="357" width="26" height="26"/></g>
 <text x="808" y="375" font-size="13" font-weight="500" fill="#111111">healthcheck</text>
 </g>
 <g data-path="estate.combo" data-kind="leaf">
-<rect x="956" y="338" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="956" y="338" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="968" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-975-357-26"><rect x="975" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-975-357-26)"><use href="#sq-aws-dynamodb" x="975" y="357" width="26" height="26"/></g>
 <text x="1020" y="375" font-size="13" font-weight="500" fill="#111111">replica</text>
 </g>
 <g data-path="estate.trace" data-kind="leaf">
-<rect x="1128" y="338" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="1128" y="338" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="1140" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-1147-357-26"><rect x="1147" y="357" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-1147-357-26)"><use href="#sq-aws-lambda" x="1147" y="357" width="26" height="26"/></g>
 <text x="1192" y="375" font-size="13" font-weight="500" fill="#111111">traced call</text>
 </g>

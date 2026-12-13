@@ -61,8 +61,8 @@
 <text x="94" y="197" font-size="13" font-weight="500" fill="#111111">Viewer</text>
 </g>
 <g data-path="cdn" data-kind="leaf">
-<rect x="36" y="312" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="36" y="312" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="36" y="312" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="36" y="312" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="48" y="324" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="55" y="331" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-earth" x="60" y="336" width="16" height="16"/></g>
 <text x="100" y="349" font-size="13" font-weight="500" fill="#111111">CDN</text>
 </g>

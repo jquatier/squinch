@@ -22,17 +22,17 @@
 <path d="M 118 170 L 112 178 L 106 170" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="quad.ingress" data-kind="leaf">
-<rect x="32" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="44" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-api-gateway-51-51-26"><rect x="51" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-51-51-26)"><use href="#sq-aws-api-gateway" x="51" y="51" width="26" height="26"/></g>
 <text x="96" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Ingress</text>
 </g>
 <g data-path="quad.hot" data-kind="leaf">
-<rect x="248" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="248" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="260" y="44" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-267-51-26"><rect x="267" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-267-51-26)"><use href="#sq-aws-lambda" x="267" y="51" width="26" height="26"/></g>
 <text x="312" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Hot Path</text>
 </g>
 <g data-path="quad.store" data-kind="leaf">
-<rect x="52" y="178" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="178" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="190" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-aurora-71-197-26"><rect x="71" y="197" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-aurora-71-197-26)"><use href="#sq-aws-aurora" x="71" y="197" width="26" height="26"/></g>
 <text x="116" y="215" font-size="13" font-weight="500" fill="#EDEDEA">Store</text>
 </g>

@@ -32,19 +32,19 @@
 <path d="M 224 573 L 230 565 L 218 565 Z" fill="#8D8C84"/>
 </g>
 <g data-path="web.ui" data-kind="leaf">
-<rect x="96" y="188" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="96" y="188" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="108" y="200" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="115" y="207" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-app-window" x="120" y="212" width="16" height="16"/></g>
 <text x="160" y="219" font-size="13" font-weight="500" fill="#EDEDEA">Web App</text>
 <text x="160" y="235" font-size="11" fill="#7A796F">React</text>
 </g>
 <g data-path="web.api" data-kind="leaf">
-<rect x="76" y="319" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="76" y="319" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="88" y="331" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="95" y="338" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-server" x="100" y="343" width="16" height="16"/></g>
 <text x="140" y="350" font-size="13" font-weight="500" fill="#EDEDEA">Storefront API</text>
 <text x="140" y="366" font-size="11" fill="#7A796F">Go</text>
 </g>
 <g data-path="web.db" data-kind="leaf">
-<rect x="48" y="437" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="48" y="437" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="60" y="449" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="67" y="456" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database" x="72" y="461" width="16" height="16"/></g>
 <text x="112" y="474" font-size="13" font-weight="500" fill="#EDEDEA">Catalog</text>
 </g>
@@ -55,8 +55,8 @@
 <text x="154" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
 </g>
 <g data-path="payments" data-kind="context-leaf">
-<rect x="164" y="573" width="120" height="64" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
-<rect x="164" y="573" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="164" y="573" width="120" height="64" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="164" y="573" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="176" y="585" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><rect x="183" y="592" width="26" height="26" rx="3" fill="#635BFF" opacity="0.6"/><g color="#FFFFFF" fill="#FFFFFF" opacity="0.9"><use href="#sq-logos-stripe" x="188" y="597" width="16" height="16"/></g>
 <text x="228" y="610" font-size="13" font-weight="500" fill="#9C9B94">Stripe</text>
 </g>

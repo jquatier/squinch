@@ -41,8 +41,8 @@
 <text x="338" y="97" font-size="13" font-weight="500" fill="#111111">Operators</text>
 </g>
 <g data-path="erp" data-kind="leaf">
-<rect x="72" y="60" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="72" y="60" width="160" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="72" y="60" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="72" y="60" width="160" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="84" y="72" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="91" y="79" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-builtin-box" x="96" y="84" width="16" height="16"/></g>
 <text x="136" y="97" font-size="13" font-weight="500" fill="#111111">Legacy ERP</text>
 </g>

@@ -40,19 +40,19 @@
 <path d="M 566 594 L 560 602 L 554 594" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="s.picker" data-kind="leaf">
-<rect x="316" y="76" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="316" y="76" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="328" y="88" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="335" y="95" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-app-window" x="340" y="100" width="16" height="16"/></g>
 <text x="380" y="107" font-size="13" font-weight="500" fill="#EDEDEA">Picker</text>
 <text x="380" y="123" font-size="11" fill="#7A796F">React</text>
 </g>
 <g data-path="s.backend" data-kind="leaf">
-<rect x="296" y="182" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="296" y="182" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="308" y="194" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-315-201-26"><rect x="315" y="201" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-315-201-26)"><use href="#sq-aws-lambda" x="315" y="201" width="26" height="26"/></g>
 <text x="360" y="213" font-size="13" font-weight="500" fill="#EDEDEA">Backend</text>
 <text x="360" y="229" font-size="11" fill="#7A796F">FastAPI</text>
 </g>
 <g data-path="s.latest" data-kind="leaf">
-<rect x="420" y="288" width="280" height="160" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="420" y="288" width="280" height="160" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="432" y="300" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="439" y="307" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="444" y="312" width="16" height="16"/></g>
 <text x="484" y="325" font-size="13" font-weight="500" fill="#EDEDEA">score_latest</text>
 <line x1="421" y1="352" x2="699" y2="352" stroke="#2E2E33" stroke-width="1"/>
@@ -75,7 +75,7 @@
 <text x="688" y="440" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">timestamp</text>
 </g>
 <g data-path="s.history" data-kind="leaf">
-<rect x="52" y="288" width="280" height="208" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="288" width="280" height="208" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="300" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="71" y="307" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="76" y="312" width="16" height="16"/></g>
 <text x="116" y="325" font-size="13" font-weight="500" fill="#EDEDEA">score_history</text>
 <line x1="53" y1="352" x2="331" y2="352" stroke="#2E2E33" stroke-width="1"/>
@@ -106,7 +106,7 @@
 <text x="320" y="488" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">timestamp</text>
 </g>
 <g data-path="s.audit" data-kind="leaf">
-<rect x="732" y="288" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="732" y="288" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="744" y="300" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="751" y="307" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="756" y="312" width="16" height="16"/></g>
 <text x="796" y="325" font-size="13" font-weight="500" fill="#EDEDEA">audit</text>
 <line x1="733" y1="352" x2="1011" y2="352" stroke="#2E2E33" stroke-width="1"/>
@@ -119,8 +119,8 @@
 <text x="1000" y="392" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">timestamp</text>
 </g>
 <g data-path="lake" data-kind="context-leaf">
-<rect x="480" y="602" width="160" height="64" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
-<rect x="480" y="602" width="160" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="480" y="602" width="160" height="64" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="480" y="602" width="160" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="492" y="614" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><rect x="499" y="621" width="26" height="26" rx="3" fill="#6F6E69" opacity="0.6"/><g color="#FFFFFF" fill="#FFFFFF" opacity="0.9"><use href="#sq-sys-database" x="504" y="626" width="16" height="16"/></g>
 <text x="544" y="639" font-size="13" font-weight="500" fill="#9C9B94">Lakebase</text>
 </g>

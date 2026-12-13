@@ -55,37 +55,37 @@
 <text x="322" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
 </g>
 <g data-path="fd" data-kind="leaf">
-<rect x="264" y="144" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="144" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="156" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-front-door-and-cdn-profiles-283-163-26"><rect x="283" y="163" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-front-door-and-cdn-profiles-283-163-26)"><use href="#sq-azure-front-door-and-cdn-profiles" x="283" y="163" width="26" height="26"/></g>
 <text x="328" y="181" font-size="13" font-weight="500" fill="#EDEDEA">Front Door</text>
 </g>
 <g data-path="shop.aks" data-kind="leaf">
-<rect x="264" y="336" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="336" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="348" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-kubernetes-services-283-355-26"><rect x="283" y="355" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-kubernetes-services-283-355-26)"><use href="#sq-azure-kubernetes-services" x="283" y="355" width="26" height="26"/></g>
 <text x="328" y="373" font-size="13" font-weight="500" fill="#EDEDEA">shop-aks</text>
 </g>
 <g data-path="shop.fn" data-kind="leaf">
-<rect x="72" y="562" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="72" y="562" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="84" y="574" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-function-apps-91-581-26"><rect x="91" y="581" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-function-apps-91-581-26)"><use href="#sq-azure-function-apps" x="91" y="581" width="26" height="26"/></g>
 <text x="136" y="599" font-size="13" font-weight="500" fill="#EDEDEA">checkout-fn</text>
 </g>
 <g data-path="shop.bus" data-kind="leaf">
-<rect x="72" y="458" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="72" y="458" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="84" y="470" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-azure-service-bus-91-477-26"><rect x="91" y="477" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-azure-service-bus-91-477-26)"><use href="#sq-azure-azure-service-bus" x="91" y="477" width="26" height="26"/></g>
 <text x="136" y="495" font-size="13" font-weight="500" fill="#EDEDEA">orders-bus</text>
 </g>
 <g data-path="shop.db" data-kind="leaf">
-<rect x="264" y="458" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="458" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="470" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-azure-cosmos-db-283-477-26"><rect x="283" y="477" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-azure-cosmos-db-283-477-26)"><use href="#sq-azure-azure-cosmos-db" x="283" y="477" width="26" height="26"/></g>
 <text x="328" y="495" font-size="13" font-weight="500" fill="#EDEDEA">catalog-db</text>
 </g>
 <g data-path="shop.kv" data-kind="leaf">
-<rect x="72" y="668" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="72" y="668" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="84" y="680" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-key-vaults-91-687-26"><rect x="91" y="687" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-key-vaults-91-687-26)"><use href="#sq-azure-key-vaults" x="91" y="687" width="26" height="26"/></g>
 <text x="136" y="705" font-size="13" font-weight="500" fill="#EDEDEA">shop-secrets</text>
 </g>
 <g data-path="shop.img" data-kind="leaf">
-<rect x="460" y="458" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="460" y="458" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="472" y="470" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-storage-accounts-479-477-26"><rect x="479" y="477" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-storage-accounts-479-477-26)"><use href="#sq-azure-storage-accounts" x="479" y="477" width="26" height="26"/></g>
 <text x="524" y="495" font-size="13" font-weight="500" fill="#EDEDEA">product-images</text>
 </g>

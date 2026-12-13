@@ -67,72 +67,72 @@
 <path d="M 488 684 L 494 676 L 482 676 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="lakehouse.events" data-kind="leaf">
-<rect x="208" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="208" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="220" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="227" y="51" width="26" height="26" rx="3" fill="#231F20"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-apachekafka" x="232" y="56" width="16" height="16"/></g>
 <text x="272" y="69" font-size="13" font-weight="500" fill="#111111">order events</text>
 </g>
 <g data-path="lakehouse.landing" data-kind="leaf">
-<rect x="416" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="416" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="428" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-storage-service-435-51-26"><rect x="435" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-435-51-26)"><use href="#sq-aws-simple-storage-service" x="435" y="51" width="26" height="26"/></g>
 <text x="480" y="69" font-size="13" font-weight="500" fill="#111111">raw landing</text>
 </g>
 <g data-path="lakehouse.ingest" data-kind="leaf">
-<rect x="312" y="152" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="312" y="152" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="324" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="331" y="171" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database-zap" x="336" y="176" width="16" height="16"/></g>
 <rect x="349" y="189" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="353" y="193" width="14" height="14"/></g>
 <text x="376" y="189" font-size="13" font-weight="500" fill="#111111">Auto Loader</text>
 </g>
 <g data-path="lakehouse.bronze" data-kind="leaf">
-<rect x="276" y="272" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="276" y="272" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="288" y="284" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="295" y="291" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="300" y="296" width="16" height="16"/></g>
 <rect x="313" y="309" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="317" y="313" width="14" height="14"/></g>
 <text x="340" y="309" font-size="13" font-weight="500" fill="#111111">bronze.orders</text>
 </g>
 <g data-path="lakehouse.silver" data-kind="leaf">
-<rect x="276" y="392" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="276" y="392" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="288" y="404" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="295" y="411" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="300" y="416" width="16" height="16"/></g>
 <rect x="313" y="429" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="317" y="433" width="14" height="14"/></g>
 <text x="340" y="429" font-size="13" font-weight="500" fill="#111111">silver.customers</text>
 </g>
 <g data-path="lakehouse.job" data-kind="leaf">
-<rect x="584" y="392" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="584" y="392" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="596" y="404" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="603" y="411" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-workflow" x="608" y="416" width="16" height="16"/></g>
 <rect x="621" y="429" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="625" y="433" width="14" height="14"/></g>
 <text x="648" y="429" font-size="13" font-weight="500" fill="#111111">nightly job</text>
 </g>
 <g data-path="lakehouse.uc" data-kind="leaf">
-<rect x="32" y="392" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="392" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="404" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="51" y="411" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-library-big" x="56" y="416" width="16" height="16"/></g>
 <rect x="69" y="429" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="73" y="433" width="14" height="14"/></g>
 <text x="96" y="429" font-size="13" font-weight="500" fill="#111111">Unity Catalog</text>
 </g>
 <g data-path="lakehouse.wh" data-kind="leaf">
-<rect x="148" y="512" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="148" y="512" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="160" y="524" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="167" y="531" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database" x="172" y="536" width="16" height="16"/></g>
 <rect x="185" y="549" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="189" y="553" width="14" height="14"/></g>
 <text x="212" y="549" font-size="13" font-weight="500" fill="#111111">SQL warehouse</text>
 </g>
 <g data-path="lakehouse.nb" data-kind="leaf">
-<rect x="656" y="512" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="656" y="512" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="668" y="524" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="675" y="531" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-notebook-text" x="680" y="536" width="16" height="16"/></g>
 <rect x="693" y="549" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="697" y="553" width="14" height="14"/></g>
 <text x="720" y="549" font-size="13" font-weight="500" fill="#111111">analysis</text>
 </g>
 <g data-path="lakehouse.vs" data-kind="leaf">
-<rect x="404" y="512" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="404" y="512" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="416" y="524" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="423" y="531" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-waypoints" x="428" y="536" width="16" height="16"/></g>
 <rect x="441" y="549" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="445" y="553" width="14" height="14"/></g>
 <text x="468" y="549" font-size="13" font-weight="500" fill="#111111">vector search</text>
 </g>
 <g data-path="lakehouse.serving" data-kind="leaf">
-<rect x="156" y="684" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="156" y="684" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="168" y="696" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="175" y="703" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-brain-circuit" x="180" y="708" width="16" height="16"/></g>
 <rect x="193" y="721" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#C7C7C3"/><g color="#FF3621" fill="#FF3621"><use href="#sq-logos-databricks" x="197" y="725" width="14" height="14"/></g>
 <text x="220" y="721" font-size="13" font-weight="500" fill="#111111">model serving</text>
 </g>
 <g data-path="lakehouse.bi" data-kind="leaf">
-<rect x="408" y="684" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="408" y="684" width="160" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="408" y="684" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="408" y="684" width="160" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="420" y="696" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="427" y="703" width="26" height="26" rx="3" fill="#4285F4"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-looker" x="432" y="708" width="16" height="16"/></g>
 <text x="472" y="721" font-size="13" font-weight="500" fill="#111111">dashboards</text>
 </g>

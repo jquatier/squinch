@@ -43,8 +43,8 @@
 <text x="222" y="85" font-size="13" font-weight="500" fill="#111111">Person</text>
 </g>
 <g data-path="legacy" data-kind="leaf">
-<rect x="332" y="48" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="332" y="48" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="332" y="48" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="332" y="48" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="344" y="60" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="351" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-builtin-box" x="356" y="72" width="16" height="16"/></g>
 <text x="396" y="85" font-size="13" font-weight="500" fill="#111111">Box</text>
 </g>

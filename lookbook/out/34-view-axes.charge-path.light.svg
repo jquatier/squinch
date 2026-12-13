@@ -17,17 +17,17 @@
 <path d="M 128 196 L 134 188 L 122 188 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="pay.api" data-kind="leaf">
-<rect x="48" y="196" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="48" y="196" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="60" y="208" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-67-215-26"><rect x="67" y="215" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-67-215-26)"><use href="#sq-aws-lambda" x="67" y="215" width="26" height="26"/></g>
 <text x="112" y="233" font-size="13" font-weight="500" fill="#111111">Payment API</text>
 </g>
 <g data-path="pay.vault" data-kind="leaf">
-<rect x="48" y="302" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="48" y="302" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="60" y="314" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-67-321-26"><rect x="67" y="321" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-67-321-26)"><use href="#sq-aws-dynamodb" x="67" y="321" width="26" height="26"/></g>
 <text x="112" y="339" font-size="13" font-weight="500" fill="#111111">Token Vault</text>
 </g>
 <g data-path="orders.api" data-kind="context-leaf">
-<rect x="48" y="32" width="160" height="64" rx="4" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="48" y="32" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#C7C7C3" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="60" y="44" width="40" height="40" rx="6" fill="#E4E4E1" opacity="0.6"/><clipPath id="clip-sq-aws-lambda-67-51-26"><rect x="67" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-67-51-26)" opacity="0.6"><use href="#sq-aws-lambda" x="67" y="51" width="26" height="26"/></g>
 <text x="112" y="69" font-size="13" font-weight="500" fill="#474744">Order API</text>
 </g>

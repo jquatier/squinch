@@ -59,14 +59,14 @@
 <text x="90" y="65" font-size="13" font-weight="500" fill="#111111">Developers</text>
 </g>
 <g data-path="gh" data-kind="leaf">
-<rect x="52" y="160" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="52" y="160" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="52" y="160" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="160" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="64" y="172" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="71" y="179" width="26" height="26" rx="3" fill="#181717"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-github" x="76" y="184" width="16" height="16"/></g>
 <text x="116" y="197" font-size="13" font-weight="500" fill="#111111">GitHub</text>
 </g>
 <g data-path="stripe" data-kind="leaf">
-<rect x="676" y="338" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="676" y="338" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="676" y="338" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="676" y="338" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="688" y="350" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="695" y="357" width="26" height="26" rx="3" fill="#635BFF"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-stripe" x="700" y="362" width="16" height="16"/></g>
 <text x="740" y="375" font-size="13" font-weight="500" fill="#111111">Stripe</text>
 </g>

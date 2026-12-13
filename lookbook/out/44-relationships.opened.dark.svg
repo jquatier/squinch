@@ -41,13 +41,13 @@
 <path d="M 797 500 L 792 510 L 787 500" fill="none" stroke="#8D8C84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 787 604 L 792 594 L 797 604" fill="none" stroke="#8D8C84" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g data-path="shop.api" data-kind="leaf">
-<rect x="192" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="192" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="204" y="44" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="211" y="51" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-server" x="216" y="56" width="16" height="16"/></g>
 <text x="256" y="63" font-size="13" font-weight="500" fill="#EDEDEA">Order API</text>
 <text x="256" y="79" font-size="11" fill="#7A796F">writes orders</text>
 </g>
 <g data-path="shop.db.orders" data-kind="leaf">
-<rect x="212" y="388" width="280" height="160" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="212" y="388" width="280" height="160" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="224" y="400" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="231" y="407" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="236" y="412" width="16" height="16"/></g>
 <text x="276" y="425" font-size="13" font-weight="500" fill="#EDEDEA">orders</text>
 <line x1="213" y1="452" x2="491" y2="452" stroke="#2E2E33" stroke-width="1"/>
@@ -76,7 +76,7 @@
 <text x="480" y="540" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">timestamptz</text>
 </g>
 <g data-path="shop.db.customers" data-kind="leaf">
-<rect x="52" y="604" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="604" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="616" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="71" y="623" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="76" y="628" width="16" height="16"/></g>
 <text x="116" y="641" font-size="13" font-weight="500" fill="#EDEDEA">customers</text>
 <line x1="53" y1="668" x2="331" y2="668" stroke="#2E2E33" stroke-width="1"/>
@@ -91,7 +91,7 @@
 <text x="320" y="708" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">text</text>
 </g>
 <g data-path="shop.db.coupons" data-kind="leaf">
-<rect x="364" y="604" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="364" y="604" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="376" y="616" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="383" y="623" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="388" y="628" width="16" height="16"/></g>
 <text x="428" y="641" font-size="13" font-weight="500" fill="#EDEDEA">coupons</text>
 <line x1="365" y1="668" x2="643" y2="668" stroke="#2E2E33" stroke-width="1"/>
@@ -106,7 +106,7 @@
 <text x="632" y="708" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">text</text>
 </g>
 <g data-path="shop.db.order_items" data-kind="leaf">
-<rect x="364" y="196" width="280" height="136" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="364" y="196" width="280" height="136" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="376" y="208" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="383" y="215" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="388" y="220" width="16" height="16"/></g>
 <text x="428" y="233" font-size="13" font-weight="500" fill="#EDEDEA">order_items</text>
 <line x1="365" y1="260" x2="643" y2="260" stroke="#2E2E33" stroke-width="1"/>
@@ -132,7 +132,7 @@
 <text x="632" y="324" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">int</text>
 </g>
 <g data-path="shop.db.products" data-kind="leaf">
-<rect x="524" y="388" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="524" y="388" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="536" y="400" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="543" y="407" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="548" y="412" width="16" height="16"/></g>
 <text x="588" y="425" font-size="13" font-weight="500" fill="#EDEDEA">products</text>
 <line x1="525" y1="452" x2="803" y2="452" stroke="#2E2E33" stroke-width="1"/>
@@ -145,7 +145,7 @@
 <text x="792" y="492" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#7A796F">text</text>
 </g>
 <g data-path="shop.db.tags" data-kind="leaf">
-<rect x="676" y="604" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="676" y="604" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="688" y="616" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="695" y="623" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="700" y="628" width="16" height="16"/></g>
 <text x="740" y="641" font-size="13" font-weight="500" fill="#EDEDEA">tags</text>
 <line x1="677" y1="668" x2="955" y2="668" stroke="#2E2E33" stroke-width="1"/>

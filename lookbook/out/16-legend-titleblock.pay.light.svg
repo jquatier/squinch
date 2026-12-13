@@ -41,17 +41,17 @@
 <path d="M 344 584 L 350 576 L 338 576 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="pay.api" data-kind="leaf">
-<rect x="176" y="188" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="176" y="188" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="188" y="200" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-195-207-26"><rect x="195" y="207" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-195-207-26)"><use href="#sq-aws-lambda" x="195" y="207" width="26" height="26"/></g>
 <text x="240" y="225" font-size="13" font-weight="500" fill="#111111">Payment API</text>
 </g>
 <g data-path="pay.q" data-kind="leaf">
-<rect x="52" y="310" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="310" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="322" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-queue-service-71-329-26"><rect x="71" y="329" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-71-329-26)"><use href="#sq-aws-simple-queue-service" x="71" y="329" width="26" height="26"/></g>
 <text x="116" y="347" font-size="13" font-weight="500" fill="#111111">Settlement Queue</text>
 </g>
 <g data-path="pay.w" data-kind="leaf">
-<rect x="156" y="432" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="156" y="432" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="168" y="444" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-175-451-26"><rect x="175" y="451" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-175-451-26)"><use href="#sq-aws-lambda" x="175" y="451" width="26" height="26"/></g>
 <text x="220" y="469" font-size="13" font-weight="500" fill="#111111">Settlement Worker</text>
 </g>

@@ -25,27 +25,27 @@
 <path d="M 264 274 L 270 266 L 258 266 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="s.gw" data-kind="leaf">
-<rect x="164" y="32" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="164" y="32" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="176" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-api-gateway-183-51-26"><rect x="183" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-183-51-26)"><use href="#sq-aws-api-gateway" x="183" y="51" width="26" height="26"/></g>
 <text x="228" y="69" font-size="13" font-weight="500" fill="#111111">Edge Gateway</text>
 </g>
 <g data-path="s.a" data-kind="leaf">
-<rect x="36" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="36" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="48" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-55-171-26"><rect x="55" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-55-171-26)"><use href="#sq-aws-lambda" x="55" y="171" width="26" height="26"/></g>
 <text x="100" y="189" font-size="13" font-weight="500" fill="#111111">Alpha</text>
 </g>
 <g data-path="s.b" data-kind="leaf">
-<rect x="204" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="204" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="216" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-223-171-26"><rect x="223" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-223-171-26)"><use href="#sq-aws-lambda" x="223" y="171" width="26" height="26"/></g>
 <text x="268" y="189" font-size="13" font-weight="500" fill="#111111">Bravo</text>
 </g>
 <g data-path="s.c" data-kind="leaf">
-<rect x="372" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="372" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="384" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-391-171-26"><rect x="391" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-391-171-26)"><use href="#sq-aws-lambda" x="391" y="171" width="26" height="26"/></g>
 <text x="436" y="189" font-size="13" font-weight="500" fill="#111111">Charlie</text>
 </g>
 <g data-path="s.db" data-kind="leaf">
-<rect x="164" y="274" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="164" y="274" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="176" y="286" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-aurora-183-293-26"><rect x="183" y="293" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-aurora-183-293-26)"><use href="#sq-aws-aurora" x="183" y="293" width="26" height="26"/></g>
 <text x="228" y="311" font-size="13" font-weight="500" fill="#111111">System of Record</text>
 </g>

@@ -32,35 +32,35 @@
 <path d="M 352 477 L 358 469 L 346 469 Z" fill="#8D8C84"/>
 </g>
 <g data-path="pay.api" data-kind="leaf">
-<rect x="152" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="152" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="164" y="44" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-171-51-26"><rect x="171" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-171-51-26)"><use href="#sq-aws-lambda" x="171" y="51" width="26" height="26"/></g>
 <text x="216" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Payment API</text>
 </g>
-<rect x="149" y="29" width="166" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="149" y="29" width="166" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="pay.token" data-kind="leaf">
-<rect x="32" y="171" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="171" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="183" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-51-190-26"><rect x="51" y="190" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-51-190-26)"><use href="#sq-aws-lambda" x="51" y="190" width="26" height="26"/></g>
 <text x="96" y="208" font-size="13" font-weight="500" fill="#EDEDEA">Tokenizer</text>
 </g>
-<rect x="29" y="168" width="166" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="29" y="168" width="166" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="pay.vault" data-kind="leaf">
-<rect x="32" y="291" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="291" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="303" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-51-310-26"><rect x="51" y="310" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-51-310-26)"><use href="#sq-aws-dynamodb" x="51" y="310" width="26" height="26"/></g>
 <text x="96" y="328" font-size="13" font-weight="500" fill="#EDEDEA">Card Vault</text>
 </g>
-<rect x="29" y="288" width="166" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="29" y="288" width="166" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="pay.queue" data-kind="leaf" opacity="0.35">
-<rect x="252" y="171" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="252" y="171" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="264" y="183" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-queue-service-271-190-26"><rect x="271" y="190" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-271-190-26)"><use href="#sq-aws-simple-queue-service" x="271" y="190" width="26" height="26"/></g>
 <text x="316" y="208" font-size="13" font-weight="500" fill="#EDEDEA">Settlement Queue</text>
 </g>
 <g data-path="pay.settle" data-kind="leaf" opacity="0.35">
-<rect x="252" y="291" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="252" y="291" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="264" y="303" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-271-310-26"><rect x="271" y="310" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-271-310-26)"><use href="#sq-aws-lambda" x="271" y="310" width="26" height="26"/></g>
 <text x="316" y="328" font-size="13" font-weight="500" fill="#EDEDEA">Settlement Worker</text>
 </g>
 <g data-path="pay.ledger" data-kind="leaf" opacity="0.35">
-<rect x="292" y="477" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="292" y="477" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="304" y="489" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-aurora-311-496-26"><rect x="311" y="496" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-aurora-311-496-26)"><use href="#sq-aws-aurora" x="311" y="496" width="26" height="26"/></g>
 <text x="356" y="514" font-size="13" font-weight="500" fill="#EDEDEA">Ledger</text>
 </g>

@@ -52,9 +52,16 @@
   top-heavy; 48 pushes a frame's contents down without moving its title. Where
   the grid and a proportion disagree, the proportion wins; the grid exists to
   serve the drawing, not the reverse.
-- **Radii**: `2 / 3 / 4 / 6 / 8` — label pill / chips / notes & leaf plate /
-  icon tile / nodes, cards and zones. A shape's radius says how big it is,
-  which is why a chip and a card never share one.
+- **Radii**: `2 / 3 / 4 / 5 / 6 / 8` — label pill / chips / notes, row
+  plates and frame tabs / badge and glyph chip / icon tile / every node and
+  boundary (leaf, actor, card, frame, zone). A shape's radius says how big it
+  is, which is why a chip and a card never share one — and every node is one
+  size class, so a leaf and a card never differ by corner either. One rule
+  governs nesting: an inner shape is never rounder than the shape it sits in
+  (the 6 tile inside an 8 leaf, the 5 glyph chip inside an 8 card). Leaves
+  were 4 until 2026-12, which put a rounder tile inside a sharper leaf. A shape
+  drawn *around* another at an offset takes the inner radius plus the offset,
+  so the two curves stay concentric: the highlight ring, 3 off the node, is 11.
 - **Strokes**: `1 / 1.5 / 2` (hairline dividers / edges & node borders / emphasis).
   Odd widths get half-pixel alignment (§8).
 - **Type scale**: `10.5 / 11 / 11.5 / 13 / 15 / 19` — chip segments /
