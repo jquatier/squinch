@@ -30,32 +30,32 @@
 <text x="116" y="132" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">Customer</text>
 </g>
 <g data-path="banking.static" data-kind="leaf">
-<rect x="244" y="48" width="128" height="104" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="244" y="48" width="128" height="104" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="288" y="60" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="295" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-folder" x="300" y="72" width="16" height="16"/></g>
 <text x="308" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">Static Content</text>
 <text x="308" y="136" text-anchor="middle" font-size="11" fill="#7A796F">Directory</text>
 </g>
 <g data-path="banking.ui" data-kind="leaf">
-<rect x="404" y="48" width="146" height="104" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="404" y="48" width="146" height="104" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="457" y="60" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="464" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-app-window" x="469" y="72" width="16" height="16"/></g>
 <text x="477" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">UI</text>
 <text x="477" y="136" text-anchor="middle" font-size="11" fill="#7A796F">JavaScript and Angular</text>
 </g>
 <g data-path="banking.backend" data-kind="leaf">
-<rect x="586" y="48" width="136" height="104" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="586" y="48" width="136" height="104" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="634" y="60" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="641" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-terminal" x="646" y="72" width="16" height="16"/></g>
 <text x="654" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">Backend</text>
 <text x="654" y="136" text-anchor="middle" font-size="11" fill="#7A796F">Java and Spring Boot</text>
 </g>
 <g data-path="banking.db" data-kind="leaf">
-<rect x="765" y="48" width="157" height="104" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="765" y="48" width="157" height="104" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="824" y="60" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="831" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database" x="836" y="72" width="16" height="16"/></g>
 <text x="844" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">Database</text>
 <text x="844" y="136" text-anchor="middle" font-size="11" fill="#7A796F">MySQL database schema</text>
 </g>
 <g data-path="core" data-kind="leaf">
-<rect x="966" y="48" width="158" height="104" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="966" y="48" width="158" height="104" rx="4" fill="url(#sq-hatch)"/>
+<rect x="966" y="48" width="158" height="104" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="966" y="48" width="158" height="104" rx="8" fill="url(#sq-hatch)"/>
 <rect x="1025" y="60" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="1032" y="67" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-landmark" x="1037" y="72" width="16" height="16"/></g>
 <text x="1045" y="122" text-anchor="middle" font-size="13" font-weight="500" fill="#EDEDEA">Core Banking System</text>
 <text x="1045" y="136" text-anchor="middle" font-size="11" fill="#7A796F">Software System</text>
