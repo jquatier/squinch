@@ -137,9 +137,9 @@ view checkout {
 }
 
 // The same flow as a sequence: who calls whom, in order, down the page.
-// `type:` says which drawing a view is; a sequence draws the one flow it shows.
+// `type` says which drawing a view is; a sequence draws the one flow it shows.
 view checkout-sequence {
-  type: sequence
+  type sequence
   show flow checkout
   legend {
     -> "Request"

@@ -1,4 +1,4 @@
-// The sequence view type (`type: sequence`, view/types.ts): one flow drawn as
+// The sequence view type (`type sequence`, view/types.ts): one flow drawn as
 // a C4 dynamic diagram in sequence form. Participants stand in a row, time
 // runs down the page, and each step of the flow is one arrow.
 //

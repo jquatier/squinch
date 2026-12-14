@@ -382,9 +382,9 @@ describe("the skill — diagnostic coverage", () => {
     // flows to pick from, the colon to drop, the line to keep, the name to use.
     // views.md teaches the construct, and carries the two that need it: a
     // statement a type does not draw, and a C4 level written as a type.
-    "unknown view type", "unknown view attribute", "type` appears twice in this view",
+    "unknown view type", "type` appears twice in this view",
     "a view type is a word, not a string", "view has nothing to draw",
-    "is a statement, not an attribute", "view draws one flow, and",
+    "a view's settings are statements, not attributes", "view draws one flow, and",
     "is the second flow in this view — a view shows one",
     "view can't take the name", "it is the container's own view",
     // the architecture view's own `legend auto` line, said by the sequence

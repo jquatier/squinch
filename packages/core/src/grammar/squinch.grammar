@@ -139,16 +139,21 @@ Value { String | Number | Tag+ | IconRef | Path | Rank }
 
 View { kw<"view"> Path ViewBody }
 ViewBody { "{" list<viewStmt> "}" }
-// A view's statements are verbs over the model (`scope`, `only`, `show flow`);
-// its attributes, `key: value` exactly as on a container or a zone, are facts
-// about the view itself. The one attribute is `type:` — which drawing the view
-// is (view/types.ts, SPEC §5 View types). `Ident ":"` against a keyword's
-// `Ident` is one token of lookahead, the split ContainerBody already makes.
+// A view body is a list of statements, every one a verb or a setting over
+// the model (`scope`, `only`, `show flow`, `theme`), and `type` — which
+// drawing the view is (view/types.ts, SPEC §5 View types) — is one of them.
+// `Attr` is parsed only to be refused: a view takes no `key: value` line, and
+// the error writes the statement (`title: "x"` → `title "x"`) where a bare
+// syntax error would not. `Ident ":"` against a keyword's `Ident` is one
+// token of lookahead, the split ContainerBody already makes.
 viewStmt {
-  TitleStmt | ThemeStmt | BackgroundStmt | ScopeStmt | OnlyStmt | IncludeStmt | ExcludeStmt |
+  TypeStmt | TitleStmt | ThemeStmt | BackgroundStmt | ScopeStmt | OnlyStmt | IncludeStmt | ExcludeStmt |
   DetailStmt | ExpandStmt | PreviewStmt | ContextStmt | HighlightStmt | ColorStmt | ShowStmt |
   NoteStmt | LegendStmt | TitleBlockStmt | AboutStmt | LayoutBlock | Attr
 }
+// `type sequence` — a word, like `theme dark`. A String parses so the check
+// can say "drop the quotes" with the line written out.
+TypeStmt { kw<"type"> (Ident | String) }
 TitleStmt { kw<"title"> String }
 // `about` — prose set in the header, under the title: what the view shows and
 // why, for the reader (SPEC §5). Usually a block string.

@@ -1,8 +1,8 @@
 # Note — view types, and the shapes they beat
 
-Engineering note, not a requirement. SPEC §5 View types says what `type:`
-does. This records why it is an attribute on the view (2026-12), so the
-alternatives are not rebuilt from memory.
+Engineering note, not a requirement. SPEC §5 View types says what `type`
+does. This records why it is a statement on the view (2026-12, after a day
+as an attribute), so the alternatives are not rebuilt from memory.
 
 ## The problem it answers
 
@@ -18,19 +18,24 @@ than one type without a new concept each time.
 
 ```squinch
 view checkout-steps {
-  type: sequence
+  type sequence
   show flow checkout
 }
 ```
 
-- **An attribute, not a statement.** JQ's call, and the reasoning holds up:
-  everything else in a view body says what to put in the drawing or how to
-  dress it; `type:` says what the drawing *is*, and every other statement is
-  read against it (a sequence ignores `scope`). A setting that changes the
-  meaning of the lines around it reads better set apart, in the `key: value`
-  form a container uses for its own facts. Statements stay statements:
-  `title: "x"` is an error naming the statement, any other key is an error,
-  so the two forms never blur.
+- **A statement, like `theme dark`.** It shipped first as an attribute,
+  `type: sequence`, on the argument that it says what the drawing *is* while
+  every other line says what goes in it, and a setting that changes the
+  meaning of the lines around it reads better set apart in the `key: value`
+  form a container uses for its own facts. JQ reversed that the next day,
+  and the reason is cost: a view body had never taken an attribute, so the
+  one key bought a second form in the body, a grammar production whose only
+  legal key was `type`, a hand-kept list of every statement word so a colon
+  could be refused by name, and three errors that policed the form rather
+  than the drawing. `theme` and `direction` also change how everything around
+  them is read, and both are statements. `type` first by convention does the
+  setting-apart the colon was for. The attribute form still parses and is
+  refused with the line written out, since a cold agent is likely to type it.
 - **The flow is still `show flow`.** A sequence needs exactly one, and the
   author writes the same line they already know. None is an error listing the
   flows; two is an error in every view.
@@ -55,12 +60,10 @@ view checkout-steps {
   "draw", that nothing else in the language has, to say one thing. JQ
   rejected it: a type is an attribute, and a new concept has to earn its
   place.
-- **`type sequence`** (a statement, like `theme dark`). The closest
-  precedent, and a reviewer argued for it. `theme` restyles the same drawing;
-  `type` replaces it and changes which of the other lines mean anything. A
-  colon sets that one line apart. The cost is a second form in a view body,
-  paid for with errors on any other key and on a statement written with a
-  colon.
+- **`type: sequence`** (an attribute). The shape that shipped first, above.
+  `theme` restyles the same drawing where `type` replaces it, and the colon
+  set that one line apart — but the body had no attribute form, and buying
+  one for a single key cost more rules than the distinction was worth.
 - **`view sequence checkout-steps { … }`** (a word in the header). Zones
   take a kind this way (`zone vpc_a "VPC A" vpc`), but a zone's kind only
   tints it. Reads well
@@ -71,9 +74,9 @@ view checkout-steps {
   on nodes; reusing it for views would make one word mean two things.
   `variant` suggests a lesser copy of the same drawing. `type` is the word
   people reach for, and nothing in Squinch used it.
-- **C4's level words as types** (`type: container`, `type: dynamic`, …).
+- **C4's level words as types** (`type container`, `type dynamic`, …).
   Squinch replaced the level taxonomy with `scope` (altitude) and `only`
-  (filter). Letting the words back in through `type:` would make two ways to
+  (filter). Letting the words back in through `type` would make two ways to
   say each. They are refused with the statement that does the job, so a C4
   user's first try teaches them the Squinch way. `deployment` is not refused:
   a deployment map is a drawing in its own right, and a likely next type. A
@@ -101,7 +104,7 @@ files it with the other flow views.
 
 Three adversarial reviews (language, engine, drawing) ran against the
 finished branch. What held up and was fixed: a sequence of an empty flow
-crashed the checker; `type: constructor` read the object prototype; an
+crashed the checker; `type constructor` read the object prototype; an
 unknown view key and `type` twice only warned; `deployment` was refused
 though it may be a type; the registry did not own "has an altitude", so a
 third type with `draws: "all"` would have kept a scope and collided with an
@@ -114,9 +117,9 @@ above; a container participant drew a `?` icon; external people and members
 of external systems were not hatched; a second `show flow` in an
 architecture view broke files that rendered before (it now warns).
 
-Kept as decided: the attribute form (above), and a `#tag` legend entry in a
-sequence being left out quietly, which is what every view does with an entry
-it has no mark for.
+Kept as decided: a `#tag` legend entry in a sequence being left out quietly,
+which is what every view does with an entry it has no mark for. The attribute
+form was kept through review and reversed after it (above).
 
 ## Left for later
 

@@ -10,7 +10,7 @@
 // line under its label. C4 writes each element's description inside its
 // box, and so does `show descriptions`.
 // C4's Dynamic diagram is a flow: the steps are the relationships above,
-// named once in `flow balances`, and `type: sequence` draws them in order.
+// named once in `flow balances`, and `type sequence` draws them in order.
 // All three diagrams are views of this one model, so nothing is drawn twice,
 // and in the interactive export the first zooms into the second.
 pack aws
@@ -118,7 +118,7 @@ flow balances "Viewing account balances" {
 
 view balances {
   title "Dynamic: Viewing account balances"
-  type: sequence
+  type sequence
   show flow balances
   about """
     The C4 model's Dynamic diagram, drawn as a sequence: the order in which the

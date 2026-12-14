@@ -11,7 +11,7 @@ SKILL.md cover the rest.
 - [Everything on one page](#everything-on-one-page) — `expand *`
 - [Detailed cards](#detailed-cards) — `preview`, between a card and an open frame
 - [Numbered flows](#numbered-flows) — `flow` and `show flow`
-- [Sequence diagrams](#sequence-diagrams) — `type: sequence`, one flow down the page
+- [Sequence diagrams](#sequence-diagrams) — `type sequence`, one flow down the page
 - [Descriptions in the boxes](#descriptions-in-the-boxes) — `show descriptions`
 - [Title block](#title-block) — a meta chip of version, commit and owner under the title
 
@@ -105,8 +105,8 @@ arrow keys walk a `show flow` view one hop at a time — nothing extra to author
 
 The same flow can be drawn as a sequence diagram (a C4 dynamic diagram):
 participants in a row across the top, time down the page, one arrow per step.
-A view says which drawing it is with `type:`, a `key: value` line like any
-attribute; without one it is `architecture`, the boxes-and-wires drawing.
+A view says which drawing it is with `type`, a statement like `theme`, written
+first; without one it is `architecture`, the boxes-and-wires drawing.
 
 ```squinch
 system shop "Shop" {
@@ -121,7 +121,7 @@ flow checkout "Checkout" {
   shop.create ~> shop.files
 }
 view checkout-steps {         // a name of its own — see below
-  type: sequence
+  type sequence
   show flow checkout          // exactly one: the flow is the whole drawing
   about "Each arrow is one call, in order."
   legend {
@@ -147,11 +147,12 @@ view checkout-steps {         // a name of its own — see below
   keep a second view with `show flow` alone.
 - **Give it a name of its own.** `view orders` is the orders container's own
   view, the one a reader zooms into, so a sequence can't be called that.
-- **A type is a drawing, not a C4 level.** There is no `type: container` or
-  `type: dynamic`; the check answers that each names a C4 level, and a view's type is a drawing.
+- **A type is a drawing, not a C4 level.** There is no `type container` or
+  `type dynamic`; the check answers that each names a C4 level, and a view's type is a drawing.
   Write a level as an altitude — `scope` or `only` — and a dynamic
-  diagram as `type: sequence`. `type:` is a view's only attribute: any other
-  `key:` in a view is an error, and `type: "sequence"` takes no quotes.
+  diagram as `type sequence`. It is a word with no colon and no quotes:
+  `type: sequence` and `type "sequence"` are errors that write the line. A
+  view has no `key: value` lines at all; every setting is a statement.
 - In Present mode the arrow keys walk it one step at a time, like any
   `show flow` view, and the view bar files it under Flows.
 

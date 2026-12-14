@@ -1,8 +1,8 @@
-// A view's `type:` — which drawing it is (SPEC §5 View types,
+// A view's `type` — which drawing it is (SPEC §5 View types,
 // docs/notes/view-types.md).
 //
 // A type names a drawing, never a C4 level. Altitude is `scope` and a filter
-// is `only`; a C4 level word in `type:` is refused with the statement that
+// is `only`; a C4 level word in `type` is refused with the statement that
 // does the job (`C4_LEVELS`), so the taxonomy Squinch replaced cannot come
 // back through this door. `deployment` is deliberately not refused: a
 // deployment map is a drawing of its own, and may yet be a type.
@@ -96,7 +96,7 @@ export const C4_LEVELS: ReadonlyMap<string, string> = new Map(Object.entries({
   containers: "altitude is `scope`: drop the line and write `scope <system>` to draw its containers",
   component: "altitude is `scope`: drop the line and write `scope <container>` to draw its components",
   components: "altitude is `scope`: drop the line and write `scope <container>` to draw its components",
-  dynamic: "a dynamic view is a flow: `type: sequence` with `show flow <id>`, or `show flow <id>` alone to number it on the architecture",
+  dynamic: "a dynamic view is a flow: `type sequence` with `show flow <id>`, or `show flow <id>` alone to number it on the architecture",
   filtered: "a filter is `only`: drop the line and write `only #tag`",
 }));
 

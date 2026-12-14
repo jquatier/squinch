@@ -1961,60 +1961,66 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   }
 
   /**
-   * A view's attributes — `key: value` lines, as on a container or a zone
-   * (SPEC §5). The one key is `type:`. A view's other settings are statements,
-   * and the colon is the one thing between an author and a working line, so a
-   * statement keyword written as a key is refused with the line written out.
+   * A view's `type` — which drawing it is (SPEC §5 View types). A statement,
+   * like `theme dark`: a view body is a list of statements and takes no
+   * `key: value` line at all. The attribute form still parses, so that it can
+   * be refused with the statement written out — the colon is the one thing
+   * between an author and a working line, and a bare syntax error would not
+   * say so.
    */
-  const VIEW_ATTR_KEYS = ["type"];
   const VIEW_STATEMENT_WORDS = [
-    "title", "about", "theme", "titleblock", "legend", "scope", "only", "include", "exclude",
+    "type", "title", "about", "theme", "titleblock", "legend", "scope", "only", "include", "exclude",
     "detail", "expand", "preview", "context", "highlight", "color", "show", "note", "layout",
   ];
-  const readViewAttrs = (ctx: Ctx, body: SyntaxNode, view: SView) => {
+  /** The words a view's `layout { }` takes: a colon line with one of these
+   *  belongs inside the block, and the fix says so. */
+  const VIEW_LAYOUT_WORDS = ["direction", "density", "lines", "rows", "cols", "place", "align", "route", "channel", "wrap"];
+  const readViewType = (ctx: Ctx, body: SyntaxNode, view: SView) => {
     let typeAt: SyntaxNode | undefined;
-    for (const a of body.getChildren("Attr")) {
-      const keyNode = a.getChild("Ident");
-      const valueNode = a.getChild("Value");
-      if (!keyNode || !valueNode) continue; // half-typed: `type:` with no value yet
-      const key = ctx.text(keyNode);
+    for (const t of body.getChildren("TypeStmt")) {
+      const valueNode = t.getChild("Ident") ?? t.getChild("String");
+      if (!valueNode) continue; // half-typed: `type` with no word yet
       const value = ctx.text(valueNode);
-      if (key !== "type") {
-        if (VIEW_STATEMENT_WORDS.includes(key))
-          error(ctx, a, `\`${key}:\` — a view's \`${key}\` is a statement, not an attribute`,
-            `drop the colon: \`${key} ${value}\``);
-        else {
-          // An error, not a warning: a misspelt `typ: sequence` that only
-          // warned would still render — as a different drawing.
-          const sug = suggest(key, VIEW_ATTR_KEYS);
-          error(ctx, a, `unknown view attribute \`${key}\``,
-            sug ? `did you mean \`${sug}\`?`
-              : key === "description" ? `a view's prose is \`about\`: \`about ${value}\``
-                : `a view's one attribute is \`type:\` — ${VIEW_TYPES.join(" | ")}`);
-        }
-        continue;
-      }
       // Two answers to which drawing this is: refused, as two `show flow`
       // lines are, rather than letting the second win silently.
       if (typeAt) {
-        error(ctx, a, "`type` appears twice in this view", "keep one `type:` line");
+        error(ctx, t, "`type` appears twice in this view", "keep one `type` line");
         continue;
       }
-      typeAt = a;
-      if (isViewType(value)) { view.type = value; view.typeLoc = ctx.loc(a); continue; }
+      typeAt = t;
+      if (isViewType(value)) { view.type = value; view.typeLoc = ctx.loc(t); continue; }
       const bare = value.replace(/^"(.*)"$/, "$1");
       if (bare !== value && isViewType(bare)) {
-        error(ctx, a, `\`type: ${value}\` — a view type is a word, not a string`, `drop the quotes: \`type: ${bare}\``);
+        error(ctx, t, `\`type ${value}\` — a view type is a word, not a string`, `drop the quotes: \`type ${bare}\``);
         continue;
       }
       const level = C4_LEVELS.get(value.toLowerCase().replace(/[-_ ]/g, ""));
       if (level) {
-        error(ctx, a, `\`type: ${value}\` names a C4 level, and a view's type is a drawing`, level);
+        error(ctx, t, `\`type ${value}\` names a C4 level, and a view's type is a drawing`, level);
         continue;
       }
+      // An error, not a warning: a misspelt type that only warned would still
+      // render — as a different drawing.
       const sug = suggest(value, [...VIEW_TYPES]);
-      error(ctx, a, `unknown view type \`${value}\``,
+      error(ctx, t, `unknown view type \`${value}\``,
         sug ? `did you mean \`${sug}\`?` : `one of: ${VIEW_TYPES.map((t) => `\`${t}\` — ${VIEW_TYPE_SPECS[t].summary}`).join("; ")}`);
+    }
+    // `key: value` in a view body. Every key is refused; the fix writes the
+    // statement, names the layout block for a layout word, or says what the
+    // one key an agent reaches for (`description:`) is called here.
+    for (const a of body.getChildren("Attr")) {
+      const keyNode = a.getChild("Ident");
+      const valueNode = a.getChild("Value");
+      if (!keyNode || !valueNode) continue; // half-typed: `title:` with no value yet
+      const key = ctx.text(keyNode);
+      const value = ctx.text(valueNode);
+      const sug = suggest(key, VIEW_STATEMENT_WORDS);
+      error(ctx, a, `\`${key}:\` — a view's settings are statements, not attributes`,
+        VIEW_STATEMENT_WORDS.includes(key) ? `drop the colon: \`${key} ${value}\``
+          : VIEW_LAYOUT_WORDS.includes(key) ? `drop the colon and put it in the view's layout block: \`layout { ${key} ${value} }\``
+            : key === "description" ? `a view's prose is \`about\`: \`about ${value}\``
+              : sug ? `did you mean \`${sug} ${value}\`?`
+                : `which drawing a view is is \`type ${VIEW_TYPES.join(" | ")}\`; everything else it says is a statement — \`title\`, \`scope\`, \`show flow\`, …`);
     }
   };
 
@@ -2079,7 +2085,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         : STATEMENT_OF[stmt.name];
       if (!word || draws(type, word)) continue;
       warn(ctx, stmt, `\`${word}\` has no effect in a ${type} view`,
-        spec.skip?.[word] ?? `remove the line, or drop \`type: ${type}\``);
+        spec.skip?.[word] ?? `remove the line, or drop \`type ${type}\``);
     }
     // What was warned about is also not part of what the view shows: cleared,
     // so nothing downstream (the diff, the legend check) counts a line that
@@ -2114,7 +2120,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
       layout: { place: [], routes: [], align: [], channels: [] },
       loc: ctx.loc(v), file: ctx.name,
     };
-    readViewAttrs(ctx, body, view);
+    readViewType(ctx, body, view);
     // These three took their operand with a `!`, and every one of them threw a
     // raw `Cannot read properties of null` — exit 2, no location, no fix — the
     // moment the operand was missing or the wrong shape. That is any keystroke

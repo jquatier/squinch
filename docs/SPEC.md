@@ -372,7 +372,7 @@ Presentation mode walks the same construct one hop at a time (`flowStep`),
 counted over the hops *visible in that view* rather than the flow's declared
 numbering — a scoped view can lift the opening steps out.
 
-A flow can also be the whole drawing: a view with `type: sequence` draws one
+A flow can also be the whole drawing: a view with `type sequence` draws one
 flow as a sequence diagram, a lifeline per participant and an arrow per step
 (§5 View types). The flow is declared once and drawn either way.
 
@@ -641,8 +641,8 @@ the rejected alternatives.
 ### View types
 
 A view draws the model as boxes and wires unless it says otherwise. It says so
-with an attribute, because which drawing a view is is a fact about the view
-itself, not a statement in its list:
+with `type`, a statement like `theme`, written first by convention because
+every other line is read against it:
 
 ```squinch
 flow checkout "Placing an order" {
@@ -652,21 +652,21 @@ flow checkout "Placing an order" {
 }
 
 view checkout-steps {
-  type: sequence                // the drawing; architecture is the default
+  type sequence                 // the drawing; architecture is the default
   show flow checkout            // the one flow it draws
   legend { -> "Request"  ~> "Event" }
 }
 ```
 
-| `type:` | draws | needs |
+| `type` | draws | needs |
 |---|---|---|
 | `architecture` (default) | the model at the altitude `scope` sets | nothing; may number one flow |
 | `sequence` | one flow: a lifeline per participant, a numbered arrow per step, top to bottom | exactly one `show flow` |
 
 - **A type names a drawing, never a C4 level.** Altitude is `scope` and a
-  filter is `only`. `type: container`, `type: dynamic` and the other level
+  filter is `only`. `type container`, `type dynamic` and the other level
   words are errors whose fix is the statement that does that job, so the
-  level taxonomy Squinch replaced cannot come back through this attribute.
+  level taxonomy Squinch replaced cannot come back through this statement.
   `deployment` is left free: a deployment map is a drawing, and may be a type.
 - **A sequence view draws one flow, with steps.** None is an error naming the
   flows there are, an empty flow is an error at the `show flow`, and so is a
@@ -697,11 +697,14 @@ view checkout-steps {
 - Participants are drawn as the flow names them: `orders.api` is a lifeline of
   its own even where the architecture would show it inside `orders`. Presentation
   mode (§3 Flows) steps through the arrows as it steps through the badges.
-- `type:` is the only view attribute. Any other `key:` in a view is an error
-  (a misspelt `typ:` that only warned would render a different drawing),
-  `type` twice is an error, a quoted value is an error naming the word, and a
-  statement written with a colon (`title: "x"`) is an error naming the
-  statement.
+- A view takes no `key: value` line at all: its settings are statements.
+  The attribute form still parses so the error can write the line — `type:
+  sequence` and `title: "x"` each say "drop the colon" with the statement
+  written out, a layout word (`direction: right`) names the `layout { }`
+  block it goes in, and `description:` is told the prose is `about`. `type`
+  twice is an error, a quoted type is an error naming the word, and a
+  misspelt type is an error (one that only warned would render a different
+  drawing).
 - Adding a type is a row in the registry (`packages/core/src/view/types.ts`:
   whether it needs a flow, whether it has an altitude, whether it draws
   self-edges, which statements it draws), a drawer, and its docs. The
@@ -1230,7 +1233,7 @@ line. A field's caption and a leaf's `preview:` pick are cosmetic. An edge's
 relationship marks are structure too: `to: one` becoming `to: zero-or-one` is
 a claim about the data changing, as is adding or removing the pair.
 
-A view's `type:` changing is one structural line ("view v type", before and
+A view's `type` changing is one structural line ("view v type", before and
 after), not a cascade of everything the two drawings disagree on. The flow a
 sequence view draws is part of what it shows, so changing it is structural
 too.

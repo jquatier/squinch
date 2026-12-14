@@ -246,9 +246,9 @@ export function completionsAt(src: string, offset: number): Completion[] {
       .map((f) => ({ label: f.name, kind: "value" as const, detail: f.type ?? "field", insert: f.name.slice(pick[1].length) }));
   }
 
-  // 4c. a view's `type:` — a closed list, each with what it draws
+  // 4c. a view's `type` — a closed list, each with what it draws
   // (view/types.ts), so the choice is made from the editor, not the docs
-  const typeAt = /^\s*type:\s*([a-z]*)$/.exec(line);
+  const typeAt = /^\s*type\s+([a-z]*)$/.exec(line);
   if (here === "view" && typeAt)
     return VIEW_TYPES.filter((t) => t.startsWith(typeAt[1]))
       .map((t) => ({ label: t, kind: "value" as const, detail: VIEW_TYPE_SPECS[t].summary, insert: t.slice(typeAt[1].length) }));
@@ -284,9 +284,10 @@ export function completionsAt(src: string, offset: number): Completion[] {
   const words: Completion[] = pool
     .filter((k) => k.startsWith(partial))
     .map((k) => ({ label: k, kind: "keyword" as const, insert: k.slice(partial.length) }));
-  // a view's one attribute, written `key: value` like every attribute
+  // `type` — a statement like the rest, listed with its values so the choice
+  // is made from the editor
   if (here === "view" && "type".startsWith(partial))
-    words.push({ label: "type:", kind: "keyword", detail: `which drawing — ${VIEW_TYPES.join(" | ")}`, insert: "type: ".slice(partial.length) });
+    words.push({ label: "type", kind: "keyword", detail: `which drawing — ${VIEW_TYPES.join(" | ")}`, insert: "type ".slice(partial.length) });
   return words;
 }
 

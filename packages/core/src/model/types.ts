@@ -194,10 +194,10 @@ export interface LegendEntry { key: LegendKey; label: string; loc: Loc }
 
 export interface SView {
   name: string;
-  /** `type:` — which drawing this view is (view/types.ts). Every view has
+  /** `type` — which drawing this view is (view/types.ts). Every view has
    *  one; a view that writes none is `architecture`. */
   type: ViewType;
-  /** Where `type:` was written, for the diagnostics that name the type. */
+  /** Where `type` was written, for the diagnostics that name the type. */
   typeLoc?: Loc;
   title?: string;
   /** Where `title` was written: render warns there when it is cut. */

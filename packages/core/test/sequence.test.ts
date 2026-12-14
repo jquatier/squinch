@@ -1,4 +1,4 @@
-// The sequence view type (`type: sequence`, docs/notes/view-types.md): the
+// The sequence view type (`type sequence`, docs/notes/view-types.md): the
 // attribute and what it asks of a view, the drawing, and every surface that
 // has to know a view is not an architecture drawing — zoom, the view bar,
 // diff and the HTML export.
@@ -32,7 +32,7 @@ const diags = (views: string) =>
 const errors = (views: string) => diags(views).filter((d) => d.startsWith("error"));
 const warnings = (views: string) => diags(views).filter((d) => d.startsWith("warning"));
 
-describe("`type:` on a view", () => {
+describe("`type` on a view", () => {
   it("is architecture unless written", () => {
     const b = build(`view a { include * }`);
     expect(b.ok).toBe(true);
@@ -42,34 +42,34 @@ describe("`type:` on a view", () => {
   it("takes every registered type, and the registry describes each one", () => {
     expect(VIEW_TYPES).toEqual(["architecture", "sequence"]);
     for (const t of VIEW_TYPES) expect(VIEW_TYPE_SPECS[t].summary.length).toBeGreaterThan(10);
-    const b = build(`view a {\n  type: architecture\n}\nview s {\n  type: sequence\n  show flow buy\n}`);
+    const b = build(`view a {\n  type architecture\n}\nview s {\n  type sequence\n  show flow buy\n}`);
     expect(b.diagnostics).toEqual([]);
     expect(b.model.views.find((v) => v.name === "a")!.type).toBe("architecture");
     expect(b.model.views.find((v) => v.name === "s")!.type).toBe("sequence");
   });
 
   it("refuses an unknown type with a did-you-mean, or the list", () => {
-    expect(errors(`view s {\n  type: sequnce\n  show flow buy\n}`)).toEqual([
+    expect(errors(`view s {\n  type sequnce\n  show flow buy\n}`)).toEqual([
       "error: unknown view type `sequnce` | did you mean `sequence`?",
     ]);
-    const [far] = errors(`view s {\n  type: gantt\n}`);
+    const [far] = errors(`view s {\n  type gantt\n}`);
     expect(far).toMatch(/^error: unknown view type `gantt` \| one of: `architecture` — .*; `sequence` — /);
   });
 
   it("refuses a C4 level, naming the construct that draws it", () => {
     for (const level of ["container", "Components", "dynamic", "system-context", "landscape"]) {
-      const [e] = errors(`view s {\n  type: ${level}\n}`);
-      expect(e, level).toMatch(new RegExp(`^error: \`type: ${level}\` names a C4 level, and a view's type is a drawing \\| `));
+      const [e] = errors(`view s {\n  type ${level}\n}`);
+      expect(e, level).toMatch(new RegExp(`^error: \`type ${level}\` names a C4 level, and a view's type is a drawing \\| `));
     }
-    expect(errors(`view s {\n  type: dynamic\n}`)[0]).toContain("`type: sequence` with `show flow <id>`");
+    expect(errors(`view s {\n  type dynamic\n}`)[0]).toContain("`type sequence` with `show flow <id>`");
   });
 
   it("leaves `deployment` free for a drawing of its own, and never reads the object prototype", () => {
-    expect(errors(`view s {\n  type: deployment\n}`)).toEqual([
+    expect(errors(`view s {\n  type deployment\n}`)).toEqual([
       expect.stringMatching(/^error: unknown view type `deployment` \| one of: `architecture`/),
     ]);
     for (const word of ["constructor", "toString", "__proto__"])
-      expect(errors(`view s {\n  type: ${word}\n}`)[0], word).toMatch(/^error: unknown view type/);
+      expect(errors(`view s {\n  type ${word}\n}`)[0], word).toMatch(/^error: unknown view type/);
   });
 
   it("never lets a registered type and a refused C4 word overlap", async () => {
@@ -78,51 +78,57 @@ describe("`type:` on a view", () => {
   });
 
   it("asks for the word, not a string", () => {
-    expect(errors(`view s {\n  type: "sequence"\n  show flow buy\n}`)).toEqual([
-      "error: `type: \"sequence\"` — a view type is a word, not a string | drop the quotes: `type: sequence`",
+    expect(errors(`view s {\n  type "sequence"\n  show flow buy\n}`)).toEqual([
+      "error: `type \"sequence\"` — a view type is a word, not a string | drop the quotes: `type sequence`",
     ]);
   });
 
   it("writes the statement back out when a statement is written as an attribute", () => {
     expect(errors(`view a {\n  title: "Shop"\n}`)).toEqual([
-      "error: `title:` — a view's `title` is a statement, not an attribute | drop the colon: `title \"Shop\"`",
+      "error: `title:` — a view's settings are statements, not attributes | drop the colon: `title \"Shop\"`",
     ]);
   });
 
-  it("refuses an unknown attribute, and `type` twice — a misspelt type must not render as another drawing", () => {
-    expect(errors(`view a {\n  kind: sequence\n}`)).toEqual([
-      "error: unknown view attribute `kind` | a view's one attribute is `type:` — architecture | sequence",
+  it("refuses every `key:` — a view takes no attribute — and `type` twice, so a misspelt type never renders as another drawing", () => {
+    expect(errors(`view a {\n  type: sequence\n  show flow buy\n}`)).toEqual([
+      "error: `type:` — a view's settings are statements, not attributes | drop the colon: `type sequence`",
     ]);
-    expect(errors(`view a {\n  typ: sequence\n}`)[0]).toContain("did you mean `type`?");
+    expect(errors(`view a {\n  kind: sequence\n}`)).toEqual([
+      "error: `kind:` — a view's settings are statements, not attributes | which drawing a view is is `type architecture | sequence`; everything else it says is a statement — `title`, `scope`, `show flow`, …",
+    ]);
+    expect(errors(`view a {\n  typ: sequence\n}`)[0]).toContain("did you mean `type sequence`?");
     expect(errors(`view a {\n  description: "x"\n}`)[0]).toContain("a view's prose is `about`");
-    expect(errors(`view s {\n  type: architecture\n  type: sequence\n  show flow buy\n}`)).toEqual([
-      "error: `type` appears twice in this view | keep one `type:` line",
+    expect(errors(`view a {\n  direction: right\n}`)).toEqual([
+      "error: `direction:` — a view's settings are statements, not attributes | drop the colon and put it in the view's layout block: `layout { direction right }`",
+    ]);
+    expect(errors(`view s {\n  type architecture\n  type sequence\n  show flow buy\n}`)).toEqual([
+      "error: `type` appears twice in this view | keep one `type` line",
     ]);
   });
 });
 
 describe("a sequence view's flow", () => {
   it("is required, and the fix lists the flows", () => {
-    expect(errors(`view s {\n  type: sequence\n}`)).toEqual([
+    expect(errors(`view s {\n  type sequence\n}`)).toEqual([
       "error: a sequence view draws one flow, and `s` shows none | add `show flow <id>` — one of: buy, look",
     ]);
   });
 
   it("names the only flow when there is one, and says to declare one when there is none", () => {
-    const one = buildProject([{ name: "t", src: MODEL.replace(/flow look.*\n/, "") + `view s {\n  type: sequence\n}` }]);
+    const one = buildProject([{ name: "t", src: MODEL.replace(/flow look.*\n/, "") + `view s {\n  type sequence\n}` }]);
     expect(one.diagnostics.map((d) => d.fix)).toEqual(["add `show flow buy`"]);
-    const none = buildProject([{ name: "t", src: MODEL.replace(/flow .*\n/g, "") + `view s {\n  type: sequence\n}` }]);
+    const none = buildProject([{ name: "t", src: MODEL.replace(/flow .*\n/g, "") + `view s {\n  type sequence\n}` }]);
     expect(none.diagnostics[0].fix).toMatch(/^declare the flow at the top level/);
   });
 
   it("says nothing more when the flow it names does not resolve", () => {
-    expect(errors(`view s {\n  type: sequence\n  show flow nope\n}`)).toEqual([
+    expect(errors(`view s {\n  type sequence\n  show flow nope\n}`)).toEqual([
       expect.stringMatching(/^error: unknown flow `nope`/),
     ]);
   });
 
   it("is one per view: an error where the view is its flow, a warning (no longer silent) elsewhere", () => {
-    expect(errors(`view s {\n  type: sequence\n  show flow buy\n  show flow look\n}`)).toEqual([
+    expect(errors(`view s {\n  type sequence\n  show flow buy\n  show flow look\n}`)).toEqual([
       "error: `show flow look` is the second flow in this view — a view shows one | keep one `show flow` line, and draw `look` in a view of its own",
     ]);
     const arch = build(`view a {\n  show flow buy\n  show flow look\n}`);
@@ -134,7 +140,7 @@ describe("a sequence view's flow", () => {
   });
 
   it("can't be empty: the view says so at its `show flow`, and nothing crashes", async () => {
-    const src = MODEL + `flow none "Nothing" { }\nview s {\n  type: sequence\n  show flow none\n}`;
+    const src = MODEL + `flow none "Nothing" { }\nview s {\n  type sequence\n  show flow none\n}`;
     const b = buildProject([{ name: "t", src }]);
     expect(b.diagnostics.filter((d) => d.severity === "error").map((d) => d.message)).toEqual([
       "flow `none` has no steps, so a sequence view has nothing to draw",
@@ -147,7 +153,7 @@ describe("a sequence view's flow", () => {
 describe("what a sequence view does not draw", () => {
   it("warns on each statement it ignores, at the statement, with its fix", () => {
     const b = build(`view s {
-  type: sequence
+  type sequence
   show flow buy
   scope shop
   only #x
@@ -178,7 +184,7 @@ describe("what a sequence view does not draw", () => {
 
   it("is silent on what it draws", () => {
     expect(diags(`view s {
-  type: sequence
+  type sequence
   show flow buy
   title "Buying"
   about "In order."
@@ -191,13 +197,13 @@ describe("what a sequence view does not draw", () => {
   });
 
   it("can't take a container's name — that is the container's own view", () => {
-    expect(errors(`view shop {\n  type: sequence\n  show flow buy\n}`)).toEqual([
+    expect(errors(`view shop {\n  type sequence\n  show flow buy\n}`)).toEqual([
       "error: a sequence view can't take the name `shop` — it is the container's own view | name it for what it shows, `shop-sequence` say; `view shop` is the drawing a reader zooms into",
     ]);
   });
 
   it("leaves the container's auto view in place, so zoom still lands on boxes", () => {
-    const b = build(`view buying {\n  type: sequence\n  show flow buy\n}`);
+    const b = build(`view buying {\n  type sequence\n  show flow buy\n}`);
     expect(b.model.views.find((v) => v.auto && v.scope === "shop")).toBeDefined();
   });
 });
@@ -229,7 +235,7 @@ describe("the sequence drawing", () => {
   it("wraps a person's long name onto a second line, as any head does", async () => {
     const long = "Personal Banking Customer";
     const src = MODEL.replace('person customer "Customer"', `person customer "${long}"`) +
-      `view s { type: sequence\n show flow buy }`;
+      `view s { type sequence\n show flow buy }`;
     const r = await renderProject([{ name: "s", src }], { view: "s", theme: "light" });
     expect(r.ok).toBe(true);
     const head = r.svg!.match(/<g data-path="customer" data-kind="person"[\s\S]*?<\/g>\n?(?=<g|<\/g)/)?.[0] ?? "";
@@ -251,12 +257,12 @@ describe("the sequence drawing", () => {
 flow f { s.a -> s.b -> s.a -> s.c }
 flow g { s.a -> s.d }
 view q {
-  type: sequence
+  type sequence
   show flow f
   legend { <-> "Both ways"  -- "Shared" }
 }
 view r {
-  type: sequence
+  type sequence
   show flow g
 }`;
     const r = await renderProject([{ name: "t", src }], { view: "q", theme: "light" });
@@ -273,7 +279,7 @@ view r {
 
   it("draws a step to itself as a loop, with its label clear of the canvas edge, and says nothing about it", async () => {
     const src = MODEL.replace('  bus = sys/code "Bus"', '  bus = sys/code "Bus"\n  api -> api "retries the whole request after a short pause"') +
-      `flow loop { customer -> shop.web -> shop.api -> shop.api }\nview s {\n  type: sequence\n  show flow loop\n}`;
+      `flow loop { customer -> shop.web -> shop.api -> shop.api }\nview s {\n  type sequence\n  show flow loop\n}`;
     const b = buildProject([{ name: "t", src }]);
     expect(b.diagnostics.map((d) => d.message).filter((m) => m.includes("itself"))).toEqual([]);
     const r = await renderProject([{ name: "t", src }], { view: "s", theme: "light" });
@@ -289,7 +295,7 @@ view r {
 
   it("keeps a cut label whole in a tooltip", async () => {
     const long = "this label goes on and on far past the width any pill is allowed to take, and then keeps going for a third and a fourth line before it is cut";
-    const src = MODEL.replace('web -> api "calls"', `web -> api "${long}"`) + `view s {\n  type: sequence\n  show flow buy\n}`;
+    const src = MODEL.replace('web -> api "calls"', `web -> api "${long}"`) + `view s {\n  type sequence\n  show flow buy\n}`;
     const r = await renderProject([{ name: "t", src }], { view: "s", theme: "light" });
     expect(r.svg).toContain(`<title>${long}</title>`);
   });
@@ -354,7 +360,7 @@ view r {
 });
 
 describe("navigation", () => {
-  const src = `view buying {\n  type: sequence\n  show flow buy\n}\nview landscape {\n  include *\n}`;
+  const src = `view buying {\n  type sequence\n  show flow buy\n}\nview landscape {\n  include *\n}`;
   const views = navViews(build(src).model);
 
   it("carries the type, and files a sequence under the flows", () => {
@@ -384,23 +390,23 @@ describe("diff", () => {
   const a = (body: string) => [{ name: "t", src: MODEL + body }];
 
   it("reports a change of type once, as structural", () => {
-    const d = diffProjects(a(`view v {\n  show flow buy\n}`), a(`view v {\n  type: sequence\n  show flow buy\n}`));
+    const d = diffProjects(a(`view v {\n  show flow buy\n}`), a(`view v {\n  type sequence\n  show flow buy\n}`));
     const vs = d.changes.filter((c) => c.subject === "view");
     expect(vs).toEqual([expect.objectContaining({ kind: "changed", weight: "structural", detail: "view v type", before: "architecture", after: "sequence" })]);
   });
 
   it("counts a sequence's flow as what it shows", () => {
     const d = diffProjects(
-      a(`view v {\n  type: sequence\n  show flow buy\n}`),
-      a(`view v {\n  type: sequence\n  show flow look\n}`),
+      a(`view v {\n  type sequence\n  show flow buy\n}`),
+      a(`view v {\n  type sequence\n  show flow look\n}`),
     );
     expect(d.changes.filter((c) => c.subject === "view").map((c) => c.weight)).toEqual(["structural"]);
   });
 
   it("does not count a line the sequence ignores as a change to what it shows", () => {
     const d = diffProjects(
-      a(`view v {\n  type: sequence\n  show flow buy\n}`),
-      a(`view v {\n  type: sequence\n  show flow buy\n  include shop.bus\n  highlight #x\n}`),
+      a(`view v {\n  type sequence\n  show flow buy\n}`),
+      a(`view v {\n  type sequence\n  show flow buy\n  include shop.bus\n  highlight #x\n}`),
     );
     expect(d.changes.filter((c) => c.weight === "structural")).toEqual([]);
   });

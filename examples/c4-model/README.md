@@ -17,7 +17,7 @@ How the C4 abstractions map:
 - C4 writes each element's description inside its box, and so does
   `show descriptions`.
 - A Dynamic diagram is a `flow`, the relationships in the order they happen,
-  drawn by a view with `type: sequence`.
+  drawn by a view with `type sequence`.
 
 ## System Context
 
@@ -44,7 +44,7 @@ the context view and the diagram zooms in here.
 ## Dynamic
 
 C4's Dynamic diagram numbers the relationships in the order they happen.
-In Squinch that is a `flow`, and a view with `type: sequence` draws it as a
+In Squinch that is a `flow`, and a view with `type sequence` draws it as a
 sequence diagram. Every arrow is a relationship from the model above, so the
 three diagrams can't drift apart.
 
@@ -56,7 +56,7 @@ flow balances "Viewing account balances" {
 }
 
 view balances {
-  type: sequence
+  type sequence
   show flow balances
 }
 ```

@@ -202,11 +202,11 @@ describe("completion", () => {
     expect(completionsAt(src, offset).map((i) => i.label)).toContain("zone");
   });
 
-  it("offers a view's `type:`, its values with what each draws, and the flows `show flow` can name", () => {
+  it("offers a view's `type`, its values with what each draws, and the flows `show flow` can name", () => {
     const key = at(SRC.replace("  include *\n", "  ty|\n"));
     expect(completionsAt(key.src, key.offset)).toContainEqual(
-      expect.objectContaining({ label: "type:", insert: "pe: " }));
-    const val = at(SRC.replace("  include *\n", "  type: se|\n"));
+      expect.objectContaining({ label: "type", insert: "pe " }));
+    const val = at(SRC.replace("  include *\n", "  type se|\n"));
     expect(completionsAt(val.src, val.offset)).toEqual([
       expect.objectContaining({ label: "sequence", kind: "value", insert: "quence" }),
     ]);

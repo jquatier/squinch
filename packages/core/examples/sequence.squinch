@@ -1,5 +1,5 @@
 // A flow drawn two ways: numbered on the architecture, and as a sequence
-// (`type: sequence`, docs/notes/view-types.md). The sequence draws exactly the
+// (`type sequence`, docs/notes/view-types.md). The sequence draws exactly the
 // participants the flow names — a person, members of two systems kept in
 // their systems' bands, nested members included, and someone else's system,
 // hatched — with the step's own edge label and subtitle over each arrow.
@@ -50,7 +50,7 @@ view place-numbered {
 }
 
 view place-sequence {
-  type: sequence
+  type sequence
   show flow place
   about "Every call in order, top to bottom. Payment is authorized before the order is written."
   legend {
