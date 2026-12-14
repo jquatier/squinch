@@ -49,6 +49,11 @@ interface Expect {
   requireNarrowerView?: boolean;
   /** a view must render a declared flow */
   requireFlowShown?: boolean;
+  /** Some declared view is a sequence (`type sequence` with `show flow`,
+   *  SPEC §5 View types) — the prompt asks for the drawing by its everyday
+   *  name, never for the statement, so this tests that the agent found the
+   *  view type (references/views.md) rather than numbering a flow on boxes. */
+  requireSequenceView?: boolean;
   /** Some view draws a legend: a written `legend { }` with at least one
    *  entry the view has marks for (docs/notes/legend.md). `legend auto` draws
    *  nothing, so it does not count — its warning fails the run anyway. */
@@ -349,6 +354,8 @@ for (const p of prompts) {
     problems.push(`flows ${m.flows.length} < ${e.minFlows}`);
   if (e.requireFlowShown && !m.views.some((v) => v.showFlow))
     problems.push("no view renders a flow (`show flow <id>`)");
+  if (e.requireSequenceView && !m.views.some((v) => !v.auto && v.type === "sequence" && v.showFlow))
+    problems.push("no sequence view (`type sequence` with `show flow <id>`)");
   if (e.requireLegend) {
     let drawn = false;
     for (const v of m.views.filter((x) => x.legend && "entries" in x.legend)) {

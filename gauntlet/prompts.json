@@ -932,5 +932,16 @@
       "requirePack": "aws",
       "requireDescriptionsShown": true
     }
+  },
+  {
+    "id": "46-sequence-password-reset",
+    "prompt": "For a security review, draw the password-reset journey through our identity platform as a sequence diagram: time runs down the page, one arrow per call, in the order the calls happen. A customer asks the web app to reset their password. The web app calls the Identity API, which writes a one-time token to Redis and asks the Notification service to send the reset email; Notification sends it through SendGrid, which is not ours. The customer opens the link in the email, the web app posts the token to the Identity API, and the API checks it against Redis and then updates the password in the Users database on PostgreSQL.",
+    "expect": {
+      "minNodes": 6,
+      "requirePerson": true,
+      "requireExternal": true,
+      "minFlows": 1,
+      "requireSequenceView": true
+    }
   }
 ]
