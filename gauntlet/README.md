@@ -90,9 +90,12 @@ which was eight bare syntax errors. It dropped the labels, but the journey
 crosses the same edge twice, so steps 1 and 6 both read "Reset request or
 link", and the agent wrote the real step names into `about` as a numbered
 list: prose doing the drawing's job. A step may now carry its own label, in
-exactly the form the agent wrote (SPEC §3 Flows); the committed solution is
-the one from before, so the next round measures whether a cold agent finds
-it. views.md was opened by 4 of 46, the three that needed it among them.
+exactly the form the agent wrote (SPEC §3 Flows). Re-run alone on the same
+day, a second cold agent passed in one `check` call with nine steps and nine
+labels of their own, "Open reset link" and "Post token" where the duplicates
+had been, and no `about`; that answer is the committed one, and the round's
+numbers above are the full round's. views.md was opened by 4 of 46, the
+three that needed it among them.
 
 **Eight first failures, seven of them the engine's existing messages:** a
 fan-in written as one edge (13, 24, 35), four hops chained in one statement
