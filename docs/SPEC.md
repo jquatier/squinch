@@ -441,8 +441,8 @@ pattern, so on a sync edge they require `style: dashed` or `dotted` — declared
 without one is a check-time error naming both fixes (`pulse`, which breathes
 the whole edge including its arrowhead, works on solid lines). `packets` draws
 its own sparse pattern and rejects a `style:`. `comet` is the one value that
-does not move the stroke at all — it sends a dot along the route as a separate
-element, so it needs no pattern and is the only way to show motion on a plain
+does not move the stroke at all — it sends a dot with a short tail along the
+route as a separate element, and a ring opens at the target as it lands, so it needs no pattern and is the only way to show motion on a plain
 synchronous call. It leaves the wire exactly as `style:` drew it: an edge never
 carries both a drifting stroke and a traveller, because two motions at
 different speeds on one line read as noise. All motion is passive CSS

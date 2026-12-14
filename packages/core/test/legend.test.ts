@@ -83,7 +83,7 @@ view s {
     // `->` in the theme's edge colour, not the red its one edge wears
     expect(band).toContain(`stroke="${t.edge}" stroke-width="1.5"/><path d="M`);
     // `~>` dotted, because every async edge here is; an open chevron
-    expect(band).toContain(`stroke="${t.asyncEdge}" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M`);
+    expect(band).toContain(`stroke="${t.asyncEdge}" stroke-width="2" stroke-dasharray="0.01 4.99" stroke-linecap="round"/><path d="M`);
     // `<->` two filled heads after its line, `--` a bare line
     expect(band).toMatch(new RegExp(`stroke="${t.edge}" stroke-width="1.5"/><path d="M[^"]+" fill="${t.edge}"/><path d="M[^"]+" fill="${t.edge}"/>`));
     expect(band).toMatch(new RegExp(`stroke="${t.edge}" stroke-width="1.5"/><text`));
