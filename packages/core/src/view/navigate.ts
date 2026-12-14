@@ -157,6 +157,9 @@ export interface BarItem {
   auto?: boolean;
   /** further views looking at the same container — they live in its lens hop */
   lenses?: number;
+  /** a drawing other than the architecture (`type sequence`): two flow views
+   *  of one flow share its label, and the menu says which is which */
+  type?: ViewType;
 }
 
 /**
@@ -212,6 +215,7 @@ export function viewBar(views: NavView[], activeView: string | undefined): ViewB
     return {
       view: v.name, label: labelOf(v), active: on,
       ...(v.auto ? { auto: true } : {}), ...(n > 0 ? { lenses: n } : {}),
+      ...(v.type ? { type: v.type } : {}),
     };
   };
   /** the containers one level below `parent` (undefined = the top) that have a view */
