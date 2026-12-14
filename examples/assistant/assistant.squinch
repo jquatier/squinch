@@ -10,7 +10,9 @@
 // low scores, and the scored set trains the self-hosted model overnight.
 //
 // The legend keys the one colour on the page: where conversations are kept
-// once the answer is sent.
+// once the answer is sent. Comets trace the agent's two calls for every
+// question, out to retrieval and out to the model gateway, and the support
+// lead's reviews into the experiments.
 pack logos
 
 person customer "Customer"
@@ -61,10 +63,10 @@ system evals "Evaluation" #conversation {
 }
 
 customer -> app.web "asks"
-app.agent -> retrieval.vectors "retrieve"
-app.agent -> models.router "complete"
+app.agent -> retrieval.vectors "retrieve" { animate: comet  color: blue }
+app.agent -> models.router "complete" { animate: comet  color: teal }
 app.api ~> evals.scorer "transcripts" #conversation
-reviewer -> evals.runs "reviews"
+reviewer -> evals.runs "reviews" { animate: comet  color: violet }
 evals.tune ~> models.llama "new weights"
 
 view assistant {

@@ -274,17 +274,20 @@ it gets none of the marks that imply one.
   the route, and a thin ring opens at the target as it lands — a single request
   making its way through, and the only motion available to a plain solid call).
   `pulse` is a heartbeat: two quick beats over 1.6s, then rest at half strength.
-  The comet travels at the same constant `150`px/s the dash values hold to, but
-  it cannot get that from a shared keyframe: duration is length ÷ speed, per
-  edge. The trip takes the first 72% of the cycle and the rest is a pause, so
-  each trip reads as one request. The streak is ten stacked dashes of the
+  The comet is the one motion that does not hold a constant px/s. At constant
+  speed a short hop was a blink and a long loop a crawl, so two comets on one
+  diagram read as different animations. Its trip time grows with the square
+  root of the route's length instead: `2`s at `300`px (`150`px/s), so a 4x
+  longer edge takes 2x as long, every comet reads as the same unhurried trip,
+  and a long edge still visibly covers more ground. It cannot get that from a
+  shared keyframe, so the duration is per edge. The trip takes the first 72%
+  of the cycle and the rest is a pause, so each trip reads as one request. The streak is ten stacked dashes of the
   route itself (`pathLength` 1000, so dash units match the head's
   offset-distance), longest thinnest, all ending under the head: it bends with
   every corner and never steps the way a row of dots does. The ring runs on the
-  same cycle so it stays in step. Below roughly `60`px a
-  floor of `0.4`s takes over and a very short edge runs slightly fast — the one
-  place motion here is not constant-speed, taken deliberately because the
-  alternative was silently drawing nothing where the author asked for a comet.
+  same cycle so it stays in step. A floor of `0.4`s guards a route of a few px
+  (60px already takes `0.89`s), so a comet is never silently dropped where the
+  author asked for one.
   One value per edge; anything marquee-like stays out.
 
 ## 5. Containers, zones, notes, chrome

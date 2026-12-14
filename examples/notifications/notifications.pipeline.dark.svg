@@ -27,18 +27,18 @@
 </g>
 <g>
 <path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="1.40" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1266.67 733.33 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="1.84" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1340.74 659.26 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="2.29" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1414.81 585.19 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="2.73" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1488.89 511.11 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="3.18" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1562.96 437.04 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="3.62" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1637.04 362.96 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.07" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1711.11 288.89 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.51" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1785.19 214.81 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.96" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1859.26 140.74 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="5.40" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1933.33 66.67 3000" opacity="0" style="animation:sq-tail 0.56s linear infinite"/>
-<circle r="3.2" fill="#8B88E8" opacity="0" style="offset-path:path('M 288 336 L 288 396');animation:sq-comet 0.56s linear infinite"/>
-<circle cx="288" cy="396" r="6" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0" style="transform-box:fill-box;transform-origin:center;animation:sq-land 0.56s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="1.40" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1266.67 733.33 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="1.84" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1340.74 659.26 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="2.29" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1414.81 585.19 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="2.73" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1488.89 511.11 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="3.18" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1562.96 437.04 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="3.62" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1637.04 362.96 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.07" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1711.11 288.89 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.51" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1785.19 214.81 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="4.96" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1859.26 140.74 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<path d="M 288 336 L 288 396" fill="none" stroke="#8B88E8" stroke-width="5.40" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 1933.33 66.67 3000" opacity="0" style="animation:sq-tail 1.24s linear infinite"/>
+<circle r="3.2" fill="#8B88E8" opacity="0" style="offset-path:path('M 288 336 L 288 396');animation:sq-comet 1.24s linear infinite"/>
+<circle cx="288" cy="396" r="6" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0" style="transform-box:fill-box;transform-origin:center;animation:sq-land 1.24s linear infinite"/>
 <path d="M 294 388 L 288 396 L 282 388" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="notify.events" data-kind="leaf">

@@ -406,7 +406,7 @@ and byte-compared on every push — so none of them can quietly stop being true.
   <img alt="A checkout round trip: the order runs from shopper to API to orders, its event fans out, and the receipt and tracking update loop back to the shopper" src="examples/checkout/checkout.round-trip.light.svg" width="100%">
 </picture>
 <b>Motion that carries meaning</b><br>
-The order runs down a <code>fast</code> dotted spine, its event fans out as <code>packets</code> to consumers at <code>fast</code>, <code>slow</code> and <code>flow</code>, and the receipt and tracking update ride long loops home as <code>comet</code>s at 150px/s — CSS keyframes, each at its own constant speed, animating right here in this README
+The order runs down a <code>fast</code> dotted spine, its event fans out as <code>packets</code> to consumers at <code>fast</code>, <code>slow</code> and <code>flow</code>, and the receipt and tracking update ride long loops home as <code>comet</code>s — CSS keyframes animating right here in this README
 </td>
 </tr>
 <tr>

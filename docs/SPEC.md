@@ -457,7 +457,8 @@ route as a separate element, and a ring opens at the target as it lands, so it n
 synchronous call. It leaves the wire exactly as `style:` drew it: an edge never
 carries both a drifting stroke and a traveller, because two motions at
 different speeds on one line read as noise. All motion is passive CSS
-keyframes at constant px/s inside one `prefers-reduced-motion` gate — it
+keyframes at constant px/s (a comet's trip time grows with the square root
+of its route's length, so short and long comets look alike) inside one `prefers-reduced-motion` gate — it
 survives a GitHub README `<img>` embed and switches off for readers who ask.
 Unknown values and misspelled attribute keys are diagnosed with did-you-mean;
 attributes are never silently dropped.

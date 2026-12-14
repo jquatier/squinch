@@ -19,12 +19,18 @@ import { hash8, lightness } from "../backgrounds/num.js";
 
 const PLATE = 40;
 const PAD = 12;
-/** comet travel speed. Fast enough to read as motion on a short hop, slow
- *  enough that a long cross-diagram edge is not a bullet. */
-const COMET_PX_S = 150;
+/** comet pace. A comet's trip time grows with the square root of the route's
+ *  length, not with the length itself: a constant px/s made a short hop a
+ *  blink and a long loop a crawl, so comets on the same diagram looked like
+ *  different animations. With the root, a 4x longer edge takes 2x as long, so
+ *  every comet reads as the same unhurried trip while a long edge still
+ *  visibly covers more ground. Pinned at COMET_REF_PX: an edge that long takes
+ *  COMET_REF_S (150px/s), shorter ones move slower and longer ones faster. */
+const COMET_REF_PX = 300;
+const COMET_REF_S = 2;
 /** The share of a comet's cycle spent travelling. The rest is a pause with
  *  nothing on the wire, so each trip reads as one request rather than an
- *  endless loop; the speed while travelling is still COMET_PX_S. */
+ *  endless loop. */
 const COMET_TRAVEL = 0.72;
 /** The comet's tail: one continuous streak drawn as stacked dashes on the
  *  route itself, each ending at the head. The longest is the thinnest, so
@@ -32,12 +38,9 @@ const COMET_TRAVEL = 0.72;
  *  bend with every corner instead of stepping like a row of dots. */
 const COMET_STREAK_LAYERS = 10;
 const COMET_STREAK_PX = 44;
-/** Duration floor. Below roughly 60px the constant-speed rule would produce a
- *  twitch rather than a journey, so very short edges run slightly fast — the
- *  one place in this renderer where px/s is not constant, and a deliberate
- *  trade. The alternative was drawing nothing below a length threshold, which
- *  is worse: the author wrote `animate: comet` and silently dropping it is the
- *  failure mode this project refuses everywhere else. */
+/** Duration floor, for a degenerate route of a few px: the root curve already
+ *  keeps short edges calm (60px takes 0.89s), so this only stops a zero-length
+ *  route from producing a zero-second animation. */
 const COMET_MIN_S = 0.4;
 /** Every node surface — leaf, actor and card alike — and every boundary drawn
  *  around them (frames, zones) shares this radius. Leaves were drawn at 4 from
@@ -1900,8 +1903,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       // stroke where two edges cross; the traveller has no such problem, and a
       // dot sailing over the gap is what a reader expects.
       const road = edgePath(e.points, p.lines);
-      // Constant px/s, like every other animation here — but a comet cannot get
-      // it from a shared keyframe, so the duration carries it: len ÷ speed.
+      // The duration carries the pace (see COMET_REF_PX): it grows with the
+      // root of the route's length, so short and long comets look alike.
       // Polyline sum, deliberately ignoring corner rounding (it shortens a
       // corner by under half its radius). sqrt is exact per IEEE-754, so this
       // is the same number on every platform; the round keeps it the same
@@ -1909,9 +1912,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       let len = 0;
       for (let i = 1; i < e.points.length; i++)
         len += Math.hypot(e.points[i].x - e.points[i - 1].x, e.points[i].y - e.points[i - 1].y);
-      // The cycle is the trip plus a pause (COMET_TRAVEL), so the trip itself
-      // still runs at COMET_PX_S.
-      const travel = Math.max(COMET_MIN_S, len / COMET_PX_S);
+      // The cycle is the trip plus a pause (COMET_TRAVEL).
+      const travel = Math.max(COMET_MIN_S, COMET_REF_S * Math.sqrt(len / COMET_REF_PX));
       const secs = Math.round((travel / COMET_TRAVEL) * 100) / 100;
       // opacity as a presentation attribute, not CSS: resvg reads those and
       // ignores CSS, so a PNG export gets no stray dot parked at the origin.

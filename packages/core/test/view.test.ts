@@ -390,6 +390,18 @@ view v { scope s }`;
     expect(path.split("M").length - 1).toBe(1);
   });
 
+  it("paces by the root of the route's length, so short and long comets look alike", async () => {
+    // Constant px/s made a short hop a blink beside a long loop. The trip time
+    // grows with sqrt(length) instead: a 4x longer route takes 2x as long.
+    const r = await render(doc(), { theme: "light", view: "v" });
+    const secs = Number(/animation:sq-comet ([\d.]+)s/.exec(r.svg!)![1]);
+    const road = /offset-path:path\('([^']+)'\)/.exec(r.svg!)![1];
+    const pts = [...road.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
+    // a straight hop here, so the road's first and last points give its length
+    const len = Math.hypot(pts.at(-1)!.x - pts[0].x, pts.at(-1)!.y - pts[0].y);
+    expect(secs * 0.72).toBeCloseTo(2 * Math.sqrt(len / 300), 1);
+  });
+
   it("keeps the duration byte-identical across platforms", async () => {
     // The duration is float maths that ends up as a *string* in the SVG, and CI
     // byte-compares that string on macOS, Linux and Windows. sqrt is exactly

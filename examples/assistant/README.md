@@ -12,7 +12,9 @@ low scores, and the scored set trains the self-hosted model overnight.
 
 `sys/api` and `sys/worker` fill in what no vendor draws. The view colours one
 tag, `#conversation`, and the legend says what it means: where conversations
-are kept once the answer is sent.
+are kept once the answer is sent. The agent's two calls, to retrieval and to
+the model gateway, and the support lead's reviews carry `animate: comet`, each
+in its own colour.
 
 <p align="center">
   <picture>

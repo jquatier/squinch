@@ -28,9 +28,9 @@ engine, CLI, playground and extension all ship (see §Where things stand).
   **across platforms, not just across runs** — CI byte-compares the goldens on
   macOS, Linux and Windows. No `Date.now`/`Math.random` in the render path;
   emitted SVG always uses LF; exported SVG never contains JS (animations are CSS
-  keyframes at constant px/s). The tool version travels *in* the SVG: hosts
-  stamp `data-squinch` on the root by passing `toolVersion` (CLI, playground,
-  extension); core never reads its own version; goldens and the lookbook stay
+  keyframes at constant px/s, except a comet, whose trip grows with √length).
+  The tool version travels *in* the SVG: hosts stamp `data-squinch` on the root
+  by passing `toolVersion` (CLI, playground, extension); core never reads its own version; goldens and the lookbook stay
   unstamped because nothing hands them one. The stamp describes the render and
   is not a gate input — `render --check` strips it from both sides and compares
   the picture, so a version bump makes nothing stale
