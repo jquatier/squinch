@@ -1,48 +1,46 @@
+pack gcp
+
 person shopper "Shopper"
 
-loadgen = box "Load Generator" { subtitle: "Python · Locust" }
-frontend = sys/globe "Frontend" { subtitle: "Go · HTTP" }
-currency = sys/circle "Currency Service" { subtitle: "Node.js" }
-
-system browse "Browsing" {
-  description: "Catalogue, recommendations, ads and the shopping assistant"
-  preview: [catalog recommend assistant]
-  catalog   = box "Product Catalog" { subtitle: "Go · JSON file" }
-  recommend = box "Recommendation Service" { subtitle: "Python" }
-  ads       = box "Ad Service" { subtitle: "Java" }
-  assistant = box "Shopping Assistant" { subtitle: "Python · optional" }
-  alloydb   = gcp/alloydb "AlloyDB" datastore { subtitle: "product vector store" }
-  gemini    = gcp/gemini "Gemini" external
-  recommend -> catalog
-  assistant -> alloydb
-  assistant -> gemini
+zone cluster "Kubernetes cluster" custom {
+  contains frontend, loadgen, cart, catalog, currency, checkout, payment, shipping, email, recs, ads, assistant, redis, products
 }
 
-system buying "Buying" {
-  description: "Cart, checkout, payment, shipping and email"
-  preview: [cart checkout payment]
-  cart     = box "Cart Service" { subtitle: "C#" }
-  redis    = logos/redis "Redis Cart" datastore
-  checkout = box "Checkout Service" { subtitle: "Go" }
-  payment  = box "Payment Service" { subtitle: "Node.js · mock" }
-  shipping = box "Shipping Service" { subtitle: "Go · mock" }
-  email    = box "Email Service" { subtitle: "Python · mock" }
-  cart -> redis
-  checkout -> cart, payment, shipping, email
-}
+loadgen  = sys/activity    "Load Generator" { subtitle: "Python · Locust" }
+frontend = sys/globe       "Frontend" { subtitle: "Go · HTTP"; description: "Serves the website; generates a session ID per visitor" }
+checkout = sys/shopping-cart "Checkout Service" { subtitle: "Go" }
+cart     = sys/shopping-cart "Cart Service" { subtitle: "C#" }
+catalog  = sys/package-check "Product Catalog Service" { subtitle: "Go" }
+currency = sys/currency    "Currency Service" { subtitle: "Node.js" }
+payment  = sys/credit-card "Payment Service" { subtitle: "Node.js · mock" }
+shipping = sys/shipping    "Shipping Service" { subtitle: "Go · mock" }
+email    = sys/mail        "Email Service" { subtitle: "Python · mock" }
+recs     = sys/ml          "Recommendation Service" { subtitle: "Python" }
+ads      = sys/ads         "Ad Service" { subtitle: "Java" }
+assistant = sys/bot        "Shopping Assistant Service" { subtitle: "Python · optional" }
 
-shopper -> frontend "browses and buys" { subtitle: "HTTP" }
-loadgen -> frontend "simulated shopping" { subtitle: "HTTP" }
-frontend -> browse.catalog, browse.recommend, browse.ads, browse.assistant
-frontend -> buying.cart, buying.checkout, buying.shipping
-frontend -> currency
-buying.checkout -> browse.catalog, currency
+redis    = logos/redis     "redis-cart" datastore { subtitle: "Cart storage" }
+products = sys/file        "Product list" datastore { subtitle: "JSON file" }
+
+alloydb = gcp/alloydb "AlloyDB" datastore external
+gemini  = gcp/gemini  "Gemini" external
+
+shopper -> frontend "browses, buys"
+loadgen -> frontend "simulated shoppers"
+
+frontend -> catalog, currency, cart, recs, shipping, checkout, ads, assistant
+checkout -> cart, catalog, currency, shipping, payment, email
+recs -> catalog
+
+cart -> redis
+catalog -> products
+assistant -> alloydb
+assistant -> gemini
 
 view landscape {
-  title "Online Boutique"
+  title "Online Boutique — services and data"
   include *
-  preview *
-  legend { -> "gRPC call (HTTP from users)" }
+  legend {
+    -> "Call (gRPC, HTTP for the assistant)"
+  }
 }
-view browse { title "Browsing" }
-view buying { title "Buying" }

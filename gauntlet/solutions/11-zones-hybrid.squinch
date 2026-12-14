@@ -1,17 +1,18 @@
 pack aws
 
 person operators "Operators"
-erp = box "Legacy ERP" { subtitle: "Oracle-style" }
-ingest = aws/lambda "Ingestion Lambda"
-db = aws/aurora "Aurora Database" datastore
 
-operators -> erp "use"
-erp -> ingest "feeds"
-ingest -> db "writes"
+erp    = box "Legacy ERP" { subtitle: "Oracle-style" }
+ingest = aws/lambda "Ingestion Function"
+db     = aws/aurora "Aurora Database" datastore
+
+operators -> erp
+erp ~> ingest "feeds data"
+ingest -> db
 
 zone dc "On-Premises Data Centre" onprem { contains operators, erp }
-zone aws_cloud "AWS Cloud" cloud { contains ingest, db }
-zone db_vpc "Database VPC" vpc { contains db }
+zone cloud "AWS Cloud" cloud { contains ingest, db }
+zone vpc "Database VPC" vpc { contains db }
 
 view landscape {
   title "Hybrid Estate"

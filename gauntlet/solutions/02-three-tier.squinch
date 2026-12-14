@@ -2,19 +2,15 @@ pack aws
 
 person user "User"
 
-alb   = aws/elastic-load-balancing "Application Load Balancer" {
-  subtitle: "ALB"
-}
-app   = aws/fargate "Web Service" {
-  subtitle: "ECS · Fargate"
-}
+alb   = aws/elastic-load-balancing "Application Load Balancer"
+app   = aws/fargate "Web Service" { subtitle: "ECS · Fargate" }
 db    = aws/aurora "Aurora Database" datastore
 cache = aws/elasticache "ElastiCache" datastore
 
 user -> alb "requests"
 alb -> app
-app -> db "reads/writes"
-app -> cache "reads/writes"
+app -> db
+app -> cache
 
 view landscape {
   title "Three-Tier Web App"

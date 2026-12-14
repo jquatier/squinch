@@ -1,23 +1,27 @@
 pack aws
 
 person customer "Customer"
-web = sys/app-window "Web Storefront"
-api = aws/lambda "Orders API" { subtitle: "Lambda" }
-db = aws/dynamodb "Orders Table" datastore
-queue = aws/sqs "Order Queue"
-worker = box "Fulfilment Worker"
-shipping = box "Shipping Partner API" external
+store = sys/app-window "Web Storefront"
+partner = box "Shipping Partner API" external
 
-customer -> web "places orders"
-web -> api
-api -> db "writes"
-api ~> queue "OrderPlaced"
-queue ~> worker
-worker -> shipping
+system orders "Order Processing" {
+  api = aws/lambda "Orders API" { subtitle: "Lambda" }
+  db = aws/dynamodb "Orders Table" datastore
+  queue = aws/sqs "OrderPlaced Queue"
+  worker = box "Fulfilment Worker"
+  api -> db "writes"
+  api ~> queue "OrderPlaced"
+  queue ~> worker
+}
+
+customer -> store "places orders"
+store -> orders.api "calls"
+orders.worker -> partner "calls"
 
 view landscape {
-  title "Order Processing"
+  title "Order Processing — current state"
   include *
+  expand orders
   about """
     This is the **current state**, before the queue migration.
 
@@ -25,5 +29,5 @@ view landscape {
     - The migration is tracked in `OPS-412`
     - Runbook: [orders runbook](https://runbooks.example.com/orders)
   """
-  note right-of db "Encrypted at rest; keeps 18 months of orders"
+  note right-of orders.db "Encrypted at rest; keeps 18 months of orders"
 }

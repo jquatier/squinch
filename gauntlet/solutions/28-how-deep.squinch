@@ -1,36 +1,38 @@
 system orders "Orders" {
   description: "Takes and tracks customer orders"
-  preview: [api workflow store]
-  api      = sys/api "Orders API" { subtitle: "Entry point" }
+  icon: sys/shopping-cart
+  preview: [api, workflow, store]
+  api      = sys/api "Orders API"
   workflow = sys/workflow "Order Workflow"
-  pricing  = sys/receipt-text "Pricing"
+  validate = sys/shield-check "Validation"
+  store    = sys/database "Order Store" datastore
   events   = sys/radio-tower "Order Events"
-  store    = sys/database "Orders Store" datastore
+  api -> validate
   api -> workflow
-  workflow -> pricing
   workflow -> store
   workflow ~> events "order placed"
-  layout { rows [api] [workflow] [pricing store events] }
 }
 
 system inventory "Inventory" {
   description: "Tracks stock levels"
-  preview: [api reservations stock]
-  api          = sys/api "Inventory API"
-  reservations = sys/package-check "Reservations"
-  stock        = sys/database "Stock Store" datastore
-  api -> reservations
-  reservations -> stock
+  icon: sys/warehouse
+  preview: [api, reservation, stock]
+  api         = sys/api "Inventory API"
+  reservation = sys/package-check "Stock Reservation"
+  stock       = sys/database "Stock Store" datastore
+  api -> reservation
+  reservation -> stock
 }
 
 system notifications "Notifications" {
   description: "Tells customers about their orders"
-  preview: [consumer templates sender]
-  consumer  = sys/webhook "Event Consumer"
-  templates = sys/file "Templates"
-  sender    = sys/notification "Sender"
-  consumer -> templates
-  consumer -> sender
+  icon: sys/notification
+  preview: [consumer, composer, sender]
+  consumer = sys/worker "Event Consumer"
+  composer = sys/file "Message Composer"
+  sender   = sys/notification "Sender"
+  consumer -> composer
+  composer -> sender
 }
 
 orders.workflow -> inventory.api "reserve stock"

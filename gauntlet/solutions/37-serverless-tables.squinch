@@ -1,7 +1,7 @@
 pack aws
 
 system notifications "Notifications Service" {
-  description: "Accepts send requests and delivers them through SES"
+  description: "Accepts send requests and delivers them"
   api     = aws/api-gateway "API Gateway"
   intake  = aws/lambda "API Lambda" { subtitle: "takes send requests" }
   queue   = aws/sqs "Send Queue"

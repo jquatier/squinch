@@ -1,11 +1,11 @@
 pack azure
 
-person customer "Customers"
+person customer "Customer"
 
 fd    = azure/front-door "Azure Front Door"
 app   = azure/app-services "App Service" { subtitle: "Web tier" }
 sql   = azure/sql-database "Azure SQL" datastore
-redis = azure/cache-redis "Redis Cache" datastore
+redis = azure/cache-redis "Redis" datastore
 kv    = azure/key-vault "Key Vault"
 ai    = azure/application-insights "Application Insights"
 
@@ -13,7 +13,7 @@ customer -> fd
 fd -> app
 app -> sql "Reads/writes"
 app -> redis "Caches"
-app -> kv "Pulls secrets"
+app -> kv "Gets secrets"
 app ~> ai "Telemetry"
 
 view landscape {

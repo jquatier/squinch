@@ -1,6 +1,8 @@
-ing = k8s/ing "NGINX Ingress" { subtitle: "nginx" }
+pack k8s
 
-web_svc = k8s/svc "web" { subtitle: "Service" }
+ingress = logos/nginx "NGINX Ingress" 
+
+web_svc = k8s/svc "web"  { subtitle: "Service" }
 api_svc = k8s/svc "api" { subtitle: "Service" }
 worker_svc = k8s/svc "worker" { subtitle: "Service" }
 
@@ -8,23 +10,23 @@ web = k8s/deploy "web" { subtitle: "Deployment" }
 api = k8s/deploy "api" { subtitle: "Deployment" }
 worker = k8s/deploy "worker" { subtitle: "Deployment" }
 
-pg = k8s/sts "Postgres" datastore { subtitle: "StatefulSet" }
-redis = logos/redis "Redis" datastore { subtitle: "Cache" }
+pg = logos/postgres "Postgres" datastore { subtitle: "StatefulSet" }
+redis = logos/redis "Redis" datastore
 prune = k8s/cronjob "Prune old records" { subtitle: "CronJob · nightly" }
 
-ing -> web_svc, api_svc, worker_svc
+ingress -> web_svc, api_svc, worker_svc
 web_svc -> web
 api_svc -> api
 worker_svc -> worker
 api -> pg "reads / writes"
 api -> redis "caches"
-prune -> pg "prunes"
+prune -> pg "deletes old records"
 
-zone cluster "Kubernetes cluster" custom {
-  contains ing, web_svc, api_svc, worker_svc, web, api, worker, pg, redis, prune
+zone cluster "Kubernetes Cluster" custom {
+  contains ingress, web_svc, api_svc, worker_svc, web, api, worker, pg, redis, prune
 }
 
-view cluster_view {
+view landscape {
   title "Kubernetes Cluster"
   include *
 }
