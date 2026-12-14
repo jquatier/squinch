@@ -90,10 +90,17 @@ system shop "Shop" {
 }
 flow checkout "Checkout" {
   api -> create -> db              // …are what the flow numbers: steps 1, 2
-  create ~> files                  // step 3 — branches keep counting
+  create ~> files "Archive"        // step 3 — branches keep counting; the string labels the step
 }
 view shop { show flow checkout }
 ```
+
+A step reads its edge's label unless you give it one of its own: a string
+after the hop, `api -> create "Retry"`, written like an edge line. Use it
+when the same edge is walked twice for two reasons (a request, then the
+callback), or when the step's name is not the wire's. A sequence diagram
+draws the step's label; on the boxes the edge keeps its own, and the badge
+numbers the step.
 
 `flow` blocks live at the **top level**, beside your systems — not inside a
 `system` and not inside a `view` (the view only says `show flow <id>`). From out
@@ -134,7 +141,9 @@ view checkout-steps {         // a name of its own — see below
 - **It draws the flow and nothing else.** Participants are the steps' ends, in
   order of first appearance; the members of one system stand side by side
   inside that system's band. The title is the flow's label unless you write one.
-  Arrows keep their edge's meaning: `<->` points both ways, `--` neither, `~>`
+  Each arrow's pill is the step's own label (`a -> b "Open link"`) or, without
+  one, its edge's — so label the steps, not `about`, when two walks over one
+  edge mean different things. Arrows keep their edge's meaning: `<->` points both ways, `--` neither, `~>`
   is dashed, and an edge's `color:` and `style:` show. A step from a node to
   itself is drawn as a loop, so the check stops calling that edge undrawn.
 - **The flow needs steps.** A sequence of an empty flow is an error, and so

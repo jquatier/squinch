@@ -350,12 +350,21 @@ export function diffModels(before: SModel, after: SModel): DiffResult {
       });
   for (const [id] of bf)
     if (!af.has(id)) add({ kind: "removed", weight: "structural", subject: "flow", id, detail: id });
+  // A step's own label is wording on the same walk — cosmetic, as an edge's
+  // label is.
+  const labels = (f: SFlow) => f.steps.map((s) => s.label ?? "").join(", ");
   for (const [id, b] of bf) {
     const a = af.get(id);
-    if (a && steps(b) !== steps(a))
+    if (!a) continue;
+    if (steps(b) !== steps(a))
       add({
         kind: "changed", weight: "structural", subject: "flow", id,
         detail: `${id} steps`, before: steps(b), after: steps(a),
+      });
+    else if (labels(b) !== labels(a))
+      add({
+        kind: "changed", weight: "cosmetic", subject: "flow", id,
+        detail: `${id} step labels`, before: labels(b), after: labels(a),
       });
   }
 

@@ -359,7 +359,7 @@ the container itself) is a render error in that view.
 ```squinch
 flow checkout "Checkout" {
   api -> create -> db          // chain; steps numbered in order
-  create ~> files              // branches continue the numbering
+  create ~> files "Archive"    // branches continue the numbering; a string labels that step
 }
 
 view orders {
@@ -375,6 +375,17 @@ numbering — a scoped view can lift the opening steps out.
 A flow can also be the whole drawing: a view with `type sequence` draws one
 flow as a sequence diagram, a lifeline per participant and an arrow per step
 (§5 View types). The flow is declared once and drawn either way.
+
+A step may carry its own label: a string after the hop, `a -> b "Open reset
+link"`, labels the step that ends at `b`, and in a chain each hop takes the
+string that follows it. It says what this call does at this point in the
+story, where the edge's label says what the wire is for, and it is what lets
+one edge walked twice read as two things. A step without one reads its edge's
+label. A sequence draws the step's label; the architecture view keeps the
+edge's own, because a wire drawn once carries one text (the numbered badges
+already show that one edge can be two steps). The label annotates, as the
+flow does: the hop must still be a declared edge. A step label changing is
+cosmetic in the diff, as an edge label is.
 
 ### Built-in packs
 
@@ -675,7 +686,9 @@ view checkout-steps {
   from the flow's label (else its id) when it writes none.
 - **Arrows keep their edge's meaning.** `<->` points both ways, `--` neither,
   `~>` is dashed, and an edge's `color:` and `style:` are drawn; a step over a
-  `<->` or `--` edge declared the other way round still reads its label. A
+  `<->` or `--` edge declared the other way round still reads its label. The
+  pill over an arrow is the step's own label when it has one (§3 Flows), else
+  the edge's; the subtitle is the edge's either way. A
   step from a node to itself is a loop on its lifeline, so the check's "a
   self-edge is not drawn" stays quiet for an edge a sequence view walks. A
   label is set clear of the lifelines its arrow crosses, and a cut one keeps

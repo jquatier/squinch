@@ -2,7 +2,8 @@
 // (`type sequence`, docs/notes/view-types.md). The sequence draws exactly the
 // participants the flow names — a person, members of two systems kept in
 // their systems' bands, nested members included, and someone else's system,
-// hatched — with the step's own edge label and subtitle over each arrow.
+// hatched — with each edge's label and subtitle over its arrow, and one step
+// (the last) labelled for itself: what happens there, not what the wire is for.
 pack aws
 
 person shopper "Shopper"
@@ -36,7 +37,7 @@ flow place "Placing an order" {
   shopper -> web.cdn -> web.app -> orders.api -> orders.handlers.create
   orders.handlers.create -> psp
   orders.handlers.create -> orders.db
-  orders.handlers.create ~> orders.events ~> web.app
+  orders.handlers.create ~> orders.events ~> web.app "Confirmation to the shopper"
 }
 
 view landscape {

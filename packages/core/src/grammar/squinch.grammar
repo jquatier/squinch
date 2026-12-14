@@ -53,7 +53,12 @@ Container {
 // flow id "Label" { a -> b -> c }  — numbered path over existing edges
 FlowDecl { kw<"flow"> Ident String? FlowBody }
 FlowBody { "{" list<FlowChain> "}" }
-FlowChain { Path (Arrow Path)+ }
+// A string after a hop labels that step — what this call does at this point
+// in the story, where the edge's own label says what the wire is for. Reads
+// like an edge line (`a -> b "x"`), which is what cold agents write
+// unprompted (gauntlet round of 2026-12-13, prompt 46). Optional; a step
+// without one reads its edge's label (SPEC §3 Flows).
+FlowChain { Path (Arrow Path String?)+ }
 
 // zone id "Label" kind { contains a, b.c }  — deployment boundary (SPEC §Zones)
 ZoneDecl { kw<"zone"> Ident String? ZoneKind? ZoneBody }

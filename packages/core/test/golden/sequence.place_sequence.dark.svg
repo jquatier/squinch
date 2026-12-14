@@ -132,10 +132,10 @@
 <g data-kind="step" data-step="8">
 <line x1="1092" y1="612" x2="429" y2="612" stroke="#8B88E8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
 <path d="M 437 606 L 429 612 L 437 618" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="641" cy="593" r="9" fill="#8B88E8"/>
-<text x="641" y="597" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">8</text>
-<rect x="656" y="584" width="96" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/>
-<text x="704" y="597" text-anchor="middle" font-size="11" fill="#9C9B94">order confirmed</text>
+<circle cx="678" cy="593" r="9" fill="#8B88E8"/>
+<text x="678" y="597" text-anchor="middle" font-size="10" font-weight="500" fill="#1B1B2E">8</text>
+<rect x="693" y="584" width="158" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/>
+<text x="772" y="597" text-anchor="middle" font-size="11" fill="#9C9B94">Confirmation to the shopper</text>
 </g>
 </g>
 <rect x="0" y="766" width="1374" height="34" fill="#161618"/><line x1="0" y1="766" x2="1374" y2="766" stroke="#3B3B40" stroke-width="1"/><line x1="18" y1="783" x2="46" y2="783" stroke="#8D8C84" stroke-width="1.5"/><path d="M 46 783 L 38 789 L 38 777 Z" fill="#8D8C84"/><text x="54" y="787" font-size="11" fill="#9C9B94">Request</text><line x1="117" y1="783" x2="145" y2="783" stroke="#8B88E8" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/><path d="M 137 789 L 145 783 L 137 777" fill="none" stroke="#8B88E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="153" y="787" font-size="11" fill="#9C9B94">Event</text><rect x="205" y="776" width="24" height="14" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><rect x="205" y="776" width="24" height="14" rx="2" fill="url(#sq-hatch)"/><text x="239" y="787" font-size="11" fill="#9C9B94">Someone else's system</text>

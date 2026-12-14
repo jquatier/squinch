@@ -14,7 +14,7 @@
 //   heads       one card per participant: icon tile, name, subtitle
 //   lifelines   dotted, from under each head to below the last step
 //   messages    one arrow per flow step, in declared order, each with its bead
-//               and its edge's label pill above the line — set in a gap clear
+//               and its label pill (the step's own, else its edge's) above the line — set in a gap clear
 //               of the lifelines it crosses, or beside a step's loop when a
 //               participant calls itself. Arrows keep their edge's meaning:
 //               `<->` points both ways, `--` neither, `~>` is dashed, and an
@@ -237,7 +237,8 @@ export function layoutSequence(
   const ix = new Map(order.map((p, i) => [p, i]));
   const steps = flow.steps.map((s, k) => {
     const e = edgeFor(s, model);
-    const label = e?.label;
+    // the step's own label first: one edge walked twice can be two things
+    const label = s.label ?? e?.label;
     const subtitle = e?.attrs["subtitle"];
     const pill = label ? pillDims(label, font, subtitle) : undefined;
     const unitW = BEAD + (pill ? BEAD_GAP + pill.w : 0);

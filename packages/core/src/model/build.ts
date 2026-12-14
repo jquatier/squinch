@@ -1808,7 +1808,13 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     };
     const steps: SFlow["steps"] = [];
     for (const chain of bodyNode.getChildren("FlowChain")) {
-      const paths = chain.getChildren("Path").map((p) => resolveFlowPath(ctx.text(p), p));
+      // In order: a string labels the hop that ends at the path before it.
+      const paths: (string | undefined)[] = [];
+      const labels: (string | undefined)[] = [];
+      for (let c = chain.firstChild; c; c = c.nextSibling) {
+        if (c.name === "Path") { paths.push(resolveFlowPath(ctx.text(c), c)); labels.push(undefined); }
+        else if (c.name === "String") labels[labels.length - 1] = ctx.str(c);
+      }
       for (let i = 0; i < paths.length - 1; i++) {
         const from = paths[i], to = paths[i + 1];
         if (!from || !to) continue;
@@ -1822,7 +1828,8 @@ export function buildProject(input: ProjectFile[]): BuildResult {
             `flows number existing edges — declare \`${from} -> ${to}\` first`);
           continue;
         }
-        steps.push({ from, to });
+        const label = labels[i + 1];
+        steps.push(label === undefined ? { from, to } : { from, to, label });
       }
     }
     if (steps.length === 0)

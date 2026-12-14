@@ -39,6 +39,16 @@ view checkout-steps {
 - **The flow is still `show flow`.** A sequence needs exactly one, and the
   author writes the same line they already know. None is an error listing the
   flows; two is an error in every view.
+- **A step may carry its own label** (2026-12-13). `a -> b "Open reset link"`
+  after a hop, in a chain too; the sequence draws it in place of the edge's
+  label, the architecture keeps the edge's. It came out of the first gauntlet
+  prompt for a sequence (46): the cold agent labelled every step on its first
+  try, got eight bare syntax errors, dropped the labels, and then had two walks
+  over one edge both reading "Reset request or link" — so it wrote the real
+  step names into `about` as a numbered list, prose doing the drawing's job.
+  An attribute block on a step was not built: heavier than the one thing it
+  carries, and the form that would invite `subtitle:` and `color:` onto steps,
+  where they would fight the edge's own.
 - **The default is `architecture`,** never written, so no existing file
   changes and no existing render moves (150 example renders were compared
   byte for byte across the refactor).

@@ -224,6 +224,14 @@ describe("the sequence drawing", () => {
     expect(r.flow).toEqual({ label: "Placing an order", steps: flow.steps.length });
   });
 
+  it("draws a step's own label over its arrow, and the edge's where the step has none", async () => {
+    const r = await renderProject(files, { view: "place-sequence", theme: "light" });
+    // the last hop is labelled for itself in the example; its edge says "order confirmed"
+    expect(r.svg).toContain("Confirmation to the shopper");
+    expect(r.svg).not.toContain("order confirmed");
+    expect(r.svg).toContain("authorize card");
+  });
+
   it("titles itself with the flow's label, and sets `about` and the authored legend", async () => {
     const r = await renderProject(files, { view: "place-sequence", theme: "light" });
     expect(r.svg).toContain(">Placing an order<");
@@ -401,6 +409,16 @@ describe("diff", () => {
       a(`view v {\n  type sequence\n  show flow look\n}`),
     );
     expect(d.changes.filter((c) => c.subject === "view").map((c) => c.weight)).toEqual(["structural"]);
+  });
+
+  it("classes a step's label changing as cosmetic, and the walk changing as structural", () => {
+    const relabelled = MODEL.replace("customer -> shop.web -> shop.api }", 'customer -> shop.web "Open" -> shop.api }');
+    const d = diffProjects([{ name: "t", src: MODEL }], [{ name: "t", src: relabelled }]);
+    expect(d.changes.filter((c) => c.subject === "flow")).toEqual([
+      expect.objectContaining({ kind: "changed", weight: "cosmetic", detail: "buy step labels", before: ", ", after: "Open, " }),
+    ]);
+    const rewalked = MODEL.replace("customer -> shop.web -> shop.api }", "customer -> shop.web }");
+    expect(diffProjects([{ name: "t", src: MODEL }], [{ name: "t", src: rewalked }]).changes.filter((c) => c.subject === "flow").map((c) => c.weight)).toEqual(["structural"]);
   });
 
   it("does not count a line the sequence ignores as a change to what it shows", () => {

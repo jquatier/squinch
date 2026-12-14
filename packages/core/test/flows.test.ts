@@ -1,7 +1,7 @@
 // Flows (SPEC §Flows): numbered walks over existing edges. `show flow x`
 // renders step badges; steps hidden at an altitude keep their numbers.
 import { describe, it, expect } from "vitest";
-import { buildModel, render } from "../src/index.js";
+import { buildModel, buildProject, render } from "../src/index.js";
 import { validateSVG } from "../src/render/validate.js";
 
 const SRC = `pack aws
@@ -176,3 +176,31 @@ view inside {
     expect((await at(2)).svg).toBe((await at(2)).svg);
   });
 });
+
+describe("a step's own label", () => {
+  const src = `
+system shop "Shop" {
+  web = sys/app-window "Web"
+  api = sys/api "API"
+  web -> api "reset"
+}
+person customer "Customer"
+customer -> shop.web "uses"
+flow reset "Reset" {
+  customer -> shop.web "Request reset" -> shop.api
+  customer -> shop.web "Open reset link" -> shop.api "Post token"
+}
+`;
+  it("is read per hop, in a chain too, and a hop without one has none", () => {
+    const r = buildProject([{ name: "t", src }]);
+    expect(r.diagnostics.filter((d) => d.severity === "error")).toEqual([]);
+    expect(r.model.flows[0].steps.map((st) => st.label)).toEqual([
+      "Request reset", undefined, "Open reset link", "Post token",
+    ]);
+  });
+  it("annotates, never adds: a labelled hop with no edge is still the same error", () => {
+    const r = buildProject([{ name: "t", src: src.replace('customer -> shop.web "uses"\n', "") }]);
+    expect(r.diagnostics.filter((d) => d.message.includes("no edge")).length).toBe(2);
+  });
+});
+

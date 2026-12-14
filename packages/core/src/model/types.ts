@@ -300,7 +300,9 @@ export interface SZone {
 export interface SFlow {
   id: string;
   label?: string;
-  steps: { from: string; to: string }[]; // resolved, declaration order = numbering
+  /** Resolved, declaration order = numbering. `label` is the step's own
+   *  (`a -> b "x"`), drawn by a sequence in place of the edge's label. */
+  steps: { from: string; to: string; label?: string }[];
   loc: Loc;
   file?: string;
 }
