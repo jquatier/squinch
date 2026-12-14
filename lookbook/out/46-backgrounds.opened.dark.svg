@@ -81,65 +81,65 @@
 </g>
 <g data-path="photographer" data-kind="person">
 <rect x="396" y="32" width="200" height="56" rx="8" fill="url(#sq-actor-glass)" filter="url(#sq-shadow)"/>
-<circle cx="425" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="415" y="50" width="20" height="20"/></g>
-<text x="454" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Photographer</text>
+<circle cx="428" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="418" y="50" width="20" height="20"/></g>
+<text x="460" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Photographer</text>
 </g>
 <g data-path="viewer" data-kind="person">
 <rect x="36" y="144" width="120" height="56" rx="8" fill="url(#sq-actor-glass)" filter="url(#sq-shadow)"/>
-<circle cx="65" cy="172" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="55" y="162" width="20" height="20"/></g>
-<text x="94" y="177" font-size="13" font-weight="500" fill="#EDEDEA">Viewer</text>
+<circle cx="68" cy="172" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="58" y="162" width="20" height="20"/></g>
+<text x="100" y="177" font-size="13" font-weight="500" fill="#EDEDEA">Viewer</text>
 </g>
 <g data-path="cdn" data-kind="leaf">
-<rect x="36" y="430" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
-<rect x="36" y="430" width="120" height="64" rx="4" fill="url(#sq-hatch)"/>
+<rect x="36" y="430" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="36" y="430" width="120" height="64" rx="8" fill="url(#sq-hatch)"/>
 <rect x="48" y="442" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="55" y="449" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-earth" x="60" y="454" width="16" height="16"/></g>
 <text x="100" y="467" font-size="13" font-weight="500" fill="#EDEDEA">CDN</text>
 </g>
 <g data-path="ingest.upload" data-kind="leaf">
-<rect x="416" y="188" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="416" y="188" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="428" y="200" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="435" y="207" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-upload" x="440" y="212" width="16" height="16"/></g>
 <text x="480" y="225" font-size="13" font-weight="500" fill="#EDEDEA">Upload API</text>
 </g>
 <g data-path="ingest.originals" data-kind="leaf">
-<rect x="416" y="294" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="416" y="294" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="428" y="306" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="435" y="313" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-folder" x="440" y="318" width="16" height="16"/></g>
 <text x="480" y="331" font-size="13" font-weight="500" fill="#EDEDEA">Originals</text>
 </g>
 <g data-path="pipeline.jobs" data-kind="leaf">
-<rect x="436" y="474" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="436" y="474" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="448" y="486" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="455" y="493" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-inbox" x="460" y="498" width="16" height="16"/></g>
 <text x="500" y="511" font-size="13" font-weight="500" fill="#EDEDEA">Jobs</text>
 </g>
 <g data-path="pipeline.resize" data-kind="leaf">
-<rect x="224" y="578" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="224" y="578" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="236" y="590" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="243" y="597" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-image" x="248" y="602" width="16" height="16"/></g>
 <text x="288" y="609" font-size="13" font-weight="500" fill="#EDEDEA">Resize</text>
 <text x="288" y="625" font-size="11" fill="#7A796F">5 sizes · WebP</text>
 </g>
 <g data-path="pipeline.moderate" data-kind="leaf">
-<rect x="416" y="578" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="416" y="578" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="428" y="590" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="435" y="597" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-scan-face" x="440" y="602" width="16" height="16"/></g>
 <text x="480" y="615" font-size="13" font-weight="500" fill="#EDEDEA">Moderation</text>
 </g>
 <g data-path="pipeline.tag" data-kind="leaf">
-<rect x="608" y="578" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="608" y="578" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="620" y="590" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="627" y="597" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-image" x="632" y="602" width="16" height="16"/></g>
 <text x="672" y="615" font-size="13" font-weight="500" fill="#EDEDEA">Auto-tag</text>
 </g>
 <g data-path="library.renditions" data-kind="leaf">
-<rect x="160" y="906" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="160" y="906" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="172" y="918" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="179" y="925" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-folder" x="184" y="930" width="16" height="16"/></g>
 <text x="224" y="943" font-size="13" font-weight="500" fill="#EDEDEA">Renditions</text>
 </g>
 <g data-path="library.index" data-kind="leaf">
-<rect x="352" y="906" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="352" y="906" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="364" y="918" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="371" y="925" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database-search" x="376" y="930" width="16" height="16"/></g>
 <text x="416" y="943" font-size="13" font-weight="500" fill="#EDEDEA">Search index</text>
 </g>
 <g data-path="library.api" data-kind="leaf">
-<rect x="256" y="800" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="256" y="800" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="268" y="812" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="275" y="819" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-server" x="280" y="824" width="16" height="16"/></g>
 <text x="320" y="837" font-size="13" font-weight="500" fill="#EDEDEA">Gallery API</text>
 </g>

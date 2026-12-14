@@ -28,13 +28,13 @@
 <path d="M 208 228 L 214 220 L 202 220 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="orders.api" data-kind="leaf" opacity="0.35">
-<rect x="128" y="228" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="128" y="228" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="140" y="240" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-api-gateway-147-247-26"><rect x="147" y="247" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-147-247-26)"><use href="#sq-aws-api-gateway" x="147" y="247" width="26" height="26"/></g>
 <text x="192" y="259" font-size="13" font-weight="500" fill="#111111">API Gateway</text>
 <text x="192" y="275" font-size="11" fill="#6A6A66">REST</text>
 </g>
 <g data-path="orders.db" data-kind="leaf">
-<rect x="48" y="468" width="320" height="208" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="48" y="468" width="320" height="208" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="60" y="480" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-67-487-26"><rect x="67" y="487" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-67-487-26)"><use href="#sq-aws-dynamodb" x="67" y="487" width="26" height="26"/></g>
 <text x="112" y="499" font-size="13" font-weight="500" fill="#111111">Orders Table</text>
 <text x="112" y="515" font-size="11" fill="#6A6A66">DynamoDB</text>
@@ -61,7 +61,7 @@
 <text x="60" y="668" font-size="12" font-weight="500" fill="#111111">created_at</text>
 <text x="356" y="668" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">string</text>
 </g>
-<rect x="45" y="465" width="326" height="214" rx="7" fill="none" stroke="#4C47C2" stroke-width="1.5" opacity="0.8"/>
+<rect x="45" y="465" width="326" height="214" rx="11" fill="none" stroke="#4C47C2" stroke-width="1.5" opacity="0.8"/>
 <path d="M112 428 V432 A8 8 0 0 0 120 440 H296 A8 8 0 0 0 304 432 V428 Z" fill="#E9E9E6" filter="url(#sq-shadow)" opacity="0.35"/><path d="M112 428 V432 A8 8 0 0 0 120 440 H296 A8 8 0 0 0 304 432 V428" fill="none" stroke="#BDBDB8" stroke-width="1" opacity="0.35"/><path d="M100.25 428 A8 8 0 0 0 108 434 H308 A8 8 0 0 0 315.75 428 Z" fill="#F3F3F1" filter="url(#sq-shadow)" opacity="0.35"/><path d="M100.25 428 A8 8 0 0 0 108 434 H308 A8 8 0 0 0 315.75 428" fill="none" stroke="#BDBDB8" stroke-width="1" opacity="0.35"/>
 <g data-path="orders.handlers" data-kind="card" opacity="0.35">
 <rect x="88" y="332" width="240" height="96" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>

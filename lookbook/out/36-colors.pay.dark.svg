@@ -32,18 +32,18 @@
 <path d="M 222 594 L 216 602 L 210 594" fill="none" stroke="#6E9CD0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="pay.api" data-kind="leaf">
-<rect x="96" y="256" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="96" y="256" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="108" y="268" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-api-gateway-115-275-26"><rect x="115" y="275" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-115-275-26)"><use href="#sq-aws-api-gateway" x="115" y="275" width="26" height="26"/></g>
 <text x="160" y="293" font-size="13" font-weight="500" fill="#EDEDEA">Pay API</text>
 </g>
 <g data-path="pay.charge" data-kind="leaf">
-<rect x="96" y="360" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
-<clipPath id="sq-clip-4-160-64"><rect x="0" y="0" width="160" height="64" rx="4"/></clipPath><g transform="translate(96,360)" clip-path="url(#sq-clip-4-160-64)"><rect x="0" y="0" width="3" height="64" fill="#6FC29A"/></g>
+<rect x="96" y="360" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<clipPath id="sq-clip-8-160-64"><rect x="0" y="0" width="160" height="64" rx="8"/></clipPath><g transform="translate(96,360)" clip-path="url(#sq-clip-8-160-64)"><rect x="0" y="0" width="3" height="64" fill="#6FC29A"/></g>
 <rect x="108" y="372" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-115-379-26"><rect x="115" y="379" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-115-379-26)"><use href="#sq-aws-lambda" x="115" y="379" width="26" height="26"/></g>
 <text x="160" y="397" font-size="13" font-weight="500" fill="#EDEDEA">Charge</text>
 </g>
 <g data-path="pay.ledger" data-kind="leaf">
-<rect x="76" y="466" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="76" y="466" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="88" y="478" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-95-485-26"><rect x="95" y="485" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-95-485-26)"><use href="#sq-aws-dynamodb" x="95" y="485" width="26" height="26"/></g>
 <text x="140" y="503" font-size="13" font-weight="500" fill="#EDEDEA">Ledger</text>
 </g>

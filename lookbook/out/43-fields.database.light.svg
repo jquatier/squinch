@@ -12,7 +12,7 @@
 <path d="M 192 248 L 198 240 L 186 240 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="shop.pg.orders" data-kind="leaf">
-<rect x="32" y="248" width="320" height="256" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="248" width="320" height="256" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="260" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="51" y="267" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="56" y="272" width="16" height="16"/></g>
 <text x="96" y="285" font-size="13" font-weight="500" fill="#111111">orders</text>
 <line x1="33" y1="312" x2="351" y2="312" stroke="#E6E6E3" stroke-width="1"/>
@@ -41,7 +41,7 @@
 <text x="340" y="496" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">timestamptz</text>
 </g>
 <g data-path="shop.pg.order_items" data-kind="leaf">
-<rect x="52" y="32" width="280" height="160" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="32" width="280" height="160" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="71" y="51" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="76" y="56" width="16" height="16"/></g>
 <text x="116" y="69" font-size="13" font-weight="500" fill="#111111">order_items</text>
 <line x1="53" y1="96" x2="331" y2="96" stroke="#E6E6E3" stroke-width="1"/>

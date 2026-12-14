@@ -27,19 +27,19 @@
 <path d="M 288 254 L 294 246 L 282 246 Z" fill="#8D8C84"/>
 </g>
 <g data-path="accounts.api" data-kind="leaf">
-<rect x="180" y="254" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="180" y="254" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="192" y="266" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-199-273-26"><rect x="199" y="273" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-199-273-26)"><use href="#sq-aws-lambda" x="199" y="273" width="26" height="26"/></g>
 <text x="244" y="285" font-size="13" font-weight="500" fill="#EDEDEA">Accounts API</text>
 <text x="244" y="301" font-size="11" fill="#7A796F">Lambda · Node 20</text>
 </g>
 <g data-path="accounts.db" data-kind="leaf">
-<rect x="180" y="358" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="180" y="358" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="192" y="370" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-rds-199-377-26"><rect x="199" y="377" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-rds-199-377-26)"><use href="#sq-aws-rds" x="199" y="377" width="26" height="26"/></g>
 <text x="244" y="389" font-size="13" font-weight="500" fill="#EDEDEA">Accounts DB</text>
 <text x="244" y="405" font-size="11" fill="#7A796F">RDS Postgres 16</text>
 </g>
 <g data-path="gw" data-kind="context-leaf">
-<rect x="36" y="48" width="200" height="64" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="36" y="48" width="200" height="64" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="48" y="60" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><clipPath id="clip-sq-aws-api-gateway-55-67-26"><rect x="55" y="67" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-55-67-26)" opacity="0.6"><use href="#sq-aws-api-gateway" x="55" y="67" width="26" height="26"/></g>
 <text x="100" y="85" font-size="13" font-weight="500" fill="#9C9B94">Edge Gateway</text>
 </g>

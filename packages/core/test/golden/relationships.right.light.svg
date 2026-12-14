@@ -32,7 +32,7 @@
 <path d="M 705 365 L 715 360 L 705 355" fill="none" stroke="#2F2F2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 826 355 L 816 360 L 826 365" fill="none" stroke="#2F2F2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g data-path="shop.db.orders" data-kind="leaf">
-<rect x="425" y="116" width="280" height="136" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="425" y="116" width="280" height="136" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="437" y="128" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="444" y="135" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="449" y="140" width="16" height="16"/></g>
 <text x="489" y="153" font-size="13" font-weight="500" fill="#111111">orders</text>
 <line x1="426" y1="180" x2="704" y2="180" stroke="#E6E6E3" stroke-width="1"/>
@@ -58,7 +58,7 @@
 <text x="693" y="244" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">uuid</text>
 </g>
 <g data-path="shop.db.customers" data-kind="leaf">
-<rect x="826" y="32" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="826" y="32" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="838" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="845" y="51" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="850" y="56" width="16" height="16"/></g>
 <text x="890" y="69" font-size="13" font-weight="500" fill="#111111">customers</text>
 <line x1="827" y1="96" x2="1105" y2="96" stroke="#E6E6E3" stroke-width="1"/>
@@ -71,7 +71,7 @@
 <text x="1094" y="136" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">text</text>
 </g>
 <g data-path="shop.db.coupons" data-kind="leaf">
-<rect x="826" y="192" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="826" y="192" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="838" y="204" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="845" y="211" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="850" y="216" width="16" height="16"/></g>
 <text x="890" y="229" font-size="13" font-weight="500" fill="#111111">coupons</text>
 <line x1="827" y1="256" x2="1105" y2="256" stroke="#E6E6E3" stroke-width="1"/>
@@ -84,7 +84,7 @@
 <text x="1094" y="296" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">text</text>
 </g>
 <g data-path="shop.db.order_items" data-kind="leaf">
-<rect x="32" y="208" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="208" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="220" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="51" y="227" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="56" y="232" width="16" height="16"/></g>
 <text x="96" y="245" font-size="13" font-weight="500" fill="#111111">order_items</text>
 <line x1="33" y1="272" x2="311" y2="272" stroke="#E6E6E3" stroke-width="1"/>
@@ -107,7 +107,7 @@
 <text x="300" y="312" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">uuid</text>
 </g>
 <g data-path="shop.db.products" data-kind="leaf">
-<rect x="425" y="304" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="425" y="304" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="437" y="316" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="444" y="323" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="449" y="328" width="16" height="16"/></g>
 <text x="489" y="341" font-size="13" font-weight="500" fill="#111111">products</text>
 <line x1="426" y1="368" x2="704" y2="368" stroke="#E6E6E3" stroke-width="1"/>
@@ -120,7 +120,7 @@
 <text x="693" y="408" font-size="11" font-family="SquinchMono, IBM Plex Mono, ui-monospace, monospace" text-anchor="end" fill="#6A6A66">text</text>
 </g>
 <g data-path="shop.db.tags" data-kind="leaf">
-<rect x="826" y="352" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="826" y="352" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="838" y="364" width="40" height="40" rx="6" fill="#E4E4E1"/><rect x="845" y="371" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-table" x="850" y="376" width="16" height="16"/></g>
 <text x="890" y="389" font-size="13" font-weight="500" fill="#111111">tags</text>
 <line x1="827" y1="416" x2="1105" y2="416" stroke="#E6E6E3" stroke-width="1"/>

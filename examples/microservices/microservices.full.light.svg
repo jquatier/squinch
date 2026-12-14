@@ -98,84 +98,84 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="592" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="621" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="611" y="50" width="20" height="20"/></g>
-<text x="650" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
+<circle cx="624" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="614" y="50" width="20" height="20"/></g>
+<text x="656" y="65" font-size="13" font-weight="500" fill="#111111">Customer</text>
 </g>
 <g data-path="gw" data-kind="leaf">
-<rect x="620" y="430" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="620" y="430" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="632" y="442" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-api-gateway-639-449-26"><rect x="639" y="449" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-639-449-26)"><use href="#sq-aws-api-gateway" x="639" y="449" width="26" height="26"/></g>
 <text x="684" y="461" font-size="13" font-weight="500" fill="#111111">Edge Gateway</text>
 <text x="684" y="477" font-size="11" fill="#6A6A66">API Gateway · REST</text>
 </g>
 <g data-path="web.cdn" data-kind="leaf">
-<rect x="572" y="188" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="572" y="188" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="584" y="200" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-cloudfront-591-207-26"><rect x="591" y="207" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-cloudfront-591-207-26)"><use href="#sq-aws-cloudfront" x="591" y="207" width="26" height="26"/></g>
 <text x="636" y="219" font-size="13" font-weight="500" fill="#111111">CloudFront</text>
 <text x="636" y="235" font-size="11" fill="#6A6A66">CDN · edge cache</text>
 </g>
 <g data-path="web.bucket" data-kind="leaf">
-<rect x="544" y="294" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="544" y="294" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="556" y="306" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-storage-service-563-313-26"><rect x="563" y="313" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-563-313-26)"><use href="#sq-aws-simple-storage-service" x="563" y="313" width="26" height="26"/></g>
 <text x="608" y="325" font-size="13" font-weight="500" fill="#111111">React SPA</text>
 <text x="608" y="341" font-size="11" fill="#6A6A66">S3 static site</text>
 </g>
 <g data-path="catalog.api" data-kind="leaf">
-<rect x="156" y="596" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="156" y="596" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="168" y="608" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-175-615-26"><rect x="175" y="615" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-175-615-26)"><use href="#sq-aws-lambda" x="175" y="615" width="26" height="26"/></g>
 <text x="220" y="627" font-size="13" font-weight="500" fill="#111111">Catalog API</text>
 <text x="220" y="643" font-size="11" fill="#6A6A66">Lambda · Node 20</text>
 </g>
 <g data-path="catalog.db" data-kind="leaf">
-<rect x="128" y="700" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="128" y="700" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="140" y="712" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-147-719-26"><rect x="147" y="719" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-147-719-26)"><use href="#sq-aws-dynamodb" x="147" y="719" width="26" height="26"/></g>
 <text x="192" y="731" font-size="13" font-weight="500" fill="#111111">Products</text>
 <text x="192" y="747" font-size="11" fill="#6A6A66">DynamoDB</text>
 </g>
 <g data-path="catalog.idx" data-kind="leaf">
-<rect x="140" y="912" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="140" y="912" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="152" y="924" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-opensearch-service-159-931-26"><rect x="159" y="931" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-opensearch-service-159-931-26)"><use href="#sq-aws-opensearch-service" x="159" y="931" width="26" height="26"/></g>
 <text x="204" y="943" font-size="13" font-weight="500" fill="#111111">Product Index</text>
 <text x="204" y="959" font-size="11" fill="#6A6A66">OpenSearch</text>
 </g>
 <g data-path="catalog.sync" data-kind="leaf">
-<rect x="48" y="806" width="240" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="48" y="806" width="240" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="60" y="818" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-67-825-26"><rect x="67" y="825" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-67-825-26)"><use href="#sq-aws-lambda" x="67" y="825" width="26" height="26"/></g>
 <text x="112" y="837" font-size="13" font-weight="500" fill="#111111">Index Sync</text>
 <text x="112" y="853" font-size="11" fill="#6A6A66">Lambda · stream consumer</text>
 </g>
 <g data-path="orders.api" data-kind="leaf">
-<rect x="620" y="596" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="620" y="596" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="632" y="608" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-639-615-26"><rect x="639" y="615" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-639-615-26)"><use href="#sq-aws-lambda" x="639" y="615" width="26" height="26"/></g>
 <text x="684" y="627" font-size="13" font-weight="500" fill="#111111">Orders API</text>
 <text x="684" y="643" font-size="11" fill="#6A6A66">Lambda · Node 20</text>
 </g>
 <g data-path="orders.db" data-kind="leaf">
-<rect x="640" y="912" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="640" y="912" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="652" y="924" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-659-931-26"><rect x="659" y="931" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-659-931-26)"><use href="#sq-aws-dynamodb" x="659" y="931" width="26" height="26"/></g>
 <text x="704" y="943" font-size="13" font-weight="500" fill="#111111">Orders</text>
 <text x="704" y="959" font-size="11" fill="#6A6A66">DynamoDB</text>
 </g>
 <g data-path="orders.queue" data-kind="leaf">
-<rect x="556" y="702" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="556" y="702" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="568" y="714" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-queue-service-575-721-26"><rect x="575" y="721" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-575-721-26)"><use href="#sq-aws-simple-queue-service" x="575" y="721" width="26" height="26"/></g>
 <text x="620" y="733" font-size="13" font-weight="500" fill="#111111">Fulfillment Queue</text>
 <text x="620" y="749" font-size="11" fill="#6A6A66">SQS FIFO</text>
 </g>
 <g data-path="orders.worker" data-kind="leaf">
-<rect x="556" y="806" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="556" y="806" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="568" y="818" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-575-825-26"><rect x="575" y="825" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-575-825-26)"><use href="#sq-aws-lambda" x="575" y="825" width="26" height="26"/></g>
 <text x="620" y="837" font-size="13" font-weight="500" fill="#111111">Fulfillment Worker</text>
 <text x="620" y="853" font-size="11" fill="#6A6A66">Lambda · batch 10</text>
 </g>
 <g data-path="accounts.api" data-kind="leaf">
-<rect x="972" y="596" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="972" y="596" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="984" y="608" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-991-615-26"><rect x="991" y="615" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-991-615-26)"><use href="#sq-aws-lambda" x="991" y="615" width="26" height="26"/></g>
 <text x="1036" y="627" font-size="13" font-weight="500" fill="#111111">Accounts API</text>
 <text x="1036" y="643" font-size="11" fill="#6A6A66">Lambda · Node 20</text>
 </g>
 <g data-path="accounts.db" data-kind="leaf">
-<rect x="972" y="700" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="972" y="700" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="984" y="712" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-rds-991-719-26"><rect x="991" y="719" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-rds-991-719-26)"><use href="#sq-aws-rds" x="991" y="719" width="26" height="26"/></g>
 <text x="1036" y="731" font-size="13" font-weight="500" fill="#111111">Accounts DB</text>
 <text x="1036" y="747" font-size="11" fill="#6A6A66">RDS Postgres 16</text>

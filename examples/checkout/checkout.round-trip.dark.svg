@@ -78,42 +78,42 @@
 </g>
 <g data-path="shop.user" data-kind="person">
 <rect x="264" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="293" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="283" y="50" width="20" height="20"/></g>
-<text x="322" y="65" font-size="13" font-weight="500" fill="#EDEDEA">shopper</text>
+<circle cx="296" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="286" y="50" width="20" height="20"/></g>
+<text x="328" y="65" font-size="13" font-weight="500" fill="#EDEDEA">shopper</text>
 </g>
 <g data-path="shop.api" data-kind="leaf">
-<rect x="264" y="168" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="168" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="180" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-api-gateway-283-187-26"><rect x="283" y="187" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-283-187-26)"><use href="#sq-aws-api-gateway" x="283" y="187" width="26" height="26"/></g>
 <text x="328" y="205" font-size="13" font-weight="500" fill="#EDEDEA">checkout API</text>
 </g>
 <g data-path="shop.orders" data-kind="leaf">
-<rect x="284" y="312" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="284" y="312" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="296" y="324" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-303-331-26"><rect x="303" y="331" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-303-331-26)"><use href="#sq-aws-lambda" x="303" y="331" width="26" height="26"/></g>
 <text x="348" y="349" font-size="13" font-weight="500" fill="#EDEDEA">orders</text>
 </g>
 <g data-path="shop.db" data-kind="leaf">
-<rect x="480" y="312" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="480" y="312" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="492" y="324" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-499-331-26"><rect x="499" y="331" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-499-331-26)"><use href="#sq-aws-dynamodb" x="499" y="331" width="26" height="26"/></g>
 <text x="544" y="349" font-size="13" font-weight="500" fill="#EDEDEA">orders table</text>
 </g>
 <g data-path="shop.bus" data-kind="leaf">
-<rect x="264" y="456" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="456" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="468" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-eventbridge-283-475-26"><rect x="283" y="475" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-eventbridge-283-475-26)"><use href="#sq-aws-eventbridge" x="283" y="475" width="26" height="26"/></g>
 <text x="328" y="493" font-size="13" font-weight="500" fill="#EDEDEA">order events</text>
 </g>
 <g data-path="shop.mail" data-kind="leaf">
-<rect x="32" y="600" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="600" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="612" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-email-service-51-619-26"><rect x="51" y="619" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-email-service-51-619-26)"><use href="#sq-aws-simple-email-service" x="51" y="619" width="26" height="26"/></g>
 <text x="96" y="637" font-size="13" font-weight="500" fill="#EDEDEA">receipts</text>
 </g>
 <g data-path="shop.ship" data-kind="leaf">
-<rect x="496" y="600" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="496" y="600" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="508" y="612" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-step-functions-515-619-26"><rect x="515" y="619" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-step-functions-515-619-26)"><use href="#sq-aws-step-functions" x="515" y="619" width="26" height="26"/></g>
 <text x="560" y="637" font-size="13" font-weight="500" fill="#EDEDEA">fulfilment</text>
 </g>
 <g data-path="shop.lake" data-kind="leaf">
-<rect x="264" y="600" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="264" y="600" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="276" y="612" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-storage-service-283-619-26"><rect x="283" y="619" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-283-619-26)"><use href="#sq-aws-simple-storage-service" x="283" y="619" width="26" height="26"/></g>
 <text x="328" y="637" font-size="13" font-weight="500" fill="#EDEDEA">analytics</text>
 </g>

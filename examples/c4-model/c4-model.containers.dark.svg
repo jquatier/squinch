@@ -55,14 +55,14 @@
 <path d="M 448 112 L 442 120 L 454 120 Z" fill="#8D8C84"/>
 </g>
 <g data-path="banking.static" data-kind="leaf">
-<rect x="480" y="227" width="240" height="80" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="480" y="227" width="240" height="80" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="492" y="239" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="499" y="246" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-folder" x="504" y="251" width="16" height="16"/></g>
 <text x="544" y="254" font-size="13" font-weight="500" fill="#EDEDEA">Static Content</text>
 <text x="544" y="270" font-size="11" fill="#7A796F">Directory</text>
 <text x="544" y="288" font-size="11" fill="#9C9B94">HTML, CSS, JavaScript, etc.</text>
 </g>
 <g data-path="banking.ui" data-kind="leaf">
-<rect x="388" y="349" width="280" height="112" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="388" y="349" width="280" height="112" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="400" y="361" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="407" y="368" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-app-window" x="412" y="373" width="16" height="16"/></g>
 <text x="452" y="376" font-size="13" font-weight="500" fill="#EDEDEA">UI</text>
 <text x="452" y="392" font-size="11" fill="#7A796F">JavaScript and Angular</text>
@@ -71,7 +71,7 @@
 <text x="452" y="440" font-size="11" fill="#9C9B94">their web browser.</text>
 </g>
 <g data-path="banking.backend" data-kind="leaf">
-<rect x="388" y="515" width="280" height="96" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="388" y="515" width="280" height="96" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="400" y="527" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="407" y="534" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-terminal" x="412" y="539" width="16" height="16"/></g>
 <text x="452" y="542" font-size="13" font-weight="500" fill="#EDEDEA">Backend</text>
 <text x="452" y="558" font-size="11" fill="#7A796F">Java and Spring Boot</text>
@@ -79,7 +79,7 @@
 <text x="452" y="591" font-size="11" fill="#9C9B94">via a JSON/HTTP API.</text>
 </g>
 <g data-path="banking.statements" data-kind="leaf">
-<rect x="160" y="681" width="240" height="96" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="160" y="681" width="240" height="96" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="172" y="693" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-storage-service-179-700-26"><rect x="179" y="700" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-179-700-26)"><use href="#sq-aws-simple-storage-service" x="179" y="700" width="26" height="26"/></g>
 <text x="224" y="708" font-size="13" font-weight="500" fill="#EDEDEA">Statement Store</text>
 <text x="224" y="724" font-size="11" fill="#7A796F">Amazon S3 bucket</text>
@@ -87,7 +87,7 @@
 <text x="224" y="757" font-size="11" fill="#9C9B94">rendered as PDF files.</text>
 </g>
 <g data-path="banking.db" data-kind="leaf">
-<rect x="656" y="681" width="240" height="96" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="656" y="681" width="240" height="96" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="668" y="693" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="675" y="700" width="26" height="26" rx="3" fill="#6F6E69"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-sys-database" x="680" y="705" width="16" height="16"/></g>
 <text x="720" y="708" font-size="13" font-weight="500" fill="#EDEDEA">Database</text>
 <text x="720" y="724" font-size="11" fill="#7A796F">MySQL database schema</text>
@@ -96,23 +96,23 @@
 </g>
 <g data-path="customer" data-kind="person">
 <rect x="388" y="32" width="280" height="80" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="417" cy="64" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="407" y="54" width="20" height="20"/></g>
-<text x="446" y="59" font-size="13" font-weight="500" fill="#EDEDEA">Personal Banking Customer</text>
-<text x="446" y="77" font-size="11" fill="#9C9B94">A customer of the bank with one or</text>
-<text x="446" y="92" font-size="11" fill="#9C9B94">more personal bank accounts.</text>
+<circle cx="420" cy="64" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="410" y="54" width="20" height="20"/></g>
+<text x="452" y="59" font-size="13" font-weight="500" fill="#EDEDEA">Personal Banking Customer</text>
+<text x="452" y="77" font-size="11" fill="#9C9B94">A customer of the bank with one or</text>
+<text x="452" y="92" font-size="11" fill="#9C9B94">more personal bank accounts.</text>
 </g>
 <g data-path="email" data-kind="context-leaf">
-<rect x="192" y="901" width="320" height="96" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
-<rect x="192" y="901" width="320" height="96" rx="4" fill="url(#sq-hatch)"/>
+<rect x="192" y="901" width="320" height="96" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="192" y="901" width="320" height="96" rx="8" fill="url(#sq-hatch)"/>
 <rect x="204" y="913" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><clipPath id="clip-sq-aws-simple-email-service-211-920-26"><rect x="211" y="920" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-email-service-211-920-26)" opacity="0.6"><use href="#sq-aws-simple-email-service" x="211" y="920" width="26" height="26"/></g>
 <text x="256" y="928" font-size="13" font-weight="500" fill="#9C9B94">Amazon Web Services Simple Email</text><text x="256" y="944" font-size="13" font-weight="500" fill="#9C9B94">Service</text>
 <text x="256" y="960" font-size="11" fill="#7A796F">Software System</text>
 <text x="256" y="978" font-size="11" fill="#9C9B94">Cloud-based email service provider.</text>
 </g>
 <g data-path="core" data-kind="context-leaf">
-<rect x="560" y="893" width="320" height="112" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
-<rect x="560" y="893" width="320" height="112" rx="4" fill="url(#sq-hatch)"/>
+<rect x="560" y="893" width="320" height="112" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="560" y="893" width="320" height="112" rx="8" fill="url(#sq-hatch)"/>
 <rect x="572" y="905" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><rect x="579" y="912" width="26" height="26" rx="3" fill="#6F6E69" opacity="0.6"/><g color="#FFFFFF" fill="#FFFFFF" opacity="0.9"><use href="#sq-sys-landmark" x="584" y="917" width="16" height="16"/></g>
 <text x="624" y="920" font-size="13" font-weight="500" fill="#9C9B94">Core Banking System</text>
 <text x="624" y="936" font-size="11" fill="#7A796F">Software System</text>

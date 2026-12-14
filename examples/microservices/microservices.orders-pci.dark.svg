@@ -51,35 +51,35 @@
 <path d="M 440 734 L 446 726 L 434 726 Z" fill="#8D8C84"/>
 </g>
 <g data-path="orders.api" data-kind="leaf">
-<rect x="260" y="196" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="260" y="196" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="272" y="208" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-279-215-26"><rect x="279" y="215" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-279-215-26)"><use href="#sq-aws-lambda" x="279" y="215" width="26" height="26"/></g>
 <text x="324" y="227" font-size="13" font-weight="500" fill="#EDEDEA">Orders API</text>
 <text x="324" y="243" font-size="11" fill="#7A796F">Lambda · Node 20</text>
 </g>
-<rect x="257" y="193" width="206" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="257" y="193" width="206" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="orders.db" data-kind="leaf">
-<rect x="240" y="512" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="240" y="512" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="252" y="524" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-259-531-26"><rect x="259" y="531" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-259-531-26)"><use href="#sq-aws-dynamodb" x="259" y="531" width="26" height="26"/></g>
 <text x="304" y="543" font-size="13" font-weight="500" fill="#EDEDEA">Orders</text>
 <text x="304" y="559" font-size="11" fill="#7A796F">DynamoDB</text>
 </g>
-<rect x="237" y="509" width="166" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="237" y="509" width="166" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="orders.queue" data-kind="leaf">
-<rect x="172" y="302" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="172" y="302" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="184" y="314" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-queue-service-191-321-26"><rect x="191" y="321" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-191-321-26)"><use href="#sq-aws-simple-queue-service" x="191" y="321" width="26" height="26"/></g>
 <text x="236" y="333" font-size="13" font-weight="500" fill="#EDEDEA">Fulfillment Queue</text>
 <text x="236" y="349" font-size="11" fill="#7A796F">SQS FIFO</text>
 </g>
-<rect x="169" y="299" width="206" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="169" y="299" width="206" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="orders.worker" data-kind="leaf">
-<rect x="148" y="406" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="148" y="406" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="160" y="418" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-167-425-26"><rect x="167" y="425" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-167-425-26)"><use href="#sq-aws-lambda" x="167" y="425" width="26" height="26"/></g>
 <text x="212" y="437" font-size="13" font-weight="500" fill="#EDEDEA">Fulfillment Worker</text>
 <text x="212" y="453" font-size="11" fill="#7A796F">Lambda · batch 10</text>
 </g>
-<rect x="145" y="403" width="206" height="70" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="145" y="403" width="206" height="70" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g data-path="gw" data-kind="context-leaf" opacity="0.35">
-<rect x="260" y="32" width="200" height="64" rx="4" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="260" y="32" width="200" height="64" rx="8" fill="#212124" stroke="#3B3B40" stroke-width="1.5" stroke-dasharray="4 3"/>
 <rect x="272" y="44" width="40" height="40" rx="6" fill="#2F2F34" opacity="0.6"/><clipPath id="clip-sq-aws-api-gateway-279-51-26"><rect x="279" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-279-51-26)" opacity="0.6"><use href="#sq-aws-api-gateway" x="279" y="51" width="26" height="26"/></g>
 <text x="324" y="69" font-size="13" font-weight="500" fill="#9C9B94">Edge Gateway</text>
 </g>
@@ -111,7 +111,7 @@
 <clipPath id="clip-sq-aws-lambda-379-807-16"><rect x="379" y="807" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-379-807-16)" opacity="0.6"><use href="#sq-aws-lambda" x="379" y="807" width="16" height="16"/></g>
 <clipPath id="clip-sq-aws-rds-401-807-16"><rect x="401" y="807" width="16" height="16" rx="2"/></clipPath><g clip-path="url(#clip-sq-aws-rds-401-807-16)" opacity="0.6"><use href="#sq-aws-rds" x="401" y="807" width="16" height="16"/></g>
 </g>
-<rect x="365" y="731" width="246" height="102" rx="7" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
+<rect x="365" y="731" width="246" height="102" rx="11" fill="none" stroke="#8B88E8" stroke-width="1.5" opacity="0.8"/>
 <g><rect x="244" y="268" width="57" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="273" y="281" text-anchor="middle" font-size="11" fill="#9C9B94">enqueue</text></g>
 <g><rect x="279" y="478" width="83" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="321" y="491" text-anchor="middle" font-size="11" fill="#9C9B94">mark shipped</text></g>
 <g opacity="0.35"><rect x="330" y="111" width="60" height="18" rx="2" fill="#212124" stroke="#3B3B40" stroke-width="1"/><text x="360" y="124" text-anchor="middle" font-size="11" fill="#9C9B94">checkout</text></g>

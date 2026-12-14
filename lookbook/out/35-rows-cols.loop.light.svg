@@ -27,22 +27,22 @@
 <path d="M 130 104 L 136 96 L 142 104" fill="none" stroke="#4C47C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="jobs.intake" data-kind="leaf">
-<rect x="32" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-queue-service-51-51-26"><rect x="51" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-51-51-26)"><use href="#sq-aws-simple-queue-service" x="51" y="51" width="26" height="26"/></g>
 <text x="96" y="69" font-size="13" font-weight="500" fill="#111111">Intake Queue</text>
 </g>
 <g data-path="jobs.validate" data-kind="leaf">
-<rect x="32" y="152" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="152" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-51-171-26"><rect x="51" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-51-171-26)"><use href="#sq-aws-lambda" x="51" y="171" width="26" height="26"/></g>
 <text x="96" y="189" font-size="13" font-weight="500" fill="#111111">Validate</text>
 </g>
 <g data-path="jobs.load" data-kind="leaf">
-<rect x="32" y="272" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="272" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="284" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-51-291-26"><rect x="51" y="291" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-51-291-26)"><use href="#sq-aws-lambda" x="51" y="291" width="26" height="26"/></g>
 <text x="96" y="309" font-size="13" font-weight="500" fill="#111111">Load Rows</text>
 </g>
 <g data-path="jobs.table" data-kind="leaf">
-<rect x="32" y="392" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="392" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="404" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-51-411-26"><rect x="51" y="411" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-51-411-26)"><use href="#sq-aws-dynamodb" x="51" y="411" width="26" height="26"/></g>
 <text x="96" y="429" font-size="13" font-weight="500" fill="#111111">Imports</text>
 </g>

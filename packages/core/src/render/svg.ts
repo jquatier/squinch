@@ -39,7 +39,13 @@ const COMET_STREAK_PX = 44;
  *  is worse: the author wrote `animate: comet` and silently dropping it is the
  *  failure mode this project refuses everywhere else. */
 const COMET_MIN_S = 0.4;
-const R_NODE = 4;
+/** Every node surface — leaf, actor and card alike — and every boundary drawn
+ *  around them (frames, zones) shares this radius. Leaves were drawn at 4 from
+ *  the first slice, which left a 64px leaf sharper than the 56px actor beside it
+ *  and sharper than the 6px icon tile inside it: an inner shape rounder than its
+ *  container reads as a mistake. The restyle handoff (docs/design) already
+ *  drew leaves on the card's 8; this is that, carried through. */
+const R_NODE = 8;
 const R_EDGE = 8;
 /** The dashed pattern: 4 on, 7 off, round caps. Each cap adds half the stroke
  *  to a dash's visible length, so at 1.5px the beads read as ~5.5 on ~5.5 off
@@ -137,10 +143,10 @@ export interface RenderOpts {
  *  height rather than sampling a slice of one diagram-wide gradient — a short
  *  card and a tall one should look like the same object. */
 const ACCENT_GRAD = "sq-accent";
-/** Card/actor corner radius. Leaves use R_NODE; a container is the larger,
- *  softer shape, and the sheets behind it share the radius so the stack reads
- *  as three of the same object. */
-const R_CARD = 8;
+/** Card/actor corner radius: the same as a leaf's, so a card reads as a leaf
+ *  with an inside rather than as a different sort of shape. The sheets behind
+ *  it share the radius so the stack reads as three of the same object. */
+const R_CARD = R_NODE;
 /** The artwork inside a PLATE-sized tile. The ring of tile around it is the
  *  point: it separates vendor art from whatever surface the node is drawn on. */
 const ICON_ART = 26;
@@ -823,7 +829,10 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // A disc, not a plate: round is the oldest shorthand for a person, and it
   // keeps the actor legible where the icon is a generic silhouette.
   // showing its description, the disc moves up beside the name, as a plate does
-  const r = 17, cx = n.x + PAD + r, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
+  // The disc sits centred in the column a leaf's 40 plate takes, and the name
+  // starts where a leaf's does: an actor over a service reads as one column of
+  // marks and one of names, not two that miss by six pixels.
+  const r = 17, cx = n.x + PAD + PLATE / 2, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
   L.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.plate}"/>`);
   // The mark goes on the disc bare — `iconPlate` would draw the monochrome
   // branch's own rounded square inside it, and a square plate centred in a
@@ -839,7 +848,7 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
     L.push(`</g>`);
     return;
   }
-  const tx = n.x + PAD + r * 2 + PAD;
+  const tx = n.x + PAD + PLATE + PAD;
   const maxLabel = n.w - (tx - n.x) - PAD;
   // a name and nothing under it: an actor tile carries no caption line
   const lines = titleLines(n.label, maxLabel, rc.fx(13), "500", rc.fam);
@@ -1009,7 +1018,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
       const top = CARD_HEAD_H + i * ROW_H;
       const ry = n.y + top;
       L.push(inCard(`<line x1="3" y1="${top}" x2="${n.w}" y2="${top}" stroke="${t.shelfLine}" stroke-width="1"/>`));
-      const rpx = n.x + CARD_INSET + 4;
+      // the plates stand in the head's own icon column, so tile and rows
+      // share one left edge
+      const rpx = px;
       L.push(`<rect x="${rpx}" y="${ry + 5}" width="${ROW_PLATE}" height="${ROW_PLATE}" rx="4" fill="${t.plate}"/>`);
       L.push(iconPlate(r.icon, rpx + 3, ry + 8, 16, rc, ctx));
       const lx = rpx + ROW_PLATE + 10;
@@ -1030,7 +1041,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // Shelf contents. The bed itself went down with the surface, above.
   if (hasShelf) {
     const sy = n.y + n.h - SHELF_H;
-    let ix = n.x + CARD_INSET;
+    // Under rows, `+N more` is the list's last line and keeps their column;
+    // a shelf of chips keeps the shelf's own inset.
+    let ix = rows.length ? px : n.x + CARD_INSET;
     // the rows have already named these; the chips would say it twice
     for (const icon of rows.length ? [] : n.preview) {
       L.push(iconPlate(icon, ix, sy + 7, 16, rc, ctx));
@@ -1956,6 +1969,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     if (n.kind === "card" || n.kind === "context-card") card(n, rc, dimmed, body);
     else if (n.kind === "person") person(n, rc, dimmed, body);
     else leaf(n, rc, dimmed, body);
+    // The ring stands 3 off the node, so its radius is the node's plus 3: a
+    // concentric outline, never one sharper than the shape it rings.
     if (!dimmed && hl.length > 0)
       body.push(
         `<rect x="${n.x - 3}" y="${n.y - 3}" width="${n.w + 6}" height="${n.h + 6}" rx="${R_NODE + 3}" fill="none" stroke="${t.accent}" stroke-width="1.5" opacity="0.8"/>`,

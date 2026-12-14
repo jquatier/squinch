@@ -80,72 +80,72 @@
 </g>
 <g data-path="shopper" data-kind="person">
 <rect x="184" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="213" cy="60" r="17" fill="#2F2F34"/>
-<g color="#9C9B94"><use href="#sq-builtin-person" x="203" y="50" width="20" height="20"/></g>
-<text x="242" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
+<circle cx="216" cy="60" r="17" fill="#2F2F34"/>
+<g color="#9C9B94"><use href="#sq-builtin-person" x="206" y="50" width="20" height="20"/></g>
+<text x="248" y="65" font-size="13" font-weight="500" fill="#EDEDEA">Shopper</text>
 </g>
 <g data-path="stripe" data-kind="leaf">
-<rect x="36" y="400" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="36" y="400" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="48" y="412" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="55" y="419" width="26" height="26" rx="3" fill="#635BFF"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-stripe" x="60" y="424" width="16" height="16"/></g>
 <text x="100" y="431" font-size="13" font-weight="500" fill="#EDEDEA">Stripe</text>
 <text x="100" y="447" font-size="11" fill="#7A796F">acquirer</text>
 </g>
 <g data-path="edge.cdn" data-kind="leaf">
-<rect x="164" y="192" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="164" y="192" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="176" y="204" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="183" y="211" width="26" height="26" rx="3" fill="#F38020"/><g color="#FFFFFF" fill="#FFFFFF"><use href="#sq-logos-cloudflare" x="188" y="216" width="16" height="16"/></g>
 <text x="228" y="223" font-size="13" font-weight="500" fill="#EDEDEA">Cloudflare</text>
 <text x="228" y="239" font-size="11" fill="#7A796F">WAF · bot management</text>
 </g>
 <g data-path="edge.ingress" data-kind="leaf">
-<rect x="408" y="192" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="408" y="192" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="420" y="204" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-k8s-ing-427-211-26"><rect x="427" y="211" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-ing-427-211-26)"><use href="#sq-k8s-ing" x="427" y="211" width="26" height="26"/></g>
 <text x="472" y="223" font-size="13" font-weight="500" fill="#EDEDEA">Ingress</text>
 <text x="472" y="239" font-size="11" fill="#7A796F">NGINX · mTLS</text>
 </g>
 <g data-path="payments.auth" data-kind="leaf">
-<rect x="388" y="400" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="388" y="400" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="400" y="412" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-k8s-deploy-407-419-26"><rect x="407" y="419" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-deploy-407-419-26)"><use href="#sq-k8s-deploy" x="407" y="419" width="26" height="26"/></g>
 <text x="452" y="431" font-size="13" font-weight="500" fill="#EDEDEA">Authorize</text>
 <text x="452" y="447" font-size="11" fill="#7A796F">Deployment · Go</text>
 </g>
 <g data-path="payments.risk" data-kind="leaf">
-<rect x="692" y="400" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="692" y="400" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="704" y="412" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-gcp-vertex-ai-711-419-26"><rect x="711" y="419" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-gcp-vertex-ai-711-419-26)"><use href="#sq-gcp-vertex-ai" x="711" y="419" width="26" height="26"/></g>
 <text x="756" y="431" font-size="13" font-weight="500" fill="#EDEDEA">Risk Score</text>
 <text x="756" y="447" font-size="11" fill="#7A796F">Vertex AI · online</text>
 </g>
 <g data-path="payments.ledger" data-kind="leaf">
-<rect x="276" y="538" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="276" y="538" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="288" y="550" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-gcp-spanner-295-557-26"><rect x="295" y="557" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-gcp-spanner-295-557-26)"><use href="#sq-gcp-spanner" x="295" y="557" width="26" height="26"/></g>
 <text x="340" y="569" font-size="13" font-weight="500" fill="#EDEDEA">Ledger</text>
 <text x="340" y="585" font-size="11" fill="#7A796F">Spanner · double-entry</text>
 </g>
 <g data-path="payments.vault" data-kind="leaf">
-<rect x="520" y="538" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="520" y="538" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="532" y="550" width="40" height="40" rx="6" fill="#2F2F34"/><rect x="539" y="557" width="26" height="26" rx="3" fill="#FFEC6E"/><g color="#1C1C1A" fill="#1C1C1A"><use href="#sq-logos-vault" x="544" y="562" width="16" height="16"/></g>
 <text x="584" y="569" font-size="13" font-weight="500" fill="#EDEDEA">Token Vault</text>
 <text x="584" y="585" font-size="11" fill="#7A796F">Vault · transit</text>
 </g>
 <g data-path="settlement.batch" data-kind="leaf">
-<rect x="296" y="766" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="296" y="766" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="308" y="778" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-step-functions-315-785-26"><rect x="315" y="785" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-step-functions-315-785-26)"><use href="#sq-aws-step-functions" x="315" y="785" width="26" height="26"/></g>
 <text x="360" y="797" font-size="13" font-weight="500" fill="#EDEDEA">Nightly Batch</text>
 <text x="360" y="813" font-size="11" fill="#7A796F">Step Functions</text>
 </g>
 <g data-path="settlement.files" data-kind="leaf">
-<rect x="276" y="870" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="276" y="870" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="288" y="882" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-simple-storage-service-295-889-26"><rect x="295" y="889" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-storage-service-295-889-26)"><use href="#sq-aws-simple-storage-service" x="295" y="889" width="26" height="26"/></g>
 <text x="340" y="901" font-size="13" font-weight="500" fill="#EDEDEA">Settlement Files</text>
 <text x="340" y="917" font-size="11" fill="#7A796F">S3 · per acquirer</text>
 </g>
 <g data-path="compliance.trail" data-kind="leaf">
-<rect x="1156" y="400" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="1156" y="400" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="1168" y="412" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-azure-sentinel-1175-419-26"><rect x="1175" y="419" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-azure-sentinel-1175-419-26)"><use href="#sq-azure-azure-sentinel" x="1175" y="419" width="26" height="26"/></g>
 <text x="1220" y="431" font-size="13" font-weight="500" fill="#EDEDEA">Audit Trail</text>
 <text x="1220" y="447" font-size="11" fill="#7A796F">Microsoft Sentinel</text>
 </g>
 <g data-path="compliance.keys" data-kind="leaf">
-<rect x="1136" y="504" width="240" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="1136" y="504" width="240" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="1148" y="516" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-azure-key-vaults-1155-523-26"><rect x="1155" y="523" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-azure-key-vaults-1155-523-26)"><use href="#sq-azure-key-vaults" x="1155" y="523" width="26" height="26"/></g>
 <text x="1200" y="535" font-size="13" font-weight="500" fill="#EDEDEA">Card Keys</text>
 <text x="1200" y="551" font-size="11" fill="#7A796F">Key Vault · Managed HSM</text>

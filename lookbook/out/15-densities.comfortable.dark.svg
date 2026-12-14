@@ -25,22 +25,22 @@
 <path d="M 232 272 L 238 264 L 226 264 Z" fill="#8D8C84"/>
 </g>
 <g data-path="svc.gw" data-kind="leaf">
-<rect x="104" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="104" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="116" y="44" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-api-gateway-123-51-26"><rect x="123" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-123-51-26)"><use href="#sq-aws-api-gateway" x="123" y="51" width="26" height="26"/></g>
 <text x="168" y="69" font-size="13" font-weight="500" fill="#EDEDEA">Gateway</text>
 </g>
 <g data-path="svc.a" data-kind="leaf">
-<rect x="36" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="36" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="48" y="164" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-55-171-26"><rect x="55" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-55-171-26)"><use href="#sq-aws-lambda" x="55" y="171" width="26" height="26"/></g>
 <text x="100" y="189" font-size="13" font-weight="500" fill="#EDEDEA">Create</text>
 </g>
 <g data-path="svc.b" data-kind="leaf">
-<rect x="212" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="212" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="224" y="164" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-lambda-231-171-26"><rect x="231" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-231-171-26)"><use href="#sq-aws-lambda" x="231" y="171" width="26" height="26"/></g>
 <text x="276" y="189" font-size="13" font-weight="500" fill="#EDEDEA">Get</text>
 </g>
 <g data-path="svc.db" data-kind="leaf">
-<rect x="124" y="272" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="124" y="272" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#3B3B40" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="136" y="284" width="40" height="40" rx="6" fill="#2F2F34"/><clipPath id="clip-sq-aws-dynamodb-143-291-26"><rect x="143" y="291" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-143-291-26)"><use href="#sq-aws-dynamodb" x="143" y="291" width="26" height="26"/></g>
 <text x="188" y="309" font-size="13" font-weight="500" fill="#EDEDEA">Table</text>
 </g>

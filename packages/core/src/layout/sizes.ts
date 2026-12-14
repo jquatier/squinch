@@ -196,12 +196,13 @@ export function sizeOf(n: VNode, font: Pick<ThemeFont, "metrics" | "scale">): { 
       measure(n.label, fx(15), "500", fam) + 4,
       measure(n.tagline ?? "", fx(11), "400", fam),
     ) + PAD + GLYPH_CHIP + PAD;
-    // A detailed card's rows widen the tier the way a tagline does: a 22 plate,
-    // the name at 12/500, then its caption at 11 — the widest row sets the need.
+    // A detailed card's rows widen the tier the way a tagline does: a 22 plate
+    // in the head's icon column (PAD + 5 in), the name at 12/500, then its
+    // caption at 11, to the card's 11 inset — the widest row sets the need.
     const rows = n.detailed ? n.rows ?? [] : [];
     const rowNeed = Math.max(0, ...rows.map((r) =>
-      PAD + 22 + 10 + measure(r.label, fx(12), "500", fam) +
-      (r.subtitle ? 8 + measure(r.subtitle, fx(11), "400", fam) : 0) + PAD));
+      PAD + 5 + 22 + 10 + measure(r.label, fx(12), "500", fam) +
+      (r.subtitle ? 8 + measure(r.subtitle, fx(11), "400", fam) : 0) + 11));
     const need = Math.max(headNeed, rowNeed);
     // Detailed: the head stays where it is, the rows hang below it, and the
     // shelf always closes the card — with `+N more` and the domain chip when
@@ -268,7 +269,9 @@ export function describedLeaf(
   n: Pick<VNode, "kind" | "label" | "subtitle" | "shownDescription">, w: number,
   fx: (px: number) => number, fam: FontFamily,
 ) {
-  const left = n.kind === "person" ? PAD + 34 + PAD : PAD + PLATE + PAD;
+  // a person's disc is centred in the plate's column, so its text starts
+  // where a leaf's does
+  const left = PAD + PLATE + PAD;
   const room = w - left - PAD;
   const labelLines = titleLines(n.label, room, fx(13), "500", fam);
   const sub = n.subtitle ? fit(n.subtitle, room, fx(11), "400", fam) : undefined;

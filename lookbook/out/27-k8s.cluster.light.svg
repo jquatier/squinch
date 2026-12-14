@@ -73,62 +73,62 @@
 </g>
 <g data-path="dev" data-kind="person">
 <rect x="584" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="613" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="603" y="50" width="20" height="20"/></g>
-<text x="642" y="65" font-size="13" font-weight="500" fill="#111111">Developer</text>
+<circle cx="616" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="606" y="50" width="20" height="20"/></g>
+<text x="648" y="65" font-size="13" font-weight="500" fill="#111111">Developer</text>
 </g>
 <g data-path="ing" data-kind="leaf">
-<rect x="584" y="144" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="584" y="144" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="596" y="156" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-ing-603-163-26"><rect x="603" y="163" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-ing-603-163-26)"><use href="#sq-k8s-ing" x="603" y="163" width="26" height="26"/></g>
 <text x="648" y="181" font-size="13" font-weight="500" fill="#111111">web-ingress</text>
 </g>
 <g data-path="api" data-kind="leaf">
-<rect x="792" y="144" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="792" y="144" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="804" y="156" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-api-811-163-26"><rect x="811" y="163" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-api-811-163-26)"><use href="#sq-k8s-api" x="811" y="163" width="26" height="26"/></g>
 <text x="856" y="181" font-size="13" font-weight="500" fill="#111111">API Server</text>
 </g>
 <g data-path="orders.svc" data-kind="leaf">
-<rect x="640" y="336" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="640" y="336" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="652" y="348" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-svc-659-355-26"><rect x="659" y="355" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-svc-659-355-26)"><use href="#sq-k8s-svc" x="659" y="355" width="26" height="26"/></g>
 <text x="704" y="373" font-size="13" font-weight="500" fill="#111111">orders-svc</text>
 </g>
 <g data-path="orders.deploy" data-kind="leaf">
-<rect x="708" y="440" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="708" y="440" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="720" y="452" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-deploy-727-459-26"><rect x="727" y="459" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-deploy-727-459-26)"><use href="#sq-k8s-deploy" x="727" y="459" width="26" height="26"/></g>
 <text x="772" y="477" font-size="13" font-weight="500" fill="#111111">orders</text>
 </g>
 <g data-path="orders.pod" data-kind="leaf">
-<rect x="696" y="546" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="696" y="546" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="708" y="558" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-pod-715-565-26"><rect x="715" y="565" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-pod-715-565-26)"><use href="#sq-k8s-pod" x="715" y="565" width="26" height="26"/></g>
 <text x="760" y="583" font-size="13" font-weight="500" fill="#111111">orders-7f9c4</text>
 </g>
 <g data-path="orders.cm" data-kind="leaf">
-<rect x="460" y="650" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="460" y="650" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="472" y="662" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-cm-479-669-26"><rect x="479" y="669" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-cm-479-669-26)"><use href="#sq-k8s-cm" x="479" y="669" width="26" height="26"/></g>
 <text x="524" y="687" font-size="13" font-weight="500" fill="#111111">orders-config</text>
 </g>
 <g data-path="orders.secret" data-kind="leaf">
-<rect x="696" y="650" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="696" y="650" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="708" y="662" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-secret-715-669-26"><rect x="715" y="669" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-secret-715-669-26)"><use href="#sq-k8s-secret" x="715" y="669" width="26" height="26"/></g>
 <text x="760" y="687" font-size="13" font-weight="500" fill="#111111">orders-tls</text>
 </g>
 <g data-path="orders.pvc" data-kind="leaf">
-<rect x="888" y="650" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="888" y="650" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="900" y="662" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-pvc-907-669-26"><rect x="907" y="669" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-pvc-907-669-26)"><use href="#sq-k8s-pvc" x="907" y="669" width="26" height="26"/></g>
 <text x="952" y="687" font-size="13" font-weight="500" fill="#111111">orders-data</text>
 </g>
 <g data-path="batch.cron" data-kind="leaf">
-<rect x="76" y="336" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="76" y="336" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="88" y="348" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-cronjob-95-355-26"><rect x="95" y="355" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-cronjob-95-355-26)"><use href="#sq-k8s-cronjob" x="95" y="355" width="26" height="26"/></g>
 <text x="140" y="373" font-size="13" font-weight="500" fill="#111111">nightly-report</text>
 </g>
 <g data-path="batch.job" data-kind="leaf">
-<rect x="76" y="442" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="76" y="442" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="88" y="454" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-job-95-461-26"><rect x="95" y="461" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-job-95-461-26)"><use href="#sq-k8s-job" x="95" y="461" width="26" height="26"/></g>
 <text x="140" y="479" font-size="13" font-weight="500" fill="#111111">report-2026-08-02</text>
 </g>
 <g data-path="batch.sa" data-kind="leaf">
-<rect x="96" y="548" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="96" y="548" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="108" y="560" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-k8s-sa-115-567-26"><rect x="115" y="567" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-k8s-sa-115-567-26)"><use href="#sq-k8s-sa" x="115" y="567" width="26" height="26"/></g>
 <text x="160" y="585" font-size="13" font-weight="500" fill="#111111">reporter</text>
 </g>

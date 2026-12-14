@@ -24,22 +24,22 @@
 <path d="M 294 315 L 288 323 L 282 315" fill="none" stroke="#4C47C2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-path="svc.api" data-kind="leaf">
-<rect x="156" y="83" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="156" y="83" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="168" y="95" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-api-gateway-175-102-26"><rect x="175" y="102" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-api-gateway-175-102-26)"><use href="#sq-aws-api-gateway" x="175" y="102" width="26" height="26"/></g>
 <text x="220" y="120" font-size="13" font-weight="500" fill="#111111">API</text>
 </g>
 <g data-path="svc.fn" data-kind="leaf">
-<rect x="136" y="203" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="136" y="203" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="148" y="215" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-155-222-26"><rect x="155" y="222" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-155-222-26)"><use href="#sq-aws-lambda" x="155" y="222" width="26" height="26"/></g>
 <text x="200" y="240" font-size="13" font-weight="500" fill="#111111">Handler</text>
 </g>
 <g data-path="svc.db" data-kind="leaf">
-<rect x="68" y="323" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="68" y="323" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="80" y="335" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-87-342-26"><rect x="87" y="342" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-87-342-26)"><use href="#sq-aws-dynamodb" x="87" y="342" width="26" height="26"/></g>
 <text x="132" y="360" font-size="13" font-weight="500" fill="#111111">Ledger</text>
 </g>
 <g data-path="svc.queue" data-kind="leaf">
-<rect x="244" y="323" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="244" y="323" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="256" y="335" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-simple-queue-service-263-342-26"><rect x="263" y="342" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-simple-queue-service-263-342-26)"><use href="#sq-aws-simple-queue-service" x="263" y="342" width="26" height="26"/></g>
 <text x="308" y="360" font-size="13" font-weight="500" fill="#111111">Retries</text>
 </g>

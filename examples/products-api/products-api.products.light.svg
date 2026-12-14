@@ -47,42 +47,42 @@
 </g>
 <g data-path="shopper" data-kind="person">
 <rect x="112" y="36" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="141" cy="64" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="131" y="54" width="20" height="20"/></g>
-<text x="170" y="69" font-size="13" font-weight="500" fill="#111111">Shopper</text>
+<circle cx="144" cy="64" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="134" y="54" width="20" height="20"/></g>
+<text x="176" y="69" font-size="13" font-weight="500" fill="#111111">Shopper</text>
 </g>
 <g data-path="cdn" data-kind="leaf">
-<rect x="400" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="400" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="412" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-cloudfront-419-51-26"><rect x="419" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-cloudfront-419-51-26)"><use href="#sq-aws-cloudfront" x="419" y="51" width="26" height="26"/></g>
 <text x="464" y="63" font-size="13" font-weight="500" fill="#111111">CloudFront</text>
 <text x="464" y="79" font-size="11" fill="#6A6A66">edge cache</text>
 </g>
 <g data-path="alb" data-kind="leaf">
-<rect x="360" y="180" width="240" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="360" y="180" width="240" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="372" y="192" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-elastic-load-balancing-379-199-26"><rect x="379" y="199" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-elastic-load-balancing-379-199-26)"><use href="#sq-aws-elastic-load-balancing" x="379" y="199" width="26" height="26"/></g>
 <text x="424" y="211" font-size="13" font-weight="500" fill="#111111">Application Load Balancer</text>
 <text x="424" y="227" font-size="11" fill="#6A6A66">internet-facing</text>
 </g>
 <g data-path="app" data-kind="leaf">
-<rect x="400" y="300" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="400" y="300" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="412" y="312" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-fargate-419-319-26"><rect x="419" y="319" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-fargate-419-319-26)"><use href="#sq-aws-fargate" x="419" y="319" width="26" height="26"/></g>
 <text x="464" y="331" font-size="13" font-weight="500" fill="#111111">Products API</text>
 <text x="464" y="347" font-size="11" fill="#6A6A66">Fargate · ECS</text>
 </g>
 <g data-path="db" data-kind="leaf">
-<rect x="32" y="442" width="240" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="442" width="240" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="454" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-51-461-26"><rect x="51" y="461" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-51-461-26)"><use href="#sq-aws-dynamodb" x="51" y="461" width="26" height="26"/></g>
 <text x="96" y="473" font-size="13" font-weight="500" fill="#111111">Products Table</text>
 <text x="96" y="489" font-size="11" fill="#6A6A66">DynamoDB · on-demand</text>
 </g>
 <g data-path="indexer" data-kind="leaf">
-<rect x="412" y="442" width="200" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="412" y="442" width="200" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="424" y="454" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-431-461-26"><rect x="431" y="461" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-431-461-26)"><use href="#sq-aws-lambda" x="431" y="461" width="26" height="26"/></g>
 <text x="476" y="473" font-size="13" font-weight="500" fill="#111111">Stream Indexer</text>
 <text x="476" y="489" font-size="11" fill="#6A6A66">Lambda · Node 20</text>
 </g>
 <g data-path="search" data-kind="leaf">
-<rect x="728" y="442" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="728" y="442" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="740" y="454" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-opensearch-service-747-461-26"><rect x="747" y="461" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-opensearch-service-747-461-26)"><use href="#sq-aws-opensearch-service" x="747" y="461" width="26" height="26"/></g>
 <text x="792" y="473" font-size="13" font-weight="500" fill="#111111">Search Index</text>
 <text x="792" y="489" font-size="11" fill="#6A6A66">OpenSearch 2.x</text>
