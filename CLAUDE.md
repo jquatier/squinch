@@ -102,8 +102,10 @@ engine, CLI, playground and extension all ship (see §Where things stand).
 `apps/spa` — the **site** (Vite/React/Tailwind), six HTML entries from one app:
 the landing at `/`, `/install/`, `/lookbook/`, `/compare/`, `/privacy/` and the
 playground at `/playground/`. Only the playground is React; the rest are hand-set static
-documents sharing `src/tokens.css` via `src/site.css`. `/lookbook/` is generated
-from `lookbook/README.md` by `scripts/sync-lookbook.ts`. What the documents share
+documents sharing `src/tokens.css` via `src/site.css`. `/lookbook/` is hand-written
+too (a carousel of the big examples, a showcase, highlights, then small cards by
+topic); `scripts/sync-lookbook.ts` copies its images and fails the build if a
+case in `lookbook/cases/` has no card on it. What the documents share
 — the head's og block, the header nav, the footer's version line, the rail's
 scroll-spy (`src/rail.js`) and the icon and case counts — is written once in
 `site-shell.ts` and substituted at build time for placeholders like

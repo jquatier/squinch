@@ -22,9 +22,8 @@ packages/vscode/pack-*/
 apps/spa/public/pack-*.json
 apps/spa/public/*-icons/
 
-# the lookbook site page + its images are generated from lookbook/README.md
-# and lookbook/out/ by scripts/sync-lookbook.ts
-apps/spa/lookbook/
+# the lookbook page's images, copied from lookbook/out/ and examples/ by
+# scripts/sync-lookbook.ts (the page itself, apps/spa/lookbook/, is committed)
 apps/spa/public/lookbook/
 
 # the site's brand assets are copied from docs/assets by
