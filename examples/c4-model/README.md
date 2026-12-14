@@ -1,8 +1,8 @@
 # C4 model
 
 The Internet Banking System, the [C4 model's own example](https://c4model.com/example),
-redrawn in Squinch: its System Context and Container diagrams, as two views of
-one model. The original example is used under
+redrawn in Squinch: its System Context, Container and Dynamic diagrams, as
+three views of one model. The original example is used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 How the C4 abstractions map:
@@ -16,6 +16,8 @@ How the C4 abstractions map:
   line under its label.
 - C4 writes each element's description inside its box, and so does
   `show descriptions`.
+- A Dynamic diagram is a `flow`, the relationships in the order they happen,
+  drawn by a view with `type: sequence`.
 
 ## System Context
 
@@ -36,6 +38,33 @@ the context view and the diagram zooms in here.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="c4-model.containers.dark.svg">
     <img alt="Container diagram: inside the Internet Banking System, Static Content delivers the UI, the UI calls the Backend, and the Backend reads and writes the Statement Store and the Database, e-mails customers through Amazon SES and calls the Core Banking System." src="c4-model.containers.light.svg">
+  </picture>
+</p>
+
+## Dynamic
+
+C4's Dynamic diagram numbers the relationships in the order they happen.
+In Squinch that is a `flow`, and a view with `type: sequence` draws it as a
+sequence diagram. Every arrow is a relationship from the model above, so the
+three diagrams can't drift apart.
+
+```squinch
+flow balances "Viewing account balances" {
+  customer -> banking.static
+  customer -> banking.ui -> banking.backend -> banking.db
+  banking.backend -> core
+}
+
+view balances {
+  type: sequence
+  show flow balances
+}
+```
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="c4-model.balances.dark.svg">
+    <img alt="Dynamic diagram as a sequence: the customer loads the UI from Static Content, then views balances in the UI, which makes API requests to the Backend, which reads the Database and calls the Core Banking System." src="c4-model.balances.light.svg">
   </picture>
 </p>
 

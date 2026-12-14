@@ -1,8 +1,8 @@
 # More lenses on a view
 
 Open this when the reader wants everything on one page, a landscape card that
-names what a system is made of, a request's path numbered hop by hop, each
-box's description drawn inside it, or a chip of version, commit and owner
+names what a system is made of, a request's path numbered hop by hop or drawn
+as a sequence diagram, each box's description drawn inside it, or a chip of version, commit and owner
 under the title. The plain views in
 SKILL.md cover the rest.
 
@@ -11,6 +11,7 @@ SKILL.md cover the rest.
 - [Everything on one page](#everything-on-one-page) — `expand *`
 - [Detailed cards](#detailed-cards) — `preview`, between a card and an open frame
 - [Numbered flows](#numbered-flows) — `flow` and `show flow`
+- [Sequence diagrams](#sequence-diagrams) — `type: sequence`, one flow down the page
 - [Descriptions in the boxes](#descriptions-in-the-boxes) — `show descriptions`
 - [Title block](#title-block) — a meta chip of version, commit and owner under the title
 
@@ -99,6 +100,60 @@ view shop { show flow checkout }
 there, write steps as full paths (`shop.api -> shop.create`). A step may cross a
 view's `scope`. A flow is also a story: in the playground's **Present** mode the
 arrow keys walk a `show flow` view one hop at a time — nothing extra to author.
+
+## Sequence diagrams
+
+The same flow can be drawn as a sequence diagram (a C4 dynamic diagram):
+participants in a row across the top, time down the page, one arrow per step.
+A view says which drawing it is with `type:`, a `key: value` line like any
+attribute; without one it is `architecture`, the boxes-and-wires drawing.
+
+```squinch
+system shop "Shop" {
+  api = aws/api-gateway "API"; create = aws/lambda "Create"
+  db = aws/dynamodb "Orders"; files = aws/s3 "Files"
+  api -> create
+  create -> db
+  create ~> files
+}
+flow checkout "Checkout" {
+  shop.api -> shop.create -> shop.db
+  shop.create ~> shop.files
+}
+view checkout-steps {         // a name of its own — see below
+  type: sequence
+  show flow checkout          // exactly one: the flow is the whole drawing
+  about "Each arrow is one call, in order."
+  legend {
+    -> "Request"
+    ~> "Event"
+  }
+}
+```
+
+- **It draws the flow and nothing else.** Participants are the steps' ends, in
+  order of first appearance; the members of one system stand side by side
+  inside that system's band. The title is the flow's label unless you write one.
+  Arrows keep their edge's meaning: `<->` points both ways, `--` neither, `~>`
+  is dashed, and an edge's `color:` and `style:` show. A step from a node to
+  itself is drawn as a loop, so the check stops calling that edge undrawn.
+- **The flow needs steps.** A sequence of an empty flow is an error, and so
+  is a second `show flow` in it.
+- **It takes** `title`, `about`, `theme`, `titleblock` and `legend`. A line
+  that picks or arranges boxes — `scope`, `only`, `include`, `exclude`,
+  `expand`, `detail`, `preview`, `context`, `highlight`, `color`, `note`,
+  `layout`, `show descriptions` — has no effect in a sequence view, and the
+  check warns on it. Delete it. To number the same flow on the boxes as well,
+  keep a second view with `show flow` alone.
+- **Give it a name of its own.** `view orders` is the orders container's own
+  view, the one a reader zooms into, so a sequence can't be called that.
+- **A type is a drawing, not a C4 level.** There is no `type: container` or
+  `type: dynamic`; the check answers that each names a C4 level, and a view's type is a drawing.
+  Write a level as an altitude — `scope` or `only` — and a dynamic
+  diagram as `type: sequence`. `type:` is a view's only attribute: any other
+  `key:` in a view is an error, and `type: "sequence"` takes no quotes.
+- In Present mode the arrow keys walk it one step at a time, like any
+  `show flow` view, and the view bar files it under Flows.
 
 ## Descriptions in the boxes
 

@@ -1,3 +1,5 @@
+import type { ViewType } from "../view/types.js";
+
 export interface Loc {
   from: number;
   to: number;
@@ -192,6 +194,11 @@ export interface LegendEntry { key: LegendKey; label: string; loc: Loc }
 
 export interface SView {
   name: string;
+  /** `type:` — which drawing this view is (view/types.ts). Every view has
+   *  one; a view that writes none is `architecture`. */
+  type: ViewType;
+  /** Where `type:` was written, for the diagnostics that name the type. */
+  typeLoc?: Loc;
   title?: string;
   /** Where `title` was written: render warns there when it is cut. */
   titleLoc?: Loc;
@@ -224,7 +231,9 @@ export interface SView {
    *  A lens, so it overrides an element's own `color:`; declaration order,
    *  last wins when two match one element (and that is a warning). */
   colors: { tag: string; hue: Hue; loc: Loc }[];
-  showFlow?: string; // flow id — render ①②③ badges on that flow's edges
+  /** `show flow <id>`: the flow this view walks. An architecture view numbers
+   *  it on its edges (①②③); a sequence view draws nothing else. */
+  showFlow?: string;
   /** `show descriptions` — leaves and people draw their description, wrapped, under the name */
   showDescriptions?: boolean;
   /** `legend { -> "Request" … }` — the author's key, entries in written order;

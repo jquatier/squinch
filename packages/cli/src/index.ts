@@ -5,7 +5,7 @@ import { join, relative, isAbsolute, dirname } from "node:path";
 import { homedir } from "node:os";
 import {
   buildProject, renderProject, formatDiagnostics, validateSVG, searchIconsDetailed, themes, packInfo,
-  diffProjects, formatDiff, formatDiffMarkdown, exportHTML,
+  diffProjects, formatDiff, formatDiffMarkdown, exportHTML, DEFAULT_VIEW_TYPE,
   type Diagnostic,
 } from "@squinch/core";
 import { parseArgs, str } from "./args.js";
@@ -124,7 +124,9 @@ function cmdDiff(positionals: string[], flags: Record<string, string | boolean>)
   return 0;
 }
 
-interface ViewInfo { name: string; scope?: string; auto?: boolean }
+// `type` rides along only when it isn't the default, so the JSON of a file
+// that declares no typed views reads exactly as it did before view types.
+interface ViewInfo { name: string; scope?: string; auto?: boolean; type?: string }
 
 function reportDiagnostics(
   diags: Diagnostic[],
@@ -249,7 +251,12 @@ async function cmdCheck(path: string, json: boolean, notices: Notices = {}): Pro
           if (!all.some((x) => x.message === d.message && x.loc.from === d.loc.from)) all.push(d);
       }
   const views: ViewInfo[] = built.ok
-    ? built.model.views.map((v) => ({ name: v.name, scope: v.scope, auto: v.auto }))
+    ? built.model.views.map((v) => ({
+        name: v.name,
+        scope: v.scope,
+        auto: v.auto,
+        ...(v.type !== DEFAULT_VIEW_TYPE ? { type: v.type } : {}),
+      }))
     : [];
   reportDiagnostics(all, json, views, notices);
   const errors = all.filter((d) => d.severity === "error").length;
@@ -262,7 +269,9 @@ async function cmdCheck(path: string, json: boolean, notices: Notices = {}): Pro
     );
     if (views.length)
       console.error(
-        `views: ${views.map((v) => (v.auto ? `${v.name} (auto)` : v.name)).join(", ")}`,
+        `views: ${views
+          .map((v) => (v.auto ? `${v.name} (auto)` : v.type ? `${v.name} (${v.type})` : v.name))
+          .join(", ")}`,
       );
   }
   return errors ? 1 : 0;

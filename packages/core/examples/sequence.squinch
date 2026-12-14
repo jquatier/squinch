@@ -1,0 +1,61 @@
+// A flow drawn two ways: numbered on the architecture, and as a sequence
+// (`type: sequence`, docs/notes/view-types.md). The sequence draws exactly the
+// participants the flow names — a person, members of two systems kept in
+// their systems' bands, nested members included, and someone else's system,
+// hatched — with the step's own edge label and subtitle over each arrow.
+pack aws
+
+person shopper "Shopper"
+
+system web "Storefront" {
+  cdn = aws/cloudfront "CDN" { subtitle: "edge cache" }
+  app = aws/amplify    "Web App"
+  cdn -> app "forwards"
+}
+
+system orders "Order Service" {
+  api = aws/api-gateway "API" { subtitle: "REST" }
+  container handlers "Handlers" {
+    create = aws/lambda "Create Order"
+  }
+  db     = aws/dynamodb "Orders"
+  events = aws/eventbridge "Order Events"
+  api -> handlers.create "POST /orders"
+  handlers.create -> db "put item" { subtitle: "conditional write" }
+  handlers.create ~> events "OrderPlaced"
+}
+
+psp = aws/lambda "Payments Provider" external { subtitle: "card authorization" }
+
+shopper -> web.cdn "checks out"
+web.app -> orders.api "submit order"
+orders.handlers.create -> psp "authorize card"
+orders.events ~> web.app "order confirmed"
+
+flow place "Placing an order" {
+  shopper -> web.cdn -> web.app -> orders.api -> orders.handlers.create
+  orders.handlers.create -> psp
+  orders.handlers.create -> orders.db
+  orders.handlers.create ~> orders.events ~> web.app
+}
+
+view landscape {
+  title "Shop — landscape"
+  include *
+}
+
+view place-numbered {
+  include *
+  show flow place
+}
+
+view place-sequence {
+  type: sequence
+  show flow place
+  about "Every call in order, top to bottom. Payment is authorized before the order is written."
+  legend {
+    ->       "Request"
+    ~>       "Event"
+    external "Someone else's system"
+  }
+}

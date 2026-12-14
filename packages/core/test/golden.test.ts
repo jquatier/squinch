@@ -31,6 +31,10 @@ const CASES: { file: string; themes: string[]; view?: string }[] = [
   // relationship marks: all six words, down and rightward (tight turns)
   { file: "examples/relationships.squinch", themes: ["light", "dark"], view: "schema" },
   { file: "examples/relationships.squinch", themes: ["light"], view: "right" },
+  // the sequence view type (docs/notes/view-types.md): a person, two systems'
+  // bands with a nested member, someone else's system hatched, a subtitled
+  // pill, events dashed, `about` and the authored legend on the shared page
+  { file: "examples/sequence.squinch", themes: ["light", "dark"], view: "place-sequence" },
 ];
 
 describe("golden renders", () => {

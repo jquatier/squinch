@@ -46,7 +46,9 @@ describe("geometric invariants over the whole corpus", () => {
 
       // auto views included: nothing else in CI lays one out, and the SPA dives
       // into them, so an auto view is a real surface with no other coverage
-      for (const view of built.model.views)
+      // the architecture layout's own invariants; a sequence lays itself out
+      // (test/sequence.test.ts holds its geometry)
+      for (const view of built.model.views.filter((v) => v.type === "architecture"))
         for (const { name, font } of FONTS) {
           const { positioned } = await layoutView(built.model, view, font);
           views++;
@@ -75,7 +77,7 @@ describe("labels over the whole corpus", () => {
     for (const f of files) {
       const built = buildProject([{ name: f.name, src: f.src }]);
       if (built.diagnostics.some((d) => d.severity === "error")) continue;
-      for (const view of built.model.views) {
+      for (const view of built.model.views.filter((v) => v.type === "architecture")) {
         const { positioned } = await layoutView(built.model, view, FONTS[0].font);
         for (const v of labelsOnWires(positioned)) violations.push(`${f.name}#${view.name} ${v}`);
       }
