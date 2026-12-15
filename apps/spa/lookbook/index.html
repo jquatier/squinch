@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lookbook - squinch</title>
-    <meta name="description" content="Reference renders of Squinch architecture diagrams - big example systems, zones, flows, dense meshes, deep nesting - each beside the source that drew it." />
+    <meta name="description" content="Reference renders of Squinch architecture diagrams - full example systems, zones, flows, dense meshes, deep nesting - each beside the source that drew it." />
     <meta name="theme-color" content="#141416" />
     <!--site-head-->
     <link rel="stylesheet" href="/src/site.css" />
@@ -19,7 +19,7 @@
       scripts/sync-lookbook.ts, which also fails the build if a case in
       lookbook/cases/ has no card here or a card points at a render that does
       not exist. A new case needs one card: a small one in the right topic
-      under "More features" is the default.
+      under "Features by topic" is the default.
 
       Every card is the same shape: data-case is the case's slug (and the id
       the rail and the landing link to), data-title and data-file feed the
@@ -37,8 +37,8 @@
         source into the playground and take it apart.
       </p>
       <div class="stat-row">
-        <a href="#examples">6 big examples</a><span class="sep">·</span>
-        <a href="#showcase"><!--case-count--> cases</a><span class="sep">·</span>
+        <a href="#examples">6 full systems</a><span class="sep">·</span>
+        <a href="#types"><!--case-count--> cases</a><span class="sep">·</span>
         <span><!--icon-count--> vendor icons</span><span class="sep">·</span>
         <span>light &amp; dark</span><span class="sep">·</span>
         <span>every one editable in the playground</span>
@@ -47,43 +47,33 @@
 
     <div class="wrap lb sub-body">
       <nav class="rail" aria-label="Lookbook sections">
-        <div class="rail-label">Big examples</div>
+        <div class="rail-label">Full systems</div>
         <a href="#ex-assistant">Assistant</a>
         <a href="#ex-payments">Payments</a>
         <a href="#ex-microservices">Microservices</a>
         <a href="#ex-c4-model">C4 model</a>
         <a href="#ex-checkout">Checkout</a>
         <a href="#ex-products-api">Products API</a>
-        <div class="rail-label">Showcase</div>
-        <a href="#41-preview-card">Preview Card</a>
-        <a href="#27-k8s">K8s</a>
+        <div class="rail-label">Diagram types</div>
         <a href="#ex-sequence">Sequence</a>
+        <a href="#08-landscape">Landscape</a>
         <a href="#17-zones">Zones</a>
         <a href="#18-flows">Flows</a>
-        <div class="rail-label">Highlights</div>
-        <a href="#08-landscape">Landscape</a>
-        <a href="#29-edge-styles">Edge Styles</a>
         <a href="#44-relationships">Relationships</a>
-        <a href="#46-backgrounds">Backgrounds</a>
-        <a href="#10-highlight-notes">Highlight Notes</a>
-        <a href="#43-fields">Fields</a>
-        <a href="#07-nested-frames">Nested Frames</a>
-        <a href="#34-view-axes">View Axes</a>
-        <a href="#16-legend-titleblock">Legend Titleblock</a>
-        <a href="#25-edge-routing">Edge Routing</a>
-        <a href="#21-logos">Logos</a>
         <a href="#31-full-detail">Full Detail</a>
-        <div class="rail-label">More features</div>
-        <a href="#t-icons">Icons and colour<span class="c">6</span></a>
-        <a href="#t-text">Frames, labels and notes<span class="c">7</span></a>
-        <a href="#t-layout">Layout control<span class="c">7</span></a>
-        <a href="#t-edges">Connections<span class="c">4</span></a>
+        <div class="rail-label">Features by topic</div>
+        <a href="#t-boxes">Boxes, icons and packs<span class="c">8</span></a>
+        <a href="#t-colour">Colour and themes<span class="c">4</span></a>
+        <a href="#t-views">Views and zoom<span class="c">5</span></a>
+        <a href="#t-text">Labels and notes<span class="c">7</span></a>
+        <a href="#t-arrows">Arrows<span class="c">7</span></a>
+        <a href="#t-layout">Layout control<span class="c">4</span></a>
         <a href="#t-shapes">Common shapes<span class="c">7</span></a>
       </nav>
       <main>
-        <section id="examples" class="car panel" aria-roledescription="carousel" aria-label="Big examples">
+        <section id="examples" class="car panel" aria-roledescription="carousel" aria-label="Full systems">
           <div class="car-bar">
-            <span class="eyebrow">Big examples</span>
+            <span class="eyebrow">Full systems</span>
             <div class="car-pills">
               <button type="button" class="car-pill on" data-go="0">Assistant</button>
               <button type="button" class="car-pill" data-go="1">Payments</button>
@@ -174,177 +164,115 @@
           </div>
         </section>
 
-        <section id="showcase" class="sc-grid" aria-label="Showcase">
-        <article class="sc panel sc-wide" id="41-preview-card" data-case="41-preview-card" data-title="Preview Card" data-file="lookbook/cases/41-preview-card.squinch">
-          <div class="sc-text">
-            <div class="sc-head"><h3>Preview Card</h3></div>
-            <p>The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest.</p>
-            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/41-preview-card.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/41-preview-card.squinch</a>
-          </div>
-          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Preview Card larger"><img src="/lookbook/41-preview-card.landscape.dark.svg" width="1176" height="536" loading="lazy" alt="Preview Card, the landscape view, rendered by Squinch" /></div>
-          <template class="lb-notes">
-            <p>The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest. Still a card: every wire lands on it, and a dive opens the whole domain. Orders and Customers name their three; Catalog leaves <code>preview:</code> off and gets the first three declared. The second view is the same model with the verb removed — the chips are the same three, at 16px.</p>
-          </template>
-        </article>
-        <article class="sc panel sc-wide" id="27-k8s" data-case="27-k8s" data-title="K8s" data-file="lookbook/cases/27-k8s.squinch">
-          <div class="sc-text">
-            <div class="sc-head"><h3>K8s</h3></div>
-            <p>The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here.</p>
-            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/27-k8s.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/27-k8s.squinch</a>
-          </div>
-          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open K8s larger"><img src="/lookbook/27-k8s.cluster.dark.svg" width="1120" height="862" loading="lazy" alt="K8s, rendered by Squinch" /></div>
-          <template class="lb-notes">
-            <p>The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here. A namespace draws as a zone with <code>icon: k8s/ns</code>, and the two share a row with the cross-namespace call routed between them.</p>
-          </template>
-        </article>
-        <article class="sc panel sc-wide" id="ex-sequence" data-case="ex-sequence" data-title="Sequence" data-file="examples/microservices/shop.squinch">
-          <div class="sc-text">
-            <div class="sc-head"><h3>Sequence</h3><span class="sc-new">New</span></div>
-            <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
-            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch"><span class="lb-source-badge">Source</span>examples/microservices/shop.squinch</a>
-          </div>
-          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Sequence larger"><img src="/lookbook/examples/microservices.checkout-sequence.dark.svg" width="1401" height="712" loading="lazy" alt="Sequence, the checkout-sequence view, rendered by Squinch" /></div>
-          <template class="lb-notes">
-            <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
-            <p>The legend names its two kinds of arrow, requests and events.</p>
-          </template>
-        </article>
-        <article class="sc panel sc-half" id="17-zones" data-case="17-zones" data-title="Zones" data-file="lookbook/cases/17-zones.squinch">
-          <div class="sc-text">
-            <div class="sc-head"><h3>Zones</h3></div>
-            <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
-            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/17-zones.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/17-zones.squinch</a>
-          </div>
-          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Zones larger"><img src="/lookbook/17-zones.landscape.dark.svg" width="496" height="660" loading="lazy" alt="Zones, rendered by Squinch" /></div>
-          <template class="lb-notes">
-            <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
-          </template>
-        </article>
-        <article class="sc panel sc-half" id="18-flows" data-case="18-flows" data-title="Flows" data-file="lookbook/cases/18-flows.squinch">
-          <div class="sc-text">
-            <div class="sc-head"><h3>Flows</h3></div>
-            <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
-            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/18-flows.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/18-flows.squinch</a>
-          </div>
-          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Flows larger"><img src="/lookbook/18-flows.shop.dark.svg" width="440" height="688" loading="lazy" alt="Flows, rendered by Squinch" /></div>
-          <template class="lb-notes">
-            <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
-          </template>
-        </article>
-        </section>
-
-        <section id="highlights" class="md-all" aria-labelledby="highlights-h">
+        <section id="types" class="md-all" aria-labelledby="types-h">
           <div class="ft-intro">
-            <h2 id="highlights-h">Highlights</h2>
-            <p>The features people reach for first. Click one to see it large, with the notes on how it's written.</p>
+            <h2 id="types-h">Diagram types</h2>
+            <p>The different pictures one model can draw: a request step by step, the whole estate, where it is deployed, a schema.</p>
           </div>
-          <div class="md-grid">
-          <button class="md panel lb-open" type="button" id="08-landscape" data-case="08-landscape" data-title="Landscape" data-file="lookbook/cases/08-landscape.squinch">
-            <span class="md-well"><img src="/lookbook/08-landscape.landscape.dark.svg" width="1320" height="776" loading="lazy" alt="" /></span>
-            <span class="md-title">Landscape</span>
-            <span class="md-desc">The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</span>
+          <div class="sc-grid">
+          <article class="sc panel sc-wide" id="ex-sequence" data-case="ex-sequence" data-title="Sequence" data-file="examples/microservices/shop.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Sequence</h3><span class="sc-new">New</span></div>
+              <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch"><span class="lb-source-badge">Source</span>examples/microservices/shop.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Sequence larger"><img src="/lookbook/examples/microservices.checkout-sequence.dark.svg" width="1401" height="712" loading="lazy" alt="Sequence, the checkout-sequence view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
+              <p>The legend names its two kinds of arrow, requests and events.</p>
+            </template>
+          </article>
+          <article class="sc panel sc-wide" id="08-landscape" data-case="08-landscape" data-title="Landscape" data-file="lookbook/cases/08-landscape.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Landscape</h3></div>
+              <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/08-landscape.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/08-landscape.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Landscape larger"><img src="/lookbook/08-landscape.landscape.dark.svg" width="1320" height="776" loading="lazy" alt="Landscape, rendered by Squinch" /></div>
             <template class="lb-notes">
               <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
             </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="29-edge-styles" data-case="29-edge-styles" data-title="Edge Styles" data-file="lookbook/cases/29-edge-styles.squinch">
-            <span class="md-well"><img src="/lookbook/29-edge-styles.styles.dark.svg" width="1392" height="514" loading="lazy" alt="" /></span>
-            <span class="md-title">Edge Styles</span>
-            <span class="md-desc">How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route.</span>
+          </article>
+          <article class="sc panel sc-half" id="17-zones" data-case="17-zones" data-title="Zones" data-file="lookbook/cases/17-zones.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Zones</h3></div>
+              <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/17-zones.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/17-zones.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Zones larger"><img src="/lookbook/17-zones.landscape.dark.svg" width="496" height="660" loading="lazy" alt="Zones, rendered by Squinch" /></div>
             <template class="lb-notes">
-              <p>How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route. How an edge travels between nodes is <code>lines</code>, case 25-edge-routing.</p>
+              <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
             </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="44-relationships" data-case="44-relationships" data-title="Relationships" data-file="lookbook/cases/44-relationships.squinch">
-            <span class="md-well"><img src="/lookbook/44-relationships.schema.dark.svg" width="1008" height="630" loading="lazy" alt="" /></span>
-            <span class="md-title">Relationships</span>
-            <span class="md-desc">Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at.</span>
+          </article>
+          <article class="sc panel sc-half" id="18-flows" data-case="18-flows" data-title="Flows" data-file="lookbook/cases/18-flows.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Flows</h3></div>
+              <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/18-flows.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/18-flows.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Flows larger"><img src="/lookbook/18-flows.shop.dark.svg" width="440" height="688" loading="lazy" alt="Flows, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
+            </template>
+          </article>
+          <article class="sc panel sc-half" id="44-relationships" data-case="44-relationships" data-title="Relationships" data-file="lookbook/cases/44-relationships.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Relationships</h3></div>
+              <p>Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/44-relationships.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/44-relationships.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Relationships larger"><img src="/lookbook/44-relationships.schema.dark.svg" width="1008" height="630" loading="lazy" alt="Relationships, rendered by Squinch" /></div>
             <template class="lb-notes">
               <p>Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at. They draw as crow's-foot marks in place of the arrowhead, read from the table outward — a bar is one, a foot is many, and a second bar or a ring says whether there must be one. <code>one</code> and <code>many</code> leave optionality unstated; write the other four only when the schema or the request states it (the nullable <code>coupon_id</code> is why coupons gets <code>zero-or-one</code>; order_items states both of its ends only so that all six marks are on one page). Many-to-many is a direct <code>--</code> edge. The marks belong to the altitude where both tables are drawn: opened inside the system, the tables keep them, and the service's edge into <code>orders</code> is an ordinary arrow.</p>
             </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="46-backgrounds" data-case="46-backgrounds" data-title="Backgrounds" data-file="lookbook/cases/46-backgrounds.squinch">
-            <span class="md-well"><img src="/lookbook/46-backgrounds.opened.dark.svg" width="816" height="1064" loading="lazy" alt="" /></span>
-            <span class="md-title">Backgrounds</span>
-            <span class="md-desc">A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card.</span>
-            <template class="lb-notes">
-              <p>A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card. Cards stay opaque, an opened frame takes a tint the background shows through, and labels on a wire cut the wire instead of sitting on a plate. A view cannot set its own, so both views here stand on the same one.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="10-highlight-notes" data-case="10-highlight-notes" data-title="Highlight Notes" data-file="lookbook/cases/10-highlight-notes.squinch">
-            <span class="md-well"><img src="/lookbook/10-highlight-notes.pci.dark.svg" width="488" height="613" loading="lazy" alt="" /></span>
-            <span class="md-title">Highlight Notes</span>
-            <span class="md-desc">Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram.</span>
-            <template class="lb-notes">
-              <p>Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram. Tag a connection itself and that wire lights up even when the things it joins stay dim.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="43-fields" data-case="43-fields" data-title="Fields" data-file="lookbook/cases/43-fields.squinch">
-            <span class="md-well"><img src="/lookbook/43-fields.overview.dark.svg" width="880" height="980" loading="lazy" alt="" /></span>
-            <span class="md-title">Fields</span>
-            <span class="md-desc">A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption.</span>
-            <template class="lb-notes">
-              <p>A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption. Fields draw where the table's container is open: every field in a view scoped to it, a compact list — six, or the ones the table's <code>preview:</code> picks, the rest counted — wherever it is expanded. A table inside a collapsed card changes nothing, and one at the top level, like the topic below, shows its fields when the view asks with <code>preview</code>. A caption sits on its row when it fits, and a wire lands on the table's head, never on a row; <code>ref</code> is text — the edge between two tables is the relationship, the ref names the column.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="07-nested-frames" data-case="07-nested-frames" data-title="Nested Frames" data-file="lookbook/cases/07-nested-frames.squinch">
-            <span class="md-well"><img src="/lookbook/07-nested-frames.platform.dark.svg" width="256" height="696" loading="lazy" alt="" /></span>
-            <span class="md-title">Nested Frames</span>
-            <span class="md-desc">Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</span>
-            <template class="lb-notes">
-              <p>Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="34-view-axes" data-case="34-view-axes" data-title="View Axes" data-file="lookbook/cases/34-view-axes.squinch">
-            <span class="md-well"><img src="/lookbook/34-view-axes.audit.dark.svg" width="352" height="510" loading="lazy" alt="" /></span>
-            <span class="md-title">View Axes</span>
-            <span class="md-desc">The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</span>
-            <template class="lb-notes">
-              <p>The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="16-legend-titleblock" data-case="16-legend-titleblock" data-title="Legend Titleblock" data-file="lookbook/cases/16-legend-titleblock.squinch">
-            <span class="md-well"><img src="/lookbook/16-legend-titleblock.pay.dark.svg" width="464" height="844" loading="lazy" alt="" /></span>
-            <span class="md-title">Legend Titleblock</span>
-            <span class="md-desc">Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing.</span>
-            <template class="lb-notes">
-              <p>Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing. Four keys are drawn canonically — <code>subtitle</code> under the title, <code>version</code>, mono <code>commit</code> and a dimmed <code>date</code> in the meta chip — and every other key appends as its own chip segment.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="25-edge-routing" data-case="25-edge-routing" data-title="Edge Routing" data-file="lookbook/cases/25-edge-routing.squinch">
-            <span class="md-well"><img src="/lookbook/25-edge-routing.curved.dark.svg" width="568" height="414" loading="lazy" alt="" /></span>
-            <span class="md-title">Edge Routing</span>
-            <span class="md-desc">The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</span>
-            <template class="lb-notes">
-              <p>The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="21-logos" data-case="21-logos" data-title="Logos" data-file="lookbook/cases/21-logos.squinch">
-            <span class="md-well"><img src="/lookbook/21-logos.landscape.dark.svg" width="832" height="530" loading="lazy" alt="" /></span>
-            <span class="md-title">Logos</span>
-            <span class="md-desc">The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</span>
-            <template class="lb-notes">
-              <p>The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</p>
-            </template>
-          </button>
-          <button class="md panel lb-open" type="button" id="31-full-detail" data-case="31-full-detail" data-title="Full Detail" data-file="lookbook/cases/31-full-detail.squinch">
-            <span class="md-well"><img src="/lookbook/31-full-detail.full.dark.svg" width="288" height="1072" loading="lazy" alt="" /></span>
-            <span class="md-title">Full Detail</span>
-            <span class="md-desc"><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</span>
+          </article>
+          <article class="sc panel sc-half" id="31-full-detail" data-case="31-full-detail" data-title="Full Detail" data-file="lookbook/cases/31-full-detail.squinch">
+            <div class="sc-text">
+              <div class="sc-head"><h3>Full Detail</h3></div>
+              <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/31-full-detail.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/31-full-detail.squinch</a>
+            </div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Full Detail larger"><img src="/lookbook/31-full-detail.full.dark.svg" width="288" height="1072" loading="lazy" alt="Full Detail, rendered by Squinch" /></div>
             <template class="lb-notes">
               <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
             </template>
-          </button>
+          </article>
           </div>
         </section>
 
         <section id="features" class="ft-all" aria-labelledby="features-h">
           <div class="ft-intro">
-            <h2 id="features-h">More features</h2>
-            <p>Everything else, one small card each, grouped by topic. Click a card to open it.</p>
+            <h2 id="features-h">Features by topic</h2>
+            <p>Every other case, grouped by what it shows. Click a card to see it large, with the notes on how it's written.</p>
           </div>
-          <div class="ft-topic" id="t-icons">
-            <h3>Icons and colour <span class="c">6</span></h3>
+          <div class="ft-topic" id="t-boxes">
+            <h3>Boxes, icons and packs <span class="c">8</span></h3>
+            <div class="md-grid">
+            <button class="md panel lb-open" type="button" id="27-k8s" data-case="27-k8s" data-title="K8s" data-file="lookbook/cases/27-k8s.squinch">
+              <span class="md-well"><img src="/lookbook/27-k8s.cluster.dark.svg" width="1120" height="862" loading="lazy" alt="" /></span>
+              <span class="md-title">K8s</span>
+              <span class="md-desc">The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here.</span>
+              <template class="lb-notes">
+                <p>The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here. A namespace draws as a zone with <code>icon: k8s/ns</code>, and the two share a row with the cross-namespace call routed between them.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="21-logos" data-case="21-logos" data-title="Logos" data-file="lookbook/cases/21-logos.squinch">
+              <span class="md-well"><img src="/lookbook/21-logos.landscape.dark.svg" width="832" height="530" loading="lazy" alt="" /></span>
+              <span class="md-title">Logos</span>
+              <span class="md-desc">The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</span>
+              <template class="lb-notes">
+                <p>The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="43-fields" data-case="43-fields" data-title="Fields" data-file="lookbook/cases/43-fields.squinch">
+              <span class="md-well"><img src="/lookbook/43-fields.overview.dark.svg" width="880" height="980" loading="lazy" alt="" /></span>
+              <span class="md-title">Fields</span>
+              <span class="md-desc">A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption.</span>
+              <template class="lb-notes">
+                <p>A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption. Fields draw where the table's container is open: every field in a view scoped to it, a compact list — six, or the ones the table's <code>preview:</code> picks, the rest counted — wherever it is expanded. A table inside a collapsed card changes nothing, and one at the top level, like the topic below, shows its fields when the view asks with <code>preview</code>. A caption sits on its row when it fits, and a wire lands on the table's head, never on a row; <code>ref</code> is text — the edge between two tables is the relationship, the ref names the column.</p>
+              </template>
+            </button>
+            </div>
             <div class="ft-grid">
             <button class="tile ft lb-open" type="button" id="28-azure" data-case="28-azure" data-title="Azure" data-file="lookbook/cases/28-azure.squinch">
               <span class="tile-well"><img src="/lookbook/28-azure.storefront.dark.svg" width="736" height="880" loading="lazy" alt="" /></span>
@@ -386,25 +314,82 @@
                 <p>The card shelf: <code>icon:</code> picks the card's own mark instead of the first child's, <code>domain:</code> stamps a chip on the shelf, and past three children the preview strip truncates to <code>+N</code>. The second card declares neither and shows the defaults.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="36-colors" data-case="36-colors" data-title="Colors" data-file="lookbook/cases/36-colors.squinch">
-              <span class="tile-well"><img src="/lookbook/36-colors.pay.dark.svg" width="368" height="750" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Colors</span>
-              <span class="tile-hint"><code>color:</code> — nine hue words (red, amber, green, teal, blue, violet, pink, gray, accent), never hex.</span>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-colour">
+            <h3>Colour and themes <span class="c">4</span></h3>
+            <div class="md-grid">
+            <button class="md panel lb-open" type="button" id="46-backgrounds" data-case="46-backgrounds" data-title="Backgrounds" data-file="lookbook/cases/46-backgrounds.squinch">
+              <span class="md-well"><img src="/lookbook/46-backgrounds.opened.dark.svg" width="816" height="1064" loading="lazy" alt="" /></span>
+              <span class="md-title">Backgrounds</span>
+              <span class="md-desc">A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card.</span>
+              <template class="lb-notes">
+                <p>A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card. Cards stay opaque, an opened frame takes a tint the background shows through, and labels on a wire cut the wire instead of sitting on a plate. A view cannot set its own, so both views here stand on the same one.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="10-highlight-notes" data-case="10-highlight-notes" data-title="Highlight Notes" data-file="lookbook/cases/10-highlight-notes.squinch">
+              <span class="md-well"><img src="/lookbook/10-highlight-notes.pci.dark.svg" width="488" height="613" loading="lazy" alt="" /></span>
+              <span class="md-title">Highlight Notes</span>
+              <span class="md-desc">Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram.</span>
+              <template class="lb-notes">
+                <p>Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram. Tag a connection itself and that wire lights up even when the things it joins stay dim.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="36-colors" data-case="36-colors" data-title="Colors" data-file="lookbook/cases/36-colors.squinch">
+              <span class="md-well"><img src="/lookbook/36-colors.pay.dark.svg" width="368" height="750" loading="lazy" alt="" /></span>
+              <span class="md-title">Colors</span>
+              <span class="md-desc"><code>color:</code> — nine hue words (red, amber, green, teal, blue, violet, pink, gray, accent), never hex. A leaf, person or system takes a spine down its left edge, an edge its stroke and head, a zone its outline.</span>
               <template class="lb-notes">
                 <p><code>color:</code> — nine hue words (red, amber, green, teal, blue, violet, pink, gray, accent), never hex. A leaf, person or system takes a spine down its left edge, an edge its stroke and head, a zone its outline. The <code>lens</code> view colours by tag instead — <code>color #money red</code> — which is how a colour comes to mean something: a legend can key a tag, never a bare hue.</p>
               </template>
             </button>
             </div>
-          </div>
-          <div class="ft-topic" id="t-text">
-            <h3>Frames, labels and notes <span class="c">7</span></h3>
             <div class="ft-grid">
-            <button class="tile ft lb-open" type="button" id="13-descriptions" data-case="13-descriptions" data-title="Descriptions" data-file="lookbook/cases/13-descriptions.squinch">
-              <span class="tile-well"><img src="/lookbook/13-descriptions.landscape.dark.svg" width="384" height="358" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Descriptions</span>
-              <span class="tile-hint"><code>description:</code> is prose — a sentence about what a thing does.</span>
+            <button class="tile ft lb-open" type="button" id="15-densities" data-case="15-densities" data-title="Densities" data-file="lookbook/cases/15-densities.squinch">
+              <span class="tile-well"><img src="/lookbook/15-densities.comfortable.dark.svg" width="368" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Densities</span>
+              <span class="tile-hint">The same diagram at all three <code>density</code> settings, from compact to spacious.</span>
               <template class="lb-notes">
-                <p><code>description:</code> is prose — a sentence about what a thing does. It shows as a system's tagline on its collapsed card, and draws inside a leaf only in a view that says <code>show descriptions</code>; a leaf's second line is <code>subtitle:</code>. The landscape shows the taglines; the scoped view shows the same leaves with their subtitles.</p>
+                <p>The same diagram at all three <code>density</code> settings, from compact to spacious. Density scales the gaps only — nodes, icons and type stay the same size, so a compact render fits more on the page without shrinking anything you have to read.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-views">
+            <h3>Views and zoom <span class="c">5</span></h3>
+            <div class="md-grid">
+            <button class="md panel lb-open" type="button" id="34-view-axes" data-case="34-view-axes" data-title="View Axes" data-file="lookbook/cases/34-view-axes.squinch">
+              <span class="md-well"><img src="/lookbook/34-view-axes.audit.dark.svg" width="352" height="510" loading="lazy" alt="" /></span>
+              <span class="md-title">View Axes</span>
+              <span class="md-desc">The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</span>
+              <template class="lb-notes">
+                <p>The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="41-preview-card" data-case="41-preview-card" data-title="Preview Card" data-file="lookbook/cases/41-preview-card.squinch">
+              <span class="md-well"><img src="/lookbook/41-preview-card.landscape.dark.svg" width="1176" height="536" loading="lazy" alt="" /></span>
+              <span class="md-title">Preview Card</span>
+              <span class="md-desc">The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest.</span>
+              <template class="lb-notes">
+                <p>The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest. Still a card: every wire lands on it, and a dive opens the whole domain. Orders and Customers name their three; Catalog leaves <code>preview:</code> off and gets the first three declared. The second view is the same model with the verb removed — the chips are the same three, at 16px.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="07-nested-frames" data-case="07-nested-frames" data-title="Nested Frames" data-file="lookbook/cases/07-nested-frames.squinch">
+              <span class="md-well"><img src="/lookbook/07-nested-frames.platform.dark.svg" width="256" height="696" loading="lazy" alt="" /></span>
+              <span class="md-title">Nested Frames</span>
+              <span class="md-desc">Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</span>
+              <template class="lb-notes">
+                <p>Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</p>
+              </template>
+            </button>
+            </div>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="12-lifted-aggregate" data-case="12-lifted-aggregate" data-title="Lifted Aggregate" data-file="lookbook/cases/12-lifted-aggregate.squinch">
+              <span class="tile-well"><img src="/lookbook/12-lifted-aggregate.landscape.dark.svg" width="352" height="330" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Lifted Aggregate</span>
+              <span class="tile-hint">Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing.</span>
+              <template class="lb-notes">
+                <p>Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing. Zoom in and each connection runs to the part it reaches.</p>
               </template>
             </button>
             <button class="tile ft lb-open" type="button" id="32-coplanar-frames" data-case="32-coplanar-frames" data-title="Coplanar Frames" data-file="lookbook/cases/32-coplanar-frames.squinch">
@@ -415,12 +400,43 @@
                 <p>Expanded systems side by side, with calls running between them. Each call crosses the gutter between the frames and runs on to the card it names.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="12-lifted-aggregate" data-case="12-lifted-aggregate" data-title="Lifted Aggregate" data-file="lookbook/cases/12-lifted-aggregate.squinch">
-              <span class="tile-well"><img src="/lookbook/12-lifted-aggregate.landscape.dark.svg" width="352" height="330" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Lifted Aggregate</span>
-              <span class="tile-hint">Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing.</span>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-text">
+            <h3>Labels and notes <span class="c">7</span></h3>
+            <div class="md-grid">
+            <button class="md panel lb-open" type="button" id="16-legend-titleblock" data-case="16-legend-titleblock" data-title="Legend Titleblock" data-file="lookbook/cases/16-legend-titleblock.squinch">
+              <span class="md-well"><img src="/lookbook/16-legend-titleblock.pay.dark.svg" width="464" height="844" loading="lazy" alt="" /></span>
+              <span class="md-title">Legend Titleblock</span>
+              <span class="md-desc">Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing.</span>
               <template class="lb-notes">
-                <p>Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing. Zoom in and each connection runs to the part it reaches.</p>
+                <p>Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing. Four keys are drawn canonically — <code>subtitle</code> under the title, <code>version</code>, mono <code>commit</code> and a dimmed <code>date</code> in the meta chip — and every other key appends as its own chip segment.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="45-about-and-notes" data-case="45-about-and-notes" data-title="About And Notes" data-file="lookbook/cases/45-about-and-notes.squinch">
+              <span class="md-well"><img src="/lookbook/45-about-and-notes.checkout.dark.svg" width="768" height="673" loading="lazy" alt="" /></span>
+              <span class="md-title">About And Notes</span>
+              <span class="md-desc">Prose on the page. A view's <code>about</code> sets a paragraph or two under the title — what the view shows, what is about to change, where the runbook is — and the drawing moves down to make room.</span>
+              <template class="lb-notes">
+                <p>Prose on the page. A view's <code>about</code> sets a paragraph or two under the title — what the view shows, what is about to change, where the runbook is — and the drawing moves down to make room. A note says something about one thing. Both take the same few kinds of formatting: a blank line between paragraphs, <code>- </code> bullets, <code>**bold**</code>, `<code> </code>code<code> </code><code> and </code><a href="https://…">text</a><code> links, written in a </code>&quot;&quot;&quot;` block string that spans lines. Prose is drawn whole: a note grows to fit what it says rather than stopping at a third line.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="47-edge-labels" data-case="47-edge-labels" data-title="Edge Labels" data-file="lookbook/cases/47-edge-labels.squinch">
+              <span class="md-well"><img src="/lookbook/47-edge-labels.labels.dark.svg" width="373" height="715" loading="lazy" alt="" /></span>
+              <span class="md-title">Edge Labels</span>
+              <span class="md-desc">Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip.</span>
+              <template class="lb-notes">
+                <p>Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip. <code>subtitle:</code> is the quieter line under it: what the call runs over, the C4 relationship's technology.</p>
+              </template>
+            </button>
+            </div>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="13-descriptions" data-case="13-descriptions" data-title="Descriptions" data-file="lookbook/cases/13-descriptions.squinch">
+              <span class="tile-well"><img src="/lookbook/13-descriptions.landscape.dark.svg" width="384" height="358" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Descriptions</span>
+              <span class="tile-hint"><code>description:</code> is prose — a sentence about what a thing does.</span>
+              <template class="lb-notes">
+                <p><code>description:</code> is prose — a sentence about what a thing does. It shows as a system's tagline on its collapsed card, and draws inside a leaf only in a view that says <code>show descriptions</code>; a leaf's second line is <code>subtitle:</code>. The landscape shows the taglines; the scoped view shows the same leaves with their subtitles.</p>
               </template>
             </button>
             <button class="tile ft lb-open" type="button" id="40-subtitles" data-case="40-subtitles" data-title="Subtitles" data-file="lookbook/cases/40-subtitles.squinch">
@@ -431,22 +447,6 @@
                 <p><code>subtitle:</code> — a leaf's short second line, always drawn: what it runs on, who owns it, where it lives. The check warns past 24 characters; longer detail belongs in <code>description:</code>.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="47-edge-labels" data-case="47-edge-labels" data-title="Edge Labels" data-file="lookbook/cases/47-edge-labels.squinch">
-              <span class="tile-well"><img src="/lookbook/47-edge-labels.labels.dark.svg" width="373" height="715" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Edge Labels</span>
-              <span class="tile-hint">Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip.</span>
-              <template class="lb-notes">
-                <p>Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip. <code>subtitle:</code> is the quieter line under it: what the call runs over, the C4 relationship's technology.</p>
-              </template>
-            </button>
-            <button class="tile ft lb-open" type="button" id="45-about-and-notes" data-case="45-about-and-notes" data-title="About And Notes" data-file="lookbook/cases/45-about-and-notes.squinch">
-              <span class="tile-well"><img src="/lookbook/45-about-and-notes.checkout.dark.svg" width="768" height="673" loading="lazy" alt="" /></span>
-              <span class="tile-cap">About And Notes</span>
-              <span class="tile-hint">Prose on the page.</span>
-              <template class="lb-notes">
-                <p>Prose on the page. A view's <code>about</code> sets a paragraph or two under the title — what the view shows, what is about to change, where the runbook is — and the drawing moves down to make room. A note says something about one thing. Both take the same few kinds of formatting: a blank line between paragraphs, <code>- </code> bullets, <code>**bold**</code>, `<code> </code>code<code> </code><code> and </code><a href="https://…">text</a><code> links, written in a </code>&quot;&quot;&quot;` block string that spans lines. Prose is drawn whole: a note grows to fit what it says rather than stopping at a third line.</p>
-              </template>
-            </button>
             <button class="tile ft lb-open" type="button" id="23-note-anchors" data-case="23-note-anchors" data-title="Note Anchors" data-file="lookbook/cases/23-note-anchors.squinch">
               <span class="tile-well"><img src="/lookbook/23-note-anchors.svc.dark.svg" width="504" height="532" loading="lazy" alt="" /></span>
               <span class="tile-cap">Note Anchors</span>
@@ -455,25 +455,59 @@
                 <p>Every place a note can go: beside, above or below a node, attached to a connection, or pinned to one of the four corners of the diagram.</p>
               </template>
             </button>
-            </div>
-          </div>
-          <div class="ft-topic" id="t-layout">
-            <h3>Layout control <span class="c">7</span></h3>
-            <div class="ft-grid">
-            <button class="tile ft lb-open" type="button" id="04-deep-chain" data-case="04-deep-chain" data-title="Deep Chain" data-file="lookbook/cases/04-deep-chain.squinch">
-              <span class="tile-well"><img src="/lookbook/04-deep-chain.pipe.dark.svg" width="1076" height="128" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Deep Chain</span>
-              <span class="tile-hint">A pipeline read left to right.</span>
+            <button class="tile ft lb-open" type="button" id="05-long-labels" data-case="05-long-labels" data-title="Long Labels" data-file="lookbook/cases/05-long-labels.squinch">
+              <span class="tile-well"><img src="/lookbook/05-long-labels.verbose.dark.svg" width="384" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Long Labels</span>
+              <span class="tile-hint">What happens when the names are long.</span>
               <template class="lb-notes">
-                <p>A pipeline read left to right. Set <code>direction right</code> on a view and the stages run across the page instead of down it; the same source with no layout block reads top to bottom.</p>
+                <p>What happens when the names are long. Labels wrap, then trim with the full text kept for hover, and the small pills on connections step aside rather than overlapping each other.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="38-container-direction" data-case="38-container-direction" data-title="Container Direction" data-file="lookbook/cases/38-container-direction.squinch">
-              <span class="tile-well"><img src="/lookbook/38-container-direction.load.dark.svg" width="904" height="526" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Container Direction</span>
-              <span class="tile-hint"><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down.</span>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-arrows">
+            <h3>Arrows <span class="c">7</span></h3>
+            <div class="md-grid">
+            <button class="md panel lb-open" type="button" id="29-edge-styles" data-case="29-edge-styles" data-title="Edge Styles" data-file="lookbook/cases/29-edge-styles.squinch">
+              <span class="md-well"><img src="/lookbook/29-edge-styles.styles.dark.svg" width="1392" height="514" loading="lazy" alt="" /></span>
+              <span class="md-title">Edge Styles</span>
+              <span class="md-desc">How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route.</span>
               <template class="lb-notes">
-                <p><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down. Edges crossing the frame enter and leave through its wall on the way to the stage they name.</p>
+                <p>How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route. How an edge travels between nodes is <code>lines</code>, case 25-edge-routing.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="25-edge-routing" data-case="25-edge-routing" data-title="Edge Routing" data-file="lookbook/cases/25-edge-routing.squinch">
+              <span class="md-well"><img src="/lookbook/25-edge-routing.curved.dark.svg" width="568" height="414" loading="lazy" alt="" /></span>
+              <span class="md-title">Edge Routing</span>
+              <span class="md-desc">The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</span>
+              <template class="lb-notes">
+                <p>The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</p>
+              </template>
+            </button>
+            <button class="md panel lb-open" type="button" id="24-arrow-kinds" data-case="24-arrow-kinds" data-title="Arrow Kinds" data-file="lookbook/cases/24-arrow-kinds.squinch">
+              <span class="md-well"><img src="/lookbook/24-arrow-kinds.mesh.dark.svg" width="760" height="328" loading="lazy" alt="" /></span>
+              <span class="md-title">Arrow Kinds</span>
+              <span class="md-desc">The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</span>
+              <template class="lb-notes">
+                <p>The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</p>
+              </template>
+            </button>
+            </div>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="26-route-label" data-case="26-route-label" data-title="Route Label" data-file="lookbook/cases/26-route-label.squinch">
+              <span class="tile-well"><img src="/lookbook/26-route-label.api.dark.svg" width="400" height="414" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Route Label</span>
+              <span class="tile-hint"><code>route</code> controls which side of a node a connection leaves and enters by.</span>
+              <template class="lb-notes">
+                <p><code>route</code> controls which side of a node a connection leaves and enters by. When two connections join the same pair of nodes, naming one of their labels picks the one you mean.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="22-channel" data-case="22-channel" data-title="Channel" data-file="lookbook/cases/22-channel.squinch">
+              <span class="tile-well"><img src="/lookbook/22-channel.bussed.dark.svg" width="528" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Channel</span>
+              <span class="tile-hint"><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines.</span>
+              <template class="lb-notes">
+                <p><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines. The connections are still declared individually.</p>
               </template>
             </button>
             <button class="tile ft lb-open" type="button" id="14-sidecar-routes" data-case="14-sidecar-routes" data-title="Sidecar Routes" data-file="lookbook/cases/14-sidecar-routes.squinch">
@@ -484,14 +518,19 @@
                 <p><code>place</code> puts one node beside another instead of below it — the shape you want for a cache, a stream processor or a dead-letter queue that belongs next to the thing it serves.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="20-align-hops" data-case="20-align-hops" data-title="Align Hops" data-file="lookbook/cases/20-align-hops.squinch">
-              <span class="tile-well"><img src="/lookbook/20-align-hops.s.dark.svg" width="528" height="370" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Align Hops</span>
-              <span class="tile-hint"><code>align</code> puts two nodes on exactly the same axis.</span>
+            <button class="tile ft lb-open" type="button" id="11-async-mesh" data-case="11-async-mesh" data-title="Async Mesh" data-file="lookbook/cases/11-async-mesh.squinch">
+              <span class="tile-well"><img src="/lookbook/11-async-mesh.events.dark.svg" width="952" height="386" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Async Mesh</span>
+              <span class="tile-hint">Asynchronous connections, written <code>~&gt;</code>.</span>
               <template class="lb-notes">
-                <p><code>align</code> puts two nodes on exactly the same axis. Left alone, a node stands under whatever it is wired to — here the record store would sit off to the right, under the one handler that writes to it; <code>align gw db</code> puts it on the gateway's axis instead, down the middle of the diagram.</p>
+                <p>Asynchronous connections, written <code>~&gt;</code>. They draw dashed and drift slowly towards their target, so an event-driven estate reads differently at a glance from a request-and-response one.</p>
               </template>
             </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-layout">
+            <h3>Layout control <span class="c">4</span></h3>
+            <div class="ft-grid">
             <button class="tile ft lb-open" type="button" id="35-rows-cols" data-case="35-rows-cols" data-title="Rows Cols" data-file="lookbook/cases/35-rows-cols.squinch">
               <span class="tile-well"><img src="/lookbook/35-rows-cols.quad.dark.svg" width="440" height="274" loading="lazy" alt="" /></span>
               <span class="tile-cap">Rows Cols</span>
@@ -508,49 +547,20 @@
                 <p><code>wrap N</code> folds a diagram to an aspect ratio: no row holds more than N. A single chain becomes a serpentine, and a source's fan-out folds into bands under it with the band-skipping edges drawn as one trunk. Any row wider than N folds — the third view is a tier of eight under two entry points — in the view and in every container it opens.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="15-densities" data-case="15-densities" data-title="Densities" data-file="lookbook/cases/15-densities.squinch">
-              <span class="tile-well"><img src="/lookbook/15-densities.comfortable.dark.svg" width="368" height="368" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Densities</span>
-              <span class="tile-hint">The same diagram at all three <code>density</code> settings, from compact to spacious.</span>
+            <button class="tile ft lb-open" type="button" id="20-align-hops" data-case="20-align-hops" data-title="Align Hops" data-file="lookbook/cases/20-align-hops.squinch">
+              <span class="tile-well"><img src="/lookbook/20-align-hops.s.dark.svg" width="528" height="370" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Align Hops</span>
+              <span class="tile-hint"><code>align</code> puts two nodes on exactly the same axis.</span>
               <template class="lb-notes">
-                <p>The same diagram at all three <code>density</code> settings, from compact to spacious. Density scales the gaps only — nodes, icons and type stay the same size, so a compact render fits more on the page without shrinking anything you have to read.</p>
+                <p><code>align</code> puts two nodes on exactly the same axis. Left alone, a node stands under whatever it is wired to — here the record store would sit off to the right, under the one handler that writes to it; <code>align gw db</code> puts it on the gateway's axis instead, down the middle of the diagram.</p>
               </template>
             </button>
-            </div>
-          </div>
-          <div class="ft-topic" id="t-edges">
-            <h3>Connections <span class="c">4</span></h3>
-            <div class="ft-grid">
-            <button class="tile ft lb-open" type="button" id="24-arrow-kinds" data-case="24-arrow-kinds" data-title="Arrow Kinds" data-file="lookbook/cases/24-arrow-kinds.squinch">
-              <span class="tile-well"><img src="/lookbook/24-arrow-kinds.mesh.dark.svg" width="760" height="328" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Arrow Kinds</span>
-              <span class="tile-hint">The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</span>
+            <button class="tile ft lb-open" type="button" id="38-container-direction" data-case="38-container-direction" data-title="Container Direction" data-file="lookbook/cases/38-container-direction.squinch">
+              <span class="tile-well"><img src="/lookbook/38-container-direction.load.dark.svg" width="904" height="526" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Container Direction</span>
+              <span class="tile-hint"><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down.</span>
               <template class="lb-notes">
-                <p>The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</p>
-              </template>
-            </button>
-            <button class="tile ft lb-open" type="button" id="11-async-mesh" data-case="11-async-mesh" data-title="Async Mesh" data-file="lookbook/cases/11-async-mesh.squinch">
-              <span class="tile-well"><img src="/lookbook/11-async-mesh.events.dark.svg" width="952" height="386" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Async Mesh</span>
-              <span class="tile-hint">Asynchronous connections, written <code>~&gt;</code>.</span>
-              <template class="lb-notes">
-                <p>Asynchronous connections, written <code>~&gt;</code>. They draw dashed and drift slowly towards their target, so an event-driven estate reads differently at a glance from a request-and-response one.</p>
-              </template>
-            </button>
-            <button class="tile ft lb-open" type="button" id="26-route-label" data-case="26-route-label" data-title="Route Label" data-file="lookbook/cases/26-route-label.squinch">
-              <span class="tile-well"><img src="/lookbook/26-route-label.api.dark.svg" width="400" height="414" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Route Label</span>
-              <span class="tile-hint"><code>route</code> controls which side of a node a connection leaves and enters by.</span>
-              <template class="lb-notes">
-                <p><code>route</code> controls which side of a node a connection leaves and enters by. When two connections join the same pair of nodes, naming one of their labels picks the one you mean.</p>
-              </template>
-            </button>
-            <button class="tile ft lb-open" type="button" id="22-channel" data-case="22-channel" data-title="Channel" data-file="lookbook/cases/22-channel.squinch">
-              <span class="tile-well"><img src="/lookbook/22-channel.bussed.dark.svg" width="528" height="368" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Channel</span>
-              <span class="tile-hint"><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines.</span>
-              <template class="lb-notes">
-                <p><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines. The connections are still declared individually.</p>
+                <p><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down. Edges crossing the frame enter and leave through its wall on the way to the stage they name.</p>
               </template>
             </button>
             </div>
@@ -582,12 +592,12 @@
                 <p>The reverse shape: many producers all feeding one destination, written as separate edges. This is what several of them arriving at the same point looks like.</p>
               </template>
             </button>
-            <button class="tile ft lb-open" type="button" id="05-long-labels" data-case="05-long-labels" data-title="Long Labels" data-file="lookbook/cases/05-long-labels.squinch">
-              <span class="tile-well"><img src="/lookbook/05-long-labels.verbose.dark.svg" width="384" height="368" loading="lazy" alt="" /></span>
-              <span class="tile-cap">Long Labels</span>
-              <span class="tile-hint">What happens when the names are long.</span>
+            <button class="tile ft lb-open" type="button" id="04-deep-chain" data-case="04-deep-chain" data-title="Deep Chain" data-file="lookbook/cases/04-deep-chain.squinch">
+              <span class="tile-well"><img src="/lookbook/04-deep-chain.pipe.dark.svg" width="1076" height="128" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Deep Chain</span>
+              <span class="tile-hint">A pipeline read left to right.</span>
               <template class="lb-notes">
-                <p>What happens when the names are long. Labels wrap, then trim with the full text kept for hover, and the small pills on connections step aside rather than overlapping each other.</p>
+                <p>A pipeline read left to right. Set <code>direction right</code> on a view and the stages run across the page instead of down it; the same source with no layout block reads top to bottom.</p>
               </template>
             </button>
             <button class="tile ft lb-open" type="button" id="06-dense-mesh" data-case="06-dense-mesh" data-title="Dense Mesh" data-file="lookbook/cases/06-dense-mesh.squinch">

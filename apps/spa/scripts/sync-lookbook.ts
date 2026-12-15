@@ -2,8 +2,8 @@
 // into public/lookbook/, and checks the page against the cases.
 //
 // The page itself, lookbook/index.html, is written by hand: it groups the
-// cases by how much they show off (a carousel of the big examples, a
-// showcase, highlights, then small cards by topic), which lookbook/README.md
+// cases by what they show (a carousel of the full systems, the diagram
+// types, then the features by topic), which lookbook/README.md
 // — the plain list of every case, for GitHub — has no way to say. This script
 // never writes it. It never re-renders a diagram either, so it stays cheap and
 // can never draw something the committed SVGs don't already show.
@@ -62,7 +62,7 @@ const cases = readdirSync(casesDir).filter((f) => f.endsWith(".squinch")).map((f
 const cards = [...html.matchAll(/data-case="([^"]+)"/g)].map((m) => m[1]);
 for (const c of cases) {
   const n = cards.filter((s) => s === c).length;
-  if (n === 0) problems.push(`case ${c} has no card — add one (a small card under "More features" is the default)`);
+  if (n === 0) problems.push(`case ${c} has no card — add one (a small card in its topic under "Features by topic" is the default)`);
   if (n > 1) problems.push(`case ${c} has ${n} cards`);
 }
 for (const s of new Set(cards))

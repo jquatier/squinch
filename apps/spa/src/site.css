@@ -988,7 +988,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .rail a .c { margin-left: auto; font: 500 10px/1 var(--font-mono); color: var(--text-3); }
 .stat-row a { color: var(--muted); }
 
-/* the big examples: one slide in view, a scroll-snapping track so swiping
+/* the full systems: one slide in view, a scroll-snapping track so swiping
    works with no script; the pills and arrows only scroll it */
 .car { overflow: hidden; scroll-margin-top: 20px; }
 .car-bar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
@@ -1061,7 +1061,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
    by topic); both are buttons that open the pop-up */
 .md-all, .ft-all { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); display: flex; flex-direction: column; scroll-margin-top: 20px; }
 .md-all { gap: 22px; }
-.ft-all { gap: 26px; }
+.ft-all { gap: 34px; }
 .ft-intro h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; }
 .ft-intro p { margin-top: 6px; color: var(--muted); font-size: 15px; max-width: 60ch; }
 .md-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -1083,7 +1083,11 @@ button.md:focus-visible, button.tile:focus-visible { outline: 2px solid var(--ac
 }
 .md-desc code { font-size: 12px; }
 .ft-topic { scroll-margin-top: 20px; }
-.ft-topic h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+/* a topic's lead cards: one row of three above its small cards; where the
+   grid narrows to two columns the third takes the whole row */
+.ft-topic .md-grid { margin-bottom: 10px; }
+.md-all .sc-grid { margin-top: 0; }
+.ft-topic h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 14px; }
 .ft-topic h3 .c { font: 500 11px/1 var(--font-mono); color: var(--text-3); margin-left: 4px; }
 .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
 .tile.ft .tile-well { height: 112px; padding: 12px; }
@@ -1106,6 +1110,7 @@ button.md:focus-visible, button.tile:focus-visible { outline: 2px solid var(--ac
 .pop-desc p + p { margin-top: 0.6em; }
 
 @media (max-width: 1100px) { .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 701px) and (max-width: 1100px) { .ft-topic .md-grid > :nth-child(3):last-child { grid-column: 1 / -1; } }
 @media (max-width: 900px) {
   .sc-grid { grid-template-columns: minmax(0, 1fr); }
   .car-bar { flex-wrap: wrap; }
