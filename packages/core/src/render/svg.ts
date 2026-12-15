@@ -19,17 +19,36 @@ import { hash8, lightness } from "../backgrounds/num.js";
 
 const PLATE = 40;
 const PAD = 12;
-/** comet travel speed. Fast enough to read as motion on a short hop, slow
- *  enough that a long cross-diagram edge is not a bullet. */
-const COMET_PX_S = 150;
-/** Duration floor. Below roughly 60px the constant-speed rule would produce a
- *  twitch rather than a journey, so very short edges run slightly fast — the
- *  one place in this renderer where px/s is not constant, and a deliberate
- *  trade. The alternative was drawing nothing below a length threshold, which
- *  is worse: the author wrote `animate: comet` and silently dropping it is the
- *  failure mode this project refuses everywhere else. */
+/** comet pace. A comet's trip time grows with the square root of the route's
+ *  length, not with the length itself: a constant px/s made a short hop a
+ *  blink and a long loop a crawl, so comets on the same diagram looked like
+ *  different animations. With the root, a 4x longer edge takes 2x as long, so
+ *  every comet reads as the same unhurried trip while a long edge still
+ *  visibly covers more ground. Pinned at COMET_REF_PX: an edge that long takes
+ *  COMET_REF_S (150px/s), shorter ones move slower and longer ones faster. */
+const COMET_REF_PX = 300;
+const COMET_REF_S = 2;
+/** The share of a comet's cycle spent travelling. The rest is a pause with
+ *  nothing on the wire, so each trip reads as one request rather than an
+ *  endless loop. */
+const COMET_TRAVEL = 0.72;
+/** The comet's tail: one continuous streak drawn as stacked dashes on the
+ *  route itself, each ending at the head. The longest is the thinnest, so
+ *  together they taper smoothly, and because they are dashes of the route they
+ *  bend with every corner instead of stepping like a row of dots. */
+const COMET_STREAK_LAYERS = 10;
+const COMET_STREAK_PX = 44;
+/** Duration floor, for a degenerate route of a few px: the root curve already
+ *  keeps short edges calm (60px takes 0.89s), so this only stops a zero-length
+ *  route from producing a zero-second animation. */
 const COMET_MIN_S = 0.4;
-const R_NODE = 4;
+/** Every node surface — leaf, actor and card alike — and every boundary drawn
+ *  around them (frames, zones) shares this radius. Leaves were drawn at 4 from
+ *  the first slice, which left a 64px leaf sharper than the 56px actor beside it
+ *  and sharper than the 6px icon tile inside it: an inner shape rounder than its
+ *  container reads as a mistake. The restyle handoff (docs/design) already
+ *  drew leaves on the card's 8; this is that, carried through. */
+const R_NODE = 8;
 const R_EDGE = 8;
 /** The dashed pattern: 4 on, 7 off, round caps. Each cap adds half the stroke
  *  to a dash's visible length, so at 1.5px the beads read as ~5.5 on ~5.5 off
@@ -39,6 +58,17 @@ const R_EDGE = 8;
  *  caps: round ones would close a 3px gap entirely. */
 const DASHED = "4 7";
 const DASHED_CAPS = ' stroke-linecap="round"';
+/** Dotted: round dots, one every 5px. A near-zero dash with a round cap is a
+ *  dot the width of the stroke, so dotted draws a touch heavier (2px) to keep
+ *  the dots as present as the beads of a dashed line. The period stays 5, the
+ *  number the shared drift keyframe is built on. */
+const DOTTED = "0.01 4.99";
+const DOTTED_EXTRA = 0.5;
+/** packets: rounded capsules (5 on, 19 off, round caps) riding a faint rail
+ *  of the same route, so the path reads even between messages. Period 24. */
+const PACKETS = "5 19";
+const PACKETS_EXTRA = 0.9;
+const RAIL_OPACITY = "0.28";
 const DIM = "0.35";
 
 export interface RenderOpts {
@@ -116,10 +146,10 @@ export interface RenderOpts {
  *  height rather than sampling a slice of one diagram-wide gradient — a short
  *  card and a tall one should look like the same object. */
 const ACCENT_GRAD = "sq-accent";
-/** Card/actor corner radius. Leaves use R_NODE; a container is the larger,
- *  softer shape, and the sheets behind it share the radius so the stack reads
- *  as three of the same object. */
-const R_CARD = 8;
+/** Card/actor corner radius: the same as a leaf's, so a card reads as a leaf
+ *  with an inside rather than as a different sort of shape. The sheets behind
+ *  it share the radius so the stack reads as three of the same object. */
+const R_CARD = R_NODE;
 /** The artwork inside a PLATE-sized tile. The ring of tile around it is the
  *  point: it separates vendor art from whatever surface the node is drawn on. */
 const ICON_ART = 26;
@@ -530,8 +560,6 @@ function markAt(p: { x: number; y: number }, q: { x: number; y: number }, kind: 
     + (ring === undefined ? "" : `<circle cx="${p.x + dx * ring}" cy="${p.y + dy * ring}" r="${RING_R}" fill="none" stroke="${col}" stroke-width="1.5"/>`);
 }
 
-/** class per animate value — `sq-flow` predates the vocabulary and keeps its
- *  name so flow-only output stays byte-identical to every committed render */
 /** Stroke class per animate value. Partial on purpose: `comet` animates a
  *  separate travelling element and leaves the stroke alone, so it has no entry
  *  and the lookup must be allowed to miss. */
@@ -804,7 +832,10 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // A disc, not a plate: round is the oldest shorthand for a person, and it
   // keeps the actor legible where the icon is a generic silhouette.
   // showing its description, the disc moves up beside the name, as a plate does
-  const r = 17, cx = n.x + PAD + r, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
+  // The disc sits centred in the column a leaf's 40 plate takes, and the name
+  // starts where a leaf's does: an actor over a service reads as one column of
+  // marks and one of names, not two that miss by six pixels.
+  const r = 17, cx = n.x + PAD + PLATE / 2, cy = n.shownDescription ? n.y + PAD + r + 3 : n.y + Math.round(n.h / 2);
   L.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.plate}"/>`);
   // The mark goes on the disc bare — `iconPlate` would draw the monochrome
   // branch's own rounded square inside it, and a square plate centred in a
@@ -820,7 +851,7 @@ function person(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
     L.push(`</g>`);
     return;
   }
-  const tx = n.x + PAD + r * 2 + PAD;
+  const tx = n.x + PAD + PLATE + PAD;
   const maxLabel = n.w - (tx - n.x) - PAD;
   // a name and nothing under it: an actor tile carries no caption line
   const lines = titleLines(n.label, maxLabel, rc.fx(13), "500", rc.fam);
@@ -990,7 +1021,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
       const top = CARD_HEAD_H + i * ROW_H;
       const ry = n.y + top;
       L.push(inCard(`<line x1="3" y1="${top}" x2="${n.w}" y2="${top}" stroke="${t.shelfLine}" stroke-width="1"/>`));
-      const rpx = n.x + CARD_INSET + 4;
+      // the plates stand in the head's own icon column, so tile and rows
+      // share one left edge
+      const rpx = px;
       L.push(`<rect x="${rpx}" y="${ry + 5}" width="${ROW_PLATE}" height="${ROW_PLATE}" rx="4" fill="${t.plate}"/>`);
       L.push(iconPlate(r.icon, rpx + 3, ry + 8, 16, rc, ctx));
       const lx = rpx + ROW_PLATE + 10;
@@ -1011,7 +1044,9 @@ function card(n: PNode, rc: RC, dimmed: boolean, L: string[]) {
   // Shelf contents. The bed itself went down with the surface, above.
   if (hasShelf) {
     const sy = n.y + n.h - SHELF_H;
-    let ix = n.x + CARD_INSET;
+    // Under rows, `+N more` is the list's last line and keeps their column;
+    // a shelf of chips keeps the shelf's own inset.
+    let ix = rows.length ? px : n.x + CARD_INSET;
     // the rows have already named these; the chips would say it twice
     for (const icon of rows.length ? [] : n.preview) {
       L.push(iconPlate(icon, ix, sy + 7, 16, rc, ctx));
@@ -1155,10 +1190,11 @@ function swatch(sw: LegendSwatch, x: number, cy: number, rc: RC): string {
     case "arrow": {
       const async = sw.arrow === "~>";
       const col = async ? t.asyncEdge : t.edge;
-      const pattern = sw.style === "dashed" ? DASHED : sw.style === "dotted" ? "2 3" : undefined;
-      const dash = pattern ? ` stroke-dasharray="${pattern}"${pattern === DASHED ? DASHED_CAPS : ""}` : "";
+      const pattern = sw.style === "dashed" ? DASHED : sw.style === "dotted" ? DOTTED : undefined;
+      const dash = pattern ? ` stroke-dasharray="${pattern}"${DASHED_CAPS}` : "";
       const a = { x, y: cy }, b = { x: x + SWATCH_W, y: cy };
-      return `<line x1="${a.x}" y1="${cy}" x2="${b.x}" y2="${cy}" stroke="${col}" stroke-width="1.5"${dash}/>` +
+      const w = pattern === DOTTED ? 1.5 + DOTTED_EXTRA : 1.5;
+      return `<line x1="${a.x}" y1="${cy}" x2="${b.x}" y2="${cy}" stroke="${col}" stroke-width="${w}"${dash}/>` +
         (sw.arrow === "--" ? "" : head(b, a, col, async)) +
         (sw.arrow === "<->" ? head(a, b, col, async) : "");
     }
@@ -1516,19 +1552,21 @@ function def(rc: RC, id: string, markup: string): string {
 
 /** One <symbol> per distinct icon used in this render, in stable order. */
 function iconDefs(p: Positioned, rc: RC): string {
-  const used = new Map<string, { pack: string; id: string }>();
-  const note = (icon?: { pack: string; id: string }) => {
-    if (icon) used.set(`${icon.pack}/${icon.id}`, icon);
-  };
-  for (const n of p.nodes) {
-    note(n.icon);
-    note(n.glyph);
-    note(n.badge);
-    for (const prev of n.preview) note(prev);
-  }
-  for (const z of p.zones ?? []) note(z.icon);
+  const icons: (IconRef | undefined)[] = [];
+  for (const n of p.nodes) icons.push(n.icon, n.glyph, n.badge, ...n.preview);
+  for (const z of p.zones ?? []) icons.push(z.icon);
   // an authored `icon:` no leaf uses would otherwise draw a blank <use>
-  for (const f of p.frames) note(f.icon);
+  for (const f of p.frames) icons.push(f.icon);
+  return iconSymbolDefs(icons, rc);
+}
+
+type IconRef = { pack: string; id: string };
+
+/** The <symbol>s for any list of icons — `iconDefs` for a drawing that is not
+ *  a laid-out architecture view. Stable order, one per distinct icon. */
+function iconSymbolDefs(icons: readonly (IconRef | undefined)[], rc: RC): string {
+  const used = new Map<string, IconRef>();
+  for (const icon of icons) if (icon) used.set(`${icon.pack}/${icon.id}`, icon);
   const symbols: string[] = [];
   for (const key of [...used.keys()].sort()) {
     const { pack, id } = used.get(key)!;
@@ -1644,7 +1682,10 @@ function iconPlate(
   );
 }
 
-export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): string {
+/** The emit context for one render: theme, font scale, the faces it used, the
+ *  ids its shared definitions go by, and the background it sits on. Every
+ *  view type draws through one (render/drawers.ts). */
+function makeRC(t: Theme, opts: Pick<RenderOpts, "defsScope" | "collectDefs" | "background"> = {}): RC {
   const rc: RC = {
     t,
     fam: t.font.metrics,
@@ -1661,6 +1702,11 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     rc.background = { name: opts.background, frame: frameFill(opts.background, t), knock: [], dark };
     rc.actorGrad = `${ACTOR_GLASS}${opts.defsScope ?? ""}`;
   }
+  return rc;
+}
+
+export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): string {
+  const rc = makeRC(t, opts);
   const hl = opts.highlight ?? [];
   const byPath = new Map(p.nodes.map((n) => [n.path, n]));
 
@@ -1799,10 +1845,12 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     // draws its own sparse pattern; otherwise the resolved style decides
     // (async edges resolve to `dashed` by default, so their output here is
     // byte-identical to when this line only knew about `e.async`).
-    const pattern = e.animate === "packets" ? "3 15"
+    const pattern = e.animate === "packets" ? PACKETS
       : e.style === "dashed" ? DASHED
-      : e.style === "dotted" ? "2 3" : undefined;
-    const dash = pattern ? ` stroke-dasharray="${pattern}"${pattern === DASHED ? DASHED_CAPS : ""}` : "";
+      : e.style === "dotted" ? DOTTED : undefined;
+    // every pattern has round caps: beads, dots and capsules
+    const dash = pattern ? ` stroke-dasharray="${pattern}"${DASHED_CAPS}` : "";
+    const strokeW = pattern === DOTTED ? weight + DOTTED_EXTRA : pattern === PACKETS ? weight + PACKETS_EXTRA : weight;
     // Animation: dashes drift at constant px/s (shared keyframes with a fixed
     // dash period, so long edges never "flow faster"); CSS only, and
     // prefers-reduced-motion turns it all off. One class per animate value.
@@ -1843,8 +1891,11 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     }
     for (const { pts, skip } of pieces) {
       const d = edgePath(pts, p.lines);
+      // packets ride a rail: the route itself, faint, under the capsules
+      if (pattern === PACKETS)
+        body.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="1" stroke-opacity="${RAIL_OPACITY}"/>`);
       body.push(
-        `<path${anim} d="${d}" fill="none" stroke="${col}" stroke-width="${weight}"${skip ? ` stroke-dasharray="${skip}"` : dash}/>`,
+        `<path${anim} d="${d}" fill="none" stroke="${col}" stroke-width="${skip ? weight : strokeW}"${skip ? ` stroke-dasharray="${skip}"` : dash}/>`,
       );
     }
     if (e.animate === "comet") {
@@ -1852,8 +1903,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       // stroke where two edges cross; the traveller has no such problem, and a
       // dot sailing over the gap is what a reader expects.
       const road = edgePath(e.points, p.lines);
-      // Constant px/s, like every other animation here — but a comet cannot get
-      // it from a shared keyframe, so the duration carries it: len ÷ speed.
+      // The duration carries the pace (see COMET_REF_PX): it grows with the
+      // root of the route's length, so short and long comets look alike.
       // Polyline sum, deliberately ignoring corner rounding (it shortens a
       // corner by under half its radius). sqrt is exact per IEEE-754, so this
       // is the same number on every platform; the round keeps it the same
@@ -1861,12 +1912,38 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       let len = 0;
       for (let i = 1; i < e.points.length; i++)
         len += Math.hypot(e.points[i].x - e.points[i - 1].x, e.points[i].y - e.points[i - 1].y);
-      const secs = Math.max(COMET_MIN_S, Math.round((len / COMET_PX_S) * 100) / 100);
+      // The cycle is the trip plus a pause (COMET_TRAVEL).
+      const travel = Math.max(COMET_MIN_S, COMET_REF_S * Math.sqrt(len / COMET_REF_PX));
+      const secs = Math.round((travel / COMET_TRAVEL) * 100) / 100;
       // opacity as a presentation attribute, not CSS: resvg reads those and
       // ignores CSS, so a PNG export gets no stray dot parked at the origin.
+      // The streak first, so the head is drawn on top. pathLength makes the
+      // dash units the same fraction of the route that offset-distance moves
+      // the head by, so the streak's leading end sits under the head on every
+      // edge. The pattern opens with a zero dash and a long gap: sliding the
+      // offset from 2000 to 1000 then carries the dash's end from the source
+      // to the target whatever the dash's length, so one keyframe serves
+      // every edge and only the length is per edge (a fixed number of px).
+      for (let k = 0; k < COMET_STREAK_LAYERS; k++) {
+        const f = k / (COMET_STREAK_LAYERS - 1);
+        const px = COMET_STREAK_PX - 40 * f, w = (1.4 + 4 * f).toFixed(2);
+        const T = Math.round(Math.min(900, (px / Math.max(len, 1)) * 1000) * 100) / 100;
+        body.push(
+          `<path d="${road}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="0.1" stroke-linecap="round"` +
+            ` pathLength="1000" stroke-dasharray="0 ${Math.round((2000 - T) * 100) / 100} ${T} 3000" opacity="0"` +
+            ` style="animation:sq-tail ${secs}s linear infinite"/>`,
+        );
+      }
       body.push(
-        `<circle r="3.5" fill="${col}" opacity="0"` +
+        `<circle r="3.2" fill="${col}" opacity="0"` +
           ` style="offset-path:path('${road}');animation:sq-comet ${secs}s linear infinite"/>`,
+      );
+      // It lands: a thin ring opens at the end of the route as the head
+      // arrives, on the same cycle so it stays in step with every trip.
+      const end = e.points[e.points.length - 1];
+      body.push(
+        `<circle cx="${end.x}" cy="${end.y}" r="6" fill="none" stroke="${col}" stroke-width="1.5" opacity="0"` +
+          ` style="transform-box:fill-box;transform-origin:center;animation:sq-land ${secs}s linear infinite"/>`,
       );
     }
     // pulse breathes the whole edge, arrowhead included; travel animations
@@ -1894,6 +1971,8 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     if (n.kind === "card" || n.kind === "context-card") card(n, rc, dimmed, body);
     else if (n.kind === "person") person(n, rc, dimmed, body);
     else leaf(n, rc, dimmed, body);
+    // The ring stands 3 off the node, so its radius is the node's plus 3: a
+    // concentric outline, never one sharper than the shape it rings.
     if (!dimmed && hl.length > 0)
       body.push(
         `<rect x="${n.x - 3}" y="${n.y - 3}" width="${n.w + 6}" height="${n.h + 6}" rx="${R_NODE + 3}" fill="none" stroke="${t.accent}" stroke-width="1.5" opacity="0.8"/>`,
@@ -1952,10 +2031,6 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   // Grow the canvas to fit, and shift everything right/down when a note went
   // negative, since an SVG cannot draw left of its own origin.
   let padX = 0, padY = 0, width = p.width;
-  // The header sits above everything, so the body shifts down by its height —
-  // the same padY machinery notes already use for a diagram that grew upward.
-  const hd = headerDims(rc, opts.title, opts.titleblock ?? {}, p.width);
-  let headerH = hd.h ? hd.h + 22 : 0;
   if (opts.notes?.length) {
     // Notes are placed on the body alone. The header and the legend band sit
     // outside it — the body shifts down under one, the other is appended below
@@ -1967,12 +2042,161 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     height = Math.max(height, Math.ceil(ext.maxY) + (ext.maxY > height ? 8 : 0)) + padY;
   }
 
+
+  let style: string | undefined;
+  {
+    // One rule per animate value in use, one keyframe per distinct motion, all
+    // inside the single reduced-motion gate. Emission is by fixed order so the
+    // string is deterministic.
+    //
+    // The drift offset must be a whole number of dash periods, or the pattern
+    // visibly jumps each time the animation loops. One class carries every
+    // pattern (a dashed edge and a dotted one can both be `animate: flow`), so
+    // the offset is the least common multiple of the periods it has to serve:
+    // dashed 4+7=11 and dotted 0.01+4.99=5 → 55. Shifting by five dashed periods
+    // looks exactly like shifting by one, so the longer cycle is invisible;
+    // what it buys is a seamless loop for both patterns from one keyframe.
+    // Durations are then derived from the speed the vocabulary promises rather
+    // than restated — px/s is the constant, so a long edge never appears to
+    // flow faster than a short one. Adding a pattern means revisiting DRIFT.
+    // `packets` keeps its own keyframe (period 24, its own sparse rhythm), and
+    // `pulse` animates `opacity` (not stroke-opacity) because a sync arrowhead
+    // is a filled path and has to breathe with its wire.
+    const used = new Set(p.edges.map((e) => e.animate).filter(Boolean));
+    if (used.size) {
+      const rules: string[] = [];
+      const frames = new Map<string, string>();
+      const DRIFT = 55;
+      /** seconds for one cycle at the given speed, rounded like every other
+       *  float that reaches the string (2dp — CI byte-compares this) */
+      const secs = (pxPerSec: number) => (Math.round((DRIFT / pxPerSec) * 100) / 100).toFixed(2);
+      const flowKF = `@keyframes sq-flow{to{stroke-dashoffset:-${DRIFT}}}`;
+      if (used.has("flow")) {
+        rules.push(`.sq-flow{animation:sq-flow ${secs(16)}s linear infinite}`);
+        frames.set("sq-flow", flowKF);
+      }
+      if (used.has("reverse")) {
+        rules.push(`.sq-flow-r{animation:sq-flow-r ${secs(16)}s linear infinite}`);
+        frames.set("sq-flow-r", `@keyframes sq-flow-r{to{stroke-dashoffset:${DRIFT}}}`);
+      }
+      if (used.has("slow")) {
+        rules.push(`.sq-flow-s{animation:sq-flow ${secs(7)}s linear infinite}`);
+        frames.set("sq-flow", flowKF);
+      }
+      if (used.has("fast")) {
+        rules.push(`.sq-flow-f{animation:sq-flow ${secs(40)}s linear infinite}`);
+        frames.set("sq-flow", flowKF);
+      }
+      if (used.has("packets")) {
+        // one 24px period (PACKETS) every 0.8s: 30 px/s
+        rules.push(`.sq-pk{animation:sq-pk .8s linear infinite}`);
+        frames.set("sq-pk", `@keyframes sq-pk{to{stroke-dashoffset:-24}}`);
+      }
+      if (used.has("comet")) {
+        // No rule — the per-edge inline style names this keyframe. Gating the
+        // *definition* is what makes reduced-motion work: with the keyframe
+        // undefined the inline animation resolves to nothing, and the dot stays
+        // at opacity 0.
+        // travel over the first COMET_TRAVEL (72%) of the cycle, fading in at
+        // the source and out just short of the head, then rest unseen
+        frames.set("sq-comet", `@keyframes sq-comet{0%{offset-distance:0%;opacity:0}4%{opacity:1}68%{opacity:1}72%{offset-distance:100%;opacity:0}to{offset-distance:100%;opacity:0}}`);
+        // the streak's end rides with the head: 2000 → 1000 over the same 72%
+        frames.set("sq-tail", `@keyframes sq-tail{0%{stroke-dashoffset:2000;opacity:0}4%{opacity:1}68%{opacity:1}72%{stroke-dashoffset:1000;opacity:0}to{stroke-dashoffset:1000;opacity:0}}`);
+        // the landing ring: hidden and small until the head arrives (69%), then
+        // it widens and fades out well before the next trip starts
+        frames.set("sq-land", `@keyframes sq-land{0%,69%{opacity:0;transform:scale(.4);animation-timing-function:ease-out}71%{opacity:.8}90%,to{opacity:0;transform:scale(2.2)}}`);
+      }
+      if (used.has("pulse")) {
+        // a heartbeat: two quick beats, then rest at half strength
+        rules.push(`.sq-pulse{animation:sq-pulse 1.6s ease-out infinite}`);
+        frames.set("sq-pulse", `@keyframes sq-pulse{0%{opacity:.5}6%{opacity:1}13%{opacity:.62}20%{opacity:1}40%,to{opacity:.5}}`);
+      }
+      style =
+        `<style>@media (prefers-reduced-motion: no-preference){` +
+          rules.join("") + [...frames.values()].join("") + `}</style>`;
+    }
+  }
+  // Called back after the background's own definition, so a collecting
+  // host's shared map takes them in the order it always has.
+  const defs = (): string[] => {
+    // only when something references it — a diagram of plain nodes should not
+    // carry a gradient it never draws
+    // A collected def comes back "" and lands in the caller's map instead; the
+    // wrapping <defs> is only ours to emit when we are keeping them.
+    const inline: string[] = [];
+    if (p.nodes.some((n) => n.kind === "card" || n.kind === "context-card"))
+      inline.push(def(rc, ACCENT_GRAD, accentGradient()));
+    // Every lit surface shares one gradient and one shadow; a diagram of only
+    // context cards draws neither, and pays for neither.
+    const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
+    if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
+    if (p.nodes.some((n) => n.kind === "person"))
+      inline.push(def(rc, rc.actorGrad, rc.background ? actorGlass(rc.actorGrad, rc.background.dark) : actorGradient(rc.t, rc.actorGrad)));
+    if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
+      inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
+    if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));
+    if (p.nodes.some((n) => n.link)) inline.push(def(rc, "sq-link-css", LINK_CSS));
+    const out = inline.filter(Boolean).map((d) => `<defs>${d}</defs>`);
+    const icons = iconDefs(p, rc);
+    if (icons) out.push(icons);
+    return out;
+  };
+  const entries = p.legend && "entries" in p.legend ? p.legend.entries : [];
+  return composeSVG(rc, {
+    body, underEnd, bodyW: p.width, width, height, padX, padY, legend: entries, style, defs,
+  }, opts);
+}
+
+/** A drawing's body and what the chrome needs to know about it. */
+export interface Drawing {
+  /** The body's markup, in its own coordinates (the header shifts it down). */
+  body: string[];
+  /** Where in `body` the drawing that a background's knock mask covers ends:
+   *  the mask's group closes there, and whatever follows sits on top. */
+  underEnd: number;
+  /** The width the drawing laid itself out to, which the header measures its
+   *  title against — before anything (a note) widened the canvas. */
+  bodyW: number;
+  /** The body's extent, including any shift for content drawn left of or
+   *  above its origin. */
+  width: number;
+  height: number;
+  padX: number;
+  padY: number;
+  /** The legend band's entries; none, no band. */
+  legend: PLegendEntry[];
+  /** A `<style>` the drawing needs, emitted after the fonts. */
+  style?: string;
+  /** The drawing's own definitions, already wrapped, in emission order.
+   *  Called after the background's, so a shared defs map fills in a fixed
+   *  order. */
+  defs: () => string[];
+}
+
+/** The parts of a render every view type shares: the header and `about`, the
+ *  legend band, the background and its knockouts, the fonts, the canvas and
+ *  the version stamp. A view type draws its body; this sets it in the page,
+ *  so a new type gets all of it, and every view of every type agrees on it.
+ */
+export function composeSVG(
+  rc: RC,
+  d: Drawing,
+  opts: Pick<RenderOpts, "title" | "titleblock" | "about" | "embedFonts" | "defsScope" | "toolVersion" | "backgroundBehind">,
+): string {
+  const { t } = rc;
+  const { body, underEnd, padX, padY } = d;
+  let { width } = d;
+  let height: number;
+  // The header sits above everything, so the body shifts down by its height —
+  // the same padY machinery notes already use for a diagram that grew upward.
+  const hd = headerDims(rc, opts.title, opts.titleblock ?? {}, d.bodyW);
+  let headerH = hd.h ? hd.h + 22 : 0;
   // Chrome — the header above the diagram, the footer band below it — is drawn
   // in canvas coordinates, not the body's. The body is translated (a note can
   // push it right and down), and chrome that rode along would slide with it: a
   // full-width band starting 8px in, a header 8px off the corner.
   const chrome: string[] = [];
-  const contentH = height;
+  const contentH = d.height;
   if (headerH) {
     header(rc, 18, 14, opts.title, opts.titleblock ?? {}, hd, chrome);
     width = Math.max(width, hd.chipW + 36, hd.w);
@@ -1992,7 +2216,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   // the view draws something its legend names. `legend auto` draws nothing
   // now (layout says so); a legend never earns its own entries.
   let bandH = 0;
-  const entries = p.legend && "entries" in p.legend ? p.legend.entries : [];
+  const entries = d.legend;
   if (entries.length) {
     const bandY = headerH + contentH;
     const lg = legendBand(entries, rc, bandY, width);
@@ -2028,72 +2252,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="${t.font.css}"${stamp}>`,
   );
   if (opts.embedFonts !== false) L.push(fontDefs(t, rc.faces));
-  {
-    // One rule per animate value in use, one keyframe per distinct motion, all
-    // inside the single reduced-motion gate. Emission is by fixed order so the
-    // string is deterministic — and when only `flow` is used, byte-identical
-    // to what this block emitted before the vocabulary existed, which is what
-    // keeps every already-committed render untouched.
-    //
-    // The drift offset must be a whole number of dash periods, or the pattern
-    // visibly jumps each time the animation loops. One class carries every
-    // pattern (a dashed edge and a dotted one can both be `animate: flow`), so
-    // the offset is the least common multiple of the periods it has to serve:
-    // dashed 4+7=11 and dotted 2+3=5 → 55. Shifting by five dashed periods
-    // looks exactly like shifting by one, so the longer cycle is invisible;
-    // what it buys is a seamless loop for both patterns from one keyframe.
-    // Durations are then derived from the speed the vocabulary promises rather
-    // than restated — px/s is the constant, so a long edge never appears to
-    // flow faster than a short one. Adding a pattern means revisiting DRIFT.
-    // `packets` keeps its own keyframe (period 18, its own sparse rhythm), and
-    // `pulse` animates `opacity` (not stroke-opacity) because a sync arrowhead
-    // is a filled path and has to breathe with its wire.
-    const used = new Set(p.edges.map((e) => e.animate).filter(Boolean));
-    if (used.size) {
-      const rules: string[] = [];
-      const frames = new Map<string, string>();
-      const DRIFT = 55;
-      /** seconds for one cycle at the given speed, rounded like every other
-       *  float that reaches the string (2dp — CI byte-compares this) */
-      const secs = (pxPerSec: number) => (Math.round((DRIFT / pxPerSec) * 100) / 100).toFixed(2);
-      const flowKF = `@keyframes sq-flow{to{stroke-dashoffset:-${DRIFT}}}`;
-      if (used.has("flow")) {
-        rules.push(`.sq-flow{animation:sq-flow ${secs(11.11)}s linear infinite}`);
-        frames.set("sq-flow", flowKF);
-      }
-      if (used.has("reverse")) {
-        rules.push(`.sq-flow-r{animation:sq-flow-r ${secs(11.11)}s linear infinite}`);
-        frames.set("sq-flow-r", `@keyframes sq-flow-r{to{stroke-dashoffset:${DRIFT}}}`);
-      }
-      if (used.has("slow")) {
-        rules.push(`.sq-flow-s{animation:sq-flow ${secs(3.85)}s linear infinite}`);
-        frames.set("sq-flow", flowKF);
-      }
-      if (used.has("fast")) {
-        rules.push(`.sq-flow-f{animation:sq-flow ${secs(26.32)}s linear infinite}`);
-        frames.set("sq-flow", flowKF);
-      }
-      if (used.has("packets")) {
-        rules.push(`.sq-pk{animation:sq-pk 1.1s linear infinite}`);
-        frames.set("sq-pk", `@keyframes sq-pk{to{stroke-dashoffset:-18}}`);
-      }
-      if (used.has("comet")) {
-        // No rule — the per-edge inline style names this keyframe. Gating the
-        // *definition* is what makes reduced-motion work: with the keyframe
-        // undefined the inline animation resolves to nothing, and the dot stays
-        // at opacity 0.
-        frames.set("sq-comet", `@keyframes sq-comet{0%{offset-distance:0%;opacity:0}6%{opacity:1}94%{opacity:1}100%{offset-distance:100%;opacity:0}}`);
-      }
-      if (used.has("pulse")) {
-        rules.push(`.sq-pulse{animation:sq-pulse 1.8s ease-in-out infinite}`);
-        frames.set("sq-pulse", `@keyframes sq-pulse{0%,100%{opacity:1}50%{opacity:.3}}`);
-      }
-      L.push(
-        `<style>@media (prefers-reduced-motion: no-preference){` +
-          rules.join("") + [...frames.values()].join("") + `}</style>`,
-      );
-    }
-  }
+  if (d.style) L.push(d.style);
   if (rc.background) {
     // Painted behind by the host (`backgroundBehind`), the canvas stays clear.
     if (!opts.backgroundBehind) {
@@ -2116,26 +2275,7 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
       body.unshift(`<g mask="url(#${id})">`);
     }
   } else L.push(`<rect width="${width}" height="${height}" fill="${t.canvas}"/>`);
-  // only when something references it — a diagram of plain nodes should not
-  // carry a gradient it never draws
-  // A collected def comes back "" and lands in the caller's map instead; the
-  // wrapping <defs> is only ours to emit when we are keeping them.
-  const inline: string[] = [];
-  if (p.nodes.some((n) => n.kind === "card" || n.kind === "context-card"))
-    inline.push(def(rc, ACCENT_GRAD, accentGradient()));
-  // Every lit surface shares one gradient and one shadow; a diagram of only
-  // context cards draws neither, and pays for neither.
-  const lit = p.nodes.some((n) => n.kind === "card" || n.kind === "leaf");
-  if (lit) inline.push(def(rc, rc.grad, surfaceGradient(rc.t, rc.grad)));
-  if (p.nodes.some((n) => n.kind === "person"))
-    inline.push(def(rc, rc.actorGrad, rc.background ? actorGlass(rc.actorGrad, rc.background.dark) : actorGradient(rc.t, rc.actorGrad)));
-  if (lit || p.nodes.some((n) => n.kind === "person") || (p.notes ?? []).length)
-    inline.push(def(rc, rc.shadow, shadowFilter(rc.t, rc.shadow)));
-  if (p.nodes.some((n) => n.external)) inline.push(def(rc, rc.hatch, hatchPattern(rc.t, rc.hatch)));
-  if (p.nodes.some((n) => n.link)) inline.push(def(rc, "sq-link-css", LINK_CSS));
-  for (const d of inline) if (d) L.push(`<defs>${d}</defs>`);
-  const defs = iconDefs(p, rc);
-  if (defs) L.push(defs);
+  for (const x of d.defs()) L.push(x);
   if (padX || padY || headerH) L.push(`<g transform="translate(${padX}, ${padY + headerH})">`);
   L.push(...body);
   if (padX || padY || headerH) L.push(`</g>`);
@@ -2143,3 +2283,12 @@ export function renderSVG(p: Positioned, t: Theme, opts: RenderOpts = {}): strin
   L.push(`</svg>`);
   return L.join("\n") + "\n";
 }
+
+// The marks a view type other than architecture draws with (render/sequence.ts),
+// so a head card, an arrowhead and a bead there are the very marks drawn here.
+export {
+  esc, box, head, iconTile, iconSymbolDefs, makeRC, def, hatched, hatchPattern,
+  surfaceRect, actorGradient, actorGlass, surfaceGradient, shadowFilter,
+  DASHED, DASHED_CAPS, DIM, R_NODE, R_CARD, PLATE,
+};
+export type { RC };

@@ -1,32 +1,33 @@
 pack aws
 
-api       = aws/lambda   "API" { tags: #pci }
-tokenizer = aws/lambda   "Tokenizer" { tags: #pci }
-vault     = aws/dynamodb "Card Vault" datastore { tags: #pci }
-analytics = aws/lambda   "Analytics"
-warehouse = aws/redshift "Warehouse" datastore
+system payments "Payments Platform" {
+  description: "Card payments and analytics"
 
-api -> tokenizer
-tokenizer -> vault
-api ~> analytics "events"
-analytics -> warehouse
+  api       = aws/lambda   "API" { tags: #pci }
+  tokenizer = aws/lambda   "Tokenizer" { tags: #pci }
+  vault     = aws/dynamodb "Card Vault" datastore { tags: #pci }
+  analytics = aws/lambda   "Analytics"
+  warehouse = aws/redshift "Warehouse" datastore
+
+  api -> tokenizer
+  tokenizer -> vault
+  api -> analytics
+  analytics -> warehouse
+}
 
 view full {
-  title "Payments Platform"
-  include *
+  title "Payments Platform — Full Picture"
+  scope payments
   color #pci red
   legend {
     #pci "In PCI scope"
-    -> "Request"
-    ~> "Event"
   }
 }
 
 view auditor {
-  title "PCI Scope"
-  include *
+  title "Auditor View — PCI Scope"
+  scope payments
   only #pci
-  context off
   color #pci red
   legend {
     #pci "In PCI scope"

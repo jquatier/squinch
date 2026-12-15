@@ -1,11 +1,12 @@
 pack aws
 
 system billing "Billing Service" {
-  description: "Billing API, Postgres database and nightly export"
-  api = aws/fargate "Billing API" {
-    subtitle: "ECS Fargate"
-  }
-  container db "Billing Database" {
+  description: "Billing API, database and nightly export"
+  api    = aws/fargate "Billing API" { subtitle: "ECS Fargate" }
+  export = aws/lambda "Nightly Export" { subtitle: "Lambda" }
+  files  = aws/s3 "Export File" datastore
+
+  container db "Billing DB" {
     icon: aws/rds
     description: "Postgres on RDS · 5 tables"
     customers     = sys/table "customers" datastore
@@ -13,15 +14,11 @@ system billing "Billing Service" {
     invoice_lines = sys/table "invoice_lines" datastore
     payments      = sys/table "payments" datastore
     refunds       = sys/table "refunds" datastore
-    invoices      -> customers "belongs to"
-    invoice_lines -> invoices  "belongs to"
-    payments      -> invoices  "belongs to"
-    refunds       -> payments  "belongs to"
+    invoices      -> customers "customer" { from: many to: one }
+    invoice_lines -> invoices  "invoice"  { from: many to: one }
+    payments      -> invoices  "invoice"  { from: many to: one }
+    refunds       -> payments  "payment"  { from: many to: one }
   }
-  export = aws/lambda "Nightly Export" {
-    subtitle: "Lambda"
-  }
-  files = aws/s3 "Export Files" datastore
 
   api -> db.invoices "writes"
   api -> db.payments "writes"
@@ -30,17 +27,15 @@ system billing "Billing Service" {
 }
 
 view landscape {
-  title "Billing Landscape"
+  title "Billing Service"
   include *
 }
 
 view billing {
   title "Billing Service"
-  scope billing
-  expand db
 }
 
-view tables {
+view db {
   title "Billing Database Tables"
   scope billing.db
 }

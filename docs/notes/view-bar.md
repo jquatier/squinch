@@ -50,7 +50,7 @@ When it still does not fit, it folds in steps and never overlaps:
 
 1. Labels truncate, ancestors harder than the hop you stand on.
 2. The outer ancestors fold away. Home and a backdrop click still climb.
-3. The flows pill drops to its icon.
+3. The flows pill drops to its icon — a menu of flows too, count and caret gone (the menu says how many, `aria-haspopup` that it opens).
 4. The nearest ancestor folds too.
 5. The hop you stand on truncates hard.
 6. A ghost hop keeps only its count ("4 inside" becomes "4"). Its accessible

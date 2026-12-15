@@ -1,6 +1,8 @@
 pack aws
 
-system orders "Orders API" {
+system api_app "Lambda API" {
+  description: "API Gateway in front of three Lambda handlers"
+
   api    = aws/api-gateway "API Gateway"
   create = aws/lambda "Create Handler"
   get    = aws/lambda "Get Handler"
@@ -8,17 +10,25 @@ system orders "Orders API" {
   db     = aws/dynamodb "DynamoDB Table" datastore
   files  = aws/s3 "S3 Bucket" datastore
   idx    = aws/opensearch "OpenSearch Index" datastore
-  sync   = aws/lambda "Index Sync"
+  sync   = aws/lambda "Index Sync" { subtitle: "Async, stream-triggered" }
 
   api -> create, get, search
   create -> db
   create -> files
   get -> db
+  get -> files
   search -> idx
   db ~> sync "DynamoDB stream"
-  sync -> idx "Updates index"
+  sync -> idx
 
   layout { rows [api] [create get search] [db files idx] [sync] }
 }
 
-view orders { title "Orders API" }
+view landscape {
+  title "Lambda API"
+  include *
+}
+
+view api_app {
+  title "Lambda API"
+}

@@ -1,12 +1,12 @@
 gw     = sys/api "API Gateway"
 auth   = sys/lock "Auth Service"
-ledger = logos/postgres "Ledger" datastore
-worker = sys/worker "Settlement Worker"
+ledger = logos/postgres "Ledger" datastore { subtitle: "Postgres" }
+worker = sys/worker "Settlement Worker" { subtitle: "Nightly batch" }
 bank   = box "Bank" external
 
 gw -> auth
 gw -> ledger
-worker -> ledger "Reads"
+worker -> ledger "Reads settled entries"
 worker ~> bank "Overnight batch"
 
 view landscape {
@@ -14,7 +14,7 @@ view landscape {
   include *
   titleblock {
     version: "2.1"
-    date: "Q4 2026"
     owner: "Payments team"
+    date: "2026-Q4"
   }
 }

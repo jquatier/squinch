@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lookbook - squinch</title>
+    <meta name="description" content="Reference renders of Squinch architecture diagrams - big example systems, zones, flows, dense meshes, deep nesting - each beside the source that drew it." />
+    <meta name="theme-color" content="#141416" />
+    <!--site-head-->
+    <link rel="stylesheet" href="/src/site.css" />
+  </head>
+  <body>
+    <!--site-header-->
+
+    <!--
+      This page is written by hand. It is not generated from lookbook/README.md,
+      which stays the plain list of every case for GitHub. The images come from
+      lookbook/out/ and examples/, copied into public/lookbook/ by
+      scripts/sync-lookbook.ts, which also fails the build if a case in
+      lookbook/cases/ has no card here or a card points at a render that does
+      not exist. A new case needs one card: a small one in the right topic
+      under "More features" is the default.
+
+      Every card is the same shape: data-case is the case's slug (and the id
+      the rail and the landing link to), data-title and data-file feed the
+      pop-up, and the <template class="lb-notes"> is what the pop-up shows
+      under the picture.
+    -->
+
+    <div class="wrap lb sub-hero">
+      <span class="eyebrow">Lookbook</span>
+      <h1><!--case-count--> systems,<br /><span class="grad-text">drawn properly.</span></h1>
+      <p>
+        Fan-outs and dense meshes, deployment boundaries, numbered request
+        flows, legends and titleblocks: the shapes real systems take, and how
+        each one is written. Click any picture to see it large, or copy its
+        source into the playground and take it apart.
+      </p>
+      <div class="stat-row">
+        <a href="#examples">6 big examples</a><span class="sep">·</span>
+        <a href="#showcase"><!--case-count--> cases</a><span class="sep">·</span>
+        <span><!--icon-count--> vendor icons</span><span class="sep">·</span>
+        <span>light &amp; dark</span><span class="sep">·</span>
+        <span>every one editable in the playground</span>
+      </div>
+    </div>
+
+    <div class="wrap lb sub-body">
+      <nav class="rail" aria-label="Lookbook sections">
+        <div class="rail-label">Big examples</div>
+        <a href="#ex-assistant">Assistant</a>
+        <a href="#ex-payments">Payments</a>
+        <a href="#ex-microservices">Microservices</a>
+        <a href="#ex-c4-model">C4 model</a>
+        <a href="#ex-checkout">Checkout</a>
+        <a href="#ex-products-api">Products API</a>
+        <div class="rail-label">Showcase</div>
+        <a href="#41-preview-card">Preview Card</a>
+        <a href="#27-k8s">K8s</a>
+        <a href="#ex-sequence">Sequence</a>
+        <a href="#17-zones">Zones</a>
+        <a href="#18-flows">Flows</a>
+        <div class="rail-label">Highlights</div>
+        <a href="#08-landscape">Landscape</a>
+        <a href="#29-edge-styles">Edge Styles</a>
+        <a href="#44-relationships">Relationships</a>
+        <a href="#46-backgrounds">Backgrounds</a>
+        <a href="#10-highlight-notes">Highlight Notes</a>
+        <a href="#43-fields">Fields</a>
+        <a href="#07-nested-frames">Nested Frames</a>
+        <a href="#34-view-axes">View Axes</a>
+        <a href="#16-legend-titleblock">Legend Titleblock</a>
+        <a href="#25-edge-routing">Edge Routing</a>
+        <a href="#21-logos">Logos</a>
+        <a href="#31-full-detail">Full Detail</a>
+        <div class="rail-label">More features</div>
+        <a href="#t-icons">Icons and colour<span class="c">6</span></a>
+        <a href="#t-text">Frames, labels and notes<span class="c">7</span></a>
+        <a href="#t-layout">Layout control<span class="c">7</span></a>
+        <a href="#t-edges">Connections<span class="c">4</span></a>
+        <a href="#t-shapes">Common shapes<span class="c">7</span></a>
+      </nav>
+      <main>
+        <section id="examples" class="car panel" aria-roledescription="carousel" aria-label="Big examples">
+          <div class="car-bar">
+            <span class="eyebrow">Big examples</span>
+            <div class="car-pills">
+              <button type="button" class="car-pill on" data-go="0">Assistant</button>
+              <button type="button" class="car-pill" data-go="1">Payments</button>
+              <button type="button" class="car-pill" data-go="2">Microservices</button>
+              <button type="button" class="car-pill" data-go="3">C4 model</button>
+              <button type="button" class="car-pill" data-go="4">Checkout</button>
+              <button type="button" class="car-pill" data-go="5">Products API</button>
+            </div>
+            <div class="car-nav">
+              <span class="car-count"><b>1</b> / 6</span>
+              <button type="button" class="car-btn" data-step="-1" aria-label="Previous example">‹</button>
+              <button type="button" class="car-btn" data-step="1" aria-label="Next example">›</button>
+            </div>
+          </div>
+          <div class="car-track">
+          <div class="car-slide" id="ex-assistant" data-case="ex-assistant" data-title="Assistant" data-file="examples/assistant/assistant.squinch" role="group" aria-roledescription="slide" aria-label="1 of 6: Assistant">
+            <div class="car-text">
+              <h3>Assistant</h3>
+              <p>A support assistant on a language model, drawn almost entirely with <code>logos</code> marks.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/assistant/assistant.squinch"><span class="lb-source-badge">Source</span>examples/assistant/assistant.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open Assistant larger"><img src="/lookbook/examples/assistant.assistant.dark.svg" width="1312" height="1016" loading="lazy" alt="Assistant, the assistant view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>A support assistant on a language model, drawn almost entirely with <code>logos</code> marks.</p>
+              <p>A question comes in through the chat app, and the agent does two things with it. It retrieves the passages that answer it, and it asks the gateway for a completion: Claude, hosted, for the hard ones, and a Llama model on the company's own GPUs for the rest. The help centre is re-embedded whenever an article changes. Every conversation is scored offline, a person reviews the low scores, and the scored set trains the self-hosted model overnight.</p>
+              <p><code>sys/api</code> and <code>sys/worker</code> fill in what no vendor draws. The view colours one tag, <code>#conversation</code>, and the legend says what it means: where conversations are kept once the answer is sent.</p>
+            </template>
+          </div>
+          <div class="car-slide" id="ex-payments" data-case="ex-payments" data-title="Payments" data-file="examples/payments/payments.squinch" role="group" aria-roledescription="slide" aria-label="2 of 6: Payments">
+            <div class="car-text">
+              <h3>Payments</h3>
+              <p>Card payments across three clouds, drawn with every icon pack in one picture: Cloudflare and Stripe from <code>logos</code>, a Kubernetes ingress and deployment from <code>k8s</code>, the payment service on GKE from <code>gcp</code>, compliance on Azure from <code>azure</code>, and settlement on AWS from <code>aws</code>.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/payments/payments.squinch"><span class="lb-source-badge">Source</span>examples/payments/payments.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open Payments larger"><img src="/lookbook/examples/payments.platform.dark.svg" width="1448" height="1048" loading="lazy" alt="Payments, the platform view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>Card payments across three clouds, drawn with every icon pack in one picture: Cloudflare and Stripe from <code>logos</code>, a Kubernetes ingress and deployment from <code>k8s</code>, the payment service on GKE from <code>gcp</code>, compliance on Azure from <code>azure</code>, and settlement on AWS from <code>aws</code>.</p>
+              <p>The money moves down the page: through Cloudflare and the cluster's ingress to the payment service, out to Stripe, and at close of day to settlement. The reporting goes out to the side, because everything that touches a card writes to the audit trail and takes its keys from Key Vault.</p>
+              <p>Left alone, those edges would leave each box by its bottom and tangle with the money below. <code>route … from east</code> sends each one out of the side it names, past whatever stands beside it and through the service's frame and the Google Cloud boundary. Authorize sends two edges out of its east side.</p>
+            </template>
+          </div>
+          <div class="car-slide" id="ex-microservices" data-case="ex-microservices" data-title="Microservices" data-file="examples/microservices/shop.squinch" role="group" aria-roledescription="slide" aria-label="3 of 6: Microservices">
+            <div class="car-text">
+              <h3>Microservices</h3>
+              <p>A storefront, an edge gateway and three services, built to show what zoom is for. Nothing about the model changes between these pictures; only the view does.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch"><span class="lb-source-badge">Source</span>examples/microservices/shop.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open Microservices larger"><img src="/lookbook/examples/microservices.full.dark.svg" width="1224" height="1070" loading="lazy" alt="Microservices, the full view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>A storefront, an edge gateway and three services, built to show what zoom is for. Nothing about the model changes between these pictures; only the view does.</p>
+            </template>
+          </div>
+          <div class="car-slide" id="ex-c4-model" data-case="ex-c4-model" data-title="C4 model" data-file="examples/c4-model/c4-model.squinch" role="group" aria-roledescription="slide" aria-label="4 of 6: C4 model">
+            <div class="car-text">
+              <h3>C4 model</h3>
+              <p>The Internet Banking System, the C4 model's own example, redrawn in Squinch: its System Context, Container and Dynamic diagrams, as three views of one model. The original example is used under CC BY 4.0.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/c4-model/c4-model.squinch"><span class="lb-source-badge">Source</span>examples/c4-model/c4-model.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open C4 model larger"><img src="/lookbook/examples/c4-model.containers.dark.svg" width="944" height="1149" loading="lazy" alt="C4 model, the containers view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>The Internet Banking System, the <a href="https://c4model.com/example">C4 model's own example</a>, redrawn in Squinch: its System Context, Container and Dynamic diagrams, as three views of one model. The original example is used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+            </template>
+          </div>
+          <div class="car-slide" id="ex-checkout" data-case="ex-checkout" data-title="Checkout" data-file="examples/checkout/checkout.squinch" role="group" aria-roledescription="slide" aria-label="5 of 6: Checkout">
+            <div class="car-text">
+              <h3>Checkout</h3>
+              <p>A checkout's round trip, drawn so that motion carries meaning. The order runs down a blue dotted spine from the shopper to the orders function.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/checkout/checkout.squinch"><span class="lb-source-badge">Source</span>examples/checkout/checkout.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open Checkout larger"><img src="/lookbook/examples/checkout.round-trip.dark.svg" width="760" height="696" loading="lazy" alt="Checkout, the round-trip view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>A checkout's round trip, drawn so that motion carries meaning. The order runs down a blue dotted spine from the shopper to the orders function. The <code>OrderPlaced</code> event fans out to three consumers at three cadences. The receipt and the tracking update ride long loops back to the shopper as comets.</p>
+              <p>Every edge moves at its own constant speed, from CSS keyframes alone, so the SVG needs no script. The system's own <code>layout</code> block sets its five ranks, and the view only asks for <code>density spacious</code>.</p>
+            </template>
+          </div>
+          <div class="car-slide" id="ex-products-api" data-case="ex-products-api" data-title="Products API" data-file="examples/products-api/products-api.squinch" role="group" aria-roledescription="slide" aria-label="6 of 6: Products API">
+            <div class="car-text">
+              <h3>Products API</h3>
+              <p>A products API on AWS, from the edge to its search index: a shopper reaches CloudFront, which forwards to a load balancer and a Fargate service inside a VPC. The service reads and writes a DynamoDB table and queries OpenSearch, and a Lambda on the table's stream keeps the index up to date.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/products-api/products-api.squinch"><span class="lb-source-badge">Source</span>examples/products-api/products-api.squinch</a>
+            </div>
+            <div class="car-well lb-open" role="button" tabindex="0" aria-label="Open Products API larger"><img src="/lookbook/examples/products-api.products.dark.svg" width="920" height="618" loading="lazy" alt="Products API, the products view, rendered by Squinch" /></div>
+            <template class="lb-notes">
+              <p>A products API on AWS, from the edge to its search index: a shopper reaches CloudFront, which forwards to a load balancer and a Fargate service inside a VPC. The service reads and writes a DynamoDB table and queries OpenSearch, and a Lambda on the table's stream keeps the index up to date.</p>
+              <p>It is the smallest project here that shows a <code>zone</code>: the VPC is drawn around the two nodes it <code>contains</code>. The legend names the two kinds of arrow, and <code>rows</code> sets the three ranks.</p>
+            </template>
+          </div>
+          </div>
+        </section>
+
+        <section id="showcase" class="sc-grid" aria-label="Showcase">
+        <article class="sc panel sc-wide" id="41-preview-card" data-case="41-preview-card" data-title="Preview Card" data-file="lookbook/cases/41-preview-card.squinch">
+          <div class="sc-text">
+            <div class="sc-head"><h3>Preview Card</h3></div>
+            <p>The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest.</p>
+            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/41-preview-card.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/41-preview-card.squinch</a>
+          </div>
+          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Preview Card larger"><img src="/lookbook/41-preview-card.landscape.dark.svg" width="1176" height="536" loading="lazy" alt="Preview Card, the landscape view, rendered by Squinch" /></div>
+          <template class="lb-notes">
+            <p>The detailed card. A domain is a system whose children are systems, and at landscape altitude its card can say what those are: <code>preview *</code> draws every card with the three children its <code>preview:</code> names as readable rows — icon, name, description — under the same head, with <code>+N more</code> on the shelf for the rest. Still a card: every wire lands on it, and a dive opens the whole domain. Orders and Customers name their three; Catalog leaves <code>preview:</code> off and gets the first three declared. The second view is the same model with the verb removed — the chips are the same three, at 16px.</p>
+          </template>
+        </article>
+        <article class="sc panel sc-wide" id="27-k8s" data-case="27-k8s" data-title="K8s" data-file="lookbook/cases/27-k8s.squinch">
+          <div class="sc-text">
+            <div class="sc-head"><h3>K8s</h3></div>
+            <p>The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here.</p>
+            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/27-k8s.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/27-k8s.squinch</a>
+          </div>
+          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open K8s larger"><img src="/lookbook/27-k8s.cluster.dark.svg" width="1120" height="862" loading="lazy" alt="K8s, rendered by Squinch" /></div>
+          <template class="lb-notes">
+            <p>The k8s pack: the official community icons, drawn full-colour like aws and azure. Canonical ids are kubectl's short names and the long forms alias to them; both spellings appear here. A namespace draws as a zone with <code>icon: k8s/ns</code>, and the two share a row with the cross-namespace call routed between them.</p>
+          </template>
+        </article>
+        <article class="sc panel sc-wide" id="ex-sequence" data-case="ex-sequence" data-title="Sequence" data-file="examples/microservices/shop.squinch">
+          <div class="sc-text">
+            <div class="sc-head"><h3>Sequence</h3><span class="sc-new">New</span></div>
+            <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
+            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch"><span class="lb-source-badge">Source</span>examples/microservices/shop.squinch</a>
+          </div>
+          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Sequence larger"><img src="/lookbook/examples/microservices.checkout-sequence.dark.svg" width="1401" height="712" loading="lazy" alt="Sequence, the checkout-sequence view, rendered by Squinch" /></div>
+          <template class="lb-notes">
+            <p>The Microservices example's checkout, drawn as a sequence diagram: who calls whom, in order, down the page. A view with <code>type sequence</code> draws the one <code>flow</code> it shows, and every step is a connection the model already declares, so the sequence can't drift from the architecture diagrams.</p>
+            <p>The legend names its two kinds of arrow, requests and events.</p>
+          </template>
+        </article>
+        <article class="sc panel sc-half" id="17-zones" data-case="17-zones" data-title="Zones" data-file="lookbook/cases/17-zones.squinch">
+          <div class="sc-text">
+            <div class="sc-head"><h3>Zones</h3></div>
+            <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
+            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/17-zones.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/17-zones.squinch</a>
+          </div>
+          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Zones larger"><img src="/lookbook/17-zones.landscape.dark.svg" width="496" height="660" loading="lazy" alt="Zones, rendered by Squinch" /></div>
+          <template class="lb-notes">
+            <p><code>zone</code> draws a deployment boundary — a cloud, a VPC, an on-premises site — around whatever sits inside it, cutting across the ownership structure, and zones nest. <code>detail:</code> adds a hard fact — a CIDR block, an account — as a mono segment on the chip.</p>
+          </template>
+        </article>
+        <article class="sc panel sc-half" id="18-flows" data-case="18-flows" data-title="Flows" data-file="lookbook/cases/18-flows.squinch">
+          <div class="sc-text">
+            <div class="sc-head"><h3>Flows</h3></div>
+            <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
+            <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/18-flows.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/18-flows.squinch</a>
+          </div>
+          <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Flows larger"><img src="/lookbook/18-flows.shop.dark.svg" width="440" height="688" loading="lazy" alt="Flows, rendered by Squinch" /></div>
+          <template class="lb-notes">
+            <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
+          </template>
+        </article>
+        </section>
+
+        <section id="highlights" class="md-all" aria-labelledby="highlights-h">
+          <div class="ft-intro">
+            <h2 id="highlights-h">Highlights</h2>
+            <p>The features people reach for first. Click one to see it large, with the notes on how it's written.</p>
+          </div>
+          <div class="md-grid">
+          <button class="md panel lb-open" type="button" id="08-landscape" data-case="08-landscape" data-title="Landscape" data-file="lookbook/cases/08-landscape.squinch">
+            <span class="md-well"><img src="/lookbook/08-landscape.landscape.dark.svg" width="1320" height="776" loading="lazy" alt="" /></span>
+            <span class="md-title">Landscape</span>
+            <span class="md-desc">The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</span>
+            <template class="lb-notes">
+              <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="29-edge-styles" data-case="29-edge-styles" data-title="Edge Styles" data-file="lookbook/cases/29-edge-styles.squinch">
+            <span class="md-well"><img src="/lookbook/29-edge-styles.styles.dark.svg" width="1392" height="514" loading="lazy" alt="" /></span>
+            <span class="md-title">Edge Styles</span>
+            <span class="md-desc">How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route.</span>
+            <template class="lb-notes">
+              <p>How an edge is drawn and how it moves: <code>style: solid | dashed | dotted</code> and <code>animate: flow | reverse | slow | fast | packets | pulse | comet</code>, one hub with each spoke showing one thing. Travelling dashes need a pattern, so a synchronous edge animates with <code>style: dotted</code>; <code>pulse</code> breathes on a solid line, and <code>comet</code> rides a dot along the route. How an edge travels between nodes is <code>lines</code>, case 25-edge-routing.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="44-relationships" data-case="44-relationships" data-title="Relationships" data-file="lookbook/cases/44-relationships.squinch">
+            <span class="md-well"><img src="/lookbook/44-relationships.schema.dark.svg" width="1008" height="630" loading="lazy" alt="" /></span>
+            <span class="md-title">Relationships</span>
+            <span class="md-desc">Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at.</span>
+            <template class="lb-notes">
+              <p>Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at. They draw as crow's-foot marks in place of the arrowhead, read from the table outward — a bar is one, a foot is many, and a second bar or a ring says whether there must be one. <code>one</code> and <code>many</code> leave optionality unstated; write the other four only when the schema or the request states it (the nullable <code>coupon_id</code> is why coupons gets <code>zero-or-one</code>; order_items states both of its ends only so that all six marks are on one page). Many-to-many is a direct <code>--</code> edge. The marks belong to the altitude where both tables are drawn: opened inside the system, the tables keep them, and the service's edge into <code>orders</code> is an ordinary arrow.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="46-backgrounds" data-case="46-backgrounds" data-title="Backgrounds" data-file="lookbook/cases/46-backgrounds.squinch">
+            <span class="md-well"><img src="/lookbook/46-backgrounds.opened.dark.svg" width="816" height="1064" loading="lazy" alt="" /></span>
+            <span class="md-title">Backgrounds</span>
+            <span class="md-desc">A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card.</span>
+            <template class="lb-notes">
+              <p>A background: one line at the top of the file, beside <code>theme</code>, picks one of the named set and draws it behind every view in place of the flat canvas. It never means anything and never changes a card. Cards stay opaque, an opened frame takes a tint the background shows through, and labels on a wire cut the wire instead of sitting on a plate. A view cannot set its own, so both views here stand on the same one.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="10-highlight-notes" data-case="10-highlight-notes" data-title="Highlight Notes" data-file="lookbook/cases/10-highlight-notes.squinch">
+            <span class="md-well"><img src="/lookbook/10-highlight-notes.pci.dark.svg" width="488" height="613" loading="lazy" alt="" /></span>
+            <span class="md-title">Highlight Notes</span>
+            <span class="md-desc">Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram.</span>
+            <template class="lb-notes">
+              <p>Annotation. <code>highlight</code> picks out everything carrying a tag and dims the rest, and <code>note</code> pins explanatory text to a node, a connection, or a corner of the diagram. Tag a connection itself and that wire lights up even when the things it joins stay dim.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="43-fields" data-case="43-fields" data-title="Fields" data-file="lookbook/cases/43-fields.squinch">
+            <span class="md-well"><img src="/lookbook/43-fields.overview.dark.svg" width="880" height="980" loading="lazy" alt="" /></span>
+            <span class="md-title">Fields</span>
+            <span class="md-desc">A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption.</span>
+            <template class="lb-notes">
+              <p>A leaf's schema. A table, collection or topic carries its fields in a <code>fields { }</code> block — a name, a type written the way the store spells it (<code>numeric(10,2)</code>, <code>array&lt;map&lt;k, v&gt;&gt;</code>), then free words for keys and constraints, and a quoted caption. Fields draw where the table's container is open: every field in a view scoped to it, a compact list — six, or the ones the table's <code>preview:</code> picks, the rest counted — wherever it is expanded. A table inside a collapsed card changes nothing, and one at the top level, like the topic below, shows its fields when the view asks with <code>preview</code>. A caption sits on its row when it fits, and a wire lands on the table's head, never on a row; <code>ref</code> is text — the edge between two tables is the relationship, the ref names the column.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="07-nested-frames" data-case="07-nested-frames" data-title="Nested Frames" data-file="lookbook/cases/07-nested-frames.squinch">
+            <span class="md-well"><img src="/lookbook/07-nested-frames.platform.dark.svg" width="256" height="696" loading="lazy" alt="" /></span>
+            <span class="md-title">Nested Frames</span>
+            <span class="md-desc">Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</span>
+            <template class="lb-notes">
+              <p>Containers opened up inside a system with <code>expand</code>. Each level of nesting sits on a slightly different surface, so depth is visible without heavy borders.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="34-view-axes" data-case="34-view-axes" data-title="View Axes" data-file="lookbook/cases/34-view-axes.squinch">
+            <span class="md-well"><img src="/lookbook/34-view-axes.audit.dark.svg" width="352" height="510" loading="lazy" alt="" /></span>
+            <span class="md-title">View Axes</span>
+            <span class="md-desc">The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</span>
+            <template class="lb-notes">
+              <p>The view verbs beyond scope: <code>only #pci</code> keeps just the tagged slice, <code>detail</code> draws an outside caller at its real depth instead of as its system's card, and <code>context off</code> clears the muted periphery.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="16-legend-titleblock" data-case="16-legend-titleblock" data-title="Legend Titleblock" data-file="lookbook/cases/16-legend-titleblock.squinch">
+            <span class="md-well"><img src="/lookbook/16-legend-titleblock.pay.dark.svg" width="464" height="844" loading="lazy" alt="" /></span>
+            <span class="md-title">Legend Titleblock</span>
+            <span class="md-desc">Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing.</span>
+            <template class="lb-notes">
+              <p>Furniture. <code>legend { }</code> says what the marks mean, in the author's words — each view shows the entries it draws, so one block serves both; <code>titleblock</code> stamps the drawing. Four keys are drawn canonically — <code>subtitle</code> under the title, <code>version</code>, mono <code>commit</code> and a dimmed <code>date</code> in the meta chip — and every other key appends as its own chip segment.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="25-edge-routing" data-case="25-edge-routing" data-title="Edge Routing" data-file="lookbook/cases/25-edge-routing.squinch">
+            <span class="md-well"><img src="/lookbook/25-edge-routing.curved.dark.svg" width="568" height="414" loading="lazy" alt="" /></span>
+            <span class="md-title">Edge Routing</span>
+            <span class="md-desc">The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</span>
+            <template class="lb-notes">
+              <p>The <code>lines</code> setting, three ways over the same diagram: <code>orthogonal</code> turns square corners, <code>curved</code> rounds them off, and <code>straight</code> runs point to point. How an edge is drawn and moves is <code>style:</code> and <code>animate:</code>, case 29-edge-styles.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="21-logos" data-case="21-logos" data-title="Logos" data-file="lookbook/cases/21-logos.squinch">
+            <span class="md-well"><img src="/lookbook/21-logos.landscape.dark.svg" width="832" height="530" loading="lazy" alt="" /></span>
+            <span class="md-title">Logos</span>
+            <span class="md-desc">The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</span>
+            <template class="lb-notes">
+              <p>The <code>logos</code> pack: marks for the frameworks, databases and tools that make up the half of a stack your cloud provider did not build.</p>
+            </template>
+          </button>
+          <button class="md panel lb-open" type="button" id="31-full-detail" data-case="31-full-detail" data-title="Full Detail" data-file="lookbook/cases/31-full-detail.squinch">
+            <span class="md-well"><img src="/lookbook/31-full-detail.full.dark.svg" width="288" height="1072" loading="lazy" alt="" /></span>
+            <span class="md-title">Full Detail</span>
+            <span class="md-desc"><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</span>
+            <template class="lb-notes">
+              <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
+            </template>
+          </button>
+          </div>
+        </section>
+
+        <section id="features" class="ft-all" aria-labelledby="features-h">
+          <div class="ft-intro">
+            <h2 id="features-h">More features</h2>
+            <p>Everything else, one small card each, grouped by topic. Click a card to open it.</p>
+          </div>
+          <div class="ft-topic" id="t-icons">
+            <h3>Icons and colour <span class="c">6</span></h3>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="28-azure" data-case="28-azure" data-title="Azure" data-file="lookbook/cases/28-azure.squinch">
+              <span class="tile-well"><img src="/lookbook/28-azure.storefront.dark.svg" width="736" height="880" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Azure</span>
+              <span class="tile-hint">The azure pack: Microsoft's official Architecture Icons, drawn full-colour like aws and k8s.</span>
+              <template class="lb-notes">
+                <p>The azure pack: Microsoft's official Architecture Icons, drawn full-colour like aws and k8s. The short forms people type (<code>azure/vnet</code>, <code>azure/aks</code>, <code>azure/cosmos</code>) alias to Microsoft's longer names. A virtual network draws as a zone with <code>icon: azure/vnet</code>.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="29-google-cloud" data-case="29-google-cloud" data-title="Google Cloud" data-file="lookbook/cases/29-google-cloud.squinch">
+              <span class="tile-well"><img src="/lookbook/29-google-cloud.platform.dark.svg" width="1024" height="1000" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Google Cloud</span>
+              <span class="tile-hint">The gcp pack: Google's current (2025) product icons, drawn full-colour like aws and azure.</span>
+              <template class="lb-notes">
+                <p>The gcp pack: Google's current (2025) product icons, drawn full-colour like aws and azure. Nineteen core products carry their own four-colour mark (<code>gcp/cloud-run</code>, <code>gcp/gke</code>, <code>gcp/bigquery</code>, <code>gcp/spanner</code>); every other product draws as its category's two-colour glyph, by Google's design, and resolves by name (<code>gcp/pubsub</code>, <code>gcp/cloud-functions</code>, <code>gcp/memorystore</code>) — the label names the product, the icon says the category. A VPC draws as a zone with <code>icon: gcp/vpc</code>.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="19-glyphs" data-case="19-glyphs" data-title="Glyphs" data-file="lookbook/cases/19-glyphs.squinch">
+              <span class="tile-well"><img src="/lookbook/19-glyphs.sheet.dark.svg" width="1304" height="966" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Glyphs</span>
+              <span class="tile-hint">The <code>sys</code> icon set: generic marks for servers, storage, networking and plain shapes, for the parts of a stack no vendor draws.</span>
+              <template class="lb-notes">
+                <p>The <code>sys</code> icon set: generic marks for servers, storage, networking and plain shapes, for the parts of a stack no vendor draws. Each one is shown twice, as a small badge on a card and at full size. A sample rather than the whole set.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="30-badges" data-case="30-badges" data-title="Badges" data-file="lookbook/cases/30-badges.squinch">
+              <span class="tile-well"><img src="/lookbook/30-badges.lakehouse.dark.svg" width="848" height="826" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Badges</span>
+              <span class="tile-hint"><code>badge:</code> composites a vendor mark onto a node's icon plate, for platforms with no icon pack: a <code>sys/*</code> icon says what the thing is and a <code>logos/*</code> mark says whose it is.</span>
+              <template class="lb-notes">
+                <p><code>badge:</code> composites a vendor mark onto a node's icon plate, for platforms with no icon pack: a <code>sys/*</code> icon says what the thing is and a <code>logos/*</code> mark says whose it is. Here every Databricks-owned node carries the mark.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="33-card-shelf" data-case="33-card-shelf" data-title="Card Shelf" data-file="lookbook/cases/33-card-shelf.squinch">
+              <span class="tile-well"><img src="/lookbook/33-card-shelf.landscape.dark.svg" width="304" height="358" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Card Shelf</span>
+              <span class="tile-hint">The card shelf: <code>icon:</code> picks the card's own mark instead of the first child's, <code>domain:</code> stamps a chip on the shelf, and past three children the preview strip truncates to <code>+N</code>.</span>
+              <template class="lb-notes">
+                <p>The card shelf: <code>icon:</code> picks the card's own mark instead of the first child's, <code>domain:</code> stamps a chip on the shelf, and past three children the preview strip truncates to <code>+N</code>. The second card declares neither and shows the defaults.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="36-colors" data-case="36-colors" data-title="Colors" data-file="lookbook/cases/36-colors.squinch">
+              <span class="tile-well"><img src="/lookbook/36-colors.pay.dark.svg" width="368" height="750" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Colors</span>
+              <span class="tile-hint"><code>color:</code> — nine hue words (red, amber, green, teal, blue, violet, pink, gray, accent), never hex.</span>
+              <template class="lb-notes">
+                <p><code>color:</code> — nine hue words (red, amber, green, teal, blue, violet, pink, gray, accent), never hex. A leaf, person or system takes a spine down its left edge, an edge its stroke and head, a zone its outline. The <code>lens</code> view colours by tag instead — <code>color #money red</code> — which is how a colour comes to mean something: a legend can key a tag, never a bare hue.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-text">
+            <h3>Frames, labels and notes <span class="c">7</span></h3>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="13-descriptions" data-case="13-descriptions" data-title="Descriptions" data-file="lookbook/cases/13-descriptions.squinch">
+              <span class="tile-well"><img src="/lookbook/13-descriptions.landscape.dark.svg" width="384" height="358" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Descriptions</span>
+              <span class="tile-hint"><code>description:</code> is prose — a sentence about what a thing does.</span>
+              <template class="lb-notes">
+                <p><code>description:</code> is prose — a sentence about what a thing does. It shows as a system's tagline on its collapsed card, and draws inside a leaf only in a view that says <code>show descriptions</code>; a leaf's second line is <code>subtitle:</code>. The landscape shows the taglines; the scoped view shows the same leaves with their subtitles.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="32-coplanar-frames" data-case="32-coplanar-frames" data-title="Coplanar Frames" data-file="lookbook/cases/32-coplanar-frames.squinch">
+              <span class="tile-well"><img src="/lookbook/32-coplanar-frames.row.dark.svg" width="904" height="632" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Coplanar Frames</span>
+              <span class="tile-hint">Expanded systems side by side, with calls running between them.</span>
+              <template class="lb-notes">
+                <p>Expanded systems side by side, with calls running between them. Each call crosses the gutter between the frames and runs on to the card it names.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="12-lifted-aggregate" data-case="12-lifted-aggregate" data-title="Lifted Aggregate" data-file="lookbook/cases/12-lifted-aggregate.squinch">
+              <span class="tile-well"><img src="/lookbook/12-lifted-aggregate.landscape.dark.svg" width="352" height="330" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Lifted Aggregate</span>
+              <span class="tile-hint">Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing.</span>
+              <template class="lb-notes">
+                <p>Zoomed out, connections between the same two systems keep their labels: one line for each thing they say, and one line for those that say the same thing. Zoom in and each connection runs to the part it reaches.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="40-subtitles" data-case="40-subtitles" data-title="Subtitles" data-file="lookbook/cases/40-subtitles.squinch">
+              <span class="tile-well"><img src="/lookbook/40-subtitles.captions.dark.svg" width="464" height="556" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Subtitles</span>
+              <span class="tile-hint"><code>subtitle:</code> — a leaf's short second line, always drawn: what it runs on, who owns it, where it lives.</span>
+              <template class="lb-notes">
+                <p><code>subtitle:</code> — a leaf's short second line, always drawn: what it runs on, who owns it, where it lives. The check warns past 24 characters; longer detail belongs in <code>description:</code>.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="47-edge-labels" data-case="47-edge-labels" data-title="Edge Labels" data-file="lookbook/cases/47-edge-labels.squinch">
+              <span class="tile-well"><img src="/lookbook/47-edge-labels.labels.dark.svg" width="373" height="715" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Edge Labels</span>
+              <span class="tile-hint">Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip.</span>
+              <template class="lb-notes">
+                <p>Edge labels work like a leaf's name: the pill widens to fit, then the label takes a second line, broken where the two come out most even, and only past two lines is it cut, with the check warning and the whole label in a tooltip. <code>subtitle:</code> is the quieter line under it: what the call runs over, the C4 relationship's technology.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="45-about-and-notes" data-case="45-about-and-notes" data-title="About And Notes" data-file="lookbook/cases/45-about-and-notes.squinch">
+              <span class="tile-well"><img src="/lookbook/45-about-and-notes.checkout.dark.svg" width="768" height="673" loading="lazy" alt="" /></span>
+              <span class="tile-cap">About And Notes</span>
+              <span class="tile-hint">Prose on the page.</span>
+              <template class="lb-notes">
+                <p>Prose on the page. A view's <code>about</code> sets a paragraph or two under the title — what the view shows, what is about to change, where the runbook is — and the drawing moves down to make room. A note says something about one thing. Both take the same few kinds of formatting: a blank line between paragraphs, <code>- </code> bullets, <code>**bold**</code>, `<code> </code>code<code> </code><code> and </code><a href="https://…">text</a><code> links, written in a </code>&quot;&quot;&quot;` block string that spans lines. Prose is drawn whole: a note grows to fit what it says rather than stopping at a third line.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="23-note-anchors" data-case="23-note-anchors" data-title="Note Anchors" data-file="lookbook/cases/23-note-anchors.squinch">
+              <span class="tile-well"><img src="/lookbook/23-note-anchors.svc.dark.svg" width="504" height="532" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Note Anchors</span>
+              <span class="tile-hint">Every place a note can go: beside, above or below a node, attached to a connection, or pinned to one of the four corners of the diagram.</span>
+              <template class="lb-notes">
+                <p>Every place a note can go: beside, above or below a node, attached to a connection, or pinned to one of the four corners of the diagram.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-layout">
+            <h3>Layout control <span class="c">7</span></h3>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="04-deep-chain" data-case="04-deep-chain" data-title="Deep Chain" data-file="lookbook/cases/04-deep-chain.squinch">
+              <span class="tile-well"><img src="/lookbook/04-deep-chain.pipe.dark.svg" width="1076" height="128" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Deep Chain</span>
+              <span class="tile-hint">A pipeline read left to right.</span>
+              <template class="lb-notes">
+                <p>A pipeline read left to right. Set <code>direction right</code> on a view and the stages run across the page instead of down it; the same source with no layout block reads top to bottom.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="38-container-direction" data-case="38-container-direction" data-title="Container Direction" data-file="lookbook/cases/38-container-direction.squinch">
+              <span class="tile-well"><img src="/lookbook/38-container-direction.load.dark.svg" width="904" height="526" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Container Direction</span>
+              <span class="tile-hint"><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down.</span>
+              <template class="lb-notes">
+                <p><code>direction right</code> in a system's layout block lays its interior out as a row wherever the system is opened, inside a view that still flows down. Edges crossing the frame enter and leave through its wall on the way to the stage they name.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="14-sidecar-routes" data-case="14-sidecar-routes" data-title="Sidecar Routes" data-file="lookbook/cases/14-sidecar-routes.squinch">
+              <span class="tile-well"><img src="/lookbook/14-sidecar-routes.app.dark.svg" width="648" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Sidecar Routes</span>
+              <span class="tile-hint"><code>place</code> puts one node beside another instead of below it — the shape you want for a cache, a stream processor or a dead-letter queue that belongs next to the thing it serves.</span>
+              <template class="lb-notes">
+                <p><code>place</code> puts one node beside another instead of below it — the shape you want for a cache, a stream processor or a dead-letter queue that belongs next to the thing it serves.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="20-align-hops" data-case="20-align-hops" data-title="Align Hops" data-file="lookbook/cases/20-align-hops.squinch">
+              <span class="tile-well"><img src="/lookbook/20-align-hops.s.dark.svg" width="528" height="370" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Align Hops</span>
+              <span class="tile-hint"><code>align</code> puts two nodes on exactly the same axis.</span>
+              <template class="lb-notes">
+                <p><code>align</code> puts two nodes on exactly the same axis. Left alone, a node stands under whatever it is wired to — here the record store would sit off to the right, under the one handler that writes to it; <code>align gw db</code> puts it on the gateway's axis instead, down the middle of the diagram.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="35-rows-cols" data-case="35-rows-cols" data-title="Rows Cols" data-file="lookbook/cases/35-rows-cols.squinch">
+              <span class="tile-well"><img src="/lookbook/35-rows-cols.quad.dark.svg" width="440" height="274" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Rows Cols</span>
+              <span class="tile-hint"><code>rows</code> pins ranks, <code>cols</code> pins the cross axis, and together they are the grid the language has no third construct for.</span>
+              <template class="lb-notes">
+                <p><code>rows</code> pins ranks, <code>cols</code> pins the cross axis, and together they are the grid the language has no third construct for. Here <code>rows [ingress hot] [store]</code> composed with <code>cols [ingress store] [hot]</code> is a 2×2 with one corner empty: without the <code>cols</code> line the store would stand centred under the pair. Rows are a statement about where things stand, not about which way every connection runs: in the second view a retry runs back up the pinned rows.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="39-wrap" data-case="39-wrap" data-title="Wrap" data-file="lookbook/cases/39-wrap.squinch">
+              <span class="tile-well"><img src="/lookbook/39-wrap.chain.dark.svg" width="1040" height="414" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Wrap</span>
+              <span class="tile-hint"><code>wrap N</code> folds a diagram to an aspect ratio: no row holds more than N.</span>
+              <template class="lb-notes">
+                <p><code>wrap N</code> folds a diagram to an aspect ratio: no row holds more than N. A single chain becomes a serpentine, and a source's fan-out folds into bands under it with the band-skipping edges drawn as one trunk. Any row wider than N folds — the third view is a tier of eight under two entry points — in the view and in every container it opens.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="15-densities" data-case="15-densities" data-title="Densities" data-file="lookbook/cases/15-densities.squinch">
+              <span class="tile-well"><img src="/lookbook/15-densities.comfortable.dark.svg" width="368" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Densities</span>
+              <span class="tile-hint">The same diagram at all three <code>density</code> settings, from compact to spacious.</span>
+              <template class="lb-notes">
+                <p>The same diagram at all three <code>density</code> settings, from compact to spacious. Density scales the gaps only — nodes, icons and type stay the same size, so a compact render fits more on the page without shrinking anything you have to read.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-edges">
+            <h3>Connections <span class="c">4</span></h3>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="24-arrow-kinds" data-case="24-arrow-kinds" data-title="Arrow Kinds" data-file="lookbook/cases/24-arrow-kinds.squinch">
+              <span class="tile-well"><img src="/lookbook/24-arrow-kinds.mesh.dark.svg" width="760" height="328" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Arrow Kinds</span>
+              <span class="tile-hint">The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</span>
+              <template class="lb-notes">
+                <p>The four kinds of connection — one-way, two-way, asynchronous, and undirected — and how each one is drawn.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="11-async-mesh" data-case="11-async-mesh" data-title="Async Mesh" data-file="lookbook/cases/11-async-mesh.squinch">
+              <span class="tile-well"><img src="/lookbook/11-async-mesh.events.dark.svg" width="952" height="386" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Async Mesh</span>
+              <span class="tile-hint">Asynchronous connections, written <code>~&gt;</code>.</span>
+              <template class="lb-notes">
+                <p>Asynchronous connections, written <code>~&gt;</code>. They draw dashed and drift slowly towards their target, so an event-driven estate reads differently at a glance from a request-and-response one.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="26-route-label" data-case="26-route-label" data-title="Route Label" data-file="lookbook/cases/26-route-label.squinch">
+              <span class="tile-well"><img src="/lookbook/26-route-label.api.dark.svg" width="400" height="414" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Route Label</span>
+              <span class="tile-hint"><code>route</code> controls which side of a node a connection leaves and enters by.</span>
+              <template class="lb-notes">
+                <p><code>route</code> controls which side of a node a connection leaves and enters by. When two connections join the same pair of nodes, naming one of their labels picks the one you mean.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="22-channel" data-case="22-channel" data-title="Channel" data-file="lookbook/cases/22-channel.squinch">
+              <span class="tile-well"><img src="/lookbook/22-channel.bussed.dark.svg" width="528" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Channel</span>
+              <span class="tile-hint"><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines.</span>
+              <template class="lb-notes">
+                <p><code>channel</code> merges several connections into one trunk where they all arrive at the same place, so a shared store is approached once instead of by a fan of near-parallel lines. The connections are still declared individually.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+          <div class="ft-topic" id="t-shapes">
+            <h3>Common shapes <span class="c">7</span></h3>
+            <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="01-minimal" data-case="01-minimal" data-title="Minimal" data-file="lookbook/cases/01-minimal.squinch">
+              <span class="tile-well"><img src="/lookbook/01-minimal.tiny.dark.svg" width="224" height="248" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Minimal</span>
+              <span class="tile-hint">The smallest useful diagram: one system, a few components, and the connections between them.</span>
+              <template class="lb-notes">
+                <p>The smallest useful diagram: one system, a few components, and the connections between them. Everything else here builds on this shape.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="02-fan-out" data-case="02-fan-out" data-title="Fan Out" data-file="lookbook/cases/02-fan-out.squinch">
+              <span class="tile-well"><img src="/lookbook/02-fan-out.fan.dark.svg" width="952" height="248" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Fan Out</span>
+              <span class="tile-hint">One entry point feeding many handlers, written as one edge with a list of targets.</span>
+              <template class="lb-notes">
+                <p>One entry point feeding many handlers, written as one edge with a list of targets. Connections spread evenly along the edge of a node rather than stacking at a single point, so the fan stays readable.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="03-fan-in" data-case="03-fan-in" data-title="Fan In" data-file="lookbook/cases/03-fan-in.squinch">
+              <span class="tile-well"><img src="/lookbook/03-fan-in.fanin.dark.svg" width="984" height="248" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Fan In</span>
+              <span class="tile-hint">The reverse shape: many producers all feeding one destination, written as separate edges.</span>
+              <template class="lb-notes">
+                <p>The reverse shape: many producers all feeding one destination, written as separate edges. This is what several of them arriving at the same point looks like.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="05-long-labels" data-case="05-long-labels" data-title="Long Labels" data-file="lookbook/cases/05-long-labels.squinch">
+              <span class="tile-well"><img src="/lookbook/05-long-labels.verbose.dark.svg" width="384" height="368" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Long Labels</span>
+              <span class="tile-hint">What happens when the names are long.</span>
+              <template class="lb-notes">
+                <p>What happens when the names are long. Labels wrap, then trim with the full text kept for hover, and the small pills on connections step aside rather than overlapping each other.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="06-dense-mesh" data-case="06-dense-mesh" data-title="Dense Mesh" data-file="lookbook/cases/06-dense-mesh.squinch">
+              <span class="tile-well"><img src="/lookbook/06-dense-mesh.mesh.dark.svg" width="888" height="588" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Dense Mesh</span>
+              <span class="tile-hint">Ten services that all talk to each other.</span>
+              <template class="lb-notes">
+                <p>Ten services that all talk to each other. Where wires have to cross, the crossing takes a small break so it can never be mistaken for a junction.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="09-coplanar-row" data-case="09-coplanar-row" data-title="Coplanar Row" data-file="lookbook/cases/09-coplanar-row.squinch">
+              <span class="tile-well"><img src="/lookbook/09-coplanar-row.row.dark.svg" width="1080" height="180" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Coplanar Row</span>
+              <span class="tile-hint">Connections between things on the same row.</span>
+              <template class="lb-notes">
+                <p>Connections between things on the same row. Neighbours join straight across; ones that reach past a node drop into a lane underneath so they never run through anything; and two neighbours that talk both ways take two lanes on the faces they share, one wire above the other, rather than one line with both arrowheads on it.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="42-mutual-pair" data-case="42-mutual-pair" data-title="Mutual Pair" data-file="lookbook/cases/42-mutual-pair.squinch">
+              <span class="tile-well"><img src="/lookbook/42-mutual-pair.landscape.dark.svg" width="768" height="754" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Mutual Pair</span>
+              <span class="tile-hint">A bus that one area both publishes to and consumes from — <code>catalog -&gt; bus</code> and <code>bus ~&gt; catalog</code> are a mutual pair, with no <code>rows</code> anywhere.</span>
+              <template class="lb-notes">
+                <p>A bus that one area both publishes to and consumes from — <code>catalog -&gt; bus</code> and <code>bus ~&gt; catalog</code> are a mutual pair, with no <code>rows</code> anywhere. The pair stands on two ranks, in the direction of the edge declared first: one wire runs down, the other back up, each with its own label clear of the other.</p>
+              </template>
+            </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- One dialog for every card, filled from the card that was pressed.
+         Native <dialog>, so Esc closes it; so do the button and the backdrop. -->
+    <dialog class="lb-pop" aria-labelledby="lb-pop-h">
+      <div class="pop-head">
+        <h3 id="lb-pop-h"></h3>
+        <a class="lb-src" href="#"><span class="lb-source-badge">Source</span><span class="pop-file"></span></a>
+        <button class="pop-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="pop-well"><img alt="" /></div>
+      <div class="pop-desc"></div>
+    </dialog>
+
+    <footer class="site-foot">
+      <span class="foot-meta"><!--foot-meta--><span aria-hidden="true">·</span><span>icon artwork under its packs' own terms</span></span>
+      <a class="btn-grad" href="/playground/">Try it in the playground</a>
+    </footer>
+
+    <script>
+      {
+        // The pop-up: every .lb-open sits in (or is) a [data-case] card, which
+        // carries the title, the source path and the notes; the picture is the
+        // card's own <img>.
+        const box = document.querySelector(".lb-pop");
+        const open = (card) => {
+          const pic = card.querySelector("img");
+          box.querySelector("h3").textContent = card.dataset.title;
+          box.querySelector(".pop-file").textContent = card.dataset.file;
+          box.querySelector(".lb-src").href = "https://github.com/jquatier/squinch/blob/main/" + card.dataset.file;
+          const big = box.querySelector(".pop-well img");
+          big.src = pic.currentSrc || pic.src;
+          big.alt = card.dataset.title + ", rendered by Squinch";
+          box.querySelector(".pop-desc").replaceChildren(card.querySelector("template.lb-notes").content.cloneNode(true));
+          if (!box.open) box.showModal();
+        };
+        for (const el of document.querySelectorAll(".lb-open")) {
+          const card = el.closest("[data-case]");
+          el.addEventListener("click", () => open(card));
+          if (el.tagName !== "BUTTON")
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(card); }
+            });
+        }
+        box.querySelector(".pop-x").addEventListener("click", () => box.close());
+        box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+        // The landing's teaser links straight to a card: a small or medium
+        // card opens on arrival, since its card alone is too small to read.
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target && target.matches("button.lb-open")) open(target);
+
+        // The carousel: a scroll-snapping track, so swiping works on its own;
+        // the pills, arrows and counter follow whichever slide is in view.
+        const track = document.querySelector(".car-track");
+        const slides = [...track.children];
+        const pills = [...document.querySelectorAll(".car-pill")];
+        const count = document.querySelector(".car-count b");
+        let cur = 0;
+        const mark = () => {
+          pills.forEach((p, k) => p.classList.toggle("on", k === cur));
+          count.textContent = cur + 1;
+        };
+        const go = (k) => {
+          cur = (k + slides.length) % slides.length;
+          track.scrollTo({ left: slides[cur].offsetLeft - track.offsetLeft, behavior: "smooth" });
+          mark();
+        };
+        track.addEventListener("scroll", () => {
+          const k = Math.round(track.scrollLeft / track.clientWidth);
+          if (k !== cur) { cur = k; mark(); }
+        }, { passive: true });
+        for (const b of document.querySelectorAll("[data-step]")) b.addEventListener("click", () => go(cur + +b.dataset.step));
+        for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", () => go(+b.dataset.go));
+      }
+    </script>
+    <!--rail-spy-->
+  </body>
+</html>

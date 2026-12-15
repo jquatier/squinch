@@ -336,7 +336,20 @@ view v { scope s }`;
     const r = await render(doc(), { theme: "light", view: "v" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
     // the traveller: a circle with an offset-path and a per-edge duration
-    expect(r.svg).toMatch(/<circle r="3\.5" fill="[^"]+" opacity="0" style="offset-path:path\('M [^']+'\);animation:sq-comet [\d.]+s linear infinite"\/>/);
+    expect(r.svg).toMatch(/<circle r="3\.2" fill="[^"]+" opacity="0" style="offset-path:path\('M [^']+'\);animation:sq-comet [\d.]+s linear infinite"\/>/);
+    // a tapering tail: ten stacked dashes on the same road, the longest the
+    // thinnest, each ending under the head (one shared keyframe, per-edge length)
+    const tail = [...r.svg!.matchAll(/<path d="M [^"]+" fill="none" stroke="[^"]+" stroke-width="([\d.]+)" stroke-opacity="0.1" stroke-linecap="round" pathLength="1000" stroke-dasharray="0 ([\d.]+) ([\d.]+) 3000" opacity="0" style="animation:sq-tail [\d.]+s linear infinite"\/>/g)];
+    expect(tail.length).toBe(10);
+    const widths = tail.map((m) => Number(m[1])), lens = tail.map((m) => Number(m[3]));
+    expect(widths).toEqual([...widths].sort((a, b) => a - b));
+    expect(lens).toEqual([...lens].sort((a, b) => b - a));
+    for (const m of tail) expect(Number(m[2]) + Number(m[3])).toBeCloseTo(2000, 1);
+    // drawn before the head, so the head sits on top
+    expect(r.svg!.indexOf("sq-tail")).toBeLessThan(r.svg!.indexOf("animation:sq-comet"));
+    // it lands: a ring at the end of the route, on the comet's own cycle
+    const dur = /animation:sq-comet ([\d.]+)s linear infinite"/.exec(r.svg!)![1];
+    expect(r.svg).toMatch(new RegExp(`<circle cx="[\\d.]+" cy="[\\d.]+" r="6" fill="none" stroke="[^"]+" stroke-width="1.5" opacity="0" style="transform-box:fill-box;transform-origin:center;animation:sq-land ${dur.replace(".", "\\.")}s linear infinite"/>`));
     // ...and the wire itself carries no animation class
     expect(r.svg).not.toContain(`class="sq-flow"`);
     expect(validateSVG(r.svg!).ok).toBe(true);
@@ -357,6 +370,10 @@ view v { scope s }`;
     const blocks = [...r.svg!.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
     const owner = blocks.filter((b) => b.includes("@keyframes sq-comet"));
     expect(owner.length).toBe(1);
+    // the streak's and the landing ring's keyframes sit behind the same gate
+    expect(owner[0]).toContain("@keyframes sq-tail");
+    expect(owner[0]).toContain("@keyframes sq-land");
+    expect(blocks.filter((b) => b.includes("@keyframes sq-land")).length).toBe(1);
     expect(owner[0].trimStart().startsWith("@media (prefers-reduced-motion: no-preference)")).toBe(true);
     // opacity is a presentation attribute, never CSS: resvg ignores CSS, so a
     // PNG export must not get a dot parked at the path origin.
@@ -373,6 +390,18 @@ view v { scope s }`;
     expect(path.split("M").length - 1).toBe(1);
   });
 
+  it("paces by the root of the route's length, so short and long comets look alike", async () => {
+    // Constant px/s made a short hop a blink beside a long loop. The trip time
+    // grows with sqrt(length) instead: a 4x longer route takes 2x as long.
+    const r = await render(doc(), { theme: "light", view: "v" });
+    const secs = Number(/animation:sq-comet ([\d.]+)s/.exec(r.svg!)![1]);
+    const road = /offset-path:path\('([^']+)'\)/.exec(r.svg!)![1];
+    const pts = [...road.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
+    // a straight hop here, so the road's first and last points give its length
+    const len = Math.hypot(pts.at(-1)!.x - pts[0].x, pts.at(-1)!.y - pts[0].y);
+    expect(secs * 0.72).toBeCloseTo(2 * Math.sqrt(len / 300), 1);
+  });
+
   it("keeps the duration byte-identical across platforms", async () => {
     // The duration is float maths that ends up as a *string* in the SVG, and CI
     // byte-compares that string on macOS, Linux and Windows. sqrt is exactly
@@ -380,8 +409,10 @@ view v { scope s }`;
     // stops a long mantissa from ever reaching the output. Assert the shape,
     // not just the value: no exponent, no runaway decimals.
     const r = await render(doc(), { theme: "light", view: "v" });
-    const secs = [...r.svg!.matchAll(/animation:sq-comet ([^ ]+)s/g)].map((m) => m[1]);
-    expect(secs.length).toBe(1);
+    const secs = [...r.svg!.matchAll(/animation:sq-(?:comet|tail|land) ([^ ]+)s/g)].map((m) => m[1]);
+    // head, ten streak layers and the landing ring all share one cycle
+    expect(secs.length).toBe(12);
+    expect(new Set(secs).size).toBe(1);
     for (const v of secs) {
       expect(v).toMatch(/^\d+(\.\d{1,2})?$/);
       expect(Number(v)).toBeGreaterThanOrEqual(0.4);

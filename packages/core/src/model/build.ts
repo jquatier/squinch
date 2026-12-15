@@ -46,6 +46,10 @@ import { ZONE_KINDS, HUES, EDGE_STYLES, EDGE_ANIMATE, EDGE_MARKS, MARKS_ONE, PRE
 import type { EdgeMark, LegendEntry, LegendKey } from "./types.js";
 
 import { resolveView } from "../view/resolve.js";
+import {
+  C4_LEVELS, DEFAULT_VIEW_TYPE, VIEW_TYPES, VIEW_TYPE_SPECS, draws, hasAltitude, isViewType,
+  type ViewStatement, type ViewType,
+} from "../view/types.js";
 
 export interface ProjectFile {
   name: string;
@@ -1650,10 +1654,15 @@ export function buildProject(input: ProjectFile[]): BuildResult {
   // of its own). Said here, once, on the edge's own line: it used to be said
   // by every view at the view's line, including views that never showed the
   // node. A table says it on the row instead — `ref` is the self-reference.
+  // A drawing that does draw one (a sequence draws a step to itself as a
+  // loop on its lifeline) silences it: the edge is only reported when no
+  // such view shows a flow that walks it. Views are read below, so the
+  // reports wait for them.
+  const selfEdges: { node: string; d: Diagnostic }[] = [];
   for (const e of model.edges) {
     if (e.from !== e.to) continue;
     const id = e.from.split(".").pop()!;
-    diagnostics.push({
+    selfEdges.push({ node: e.from, d: {
       severity: "warning",
       message: `\`${e.from}\` connects to itself — a self-edge is not drawn`,
       fix: model.nodes.get(e.from)?.fields?.length
@@ -1661,7 +1670,7 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         : `say it on the node instead: a \`note right-of ${e.from} "${e.label ?? "…"}"\`, `
           + `or fold it into the label`,
       loc: e.loc, file: e.file,
-    });
+    } });
   }
 
   // A label that outgrows its widest box is cut, and the picture alone no longer
@@ -1799,7 +1808,13 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     };
     const steps: SFlow["steps"] = [];
     for (const chain of bodyNode.getChildren("FlowChain")) {
-      const paths = chain.getChildren("Path").map((p) => resolveFlowPath(ctx.text(p), p));
+      // In order: a string labels the hop that ends at the path before it.
+      const paths: (string | undefined)[] = [];
+      const labels: (string | undefined)[] = [];
+      for (let c = chain.firstChild; c; c = c.nextSibling) {
+        if (c.name === "Path") { paths.push(resolveFlowPath(ctx.text(c), c)); labels.push(undefined); }
+        else if (c.name === "String") labels[labels.length - 1] = ctx.str(c);
+      }
       for (let i = 0; i < paths.length - 1; i++) {
         const from = paths[i], to = paths[i + 1];
         if (!from || !to) continue;
@@ -1813,7 +1828,8 @@ export function buildProject(input: ProjectFile[]): BuildResult {
             `flows number existing edges — declare \`${from} -> ${to}\` first`);
           continue;
         }
-        steps.push({ from, to });
+        const label = labels[i + 1];
+        steps.push(label === undefined ? { from, to } : { from, to, label });
       }
     }
     if (steps.length === 0)
@@ -1951,6 +1967,152 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     });
   }
 
+  /**
+   * A view's `type` — which drawing it is (SPEC §5 View types). A statement,
+   * like `theme dark`: a view body is a list of statements and takes no
+   * `key: value` line at all. The attribute form still parses, so that it can
+   * be refused with the statement written out — the colon is the one thing
+   * between an author and a working line, and a bare syntax error would not
+   * say so.
+   */
+  const VIEW_STATEMENT_WORDS = [
+    "type", "title", "about", "theme", "titleblock", "legend", "scope", "only", "include", "exclude",
+    "detail", "expand", "preview", "context", "highlight", "color", "show", "note", "layout",
+  ];
+  /** The words a view's `layout { }` takes: a colon line with one of these
+   *  belongs inside the block, and the fix says so. */
+  const VIEW_LAYOUT_WORDS = ["direction", "density", "lines", "rows", "cols", "place", "align", "route", "channel", "wrap"];
+  const readViewType = (ctx: Ctx, body: SyntaxNode, view: SView) => {
+    let typeAt: SyntaxNode | undefined;
+    for (const t of body.getChildren("TypeStmt")) {
+      const valueNode = t.getChild("Ident") ?? t.getChild("String");
+      if (!valueNode) continue; // half-typed: `type` with no word yet
+      const value = ctx.text(valueNode);
+      // Two answers to which drawing this is: refused, as two `show flow`
+      // lines are, rather than letting the second win silently.
+      if (typeAt) {
+        error(ctx, t, "`type` appears twice in this view", "keep one `type` line");
+        continue;
+      }
+      typeAt = t;
+      if (isViewType(value)) { view.type = value; view.typeLoc = ctx.loc(t); continue; }
+      const bare = value.replace(/^"(.*)"$/, "$1");
+      if (bare !== value && isViewType(bare)) {
+        error(ctx, t, `\`type ${value}\` — a view type is a word, not a string`, `drop the quotes: \`type ${bare}\``);
+        continue;
+      }
+      const level = C4_LEVELS.get(value.toLowerCase().replace(/[-_ ]/g, ""));
+      if (level) {
+        error(ctx, t, `\`type ${value}\` names a C4 level, and a view's type is a drawing`, level);
+        continue;
+      }
+      // An error, not a warning: a misspelt type that only warned would still
+      // render — as a different drawing.
+      const sug = suggest(value, [...VIEW_TYPES]);
+      error(ctx, t, `unknown view type \`${value}\``,
+        sug ? `did you mean \`${sug}\`?` : `one of: ${VIEW_TYPES.map((t) => `\`${t}\` — ${VIEW_TYPE_SPECS[t].summary}`).join("; ")}`);
+    }
+    // `key: value` in a view body. Every key is refused; the fix writes the
+    // statement, names the layout block for a layout word, or says what the
+    // one key an agent reaches for (`description:`) is called here.
+    for (const a of body.getChildren("Attr")) {
+      const keyNode = a.getChild("Ident");
+      const valueNode = a.getChild("Value");
+      if (!keyNode || !valueNode) continue; // half-typed: `title:` with no value yet
+      const key = ctx.text(keyNode);
+      const value = ctx.text(valueNode);
+      const sug = suggest(key, VIEW_STATEMENT_WORDS);
+      error(ctx, a, `\`${key}:\` — a view's settings are statements, not attributes`,
+        VIEW_STATEMENT_WORDS.includes(key) ? `drop the colon: \`${key} ${value}\``
+          : VIEW_LAYOUT_WORDS.includes(key) ? `drop the colon and put it in the view's layout block: \`layout { ${key} ${value} }\``
+            : key === "description" ? `a view's prose is \`about\`: \`about ${value}\``
+              : sug ? `did you mean \`${sug} ${value}\`?`
+                : `which drawing a view is is \`type ${VIEW_TYPES.join(" | ")}\`; everything else it says is a statement — \`title\`, \`scope\`, \`show flow\`, …`);
+    }
+  };
+
+  /** The words a view statement node was written with, for the warnings
+   *  that name it. */
+  const STATEMENT_OF: Record<string, ViewStatement> = {
+    TitleStmt: "title", AboutStmt: "about", ThemeStmt: "theme", TitleBlockStmt: "titleblock",
+    LegendStmt: "legend", ScopeStmt: "scope", OnlyStmt: "only", IncludeStmt: "include",
+    ExcludeStmt: "exclude", DetailStmt: "detail", ExpandStmt: "expand", PreviewStmt: "preview",
+    ContextStmt: "context", HighlightStmt: "highlight", ColorStmt: "color", NoteStmt: "note",
+    LayoutBlock: "layout",
+  };
+
+  /**
+   * What a view's type asks of it (view/types.ts): the flow it needs, and a
+   * warning on every statement it does not draw — each would otherwise be a
+   * line that does nothing, which the check never allows (SPEC §12).
+   */
+  const checkViewType = (ctx: Ctx, body: SyntaxNode, view: SView) => {
+    const type: ViewType = view.type;
+    const spec = VIEW_TYPE_SPECS[type];
+    if (spec.flow === "one" && view.showFlow === undefined) {
+      const flows = model.flows.map((f) => f.id);
+      // A `show flow` that failed to resolve has already said why; a second
+      // error here would only repeat it.
+      const tried = body.getChildren("ShowStmt").some((s) => s.getChild("flow"));
+      if (!tried)
+        error(ctx, view.typeLoc ?? view.loc,
+          `a ${type} view draws one flow, and \`${view.name}\` shows none`,
+          flows.length === 1
+            ? `add \`show flow ${flows[0]}\``
+            : flows.length
+              ? `add \`show flow <id>\` — one of: ${flows.join(", ")}`
+              : "declare the flow at the top level, `flow checkout { customer -> web -> api }`, then add `show flow checkout`");
+    }
+    // A drawing that *is* its flow has nothing to draw when the flow is empty.
+    // Elsewhere an empty flow only warns (at the flow); here it is the view
+    // that cannot be drawn, so the view says so, at its `show flow`.
+    if (spec.flow === "one" && view.showFlow !== undefined) {
+      const f = model.flows.find((x) => x.id === view.showFlow);
+      if (f && f.steps.length === 0) {
+        const show = body.getChildren("ShowStmt").find((st) => st.getChild("flow"));
+        error(ctx, show ?? view.loc, `flow \`${f.id}\` has no steps, so a ${type} view has nothing to draw`,
+          `give the flow its steps, \`flow ${f.id} { a -> b }\`, or show another flow`);
+      }
+    }
+    if (!spec.altitude) {
+      // `view orders { … }` is how an author customizes the container's own
+      // view, the one a reader zooms into. A drawing with no altitude under
+      // that name would leave two views called `orders`, one unreachable.
+      if (model.containers.has(view.name))
+        error(ctx, view.loc, `a ${type} view can't take the name \`${view.name}\` — it is the container's own view`,
+          `name it for what it shows, \`${view.name}-${type}\` say; \`view ${view.name}\` is the drawing a reader zooms into`);
+      // Neither a zoom target nor an altitude: a `scope` line was warned
+      // about (or will be, below), and must not reach navigation.
+      view.scope = undefined;
+    }
+    if (spec.draws === "all") return;
+    for (const stmt of childrenOf(body)) {
+      const word: ViewStatement | undefined = stmt.name === "ShowStmt"
+        ? (stmt.getChild("flow") ? "show flow" : "show descriptions")
+        : STATEMENT_OF[stmt.name];
+      if (!word || draws(type, word)) continue;
+      warn(ctx, stmt, `\`${word}\` has no effect in a ${type} view`,
+        spec.skip?.[word] ?? `remove the line, or drop \`type ${type}\``);
+    }
+    // What was warned about is also not part of what the view shows: cleared,
+    // so nothing downstream (the diff, the legend check) counts a line that
+    // draws nothing as if it did.
+    if (!draws(type, "only")) view.only = [];
+    if (!draws(type, "include")) { view.include = []; view.includeStar = false; }
+    if (!draws(type, "exclude")) view.exclude = [];
+    if (!draws(type, "detail")) view.detail = [];
+    if (!draws(type, "expand")) { view.expand = []; view.expandStar = false; }
+    if (!draws(type, "preview")) { view.preview = []; view.previewStar = false; }
+    if (!draws(type, "highlight")) view.highlight = [];
+    if (!draws(type, "color")) view.colors = [];
+    if (!draws(type, "note")) view.notes = [];
+  };
+  const childrenOf = (node: SyntaxNode): SyntaxNode[] => {
+    const out: SyntaxNode[] = [];
+    for (let c = node.firstChild; c; c = c.nextSibling) out.push(c);
+    return out;
+  };
+
   for (const { node: v, ctx } of rawViews) {
     const nameNode = v.getChild("Path");
     const bodyNode = v.getChild("ViewBody");
@@ -1958,13 +2120,14 @@ export function buildProject(input: ProjectFile[]): BuildResult {
     const name = ctx.text(nameNode);
     const body = bodyNode;
     const view: SView = {
-      name,
+      name, type: DEFAULT_VIEW_TYPE,
       only: [], include: [], includeStar: false, exclude: [], expand: [], expandStar: false,
       preview: [], previewStar: false, detail: [],
       context: "auto", highlight: [], colors: [], legend: null, notes: [],
       layout: { place: [], routes: [], align: [], channels: [] },
       loc: ctx.loc(v), file: ctx.name,
     };
+    readViewType(ctx, body, view);
     // These three took their operand with a `!`, and every one of them threw a
     // raw `Cannot read properties of null` — exit 2, no location, no fix — the
     // moment the operand was missing or the wrong shape. That is any keystroke
@@ -1993,7 +2156,10 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         view.scope = parent || undefined;
       }
     }
-    else if (model.containers.has(name)) view.scope = name; // auto: view <container>
+    // auto: `view <container>` customizes that container's own view — an
+    // architecture drawing. A view of another type named like a container is
+    // just a name: it must not stand in for the container's zoom target.
+    else if (model.containers.has(name) && hasAltitude(view.type)) view.scope = name;
     const title = body.getChildren("TitleStmt")[0];
     const titleStr = title?.getChild("String");
     if (title && !titleStr) error(ctx, title, "`title` needs a quoted string", 'title "My Diagram"');
@@ -2142,6 +2308,20 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         error(ctx, show, `unknown flow \`${flowId}\``,
           s ? `did you mean \`${s}\`?` : `declare it: flow ${flowId} { a -> b -> c }`);
         continue;
+      }
+      // One flow per view. A second line used to win silently, which drew a
+      // different numbering than half the source said. Where the drawing
+      // *is* its flow, there is nothing a second one could mean: an error.
+      // Elsewhere it warns and the last still wins, so a file that rendered
+      // before view types still renders.
+      if (view.showFlow !== undefined) {
+        if (VIEW_TYPE_SPECS[view.type].flow === "one") {
+          error(ctx, show, `\`show flow ${flowId}\` is the second flow in this view — a view shows one`,
+            `keep one \`show flow\` line, and draw \`${flowId}\` in a view of its own`);
+          continue;
+        }
+        warn(ctx, show, `\`show flow ${flowId}\` is the second flow in this view — a view shows one`,
+          `keep one \`show flow\` line — this one wins today — and draw the other in a view of its own`);
       }
       view.showFlow = flowId;
     }
@@ -2342,19 +2522,30 @@ export function buildProject(input: ProjectFile[]): BuildResult {
         loc: view.layout.wrap.loc, file: ctx.name,
       });
     hintAgreement(view.layout, ctx);
+    checkViewType(ctx, body, view);
     if (model.views.some((other) => other.name === view.name))
       error(ctx, view.loc, `duplicate view \`${view.name}\``,
         `\`render --view ${view.name}\` would pick one of them silently — rename or merge`);
     model.views.push(view);
   }
 
+  for (const { node, d } of selfEdges) {
+    const drawn = model.views.some((v) => {
+      if (!VIEW_TYPE_SPECS[v.type].selfEdges || !v.showFlow) return false;
+      const f = model.flows.find((x) => x.id === v.showFlow);
+      return !!f?.steps.some((st) => st.from === node && st.to === node);
+    });
+    if (!drawn) diagnostics.push(d);
+  }
+
   // SPEC §5: every container gets a default view, so zoom navigation always has
   // somewhere to land. Declaring `view <path>` explicitly customizes that view.
-  const scoped = new Set(model.views.map((v) => v.scope).filter(Boolean) as string[]);
+  const scoped = new Set(model.views.filter((v) => hasAltitude(v.type)).map((v) => v.scope).filter(Boolean) as string[]);
   for (const path of model.containers.keys()) {
     if (scoped.has(path)) continue;
     model.views.push({
       name: path,
+      type: DEFAULT_VIEW_TYPE,
       scope: path,
       auto: true,
       only: [], include: [], includeStar: false, exclude: [], expand: [], expandStar: false,

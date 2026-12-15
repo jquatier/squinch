@@ -3,6 +3,7 @@
 // be wrong lives here, where vitest can reach it without a running editor.
 import {
   buildProject, renderProject, allPackNames, backgroundList, iconIds, iconMeta, iconTitle, packExists, HUES, LEGEND_KEYS,
+  VIEW_TYPES, VIEW_TYPE_SPECS,
   type Diagnostic as CoreDiagnostic,
 } from "@squinch/core";
 
@@ -245,6 +246,25 @@ export function completionsAt(src: string, offset: number): Completion[] {
       .map((f) => ({ label: f.name, kind: "value" as const, detail: f.type ?? "field", insert: f.name.slice(pick[1].length) }));
   }
 
+  // 4c. a view's `type` — a closed list, each with what it draws
+  // (view/types.ts), so the choice is made from the editor, not the docs
+  const typeAt = /^\s*type\s+([a-z]*)$/.exec(line);
+  if (here === "view" && typeAt)
+    return VIEW_TYPES.filter((t) => t.startsWith(typeAt[1]))
+      .map((t) => ({ label: t, kind: "value" as const, detail: VIEW_TYPE_SPECS[t].summary, insert: t.slice(typeAt[1].length) }));
+
+  // 4d. `show flow |` names a declared flow — the one thing a sequence view
+  // cannot do without
+  const flowAt = /\bshow\s+flow\s+([\w-]*)$/.exec(line);
+  if (here === "view" && flowAt) {
+    const { model } = buildProject([{ name: "doc.squinch", src }]);
+    return model.flows.filter((f) => f.id.startsWith(flowAt[1])).map((f) => ({
+      label: f.id, kind: "value" as const,
+      detail: `${f.label ? `${f.label} · ` : ""}${f.steps.length} step${f.steps.length === 1 ? "" : "s"}`,
+      insert: f.id.slice(flowAt[1].length),
+    }));
+  }
+
   // 5. a hue, after `color:` on any element or `color #tag` in a view — the
   // one closed value list the attr grammar has, so it is worth completing
   const hueAt = /\bcolor(?::|\s+#[\w-]+)\s+([a-z]*)$/.exec(line);
@@ -261,9 +281,14 @@ export function completionsAt(src: string, offset: number): Completion[] {
     here === "zone" ? ZONE_KEYWORDS :
     here === "system" || here === "container" ? CONTAINER_KEYWORDS :
     here === "file" ? TOP_KEYWORDS : [];
-  return pool
+  const words: Completion[] = pool
     .filter((k) => k.startsWith(partial))
     .map((k) => ({ label: k, kind: "keyword" as const, insert: k.slice(partial.length) }));
+  // `type` — a statement like the rest, listed with its values so the choice
+  // is made from the editor
+  if (here === "view" && "type".startsWith(partial))
+    words.push({ label: "type", kind: "keyword", detail: `which drawing — ${VIEW_TYPES.join(" | ")}`, insert: "type ".slice(partial.length) });
+  return words;
 }
 
 function pathCompletions(src: string, partial: string, keep?: (path: string) => boolean): Completion[] {

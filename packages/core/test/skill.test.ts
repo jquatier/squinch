@@ -377,6 +377,19 @@ describe("the skill — diagnostic coverage", () => {
     "background", "disagrees with `background",
     "background` is set once for the whole project, not per view",
     "background none` sets nothing — a file with no `background` line already draws on the flat canvas",
+    // View types (2026-12, docs/notes/view-types.md): each fix writes the line
+    // — the did-you-mean or the list of types, the `show flow` to add with the
+    // flows to pick from, the colon to drop, the line to keep, the name to use.
+    // views.md teaches the construct, and carries the two that need it: a
+    // statement a type does not draw, and a C4 level written as a type.
+    "unknown view type", "type` appears twice in this view",
+    "a view type is a word, not a string", "view has nothing to draw",
+    "a view's settings are statements, not attributes", "view draws one flow, and",
+    "is the second flow in this view — a view shows one",
+    "view can't take the name", "it is the container's own view",
+    // the architecture view's own `legend auto` line, said by the sequence
+    // view in the same words; its fix writes the block
+    "a legend shows only the entries you write, so `legend auto` draws nothing — this view draws",
   ]);
 
   it("every diagnostic that needs a technique is in the cookbook", () => {

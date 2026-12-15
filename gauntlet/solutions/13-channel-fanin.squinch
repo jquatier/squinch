@@ -1,23 +1,29 @@
 pack aws
 
-api = aws/api-gateway "API Gateway"
-create = aws/lambda "Create"
-read = aws/lambda "Read"
-update = aws/lambda "Update"
-delete = aws/lambda "Delete"
-search = aws/lambda "Search"
-table = aws/dynamodb "Table" datastore
+system crud "Items API" {
+  api    = aws/api-gateway "API Gateway"
+  create = aws/lambda "Create"
+  read   = aws/lambda "Read"
+  update = aws/lambda "Update"
+  delete = aws/lambda "Delete"
+  search = aws/lambda "Search"
+  table  = aws/dynamodb "Items Table" datastore
 
-api -> create, read, update, delete, search
-create -> table
-read -> table
-update -> table
-delete -> table
-search -> table
+  api -> create, read, update, delete, search
+  create -> table
+  read -> table
+  update -> table
+  delete -> table
+  search -> table
+}
 
-view main {
-  title "CRUD API"
+view landscape {
+  title "System Landscape"
   include *
+}
+
+view crud {
+  title "Items API"
   layout {
     rows [api] [create read update delete search] [table]
     channel create, read, update, delete, search -> table

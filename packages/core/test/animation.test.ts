@@ -65,24 +65,23 @@ describe("animate vocabulary + edge styles", () => {
     const src = SRC.replace(`db ~> sync "stream"`, `db ~> sync "stream" { animate: slow }`);
     const r = await render(src, { theme: "light" });
     // one keyframe, several durations — that is what makes px/s constant
-    expect(r.svg).toContain(".sq-flow-s{animation:sq-flow 14.29s");
+    expect(r.svg).toContain(".sq-flow-s{animation:sq-flow 7.86s"); // 55px at 7 px/s
     expect(r.svg!.match(/@keyframes sq-flow\{/g)!.length).toBe(1);
   });
 
   it("drifts a whole number of dash periods, so the loop never jumps", async () => {
     // The offset serves every pattern one class can carry: dashed 4+7=11 and
-    // dotted 2+3=5, so it is their LCM. Shifting five dashed periods looks
-    // exactly like shifting one; what it buys is a seamless loop for both.
+    // dotted 0.01+4.99=5, so it is their LCM. Shifting five dashed periods
+    // looks exactly like shifting one; what it buys is a seamless loop for both.
     const r = await render(SRC, { theme: "light" });
     expect(r.svg).toContain(
       "<style>@media (prefers-reduced-motion: no-preference){" +
-        ".sq-flow{animation:sq-flow 4.95s linear infinite}" +
+        ".sq-flow{animation:sq-flow 3.44s linear infinite}" +
         "@keyframes sq-flow{to{stroke-dashoffset:-55}}}</style>",
     );
     for (const period of [11, 5]) expect(55 % period).toBe(0);
-    // and the speed the vocabulary promises is unchanged: 55px / 4.95s is the
-    // same 11.1 px/s the old 10px / 0.9s keyframe drifted at
-    expect(55 / 4.95).toBeCloseTo(10 / 0.9, 1);
+    // and flow runs at the promised 16 px/s
+    expect(55 / 3.44).toBeCloseTo(16, 0);
   });
 
   it("style: dotted changes the pattern; style: dashed + animate makes sync edges travel", async () => {
@@ -91,7 +90,7 @@ describe("animate vocabulary + edge styles", () => {
       .replace(`sync -> idx "index"`, `sync -> idx "index" {\n    style: dashed\n    animate: flow\n  }`);
     const r = await render(src, { theme: "light" });
     expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
-    expect(r.svg).toContain(`stroke-dasharray="2 3"`); // dotted async
+    expect(r.svg).toContain(`stroke-dasharray="0.01 4.99" stroke-linecap="round"`); // dotted async: round dots
     expect(r.svg!.match(/class="sq-flow"/g)!.length).toBe(2); // async + the styled sync edge
   });
 
@@ -165,6 +164,26 @@ describe("edge attr diagnostics", () => {
     })();
     expect(out2).toContain("needs a visible pattern");
     expect(out2).toContain("animate: pulse");
+  });
+
+  it("packets are rounded capsules riding a faint rail, a whole period per loop", async () => {
+    const src = SRC.replace(`db ~> sync "stream"`, `db ~> sync "stream" { animate: packets }`);
+    const r = await render(src, { theme: "light" });
+    expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
+    // the rail: the same route, thin and faint, drawn just before the capsules
+    expect(r.svg).toMatch(/<path d="(M [^"]+)" fill="none" stroke="([^"]+)" stroke-width="1" stroke-opacity="0.28"\/>\s*<path class="sq-pk" d="\1" fill="none" stroke="\2" stroke-width="2.4" stroke-dasharray="5 19" stroke-linecap="round"\/>/);
+    // 24px (one period) every 0.8s: 30 px/s, and the loop never jumps
+    expect(r.svg).toContain(".sq-pk{animation:sq-pk .8s linear infinite}");
+    expect(r.svg).toContain("@keyframes sq-pk{to{stroke-dashoffset:-24}}");
+  });
+
+  it("pulse beats twice, then rests at half strength", async () => {
+    const src = SRC.replace(`db ~> sync "stream"`, `db ~> sync "stream" { animate: pulse }`);
+    const r = await render(src, { theme: "light" });
+    expect(r.svg).toContain(".sq-pulse{animation:sq-pulse 1.6s ease-out infinite}");
+    const kf = /@keyframes sq-pulse\{(.*?)\}\}/.exec(r.svg!)![1];
+    expect(kf.match(/opacity:1/g)!.length).toBe(2);
+    expect(kf).toContain("40%,to{opacity:.5");
   });
 
   it("packets rejects a style, which it would override anyway", async () => {

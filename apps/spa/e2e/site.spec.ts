@@ -73,21 +73,34 @@ test("the landing's Playground link opens the working playground", async ({ page
   await expect(page.getByText("No problems")).toBeVisible();
 });
 
-test("the lookbook renders real cases with real images", async ({ page }) => {
+test("the lookbook shows every case, and a card opens in the pop-up", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
 
   await page.goto("/lookbook/");
-  // "Minimal" (id "01-minimal") is the first case build.ts writes, so it's a
-  // stable anchor — this is generated content, but generated FROM something
-  // specific. The heading is the humanized title; the slug lives on the
-  // section id and the Source: link instead.
-  await expect(page.getByRole("heading", { level: 2, name: "Minimal", exact: true })).toBeVisible();
-  const shots = page.locator(".shot img");
-  await expect(shots.first()).toBeVisible();
-  expect(await shots.count()).toBeGreaterThan(30); // 35 cases, most single-view
-  // the image actually loaded — a broken /lookbook/*.svg path naturalWidth:0s
-  expect(await shots.first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  // The page is hand-written, so this is the guard that it still loads what
+  // it names: the first slide of the carousel is a real, decoded render.
+  const first = page.locator(".car-slide img").first();
+  await expect(first).toBeVisible();
+  expect(await first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  // one card per case (scripts/sync-lookbook.ts checks which), plus the examples
+  expect(await page.locator("[data-case]").count()).toBeGreaterThan(50);
+
+  // "Minimal" (01-minimal) is a small card; pressing it opens the dialog
+  // with its title, its picture and its notes.
+  await page.locator('[data-case="01-minimal"]').click();
+  const pop = page.locator("dialog.lb-pop");
+  await expect(pop).toBeVisible();
+  await expect(pop.getByRole("heading", { name: "Minimal", exact: true })).toBeVisible();
+  expect(await pop.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(pop.locator(".pop-desc p").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(pop).toBeHidden();
+
+  // the landing's teaser links to cards by slug; a small card opens on arrival
+  await page.goto("/");
+  await page.goto("/lookbook/#30-badges");
+  await expect(pop).toBeVisible();
   expect(errors).toEqual([]);
 });
 

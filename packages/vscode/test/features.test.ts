@@ -202,6 +202,20 @@ describe("completion", () => {
     expect(completionsAt(src, offset).map((i) => i.label)).toContain("zone");
   });
 
+  it("offers a view's `type`, its values with what each draws, and the flows `show flow` can name", () => {
+    const key = at(SRC.replace("  include *\n", "  ty|\n"));
+    expect(completionsAt(key.src, key.offset)).toContainEqual(
+      expect.objectContaining({ label: "type", insert: "pe " }));
+    const val = at(SRC.replace("  include *\n", "  type se|\n"));
+    expect(completionsAt(val.src, val.offset)).toEqual([
+      expect.objectContaining({ label: "sequence", kind: "value", insert: "quence" }),
+    ]);
+    const flow = at(SRC.replace("  include *\n", "  show flow |\n"));
+    expect(completionsAt(flow.src, flow.offset)).toEqual([
+      { label: "f1", kind: "value", detail: "Checkout · 1 step", insert: "f1" },
+    ]);
+  });
+
   it("completes the nine hues after `color:` and after `color #tag`", () => {
     const attr = at(SRC.replace("  include *", "  include *\n  color #pci r|"));
     expect(completionsAt(attr.src, attr.offset).map((i) => i.label)).toEqual(["red"]);

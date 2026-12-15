@@ -2,8 +2,8 @@ person customer "Customer"
 person data_team "Data Team"
 
 mobile  = sys/smartphone "Mobile App"
-website = sys/globe "Website"
-gw      = sys/api "Gateway"
+web     = sys/globe "Website"
+gateway = sys/api "Gateway"
 account = sys/server "Account Service"
 billing = sys/server "Billing Service"
 pg      = logos/postgres "Main Postgres" datastore
@@ -11,11 +11,11 @@ billdb  = sys/database "Billing Database" datastore
 stripe  = logos/stripe "Stripe" external
 export  = aws/s3 "Nightly Export" datastore
 
-customer -> mobile, website
-mobile -> gw
-website -> gw
-gw -> account, billing
-account -> pg "writes"
+customer -> mobile, web
+mobile -> gateway
+web -> gateway
+gateway -> account, billing
+account -> pg
 billing -> billdb
 billing -> stripe
 pg ~> export "nightly"

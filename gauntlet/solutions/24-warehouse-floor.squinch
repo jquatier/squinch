@@ -1,10 +1,10 @@
 person supervisor "Shift Supervisor"
 
-scan1 = sys/scan-barcode "Bench 1 Scanner"
-scan2 = sys/scan-barcode "Bench 2 Scanner"
-scan3 = sys/scan-barcode "Bench 3 Scanner"
-ctrl = sys/server "Local Controller"
-sorter = sys/conveyor "Conveyor Sorter"
+scan1 = sys/barcode "Bench 1 Scanner"
+scan2 = sys/barcode "Bench 2 Scanner"
+scan3 = sys/barcode "Bench 3 Scanner"
+ctrl = sys/cpu "Local Controller"
+sorter = sys/workflow "Conveyor Sorter"
 printer = sys/printer "Label Printer"
 board = sys/monitor "Status Board"
 erp = box "ERP" external
@@ -14,11 +14,14 @@ scan2 -> ctrl
 scan3 -> ctrl
 ctrl -> sorter
 ctrl -> printer
-ctrl ~> erp "Syncs every minute" { subtitle: "Site network", animate: pulse }
-ctrl -> board
-supervisor -> board "watches"
+ctrl -> erp "Syncs" { subtitle: "Site network · every minute" }
+supervisor -> board "Watches"
+
+zone floor "Warehouse Floor" onprem {
+  contains scan1, scan2, scan3, ctrl, sorter, printer, board
+}
 
 view landscape {
-  title "Warehouse Floor"
+  title "Warehouse Automation"
   include *
 }

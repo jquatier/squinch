@@ -40,8 +40,17 @@ test("an example loads and its views are in the bar", async ({ page }) => {
   const menu = bar.getByRole("menu");
   for (const v of ["Catalog Service", "Order Service", "Account Service", "web"])
     await expect(menu.getByRole("menuitemradio", { name: new RegExp(`^${v}`) })).toBeVisible();
-  // and the flow is filed apart, not in the path — one flow is a named link
-  await expect(bar.getByRole("button", { name: /^Placing an order/ })).not.toHaveAttribute("aria-haspopup");
+  // and the flows are filed apart, not in the path: the shop draws its one
+  // flow twice (numbered on the boxes, and as a sequence), so the hop is a
+  // menu of two with the same label, and the menu says which is the sequence
+  const flows = bar.getByRole("button", { name: "Flows" });
+  await expect(flows).toHaveAttribute("aria-haspopup", "menu");
+  await flows.click();
+  const flowMenu = bar.getByRole("menu");
+  await expect(flowMenu.getByRole("menuitemradio", { name: /^Placing an order/ })).toHaveCount(2);
+  await expect(flowMenu.getByRole("menuitemradio", { name: /^Placing an order.*sequence/ })).toHaveCount(1);
+  await flows.click();
+  await expect(flowMenu).toHaveCount(0);
   await expect(nodes(page).first()).toBeVisible();
 });
 

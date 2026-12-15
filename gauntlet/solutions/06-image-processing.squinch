@@ -1,20 +1,27 @@
 pack aws
 
+system pipeline "Image Pipeline" {
+  description: "Serverless image labelling"
+  bucket  = aws/s3          "Uploads Bucket" datastore
+  fn      = aws/lambda      "Label Handler"
+  rek     = aws/rekognition "Rekognition"
+  db      = aws/dynamodb    "Metadata Table" datastore
+  topic   = aws/sns         "Notifications"
+
+  bucket ~> fn "object created"
+  fn -> rek "detect labels"
+  fn -> db "write metadata"
+  fn ~> topic "publish"
+}
+
 person subscribers "Subscribers"
-
-bucket  = aws/s3 "Image Bucket" datastore
-labeler = aws/lambda "Label Handler"
-rek     = aws/rekognition "Rekognition"
-meta    = aws/dynamodb "Metadata Table" datastore
-topic   = aws/sns "Notifications"
-
-bucket ~> labeler "object created"
-labeler -> rek "detect labels"
-labeler -> meta "write metadata"
-labeler ~> topic "publish"
-topic ~> subscribers "notify"
+pipeline.topic ~> subscribers
 
 view landscape {
-  title "Serverless Image Pipeline"
+  title "Image Pipeline"
   include *
+}
+
+view pipeline {
+  title "Image Pipeline"
 }

@@ -28,9 +28,9 @@ engine, CLI, playground and extension all ship (see §Where things stand).
   **across platforms, not just across runs** — CI byte-compares the goldens on
   macOS, Linux and Windows. No `Date.now`/`Math.random` in the render path;
   emitted SVG always uses LF; exported SVG never contains JS (animations are CSS
-  keyframes at constant px/s). The tool version travels *in* the SVG: hosts
-  stamp `data-squinch` on the root by passing `toolVersion` (CLI, playground,
-  extension); core never reads its own version; goldens and the lookbook stay
+  keyframes at constant px/s, except a comet, whose trip grows with √length).
+  The tool version travels *in* the SVG: hosts stamp `data-squinch` on the root
+  by passing `toolVersion` (CLI, playground, extension); core never reads its own version; goldens and the lookbook stay
   unstamped because nothing hands them one. The stamp describes the render and
   is not a gate input — `render --check` strips it from both sides and compares
   the picture, so a version bump makes nothing stale
@@ -102,8 +102,10 @@ engine, CLI, playground and extension all ship (see §Where things stand).
 `apps/spa` — the **site** (Vite/React/Tailwind), six HTML entries from one app:
 the landing at `/`, `/install/`, `/lookbook/`, `/compare/`, `/privacy/` and the
 playground at `/playground/`. Only the playground is React; the rest are hand-set static
-documents sharing `src/tokens.css` via `src/site.css`. `/lookbook/` is generated
-from `lookbook/README.md` by `scripts/sync-lookbook.ts`. What the documents share
+documents sharing `src/tokens.css` via `src/site.css`. `/lookbook/` is hand-written
+too (a carousel of the big examples, a showcase, highlights, then small cards by
+topic); `scripts/sync-lookbook.ts` copies its images and fails the build if a
+case in `lookbook/cases/` has no card on it. What the documents share
 — the head's og block, the header nav, the footer's version line, the rail's
 scroll-spy (`src/rail.js`) and the icon and case counts — is written once in
 `site-shell.ts` and substituted at build time for placeholders like
@@ -258,14 +260,20 @@ visibility/lifting → layout → themed SVG), the CLI (check/render/diff/icons/
 init/watch + sync/check model + Actions), the SPA playground, the VS Code
 extension + language server, six icon packs, and the light/dark pair. The acceptance
 bar — an agent producing clean diagrams from prose using only the skill + CLI —
-is certified at **45/45
+is certified at **46/46
 by independent cold agents** on the committed corpus; the latest full round scored
-43/45 with **30/45 answered in one `check` call** and 39/45 clean on the first
-(2026-12-09, run on the docs pass that checked every claim against the code,
-on the engine the round before ran on: none of the pass's four skill
-corrections reached an agent, the two misses, 20 and 40, are modelling and
-keep their earlier answers, and 38 takes this round's, which flows downward,
-`gauntlet/README.md`); the round of 2026-12-08 before it, 43/45 with 28/45 in
+45/46 with **28/46 answered in one `check` call** and 38/46 clean on the first
+(2026-12-13, run on the branch that added sequence views, the refined edge
+motion and the 8px leaf radius; prompt 46, the first to ask for a sequence
+diagram by name, passed in four calls, and its first failure — every flow step
+labelled, a bare syntax error — is now the step-label feature, SPEC §3; the
+one miss, 20, is modelling and keeps its earlier answer, 40 takes this round's,
+`gauntlet/README.md`); the round of 2026-12-09 before it, 43/45 with 30/45
+answered in one call and 39/45 clean on the first, run on the docs pass that
+checked every claim against the code, on the engine the round before ran on:
+none of the pass's four skill corrections reached an agent, the two misses, 20
+and 40, were modelling, and 38 took that round's answer;
+the round of 2026-12-08 before it, 43/45 with 28/45 in
 one call and 38/45 clean on the first, the first with a scoped view's
 boundary, labelled zoomed-out arrows, an edge's `subtitle:` and `show
 descriptions`: both new prompts passed in one call, the two misses, 22 and 40,

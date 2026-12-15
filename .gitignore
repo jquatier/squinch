@@ -22,9 +22,8 @@ packages/vscode/pack-*/
 apps/spa/public/pack-*.json
 apps/spa/public/*-icons/
 
-# the lookbook site page + its images are generated from lookbook/README.md
-# and lookbook/out/ by scripts/sync-lookbook.ts
-apps/spa/lookbook/
+# the lookbook page's images, copied from lookbook/out/ and examples/ by
+# scripts/sync-lookbook.ts (the page itself, apps/spa/lookbook/, is committed)
 apps/spa/public/lookbook/
 
 # the site's brand assets are copied from docs/assets by
@@ -40,6 +39,8 @@ apps/spa/public/mascot.png
 apps/spa/public/checkout-round-trip-dark.svg
 apps/spa/public/products-dark.svg
 apps/spa/public/products-light.svg
+apps/spa/public/compare-squinch-landscape.svg
+apps/spa/public/compare-squinch-full.svg
 
 # scratch frames for scripts/hero-gif.mts and scripts/prompt-gif.mts
 .hero-tmp/

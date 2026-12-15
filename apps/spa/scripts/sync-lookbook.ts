@@ -1,202 +1,90 @@
-// Builds the site's /lookbook/ page from the repo's own lookbook/README.md —
-// the same file lookbook/build.ts regenerates from the case sources. This
-// script only reads it; it never re-renders a diagram, so it stays cheap and
+// Copies the renders the site's /lookbook/ page and the landing's teaser show
+// into public/lookbook/, and checks the page against the cases.
+//
+// The page itself, lookbook/index.html, is written by hand: it groups the
+// cases by how much they show off (a carousel of the big examples, a
+// showcase, highlights, then small cards by topic), which lookbook/README.md
+// — the plain list of every case, for GitHub — has no way to say. This script
+// never writes it. It never re-renders a diagram either, so it stays cheap and
 // can never draw something the committed SVGs don't already show.
 //
-// Both outputs are generated and gitignored, same reasoning as sync-packs.ts:
-// committing a second copy of 35 cases' markup is a second thing to forget to
-// update, and there is nothing here that isn't already derivable from
-// lookbook/README.md and lookbook/out/, both committed at the repo root.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+// The copies are gitignored, same reasoning as sync-packs.ts: lookbook/out/
+// and examples/ are committed at the repo root, and a second copy is a second
+// thing to forget to update.
+//
+// What it checks, so a hand-written page cannot quietly fall behind:
+//   - every case in lookbook/cases/ has exactly one card (data-case="<slug>")
+//     and no card names a case that is gone;
+//   - every /lookbook/ image the page loads exists.
+// A render whose size no longer matches the card's width/height only warns:
+// the attributes hold the card's shape while the image loads, and a renderer
+// change that nudges every drawing should not stop the site from building.
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..", "..");
-const lookbookDir = join(root, "lookbook");
+const outDir = join(root, "lookbook", "out");
+const casesDir = join(root, "lookbook", "cases");
+const page = join(here, "..", "lookbook", "index.html");
 
 const publicDir = join(here, "..", "public", "lookbook");
 rmSync(publicDir, { recursive: true, force: true });
-mkdirSync(publicDir, { recursive: true });
+mkdirSync(join(publicDir, "examples"), { recursive: true });
 
-const pageDir = join(here, "..", "lookbook");
-mkdirSync(pageDir, { recursive: true });
+// ── every lookbook render, both palettes ────────────────────────────────────
+// All of them, not only the ones the page shows: the landing's teaser and its
+// light/dark slider read from the same folder.
+let copied = 0;
+for (const f of readdirSync(outDir))
+  if (f.endsWith(".svg")) {
+    copyFileSync(join(outDir, f), join(publicDir, f));
+    copied++;
+  }
 
-// ── markdown → structured cases ─────────────────────────────────────────────
-// The exact shape lookbook/build.ts writes: "## name", an optional description
-// (paragraphs separated by a blank line), "Source: `cases/name.squinch`", then
-// one or more views, each an optional "**`view`**" label followed by a
-// light/dark image table. Parsing that shape directly — rather than a general
-// markdown parser — is what lets this stay a few regexes: the format has one
-// author (build.ts) and one reader (this file).
-interface Shot { view?: string; light: string; dark: string }
-// `title` is the "## " heading text — build.ts writes it humanized ("Minimal")
-// for GitHub's own rendering of this file. `slug` is what anchors, ids, image
-// filenames and the source path key off — pulled from the "Source: `cases/
-// x.squinch`" line instead, since it's the real filename and the two must
-// never be conflated (linking to "cases/Minimal.squinch" would 404).
-interface Case { slug: string; title: string; description: string; shots: Shot[] }
-
-const md = readFileSync(join(lookbookDir, "README.md"), "utf8");
-const lines = md.split("\n");
-const cases: Case[] = [];
-
-let i = lines.findIndex((l) => l.startsWith("## "));
-while (i !== -1 && i < lines.length) {
-  const title = lines[i].slice(3).trim();
-  i++;
-  const block: string[] = [];
-  while (i < lines.length && !lines[i].startsWith("## ")) block.push(lines[i++]);
-
-  const sourceAt = block.findIndex((l) => l.startsWith("Source: "));
-  const description = (sourceAt === -1 ? block : block.slice(0, sourceAt)).join("\n").trim();
-  const rest = (sourceAt === -1 ? [] : block.slice(sourceAt + 1)).join("\n");
-
-  const slugMatch = sourceAt === -1 ? null : /cases\/([^./]+)\.squinch/.exec(block[sourceAt]);
-  if (!slugMatch) throw new Error(`lookbook case "${title}" has no parseable Source: line`);
-  const slug = slugMatch[1];
-
-  const shots: Shot[] = [];
-  const shotRe =
-    /(?:\*\*`([^`]+)`\*\*\n\n)?\|[^|\n]*\|[^|\n]*\|\n\|[-\s|]+\|\n\|\s*!\[\]\(out\/([^)\s]+)\)\s*\|\s*!\[\]\(out\/([^)\s]+)\)\s*\|/g;
-  for (const m of rest.matchAll(shotRe)) shots.push({ view: m[1], light: m[2], dark: m[3] });
-
-  cases.push({ slug, title, description, shots });
+// ── the example renders the page shows ──────────────────────────────────────
+// Served at /lookbook/examples/<dir>.<view>.dark.svg; every examples/ render
+// is named after its folder, so the folder is the name's first part.
+const html = readFileSync(page, "utf8");
+const problems: string[] = [];
+for (const [, f] of html.matchAll(/src="\/lookbook\/examples\/([^"]+)"/g)) {
+  const from = join(root, "examples", f.split(".")[0], f);
+  if (!existsSync(from)) problems.push(`it loads /lookbook/examples/${f}, but examples/${f.split(".")[0]}/${f} does not exist`);
+  else if (!existsSync(join(publicDir, "examples", f))) {
+    copyFileSync(from, join(publicDir, "examples", f));
+    copied++;
+  }
 }
 
-// ── copy the images, and read their pixel size off their own <svg> tag ─────
-// (so <img> can carry width/height and never cause layout shift while it loads)
-const sizeOf = (svg: string): { w: number; h: number } => {
+// ── the page against the cases ──────────────────────────────────────────────
+const cases = readdirSync(casesDir).filter((f) => f.endsWith(".squinch")).map((f) => f.slice(0, -".squinch".length));
+const cards = [...html.matchAll(/data-case="([^"]+)"/g)].map((m) => m[1]);
+for (const c of cases) {
+  const n = cards.filter((s) => s === c).length;
+  if (n === 0) problems.push(`case ${c} has no card — add one (a small card under "More features" is the default)`);
+  if (n > 1) problems.push(`case ${c} has ${n} cards`);
+}
+for (const s of new Set(cards))
+  if (!s.startsWith("ex-") && !cases.includes(s)) problems.push(`a card names case ${s}, which lookbook/cases/ no longer has`);
+
+const sizeOf = (svg: string): string | undefined => {
   const m = /<svg[^>]*\swidth="(\d+)" height="(\d+)"/.exec(svg);
-  if (!m) throw new Error("lookbook SVG has no width/height on its root — check the renderer");
-  return { w: +m[1], h: +m[2] };
+  return m ? `${m[1]}x${m[2]}` : undefined;
 };
-const sizes = new Map<string, { w: number; h: number }>();
-for (const c of cases)
-  for (const s of c.shots)
-    for (const file of [s.light, s.dark])
-      if (!sizes.has(file)) {
-        const svg = readFileSync(join(lookbookDir, "out", file), "utf8");
-        writeFileSync(join(publicDir, file), svg);
-        sizes.set(file, sizeOf(svg));
-      }
+for (const [, src, w, h] of html.matchAll(/<img src="\/lookbook\/([^"]+)" width="(\d+)" height="(\d+)"/g)) {
+  const file = join(publicDir, src);
+  if (!existsSync(file)) {
+    if (!src.startsWith("examples/")) problems.push(`it loads /lookbook/${src}, which lookbook/out/ does not have`);
+    continue;
+  }
+  const size = sizeOf(readFileSync(file, "utf8"));
+  if (size && size !== `${w}x${h}`)
+    console.warn(`sync-lookbook: /lookbook/${src} is ${size} now; its card says ${w}x${h}`);
+}
 
-// ── markdown inline → HTML ──────────────────────────────────────────────────
-// The only inline markdown a case description ever carries — verified against
-// every current case — is `code`, **bold** and *italic*; no links, no lists
-// (list-shaped descriptions exist in the .squinch source grammar but none of
-// the 35 cases use one). Bold before italic, so italic's `\*(.+?)\*` cannot
-// match half of a already-consumed `**pair**`.
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const inline = (s: string) =>
-  escapeHtml(s)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
-const descriptionHtml = (d: string) =>
-  d.split(/\n{2,}/).filter(Boolean).map((p) => `<p>${inline(p)}</p>`).join("\n");
-
-// ── the page ─────────────────────────────────────────────────────────────────
-const CASE_SRC = (name: string) =>
-  `https://github.com/jquatier/squinch/blob/main/lookbook/cases/${name}.squinch`;
-
-// One render per case, dark only — the page is dark-locked, so the light half
-// of each pair is never shown here (it is still copied above; the landing's
-// teaser and the README both read from the same public/lookbook/ folder).
-// Multi-view cases show the view the design names as representative; every
-// other case has one shot, which is the representative by construction.
-const REPRESENTATIVE: Record<string, string> = {
-  "15-densities": "comfortable",
-  "16-legend-titleblock": "pay",
-  "22-channel": "bussed",
-  "25-edge-routing": "curved",
-  "34-view-axes": "audit",
-  // the case's first view is the landscape that draws no fields, on purpose
-  "43-fields": "database",
-  // the opened view is the one wide enough for the background to read
-  "46-backgrounds": "opened",
-};
-const representative = (c: Case): Shot =>
-  c.shots.find((s) => s.view === REPRESENTATIVE[c.slug]) ?? c.shots[0];
-
-const num = (i: number) => String(i + 1).padStart(2, "0");
-
-const caseHtml = (c: Case, i: number) => {
-  const s = representative(c);
-  const l = sizes.get(s.light)!;
-  return `
-        <section class="lb-case panel" id="${escapeHtml(c.slug)}" aria-labelledby="${escapeHtml(c.slug)}-h">
-          <div class="card-head">
-            <span class="n">${num(i)}</span>
-            <h2 id="${escapeHtml(c.slug)}-h">${escapeHtml(c.title)}</h2>
-            <a class="lb-src" href="${CASE_SRC(c.slug)}"><span class="lb-source-badge">Source</span>cases/${escapeHtml(c.slug)}.squinch</a>
-          </div>
-          <div class="lb-desc">
-${descriptionHtml(c.description)}
-          </div>
-          <figure class="shot">
-            <div class="shot-center">
-              <img src="/lookbook/${s.dark}" width="${l.w}" height="${l.h}" loading="lazy"
-                   alt="${escapeHtml(c.title)}${s.view ? ` — ${escapeHtml(s.view)}` : ""}, rendered by Squinch">
-            </div>
-          </figure>
-        </section>`;
-};
-
-const railHtml = (c: Case, i: number) =>
-  `        <a href="#${escapeHtml(c.slug)}"${i === 0 ? ' class="is-active"' : ""}><span class="n">${num(i)}</span>${escapeHtml(c.title)}</a>`;
-
-const html = `<!doctype html>
-<html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lookbook - squinch</title>
-    <meta name="description" content="${cases.length} reference renders of Squinch architecture diagrams - dense meshes, deep nesting, zones, flows, both themes - each beside the source that drew it." />
-    <meta name="theme-color" content="#141416" />
-    <!--site-head-->
-    <link rel="stylesheet" href="/src/site.css" />
-  </head>
-  <body>
-    <!--site-header-->
-
-    <div class="wrap lb sub-hero lb">
-      <span class="eyebrow">Lookbook</span>
-      <h1>${cases.length} systems,<br /><span class="grad-text">drawn properly.</span></h1>
-      <p>
-        Fan-outs and dense meshes, deployment boundaries, numbered request
-        flows, legends and titleblocks — the shapes real systems take, and how
-        each one is written. Copy any case into the playground and take it
-        apart.
-      </p>
-      <div class="stat-row">
-        <span>${cases.length} cases</span><span class="sep">·</span>
-        <span><!--icon-count--> vendor icons</span><span class="sep">·</span>
-        <span>light &amp; dark</span><span class="sep">·</span>
-        <span>every one editable in the playground</span>
-      </div>
-    </div>
-
-    <div class="wrap lb sub-body lb">
-      <nav class="rail" aria-label="All cases">
-        <div class="rail-label">All cases</div>
-${cases.map(railHtml).join("\n")}
-      </nav>
-      <main>
-${cases.map(caseHtml).join("\n")}
-      </main>
-    </div>
-
-    <footer class="site-foot">
-      <span class="foot-meta"><!--foot-meta--><span aria-hidden="true">·</span><span>icon artwork under its packs' own terms</span></span>
-      <a class="btn-grad" href="/playground/">Try it in the playground</a>
-    </footer>
-
-    <!--rail-spy-->
-  </body>
-</html>
-`;
-
-writeFileSync(join(pageDir, "index.html"), html);
-console.log(`lookbook page: ${cases.length} cases, ${sizes.size} images → apps/spa/lookbook/`);
+if (problems.length) {
+  console.error(`sync-lookbook: apps/spa/lookbook/index.html is out of step with the cases:\n  - ${problems.join("\n  - ")}`);
+  process.exit(1);
+}
+console.log(`lookbook: ${cases.length} cases on the page, ${copied} images → apps/spa/public/lookbook/`);

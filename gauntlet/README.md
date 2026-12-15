@@ -1,16 +1,16 @@
 # The gauntlet (end-to-end acceptance)
 
-Forty-five architecture prompts — forty-four in prose, and one that hands
+Forty-six architecture prompts — forty-five in prose, and one that hands
 the agent a real repository. An agent, armed with only
 [`packages/skill/skills/squinch/SKILL.md`](../packages/skill/skills/squinch/SKILL.md) and the `squinch` CLI,
-must produce a clean diagram for each. **v1 ships at ≥ 80% (36/45) with zero human
+must produce a clean diagram for each. **v1 ships at ≥ 80% (37/46) with zero human
 layout fixes** (the original ≥ 8/10 bar, at the current prompt count).
 
-> **Current standing: the committed corpus scores 45/45 on the deep scorer; the
-> latest full round itself — run on the docs pass that checked every claim
-> against the code, on the same engine as the round before — scored 43/45,
-> with 30 of 45 answered in one `check` call and 39 of 45 clean on the
-> first.** The
+> **Current standing: the committed corpus scores 46/46 on the deep scorer; the
+> latest full round itself — run on the branch that adds sequence views, the
+> refined edge motion and the 8px leaf radius, with the first prompt that asks
+> for a sequence diagram — scored 45/46, with 28 of 46 answered in one `check`
+> call and 38 of 46 clean on the first.** The
 > solutions those agents wrote are committed in `solutions/` and re-scored by CI
 > on every push, so the claim is inspectable rather than asserted.
 >
@@ -73,43 +73,52 @@ nothing.
 
 ## Latest round
 
-**The round of 2026-12-09 — 43/45 from the round itself, 45/45 committed; 30 of
-45 with one `check` call, 39 of 45 clean on the first** (Sonnet). Run on the
-docs pass before it merged: every document's claims checked against the code,
-and the 0.26.0 changelog. The engine is the one the round before ran on. The
-skill's share of the pass is four corrections — `secret` is the `sys` alias
-for `lock-keyhole` (`sys/vault` is an icon of its own), `rhel` and `alpine`
-alias `logos/redhat` and `logos/alpinelinux` rather than `logos/linux`, the
-zone example in `references/icons.md` separates `contains` from `icon:` with a
-`;`, and `references/styling.md` says why `comet` works on a solid edge.
+**The round of 2026-12-13 — 45/46 from the round itself, 46/46 committed; 28 of
+46 with one `check` call, 38 of 46 clean on the first** (Sonnet). Run on the
+integration branch for sequence views (`type sequence`), the refined edge
+motion and the 8px leaf radius, the day `type` became a statement. The prompt
+count is 46: 46 asks for a sequence diagram by its everyday name — "time runs
+down the page, one arrow per call" — and the scorer's `requireSequenceView`
+holds it to `type sequence` with a `show flow`, so numbering the flow on
+boxes does not pass.
 
-**None of the four reached an agent.** No agent opened `references/icons.md`
-(0 of 45, as round 31 measured), the two prompts that say "card vault" (08, 14)
-ask for DynamoDB and got it, no prompt names a Linux distribution, and no
-solution writes a zone with `contains` and `icon:` together. The one agent that
-opened `references/styling.md`, 21, wrote `packets` and `pulse` and passed in
-one call, as its previous answer had.
+**46 passed, in four calls, and its first failure became a feature.** The
+agent opened `references/views.md` (the SKILL.md pointer's "drawn down the
+page" matched the prompt's words), found the view type, and wrote a nine-step
+flow with every step labelled — `customer -> identity.web "Request reset"` —
+which was eight bare syntax errors. It dropped the labels, but the journey
+crosses the same edge twice, so steps 1 and 6 both read "Reset request or
+link", and the agent wrote the real step names into `about` as a numbered
+list: prose doing the drawing's job. A step may now carry its own label, in
+exactly the form the agent wrote (SPEC §3 Flows). Re-run alone on the same
+day, a second cold agent passed in one `check` call with nine steps and nine
+labels of their own, "Open reset link" and "Post token" where the duplicates
+had been, and no `about`; that answer is the committed one, and the round's
+numbers above are the full round's. views.md was opened by 4 of 46, the
+three that needed it among them.
 
-**The six first failures are the engine's existing messages, each fixed from
-its fix line:** a fan-in written as one edge (13 and 24, each hitting it twice
-before the third check passed), fourteen hops chained in one statement (32), a
-`preview` child guessed (34, twice), `scope` on a leaf (39) and, new to this
-list, an actor written id-first — `customer person "Customer"`, which the
-parser reads as two statements (42). Four more passed their first check with a
-warning and ran it again until it was silent: five "dashed sync edge" warnings
-on one line (15), `cols` on one rank (26), an `include` that changed nothing
-(33) and two subtitles too long (38). Five ran `check` again with nothing to
-fix (14, 28, 35, 36, 41).
+**Eight first failures, seven of them the engine's existing messages:** a
+fan-in written as one edge (13, 24, 35), four hops chained in one statement
+(30), a `preview` child guessed (34), a `channel` with one source fanning out
+to four (15, a bare syntax error plus the "needs at least two sources"
+warning), `<~` written as a reverse async arrow (06, a bare syntax error),
+and 46's step labels. Four more passed their first check with a warning and
+ran it again until it was silent: a `color #tag` on a tag nothing visible
+wears (16 and 38), `badge:` on a container (22) and an `include` that changed
+nothing (39). Six ran `check`
+again with nothing to fix (21, 26, 33, 41, 42, 43). The two bare syntax
+errors, `<~` and a one-source `channel`, are the candidates for a diagnostic.
 
-**Two prompts failed, and both are modelling.** 20 drew the nightly sync job as
-an edge label rather than a node, the miss round 36 recorded for it, and 40
-marked `appointments -> doctors` `zero-or-many` where the prompt gives no
-optionality — the same line as the round before. Both keep their previous
-answers. 22, which left the Databricks badge off last time, passed.
+**One prompt failed, and it is modelling.** 20 drew four nodes against the
+prompt's five — the nightly sync job folded into an edge, the miss every
+round since 36 has recorded for it — and keeps its previous answer. 40, a
+miss the last two rounds, passed in one call and takes this round's; so does
+22. The corpus is this round's answers for forty-five prompts and the
+previous one for 20.
 
-**38 takes this round's answer.** Every view in it flows downward, so the
-off-centre port that kept the earlier answer — a jog in a rightward view — does
-not arise; one wire from Checkout to Currency jogs as it leaves the Buying
-frame, the layout engine's standing follow-up rather than a new finding. The
-corpus is this round's answers for forty-three prompts and the previous ones
-for 20 and 40.
+**38 is kept, and the harness's leak check is the finding.** It reported
+three outside-sandbox reads. All three are `cd ..` between `repo/src` and
+`repo/kubernetes-manifests` inside the box's own checkout: the `../` pattern
+in `ESCAPES` fires on in-box navigation when a prompt plants a repository.
+The transcript was read before the answer was kept; the pattern is left as it
+is, since a false alarm that costs one transcript read beats a quieter check.

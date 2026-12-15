@@ -52,9 +52,16 @@
   top-heavy; 48 pushes a frame's contents down without moving its title. Where
   the grid and a proportion disagree, the proportion wins; the grid exists to
   serve the drawing, not the reverse.
-- **Radii**: `2 / 3 / 4 / 6 / 8` — label pill / chips / notes & leaf plate /
-  icon tile / nodes, cards and zones. A shape's radius says how big it is,
-  which is why a chip and a card never share one.
+- **Radii**: `2 / 3 / 4 / 5 / 6 / 8` — label pill / chips / notes, row
+  plates and frame tabs / badge and glyph chip / icon tile / every node and
+  boundary (leaf, actor, card, frame, zone). A shape's radius says how big it
+  is, which is why a chip and a card never share one — and every node is one
+  size class, so a leaf and a card never differ by corner either. One rule
+  governs nesting: an inner shape is never rounder than the shape it sits in
+  (the 6 tile inside an 8 leaf, the 5 glyph chip inside an 8 card). Leaves
+  were 4 until 2026-12, which put a rounder tile inside a sharper leaf. A shape
+  drawn *around* another at an offset takes the inner radius plus the offset,
+  so the two curves stay concentric: the highlight ring, 3 off the node, is 11.
 - **Strokes**: `1 / 1.5 / 2` (hairline dividers / edges & node borders / emphasis).
   Odd widths get half-pixel alignment (§8).
 - **Type scale**: `10.5 / 11 / 11.5 / 13 / 15 / 19` — chip segments /
@@ -128,7 +135,9 @@ it gets none of the marks that imply one.
   never changes: it is the inverse of the chip on purpose, so it is the mark
   that yields.
 - **Actor tile** (`person`): height `56`, filled rather than outlined and with
-  no border at all, holding a `34` round avatar. The human who starts the story
+  no border at all, holding a `34` round avatar centred in the column a leaf's
+  `40` tile takes, so its name starts where a leaf's does and an actor over a
+  service reads as one column of marks and one of names. The human who starts the story
   should read as a different sort of thing before the icon is read, and shape
   is the fastest way to say so.
 - **System card** (collapsed container): height `96`. A `3px` spine down the
@@ -144,10 +153,10 @@ it gets none of the marks that imply one.
 - **Detailed card** (`preview <path>`, SPEC §5): the same card, taller, never
   wider. The head keeps its `66`, so the two altitudes of one card line up
   head to head in a rank. Under it, one `32` row per previewed child (up to
-  three), each under a hairline in the shelf's tone: a `22` plate holding the
-  child's mark at `16`, its name at 12/500 in ink, then its caption at 11
+  three), each under a hairline in the shelf's tone: a `22` plate in the head's
+  own icon column, holding the child's mark at `16`, its name at 12/500 in ink, then its caption at 11
   in `faint` on the same baseline — a leaf's `subtitle:`, a container's
-  `description:`. The shelf stays — `+N more` and the domain chip when there
+  `description:`. The shelf stays — `+N more`, in the rows' column, and the domain chip when there
   are any, a bare base when not, so a rank of detailed cards lines up along the
   bottom — and carries no chips: the rows have named them. Three rows and the
   shelf make `192`, exactly twice the small card. Wires
@@ -233,12 +242,16 @@ it gets none of the marks that imply one.
   a trunk's shared port carries it once.
 - **Async dashes** are `4 7` with round caps — beads on a string rather than
   chopped line. Each cap adds half the stroke to a dash, so at 1.5px the beads
-  read as about 5.5 on, 5.5 off; dotted and `packets` keep butt caps, or a 3px
-  gap would close. The drift animation's offset must then be a whole number of
+  read as about 5.5 on, 5.5 off. Every pattern is round-capped: dotted is
+  `0.01 4.99` at 2px, so each near-zero dash draws as a round dot, and
+  `packets` are `5 19` capsules at 2.4px riding a faint 1px rail (the route at
+  28% opacity). The drift animation's offset must then be a whole number of
   dash *periods* (4+7 = 11 — caps do not move the period) or the pattern jumps
   each time it loops, so one shared keyframe uses the LCM of the periods it
   serves (dashed 11, dotted 5 → 55) and the durations are derived from the px/s
-  the vocabulary promises. Adding a pattern means revisiting that number.
+  the vocabulary promises: `flow`/`reverse` 16, `slow` 7, `fast` 40. `packets`
+  has its own keyframe, one 24px period every 0.8s (30 px/s). Adding a pattern
+  means revisiting those numbers.
 - **Edge labels**: pill chips (11px, surface bg, radius 2, 1px border) with a canvas
   halo — a label never sits raw on a line, and never collides with another chip.
   Placement: space is **reserved at layout** — a label is an item in the row
@@ -257,15 +270,25 @@ it gets none of the marks that imply one.
   bar: `reverse` (a response flowing against the arrow), `slow`/`fast`
   (cadence as meaning), `packets` (sparse dashes — discrete messages, not a
   stream), `pulse` (the whole edge breathes; a heartbeat or healthcheck), and
-  `comet` (a `3.5`px dot in the edge colour rides the route — a single request
+  `comet` (a `3.2`px dot in the edge colour with a smooth tapering streak rides
+  the route, and a thin ring opens at the target as it lands — a single request
   making its way through, and the only motion available to a plain solid call).
-  The comet travels at the same constant `150`px/s the dash values hold to, but
-  it cannot get that from a shared keyframe: duration is length ÷ speed, per
-  edge. Below roughly `60`px a floor of `0.4`s takes over and a very short edge
-  runs slightly fast — the one place motion here is not constant-speed, taken
-  deliberately because the alternative was silently drawing nothing where the
-  author asked for a comet. One value per edge; anything marquee-like stays
-  out.
+  `pulse` is a heartbeat: two quick beats over 1.6s, then rest at half strength.
+  The comet is the one motion that does not hold a constant px/s. At constant
+  speed a short hop was a blink and a long loop a crawl, so two comets on one
+  diagram read as different animations. Its trip time grows with the square
+  root of the route's length instead: `2`s at `300`px (`150`px/s), so a 4x
+  longer edge takes 2x as long, every comet reads as the same unhurried trip,
+  and a long edge still visibly covers more ground. It cannot get that from a
+  shared keyframe, so the duration is per edge. The trip takes the first 72%
+  of the cycle and the rest is a pause, so each trip reads as one request. The streak is ten stacked dashes of the
+  route itself (`pathLength` 1000, so dash units match the head's
+  offset-distance), longest thinnest, all ending under the head: it bends with
+  every corner and never steps the way a row of dots does. The ring runs on the
+  same cycle so it stays in step. A floor of `0.4`s guards a route of a few px
+  (60px already takes `0.89`s), so a comet is never silently dropped where the
+  author asked for one.
+  One value per edge; anything marquee-like stays out.
 
 ## 5. Containers, zones, notes, chrome
 

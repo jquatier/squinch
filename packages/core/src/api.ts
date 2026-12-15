@@ -4,6 +4,8 @@ import { buildModel, buildProject, formatDiagnostics, type ProjectFile } from ".
 import { normalizeFiles } from "./model/source.js";
 import { layoutView } from "./layout/layout.js";
 import { renderSVG } from "./render/svg.js";
+import { DRAWERS } from "./render/drawers.js";
+import { DEFAULT_VIEW_TYPE } from "./view/types.js";
 import { viewSubtitleCut, viewTitleCut } from "./metrics.js";
 // the bundled face inventory — the HTML export hoists it, tests assert against it
 export { allFaces, fontFaceCSS } from "./render/svg.js";
@@ -19,6 +21,7 @@ import type { BuildResult, Diagnostic, Loc, SModel, SView } from "./model/types.
 import { navViews, type NavView } from "./view/navigate.js";
 
 export { buildModel, buildProject, formatDiagnostics, layoutView, renderSVG, validateSVG, themes };
+export { DEFAULT_VIEW_TYPE, VIEW_TYPES, VIEW_TYPE_SPECS, type ViewType } from "./view/types.js";
 // CRLF → LF, exported for hosts that map core's Loc offsets back into their own
 // buffer: normalize that buffer first, or the positions are off by one per line
 // on a Windows checkout (packages/vscode/src/features.ts is the one that does).
@@ -326,7 +329,7 @@ export async function renderProject(
     // implicit default view: everything (auto view of sole top-level container)
     const first = [...built.model.containers.keys()][0];
     view = {
-      name: first ?? "default", scope: first,
+      name: first ?? "default", type: DEFAULT_VIEW_TYPE, scope: first,
       only: [], include: [], includeStar: false, exclude: [], expand: [], expandStar: false,
       preview: [], previewStar: false, detail: [],
       context: "auto", highlight: [], colors: [], legend: null, notes: [],
@@ -364,51 +367,43 @@ export async function renderProject(
       ok: false,
     };
 
-  const { positioned, diagnostics: layoutDiags } = await layoutView(built.model, view, theme.font);
-  diagnostics.push(...layoutDiags.map(stampFile(built.model, view)));
+  // Laid out once, by the view's type, and drawn per palette below.
+  const prepared = await DRAWERS[view.type](built.model, view, theme.font, {
+    embedFonts: opts.embedFonts,
+    flowStep: opts.flowStep,
+    collectDefs: opts.collectDefs,
+    defsScope: opts.defsScope,
+    toolVersion: opts.toolVersion,
+    background,
+    backgroundBehind: opts.backgroundBehind,
+  });
+  diagnostics.push(...prepared.diagnostics.map(stampFile(built.model, view)));
   // The header's room follows the drawing's width, so whether its title or
   // subtitle is cut is known only now: a wide diagram sets a long title whole.
   const font = [theme.font.scale, theme.font.metrics] as const;
-  if (view.title && viewTitleCut(view.title, positioned.width, ...font))
+  if (prepared.title && viewTitleCut(prepared.title, prepared.width, ...font))
     diagnostics.push(stampFile(built.model, view)({
       severity: "warning", loc: view.titleLoc ?? view.loc,
-      message: `title of view \`${view.name}\` is ${view.title.length} characters — it will be cut off`,
-      fix: "a title gets two lines: shorten it, and say the rest in the view's `about`",
+      message: `title of view \`${view.name}\` is ${prepared.title.length} characters — it will be cut off`,
+      // A title the view did not write (a sequence takes its flow's label)
+      // is not the view's to shorten: the fix is a title of its own.
+      fix: view.title
+        ? "a title gets two lines: shorten it, and say the rest in the view's `about`"
+        : `the title comes from the flow's label: give the view a shorter one, \`title "…"\``,
     }));
   const tbSub = view.titleblock?.["subtitle"];
-  if (tbSub && viewSubtitleCut(tbSub, positioned.width, ...font))
+  if (tbSub && viewSubtitleCut(tbSub, prepared.width, ...font))
     diagnostics.push(stampFile(built.model, view)({
       severity: "warning", loc: view.titleblockLoc ?? view.loc,
       message: `titleblock subtitle of view \`${view.name}\` is ${tbSub.length} characters — it will be cut off`,
       fix: "the subtitle is one line: shorten it, and say the rest in the view's `about`",
     }));
   if (diagnostics.some((d) => d.severity === "error")) return { diagnostics, ok: false };
-  const flow = positioned.flow
-    ? {
-        label: positioned.flow.label,
-        // distinct hops that render *here*, which is what `flowStep` counts
-        steps: new Set(Object.values(positioned.flow.byEdge).flat()).size,
-      }
-    : undefined;
+  const { flow, draw } = prepared;
   // One geometry, drawn once per palette. Layout depends on the theme only
   // through its font, and an adaptive pair shares that font — so both draws
-  // come off the same `positioned` and cannot disagree about anything but
-  // colour. That is what makes folding them into one file safe.
-  const draw = (th: Theme) =>
-    renderSVG(positioned, th, {
-      highlight: view.highlight,
-      notes: view.notes,
-      titleblock: view.titleblock,
-      title: view.title,
-      about: view.about,
-      embedFonts: opts.embedFonts,
-      flowStep: opts.flowStep,
-      collectDefs: opts.collectDefs,
-      defsScope: opts.defsScope,
-      toolVersion: opts.toolVersion,
-      background,
-      ...(background && opts.backgroundBehind ? { backgroundBehind: true } : {}),
-    });
+  // come off the same layout and cannot disagree about anything but colour.
+  // That is what makes folding them into one file safe.
 
   let svg = draw(theme);
   if (opts.adaptive) {

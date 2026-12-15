@@ -1,24 +1,26 @@
 person shopper "Shopper"
-cdn = sys/globe "CDN"
-fulfillment = box "Fulfillment"
+cdn = sys/cdn "CDN"
 
 system checkout "Checkout" {
-  description: "Takes orders and payments"
+  description: "Checkout API, order handling and payments"
   api    = sys/api "Checkout API"
-  svc    = sys/server "Order Service"
+  orders = sys/server "Order Service"
   cache  = sys/database "Session Cache" datastore
   events = sys/workflow "Order Events"
-  worker = sys/cog "Payment Worker"
-  orders = sys/table "Orders" datastore
+  worker = sys/worker "Payment Worker"
+  db     = sys/table "Orders" datastore
 
-  api -> svc
-  svc -> cache
-  svc ~> events
+  api -> orders
+  orders -> cache
+  orders ~> events
   events ~> worker
-  svc -> orders
-  worker -> orders
-  layout { rows [api] [svc] [cache events] [worker] [orders] }
+  orders -> db
+  worker -> db
+
+  layout { rows [api] [orders] [cache events] [worker] [db] }
 }
+
+fulfillment = box "Fulfillment"
 
 shopper -> cdn
 cdn -> checkout.api

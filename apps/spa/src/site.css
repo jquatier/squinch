@@ -960,8 +960,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 /* ── the lookbook ──────────────────────────────────────────────────────── */
 
-.lb-case { scroll-margin-top: 20px; }
-.lb-case .card-head { padding: 15px 22px; }
 .lb-src {
   margin-left: auto;
   display: flex;
@@ -984,26 +982,137 @@ pre code { background: none; padding: 0; font-size: inherit; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.lb-desc { padding: 18px 22px 16px; }
-.lb-desc p { color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 64ch; }
-.lb-desc p + p { margin-top: 0.6em; }
-/* The render at its natural size: narrow cases sit centred, wide ones scroll
-   inside the well rather than being shrunk to illegibility. `min-width:
-   min-content` on the centring wrapper is what stops centring from clipping
-   the left edge of an overflowing render. The img keeps the width/height
-   attributes the generator read off the SVG — that IS its natural size, and
-   it is what holds the well's height open before a lazy image arrives, so
-   the page never shifts under the rail's scroll-spy. (`width: auto` here
-   would override those attributes and bring the shift back.) */
-.shot {
-  margin: 0;
-  padding: 22px;
-  background: var(--canvas);
-  border-top: 1px solid var(--line);
-  overflow-x: auto;
+
+/* the rail's section labels and per-topic counts */
+.rail a + .rail-label { margin-top: 14px; }
+.rail a .c { margin-left: auto; font: 500 10px/1 var(--font-mono); color: var(--text-3); }
+.stat-row a { color: var(--muted); }
+
+/* the big examples: one slide in view, a scroll-snapping track so swiping
+   works with no script; the pills and arrows only scroll it */
+.car { overflow: hidden; scroll-margin-top: 20px; }
+.car-bar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.car-bar .eyebrow { margin: 0; white-space: nowrap; }
+.car-pills { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.car-pill {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 11px;
+  cursor: pointer;
 }
-.shot-center { display: flex; justify-content: center; min-width: min-content; }
-.shot img { display: block; max-width: none; }
+.car-pill:hover { color: var(--fg); }
+.car-pill.on { color: var(--fg); background: var(--control); border-color: var(--text-faint); }
+.car-nav { display: flex; align-items: center; gap: 6px; }
+.car-count { font: 500 12px/1 var(--font-mono); color: var(--text-3); margin-right: 6px; }
+.car-count b { color: var(--fg); font-weight: 500; }
+.car-btn, .pop-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--control);
+  color: var(--fg);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; scroll-margin-top: 20px; }
+.car-text, .sc-text { padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 8px; }
+.car-text h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.sc-text h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.sc-head { display: flex; align-items: center; gap: 10px; }
+.sc-new { font: 600 10px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--grad); border-radius: 999px; padding: 4px 8px; }
+.car-text p, .sc-text p { color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 74ch; }
+.car-text .lb-src, .sc-text .lb-src { align-self: flex-start; margin-left: 0; }
+
+/* every picture that opens the pop-up sits in a well on the canvas colour */
+.car-well, .sc-well, .md-well, .tile.ft .tile-well {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.car-well, .sc-well { border-top: 1px solid var(--line); cursor: zoom-in; }
+.car-well:hover, .sc-well:hover { background: color-mix(in srgb, var(--fg) 3%, var(--canvas)); }
+.car-well:focus-visible, .sc-well:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.car-well img, .sc-well img, .md-well img, .tile.ft .tile-well img { display: block; max-width: 100%; width: auto; height: auto; }
+.car-well { height: 640px; padding: 22px; }
+.car-well img { max-height: 596px; }
+
+/* the showcase: big cards, two of them full width */
+.sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.sc { display: flex; flex-direction: column; scroll-margin-top: 20px; }
+.sc-wide { grid-column: 1 / -1; }
+.sc-well { flex: 1; padding: 22px; }
+.sc-half .sc-well img { max-height: 520px; }
+.sc-wide .sc-well img { max-height: 640px; }
+
+/* highlights (medium cards, three to a row) and more features (small cards
+   by topic); both are buttons that open the pop-up */
+.md-all, .ft-all { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); display: flex; flex-direction: column; scroll-margin-top: 20px; }
+.md-all { gap: 22px; }
+.ft-all { gap: 26px; }
+.ft-intro h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; }
+.ft-intro p { margin-top: 6px; color: var(--muted); font-size: 15px; max-width: 60ch; }
+.md-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+button.md, button.tile { font: inherit; color: var(--fg); text-align: left; padding: 0; cursor: zoom-in; width: 100%; display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 20px; }
+button.md:hover { border-color: var(--text-faint); }
+button.md:focus-visible, button.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.md-well { height: 230px; padding: 18px; border-bottom: 1px solid var(--line); }
+.md-well img { max-height: 194px; }
+.md-title { padding: 16px 18px 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.md-desc {
+  margin: 6px 18px 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.md-desc code { font-size: 12px; }
+.ft-topic { scroll-margin-top: 20px; }
+.ft-topic h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.ft-topic h3 .c { font: 500 11px/1 var(--font-mono); color: var(--text-3); margin-left: 4px; }
+.ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+.tile.ft .tile-well { height: 112px; padding: 12px; }
+.tile.ft .tile-well img { max-height: 88px; }
+.tile.ft .tile-cap { font-size: 13px; padding: 10px 12px 2px; }
+/* two lines, cut by height rather than line-clamp, which leaves half a line */
+.tile-hint { display: block; max-height: calc(1.45em * 2); overflow: hidden; padding: 0 12px; margin-bottom: 11px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.tile-hint code { font-size: 11px; }
+
+/* the pop-up: the picture as large as fits, the case's notes under it */
+.lb-pop { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); padding: 0; width: min(92vw, 1100px); max-height: 90vh; overflow: auto; }
+.lb-pop:focus, .lb-pop:focus-visible { outline: none; }
+.lb-pop::backdrop { background: rgba(8, 8, 10, 0.72); backdrop-filter: blur(4px); }
+.pop-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.pop-head h3 { font-size: 17px; font-weight: 600; }
+.pop-well { background: var(--canvas); padding: 22px; display: flex; justify-content: center; }
+.pop-well img { display: block; max-width: 100%; max-height: 62vh; width: auto; height: auto; }
+.pop-desc { padding: 16px 22px 20px; }
+.pop-desc p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 72ch; }
+.pop-desc p + p { margin-top: 0.6em; }
+
+@media (max-width: 1100px) { .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .sc-grid { grid-template-columns: minmax(0, 1fr); }
+  .car-bar { flex-wrap: wrap; }
+  .car-well { height: 420px; }
+  .car-well img { max-height: 376px; }
+}
+@media (max-width: 700px) { .md-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* the typed quotes: every figure occupies the same grid cell, so the stage
    is as tall as the tallest and the typing never reflows the page. `.is-on`

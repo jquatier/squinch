@@ -1,44 +1,43 @@
-person shopper "Shopper"
-
-web = logos/react "Web App" { subtitle: "apps/web · React SPA" }
-bff = logos/nodejs "BFF" { subtitle: "apps/bff · Node" }
-kafka = logos/kafka "Kafka" { subtitle: "Event bus" }
-stripe = logos/stripe "Stripe" external
-sendgrid = box "SendGrid" external
-carrier = box "Carrier API" external
+web = logos/react "Web App" {
+  subtitle: "apps/web · React SPA"
+}
+bff = logos/nodejs "BFF" {
+  subtitle: "apps/bff · Node"
+  description: "Backend-for-frontend; one HTTP client module per service"
+}
 
 system identity "Identity" {
   description: "Accounts, sessions and profiles"
   preview: [users auth profile]
-  users = sys/user "Users" { subtitle: "services/users" }
-  users_db = logos/postgres "Users DB" datastore
-  auth = sys/lock "Auth" { subtitle: "services/auth" }
+  users   = sys/server "Users" { subtitle: "services/users" }
+  usersdb = logos/postgresql "Users DB" datastore
+  auth    = sys/server "Auth" { subtitle: "services/auth" }
   sessions = logos/redis "Sessions" datastore
-  profile = sys/user-cog "Profile" { subtitle: "services/profile" }
-  profile_db = logos/postgres "Profile DB" datastore
-  users -> users_db
+  profile = sys/server "Profile" { subtitle: "services/profile" }
+  profiledb = logos/postgresql "Profile DB" datastore
+  users -> usersdb
   auth -> sessions
-  profile -> profile_db
+  profile -> profiledb
 }
 
-system discovery "Discovery" {
-  description: "Catalogue, search, pricing and recommendations"
+system discovery "Catalog & Discovery" {
+  description: "Products, search, prices, reviews and recommendations"
   preview: [catalog search recs]
-  catalog = sys/package-search "Catalog" { subtitle: "services/catalog" }
-  catalog_db = logos/postgres "Catalog DB" datastore
-  search = sys/search "Search" { subtitle: "services/search" }
-  index = aws/opensearch "Search Index" datastore
-  pricing = sys/receipt-text "Pricing" { subtitle: "services/pricing" }
-  pricing_cache = logos/redis "Pricing Cache" datastore
-  reviews = sys/star "Reviews" { subtitle: "services/reviews" }
-  reviews_db = logos/mongodb "Reviews DB" datastore
-  recs = sys/ml "Recommendations" { subtitle: "services/recommendations" }
-  recs_cache = logos/redis "Recommendations Cache" datastore
-  catalog -> catalog_db
+  catalog = sys/server "Catalog" { subtitle: "services/catalog" }
+  catalogdb = logos/postgresql "Catalog DB" datastore
+  search  = sys/server "Search" { subtitle: "services/search" }
+  index   = aws/opensearch "Search Index" datastore
+  pricing = sys/server "Pricing" { subtitle: "services/pricing" }
+  pricecache = logos/redis "Pricing Cache" datastore
+  reviews = sys/server "Reviews" { subtitle: "services/reviews" }
+  reviewsdb = logos/mongodb "Reviews DB" datastore
+  recs    = sys/server "Recommendations" { subtitle: "services/recommendations" }
+  recscache = logos/redis "Recommendations Store" datastore
+  catalog -> catalogdb
   search -> index
-  pricing -> pricing_cache
-  reviews -> reviews_db
-  recs -> recs_cache
+  pricing -> pricecache
+  reviews -> reviewsdb
+  recs -> recscache
   search -> catalog "reads"
   recs -> catalog "reads"
   recs -> reviews "reads"
@@ -47,50 +46,54 @@ system discovery "Discovery" {
 system buying "Buying" {
   description: "Cart, checkout, orders and payments"
   preview: [cart checkout orders]
-  cart = sys/shopping-cart "Cart" { subtitle: "services/cart" }
-  cart_store = logos/redis "Cart Store" datastore
-  checkout = sys/credit-card "Checkout" { subtitle: "services/checkout" }
-  checkout_db = logos/postgres "Checkout DB" datastore
-  orders = sys/package-check "Orders" { subtitle: "services/orders" }
-  orders_db = logos/postgres "Orders DB" datastore
-  payments = sys/wallet "Payments" { subtitle: "services/payments" }
-  payments_db = logos/postgres "Payments DB" datastore
-  cart -> cart_store
-  checkout -> checkout_db
-  orders -> orders_db
-  payments -> payments_db
-  checkout -> orders, payments
+  cart = sys/server "Cart" { subtitle: "services/cart" }
+  cartdb = logos/redis "Cart Store" datastore
+  checkout = sys/server "Checkout" { subtitle: "services/checkout" }
+  checkoutdb = logos/postgresql "Checkout DB" datastore
+  orders = sys/server "Orders" { subtitle: "services/orders" }
+  ordersdb = logos/postgresql "Orders DB" datastore
+  payments = sys/server "Payments" { subtitle: "services/payments" }
+  paymentsdb = logos/postgresql "Payments DB" datastore
+  cart -> cartdb
+  checkout -> checkoutdb
+  orders -> ordersdb
+  payments -> paymentsdb
+  checkout -> cart, payments, orders
 }
 
 system fulfilment "Fulfilment" {
-  description: "Stock and shipping"
+  description: "Stock and delivery"
   preview: [inventory shipping]
-  inventory = sys/warehouse "Inventory" { subtitle: "services/inventory" }
-  inventory_db = logos/postgres "Inventory DB" datastore
+  inventory = sys/server "Inventory" { subtitle: "services/inventory" }
+  inventorydb = logos/postgresql "Inventory DB" datastore
   shipping = sys/truck "Shipping" { subtitle: "services/shipping" }
-  shipping_db = logos/postgres "Shipping DB" datastore
-  inventory -> inventory_db
-  shipping -> shipping_db
+  shippingdb = logos/postgresql "Shipping DB" datastore
+  inventory -> inventorydb
+  shipping -> shippingdb
 }
 
-system care "Customer Care" {
-  description: "Notifications and support"
+system care "Notifications & Support" {
+  description: "Customer messaging and support"
   preview: [notifications support]
-  notifications = sys/notification "Notifications" { subtitle: "services/notifications" }
-  support = sys/headset "Support" { subtitle: "services/support" }
-  support_db = logos/postgres "Support DB" datastore
-  support -> support_db
+  notifications = sys/server "Notifications" { subtitle: "services/notifications" }
+  support = sys/server "Support" { subtitle: "services/support" }
+  supportdb = logos/postgresql "Support DB" datastore
+  support -> supportdb
 }
 
-shopper -> web "browses and buys"
+kafka = logos/kafka "Kafka" { description: "Event bus shared by orders, payments and their consumers" }
+stripe = logos/stripe "Stripe" external
+carrier = box "Carrier API" external
+sendgrid = azure/sendgrid-accounts "SendGrid" external
+
 web -> bff
 bff -> identity.users, identity.auth, identity.profile
 bff -> discovery.catalog, discovery.search, discovery.pricing, discovery.reviews, discovery.recs
 bff -> buying.cart, buying.checkout, buying.orders, buying.payments
-bff -> fulfilment.shipping, fulfilment.inventory
+bff -> fulfilment.inventory, fulfilment.shipping
 bff -> care.notifications, care.support
 
-buying.checkout -> buying.cart, discovery.pricing
+buying.checkout -> discovery.pricing
 buying.orders -> fulfilment.inventory
 buying.payments -> stripe
 fulfilment.shipping -> carrier
@@ -106,7 +109,7 @@ view landscape {
   preview *
 }
 view identity { title "Identity" }
-view discovery { title "Discovery" }
+view discovery { title "Catalog & Discovery" }
 view buying { title "Buying" }
 view fulfilment { title "Fulfilment" }
-view care { title "Customer Care" }
+view care { title "Notifications & Support" }

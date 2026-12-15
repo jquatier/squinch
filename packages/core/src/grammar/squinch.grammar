@@ -53,7 +53,12 @@ Container {
 // flow id "Label" { a -> b -> c }  — numbered path over existing edges
 FlowDecl { kw<"flow"> Ident String? FlowBody }
 FlowBody { "{" list<FlowChain> "}" }
-FlowChain { Path (Arrow Path)+ }
+// A string after a hop labels that step — what this call does at this point
+// in the story, where the edge's own label says what the wire is for. Reads
+// like an edge line (`a -> b "x"`), which is what cold agents write
+// unprompted (gauntlet round of 2026-12-13, prompt 46). Optional; a step
+// without one reads its edge's label (SPEC §3 Flows).
+FlowChain { Path (Arrow Path String?)+ }
 
 // zone id "Label" kind { contains a, b.c }  — deployment boundary (SPEC §Zones)
 ZoneDecl { kw<"zone"> Ident String? ZoneKind? ZoneBody }
@@ -139,11 +144,21 @@ Value { String | Number | Tag+ | IconRef | Path | Rank }
 
 View { kw<"view"> Path ViewBody }
 ViewBody { "{" list<viewStmt> "}" }
+// A view body is a list of statements, every one a verb or a setting over
+// the model (`scope`, `only`, `show flow`, `theme`), and `type` — which
+// drawing the view is (view/types.ts, SPEC §5 View types) — is one of them.
+// `Attr` is parsed only to be refused: a view takes no `key: value` line, and
+// the error writes the statement (`title: "x"` → `title "x"`) where a bare
+// syntax error would not. `Ident ":"` against a keyword's `Ident` is one
+// token of lookahead, the split ContainerBody already makes.
 viewStmt {
-  TitleStmt | ThemeStmt | BackgroundStmt | ScopeStmt | OnlyStmt | IncludeStmt | ExcludeStmt |
+  TypeStmt | TitleStmt | ThemeStmt | BackgroundStmt | ScopeStmt | OnlyStmt | IncludeStmt | ExcludeStmt |
   DetailStmt | ExpandStmt | PreviewStmt | ContextStmt | HighlightStmt | ColorStmt | ShowStmt |
-  NoteStmt | LegendStmt | TitleBlockStmt | AboutStmt | LayoutBlock
+  NoteStmt | LegendStmt | TitleBlockStmt | AboutStmt | LayoutBlock | Attr
 }
+// `type sequence` — a word, like `theme dark`. A String parses so the check
+// can say "drop the quotes" with the line written out.
+TypeStmt { kw<"type"> (Ident | String) }
 TitleStmt { kw<"title"> String }
 // `about` — prose set in the header, under the title: what the view shows and
 // why, for the reader (SPEC §5). Usually a block string.

@@ -96,10 +96,11 @@ drift — see [examples/microservices](examples/microservices) for the source.
 ## The C4 model, in Squinch
 
 Here is the [C4 model's own example](https://c4model.com/example), the
-Internet Banking System, as one Squinch model with two views: its System
-Context diagram and its Container diagram. They are the same diagram at two
-altitudes, so in the interactive export clicking the Internet Banking System
-card zooms into its containers, and the breadcrumb zooms back out. The source
+Internet Banking System, as one Squinch model. Its System Context diagram and
+its Container diagram are the same diagram at two altitudes, so in the
+interactive export clicking the Internet Banking System card zooms into its
+containers, and the breadcrumb zooms back out. A third view draws its Dynamic
+diagram as a sequence, from the same relationships. The source
 is [examples/c4-model](examples/c4-model). The original example and the C4
 model are by Simon Brown, and the example is used under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -405,7 +406,7 @@ and byte-compared on every push — so none of them can quietly stop being true.
   <img alt="A checkout round trip: the order runs from shopper to API to orders, its event fans out, and the receipt and tracking update loop back to the shopper" src="examples/checkout/checkout.round-trip.light.svg" width="100%">
 </picture>
 <b>Motion that carries meaning</b><br>
-The order runs down a <code>fast</code> dotted spine, its event fans out as <code>packets</code> to consumers at <code>fast</code>, <code>slow</code> and <code>flow</code>, and the receipt and tracking update ride long loops home as <code>comet</code>s at 150px/s — CSS keyframes, each at its own constant speed, animating right here in this README
+The order runs down a <code>fast</code> dotted spine, its event fans out as <code>packets</code> to consumers at <code>fast</code>, <code>slow</code> and <code>flow</code>, and the receipt and tracking update ride long loops home as <code>comet</code>s — CSS keyframes animating right here in this README
 </td>
 </tr>
 <tr>

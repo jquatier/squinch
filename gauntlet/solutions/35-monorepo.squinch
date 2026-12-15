@@ -2,7 +2,7 @@ person customer "Customer"
 person staff "Staff"
 
 system apps "Apps" {
-  description: "Customer and staff front ends"
+  description: "Client apps in apps/"
   preview: [storefront admin mobile]
   storefront = logos/nextjs "Storefront" { subtitle: "Next.js" }
   admin      = logos/react  "Admin" { subtitle: "React" }
@@ -10,92 +10,92 @@ system apps "Apps" {
 }
 
 gateway = logos/kong "API Gateway" { subtitle: "Kong · infra/gateway" }
-
-kafka = logos/kafka "Kafka Cluster" { subtitle: "Event stream" }
+kafka   = logos/kafka "Kafka Cluster" datastore
 
 system identity "Identity" {
   description: "Accounts, sessions and MFA"
-  preview: [accounts_api sessions_api mfa_worker]
-  accounts_api = sys/api    "accounts-api"
-  sessions_api = sys/api    "sessions-api"
-  mfa_worker   = sys/worker "mfa-worker"
-  pg    = logos/postgres "Postgres" datastore
-  redis = logos/redis    "Redis" datastore
-  accounts_api -> pg
-  sessions_api -> redis
+  preview: [accounts sessions mfa]
+  accounts = sys/api    "accounts-api"
+  sessions = sys/api    "sessions-api"
+  mfa      = sys/worker "mfa-worker"
+  pg       = logos/postgres "Postgres" datastore
+  redis    = logos/redis    "Redis" datastore
+  accounts -> pg
+  sessions -> redis
 }
 
 system catalog "Catalog" {
   description: "Products, media and search"
-  preview: [products_api media_api search_api]
-  products_api = sys/api    "products-api"
-  media_api    = sys/api    "media-api"
-  search_api   = sys/api    "search-api"
-  indexer      = sys/worker "indexer"
-  s3 = aws/s3 "S3" datastore
+  preview: [products search indexer]
+  products = sys/api "products-api"
+  media    = sys/api "media-api"
+  search   = sys/api "search-api"
+  indexer  = sys/worker "indexer"
+  s3 = aws/s3 "Media Bucket" datastore
   es = logos/elasticsearch "Elasticsearch" datastore
-  media_api -> s3
-  search_api -> es
-  indexer -> es
+  media -> s3
+  search -> es
+  indexer -> es "keeps search in step"
 }
 
 system commerce "Commerce" {
   description: "Cart, checkout, orders and payments"
-  preview: [checkout_api orders_api payments_api]
-  cart_api     = sys/api "cart-api"
-  checkout_api = sys/api "checkout-api"
-  orders_api   = sys/api "orders-api"
-  payments_api = sys/api "payments-api"
-  tax_api      = sys/api "tax-api"
-  cart_redis = logos/redis    "Redis" datastore
-  orders_pg  = logos/postgres "Postgres" datastore
-  pay_pg     = logos/postgres "Postgres" datastore
+  preview: [checkout orders payments]
+  cart     = sys/api "cart-api"
+  checkout = sys/api "checkout-api"
+  orders   = sys/api "orders-api"
+  payments = sys/api "payments-api"
+  tax      = sys/api "tax-api"
+  cartredis = logos/redis "Redis" datastore
+  orderspg  = logos/postgres "Orders Postgres" datastore
+  paymentspg = logos/postgres "Payments Postgres" datastore
   stripe  = logos/stripe "Stripe" external
   avalara = box "Avalara" external
-  checkout_api -> cart_api, tax_api, payments_api, orders_api
-  cart_api -> cart_redis
-  orders_api -> orders_pg
-  payments_api -> pay_pg
-  payments_api -> stripe
-  tax_api -> avalara
+  checkout -> cart, tax, payments, orders
+  cart -> cartredis
+  orders -> orderspg
+  payments -> paymentspg
+  payments -> stripe
+  tax -> avalara
 }
 
 system fulfilment "Fulfilment" {
   description: "Warehouse, shipping and returns"
-  preview: [warehouse_api shipping_api returns_api]
-  warehouse_api = sys/api    "warehouse-api"
-  shipping_api  = sys/api    "shipping-api"
-  returns_api   = sys/api    "returns-api"
-  label_worker  = sys/worker "label-worker"
-  wh_pg  = logos/postgres "Postgres" datastore
-  ret_pg = logos/postgres "Postgres" datastore
+  preview: [warehouse shipping returns]
+  warehouse = sys/api "warehouse-api"
+  shipping  = sys/api "shipping-api"
+  returns   = sys/api "returns-api"
+  label     = sys/worker "label-worker"
+  warehousepg = logos/postgres "Warehouse Postgres" datastore
+  returnspg   = logos/postgres "Returns Postgres" datastore
   carriers = box "Carrier APIs" external
-  warehouse_api -> wh_pg
-  returns_api -> ret_pg
-  shipping_api -> carriers
+  warehouse -> warehousepg
+  returns -> returnspg
+  shipping -> carriers
 }
 
 system engagement "Engagement" {
   description: "Email, push and campaigns"
-  preview: [email_worker push_worker campaigns_api]
-  email_worker  = sys/worker "email-worker"
-  push_worker   = sys/worker "push-worker"
-  campaigns_api = sys/api    "campaigns-api"
-  camp_pg  = logos/postgres "Postgres" datastore
+  preview: [email push campaigns]
+  email     = sys/worker "email-worker"
+  push      = sys/worker "push-worker"
+  campaigns = sys/api "campaigns-api"
+  campaignspg = logos/postgres "Campaigns Postgres" datastore
   sendgrid = box "SendGrid" external
   firebase = logos/firebase "Firebase" external
-  campaigns_api -> camp_pg
-  email_worker -> sendgrid
-  push_worker -> firebase
+  email -> sendgrid
+  push -> firebase
+  campaigns -> campaignspg
 }
 
 system analytics "Analytics" {
   description: "Event collection, warehouse and dashboards"
-  preview: [events_collector warehouse metabase]
-  events_collector = sys/worker "events-collector"
-  warehouse = logos/snowflake "Snowflake" datastore
-  dbt       = sys/clock "dbt job" { subtitle: "Nightly" }
+  preview: [collector warehouse metabase]
+  collector = sys/api "events-collector"
+  warehouse = logos/snowflake "Snowflake Warehouse" datastore
+  dbt       = box "dbt job" { subtitle: "nightly" }
   metabase  = logos/metabase "Metabase"
+  collector -> warehouse
   dbt -> warehouse
   metabase -> warehouse
 }
@@ -105,19 +105,15 @@ staff -> apps.admin, analytics.metabase
 apps.storefront -> gateway
 apps.admin -> gateway
 apps.mobile -> gateway
-gateway -> identity.sessions_api "checks every request"
+gateway -> identity.sessions "checks every request"
 
-commerce.orders_api ~> kafka
-commerce.payments_api ~> kafka
-fulfilment.returns_api ~> kafka
-identity.accounts_api ~> kafka
-kafka ~> catalog.indexer
-kafka ~> fulfilment.label_worker
-kafka ~> engagement.email_worker
-kafka ~> engagement.push_worker
-kafka ~> analytics.events_collector
+commerce.orders -> fulfilment.warehouse "reserves stock"
 
-commerce.orders_api -> fulfilment.warehouse_api
+identity.accounts ~> kafka "publishes"
+commerce.orders ~> kafka "publishes"
+commerce.payments ~> kafka "publishes"
+fulfilment.returns ~> kafka "publishes"
+kafka ~> catalog.indexer, fulfilment.label, engagement.email, engagement.push, analytics.collector "consumes"
 
 view landscape {
   title "System Landscape"
@@ -130,4 +126,3 @@ view commerce { title "Commerce" }
 view fulfilment { title "Fulfilment" }
 view engagement { title "Engagement" }
 view analytics { title "Analytics" }
-view apps { title "Apps" }

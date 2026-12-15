@@ -12,12 +12,12 @@
 <path d="M 112 152 L 118 144 L 106 144 Z" fill="#2F2F2C"/>
 </g>
 <g data-path="tiny.fn" data-kind="leaf">
-<rect x="32" y="32" width="160" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="32" y="32" width="160" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="44" y="44" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-lambda-51-51-26"><rect x="51" y="51" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-lambda-51-51-26)"><use href="#sq-aws-lambda" x="51" y="51" width="26" height="26"/></g>
 <text x="96" y="69" font-size="13" font-weight="500" fill="#111111">Handler</text>
 </g>
 <g data-path="tiny.db" data-kind="leaf">
-<rect x="52" y="152" width="120" height="64" rx="4" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
+<rect x="52" y="152" width="120" height="64" rx="8" fill="url(#sq-surface)" stroke="#C7C7C3" stroke-width="1" filter="url(#sq-shadow)"/>
 <rect x="64" y="164" width="40" height="40" rx="6" fill="#E4E4E1"/><clipPath id="clip-sq-aws-dynamodb-71-171-26"><rect x="71" y="171" width="26" height="26" rx="3"/></clipPath><g clip-path="url(#clip-sq-aws-dynamodb-71-171-26)"><use href="#sq-aws-dynamodb" x="71" y="171" width="26" height="26"/></g>
 <text x="116" y="189" font-size="13" font-weight="500" fill="#111111">Table</text>
 </g>

@@ -28,9 +28,9 @@
 </g>
 <g data-path="ops" data-kind="person">
 <rect x="96" y="32" width="160" height="56" rx="8" fill="url(#sq-actor)" filter="url(#sq-shadow)"/>
-<circle cx="125" cy="60" r="17" fill="#E4E4E1"/>
-<g color="#474744"><use href="#sq-builtin-person" x="115" y="50" width="20" height="20"/></g>
-<text x="154" y="65" font-size="13" font-weight="500" fill="#111111">Operator</text>
+<circle cx="128" cy="60" r="17" fill="#E4E4E1"/>
+<g color="#474744"><use href="#sq-builtin-person" x="118" y="50" width="20" height="20"/></g>
+<text x="160" y="65" font-size="13" font-weight="500" fill="#111111">Operator</text>
 </g>
 <path d="M80 240 V244 A8 8 0 0 0 88 252 H264 A8 8 0 0 0 272 244 V240 Z" fill="#E9E9E6" filter="url(#sq-shadow)"/><path d="M80 240 V244 A8 8 0 0 0 88 252 H264 A8 8 0 0 0 272 244 V240" fill="none" stroke="#BDBDB8" stroke-width="1"/><path d="M68.25 240 A8 8 0 0 0 76 246 H276 A8 8 0 0 0 283.75 240 Z" fill="#F3F3F1" filter="url(#sq-shadow)"/><path d="M68.25 240 A8 8 0 0 0 76 246 H276 A8 8 0 0 0 283.75 240" fill="none" stroke="#BDBDB8" stroke-width="1"/>
 <g data-path="pay" data-kind="card">

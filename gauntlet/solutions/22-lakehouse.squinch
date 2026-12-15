@@ -1,35 +1,40 @@
-person analyst "Analysts"
+person analyst "Analyst"
 
-kafka = logos/kafka "Kafka" external { subtitle: "Order events" }
-
-loader  = sys/download     "Auto Loader"          { badge: logos/databricks }
-bronze  = logos/delta      "Bronze Orders"  datastore { subtitle: "Delta table"; badge: logos/databricks }
-job     = sys/clock        "Nightly Merge Job"    { badge: logos/databricks }
-silver  = logos/delta      "Silver Customers" datastore { subtitle: "Delta table"; badge: logos/databricks }
-uc      = sys/shield-check "Unity Catalog"        { badge: logos/databricks }
-wh      = sys/database     "SQL Warehouse"        { badge: logos/databricks }
-vs      = sys/vector-search "Vector Search Index" datastore { badge: logos/databricks }
-serving = sys/model        "Model Serving Endpoint" { badge: logos/databricks }
-
-kafka ~> loader "order events"
-loader -> bronze
-job -> bronze "reads"
-job -> silver "merges into"
-uc -> silver "governs"
-analyst -> wh "queries"
-wh -> silver "reads"
-vs ~> serving "feeds"
-
-zone dbx "Databricks" custom {
-  icon: logos/databricks
-  contains loader, bronze, job, silver, uc, wh, vs, serving
+kafka = logos/kafka "Kafka" external {
+  description: "Order events topic"
 }
+
+system lakehouse "Databricks Lakehouse" {
+  description: "Everything inside this card is Databricks' own"
+  color: accent
+  icon: logos/databricks
+
+  loader  = sys/download "Auto Loader" { badge: logos/databricks }
+  bronze  = logos/delta "Bronze Orders" datastore { subtitle: "Delta table"; badge: logos/databricks }
+  job     = sys/clock "Nightly Merge Job" { subtitle: "Databricks job"; badge: logos/databricks }
+  silver  = logos/delta "Silver Customers" datastore { subtitle: "Delta table"; badge: logos/databricks }
+  unity   = sys/shield-check "Unity Catalog" { subtitle: "Governance"; badge: logos/databricks }
+  sql     = sys/warehouse "SQL Warehouse" { badge: logos/databricks }
+  vs      = sys/vector-search "Vector Search Index" datastore { badge: logos/databricks }
+  serving = sys/model "Model Serving Endpoint" { badge: logos/databricks }
+
+  loader -> bronze "writes"
+  job -> bronze "reads"
+  job -> silver "merges"
+  unity -> silver "governs"
+  sql -> silver "queries"
+  vs ~> serving "feeds"
+}
+
+kafka ~> lakehouse.loader "order events"
+analyst -> lakehouse.sql "queries"
 
 view landscape {
   title "Databricks Lakehouse"
   include *
+  expand lakehouse
   legend {
-    ->  "Request / read"
-    ~>  "Event / feed"
+    ->  "Request"
+    ~>  "Event"
   }
 }

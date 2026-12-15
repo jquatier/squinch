@@ -231,10 +231,15 @@ function FlowsHop({ bar, flowStep, iconOnly, open, onToggle, onPick }: {
   const f = bar.activeFlow;
   // One flow is a link to it, named — a menu of one is a click for nothing.
   const only = bar.flows.length === 1 ? bar.flows[0] : undefined;
-  const count = f && flowStep ? `${flowStep.step}/${flowStep.steps}` : f || only ? "" : String(bar.flows.length);
+  // Folded to its icon, a menu of flows is the same square a lone flow is:
+  // no count (the menu says how many) and no caret (`aria-haspopup` still
+  // says it opens). On a 320px phone with Linux's wider glyphs, the caret
+  // and the digits were exactly the width the bar was short by. A step
+  // count while presenting stays.
+  const count = f && flowStep ? `${flowStep.step}/${flowStep.steps}` : f || only || iconOnly ? "" : String(bar.flows.length);
   // folded to a lone icon, the pill is a square — an empty count or a hidden
   // label still owned a gap, which read as padding on the right
-  const bare = iconOnly && !count && !!only;
+  const bare = iconOnly && !count;
   return (
     <span className="relative flex shrink-0">
       <button
@@ -262,7 +267,7 @@ function FlowsHop({ bar, flowStep, iconOnly, open, onToggle, onPick }: {
           </span>
         )}
         {count && <span className="pg-mono text-[10.5px] tabular-nums text-[var(--text-3)]">{count}</span>}
-        {!only && <Caret />}
+        {!only && !bare && <Caret />}
       </button>
       {open && !only && <Menu items={bar.flows} onPick={onPick} alignRight />}
     </span>
@@ -328,6 +333,7 @@ function Menu({ items, onPick, alignRight }: { items: BarItem[]; onPick(view: st
           }`}
         >
           <span className="min-w-0 flex-1 truncate">{it.label}</span>
+          {it.type && <span className="pg-mono shrink-0 text-[10.5px] text-[var(--text-3)]">{it.type}</span>}
           {it.auto && (
             <span className="pg-mono rounded border border-[var(--line)] px-1 text-[9.5px] text-[var(--text-3)]">auto</span>
           )}
