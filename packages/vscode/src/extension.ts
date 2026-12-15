@@ -4,7 +4,7 @@ import * as vscode from "vscode";
 import {
   LanguageClient, TransportKind,
   type LanguageClientOptions, type ServerOptions,
-} from "vscode-languageclient/node.js";
+} from "vscode-languageclient/node";
 import { renderProject, viewIndex } from "@squinch/core";
 import { esc, previewBackground } from "./features.js";
 

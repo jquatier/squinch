@@ -6,7 +6,7 @@ import {
   CodeActionKind,
   type InitializeResult, type Diagnostic, type CompletionItem,
   type DocumentSymbol, type CodeAction,
-} from "vscode-languageserver/node.js";
+} from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import {
   allDiagnosticsFor, completionsAt, hoverAt, symbolsOf, offsetAt,
