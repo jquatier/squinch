@@ -6,6 +6,71 @@ history too. Sections are drafted by `pnpm release` from the commits since the
 previous tag, then edited by a human before anything is written; the release
 workflow lifts the matching section verbatim into the GitHub Release notes.
 
+## 0.27.0 — 2026-12-15
+
+**A view can now draw a flow as a sequence diagram.** A flow is a numbered path through your system, such as placing an order. Until now it was drawn as numbers on the boxes and arrows. Add `type sequence` to a view that shows one flow and the same steps are drawn in order down the page: one column per participant, one numbered arrow per step. The steps are the arrows your model already declares, so the sequence cannot drift from the architecture.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.27.0/examples/microservices/microservices.checkout-sequence.dark.svg?raw=true"><img alt="Placing an order, drawn as a sequence diagram: eight participants in a row, three of them grouped in frames by service, and seven numbered arrows stepping down the page, the two events dashed." src="https://github.com/jquatier/squinch/blob/v0.27.0/examples/microservices/microservices.checkout-sequence.light.svg?raw=true"></picture>
+
+Re-run `squinch skill` so your AI agent learns sequence views and step labels.
+
+### Sequence diagrams
+
+- **`type sequence` picks the drawing.** It is a statement like `theme`, written first in the view. The view then shows exactly one flow with `show flow`, and that flow is the whole picture. A view without `type` is drawn as before.
+- **Participants stand in the order the flow first reaches them.** Each has a dashed line running down the page from its box. Participants that belong to the same system are grouped in a frame with the system's name.
+- **Arrows keep the look they have in the model.** A request is solid, an event is dashed, and `<->`, `--`, `color:` and `style:` carry over. A step from a participant to itself is drawn as a loop on its own line.
+- **Statements a sequence does not draw are reported.** `expand`, `layout` and the others that only make sense for boxes and wires get a `check` warning that says so, and are ignored.
+- **The title, `about` and the legend work as in any view.**
+
+The [C4 model example](https://github.com/jquatier/squinch/blob/main/examples/c4-model/c4-model.squinch) gains the third of C4's diagrams, the Dynamic diagram, as a sequence view over the same model as its other two.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.27.0/examples/c4-model/c4-model.balances.dark.svg?raw=true"><img alt="The C4 model's Dynamic diagram for viewing account balances, drawn as a sequence: the customer, the four containers of the Internet Banking System inside its frame, and the Core Banking System outside it, with five numbered arrows that carry their labels and protocols." src="https://github.com/jquatier/squinch/blob/v0.27.0/examples/c4-model/c4-model.balances.light.svg?raw=true"></picture>
+
+### Steps can have their own labels
+
+- **A step in a flow may end with a label of its own**, such as `web -> api "Open reset link"`. An arrow's label says what the connection is for; a step's label says what this call does at this point in the story. That matters when one arrow is used by two steps.
+- **A sequence diagram draws the step's label; the boxes-and-wires drawing keeps the arrow's own.** A step without a label uses its arrow's, so no existing flow changes.
+
+### Animated arrows
+
+Every `animate:` value has a more finished look. None is new, and none changes the layout.
+
+- **Speeds are further apart.** `slow` moves at 7 px a second, `flow` and `reverse` at 16 and `fast` at 40 (they were 3.85, 11.1 and 26.3), so the three read apart at a glance.
+- **`style: dotted` draws round dots** in place of short dashes, in the legend too.
+- **`packets` are rounded capsules** on a faint rail, moving at 30 px a second.
+- **`pulse` is a heartbeat:** two quick beats, then a rest.
+- **`comet` has a tapering tail, and a ring opens where it lands.** It travels, then rests, so each trip reads as one request. A trip's time now grows with the square root of the arrow's length, 2 seconds at 300 px, so a short hop is no longer a blink and a long loop no longer a crawl.
+
+PNG exports show the new dots and capsules. All motion still stops for readers who ask their system for reduced motion.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/jquatier/squinch/blob/v0.27.0/lookbook/out/29-edge-styles.styles.dark.svg?raw=true"><img alt="The edge styles case from the lookbook: one arrow per style and animation, with the round dots, the capsules and the comet." src="https://github.com/jquatier/squinch/blob/v0.27.0/lookbook/out/29-edge-styles.styles.light.svg?raw=true"></picture>
+
+### Rounder boxes
+
+- **Boxes have 8 px corners.** They had 4 px corners while people, cards and frames had 8, so a box looked sharper than the shorter person card beside it. The highlight ring around a box now follows its corners.
+- **Names line up in one column.** A person's name started 6 px to the left of a box's name, so a person stacked above a service almost lined up. Both now start at the same place, and so do the rows of a detailed card.
+
+No box changes size and no arrow moves.
+
+### Changed
+
+- **A `key: value` line in a view is an error.** It was a warning. A view's settings are statements, so the error writes the line without the colon (`title "…"`, `type sequence`), or names the `layout { }` block for a layout word.
+- **A second `show flow` in one view warns.** The last one still wins, as before. In a sequence view it is an error.
+
+### For AI agents
+
+- The skill, the guide `squinch skill` installs for your agent, now teaches sequence views and step labels.
+- **Tested end to end.** In the [gauntlet](https://github.com/jquatier/squinch/blob/main/gauntlet/README.md), 46 diagram requests each handed to a fresh agent with only the skill and the CLI, this release scored 45 of 46. 38 were clean on the agent's first `check`, and 28 needed only that one call. A new request asks for a sequence diagram by name. Its agent labelled every step, which did not parse at the time; step labels are the result, and a second fresh agent then answered in one call with nine labelled steps. The one miss drew a scheduled job as an arrow.
+
+### Also in this release
+
+- **The [lookbook](https://squinch.cc/lookbook/), Squinch's gallery of sample diagrams, has a new page.** Six full systems come first in a carousel, then the diagram types, then every other case grouped by topic. Every card opens larger in a pop-up.
+- **The Assistant example has three comets**, on the agent's two calls and on the support lead's reviews.
+- **The Microservices example draws its checkout flow twice**, numbered on the boxes and as a sequence. In the playground, the menu of flows names which is which.
+- The [comparison page](https://squinch.cc/compare/), one system drawn in six tools, is updated for December.
+- The VS Code extension moves to version 11 of the language client and server libraries.
+- The animations in the README and on the site are regenerated from this release.
+
 ## 0.26.1 — 2026-12-09
 
 **A maintenance release.** Four fixes, no new features, and nothing draws differently.
