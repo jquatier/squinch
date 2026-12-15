@@ -56,15 +56,14 @@
         <a href="#ex-products-api">Products API</a>
         <div class="rail-label">Diagram types</div>
         <a href="#ex-sequence">Sequence</a>
-        <a href="#08-landscape">Landscape</a>
+        <a href="#ex-landscape">Landscape</a>
         <a href="#17-zones">Zones</a>
         <a href="#18-flows">Flows</a>
         <a href="#44-relationships">Relationships</a>
-        <a href="#31-full-detail">Full Detail</a>
         <div class="rail-label">Features by topic</div>
         <a href="#t-boxes">Boxes, icons and packs<span class="c">8</span></a>
         <a href="#t-colour">Colour and themes<span class="c">4</span></a>
-        <a href="#t-views">Views and zoom<span class="c">5</span></a>
+        <a href="#t-views">Views and zoom<span class="c">7</span></a>
         <a href="#t-text">Labels and notes<span class="c">7</span></a>
         <a href="#t-arrows">Arrows<span class="c">7</span></a>
         <a href="#t-layout">Layout control<span class="c">4</span></a>
@@ -167,7 +166,7 @@
         <section id="types" class="md-all" aria-labelledby="types-h">
           <div class="ft-intro">
             <h2 id="types-h">Diagram types</h2>
-            <p>The different pictures one model can draw: a request step by step, the whole estate, where it is deployed, a schema.</p>
+            <p>The different pictures one model can draw: a request step by step, every system at once, where it is deployed, a schema.</p>
           </div>
           <div class="sc-grid">
           <article class="sc panel sc-wide" id="ex-sequence" data-case="ex-sequence" data-title="Sequence" data-file="examples/microservices/shop.squinch">
@@ -182,15 +181,16 @@
               <p>The legend names its two kinds of arrow, requests and events.</p>
             </template>
           </article>
-          <article class="sc panel sc-wide" id="08-landscape" data-case="08-landscape" data-title="Landscape" data-file="lookbook/cases/08-landscape.squinch">
+          <article class="sc panel sc-wide" id="ex-landscape" data-case="ex-landscape" data-title="Landscape" data-file="examples/microservices/shop.squinch">
             <div class="sc-text">
               <div class="sc-head"><h3>Landscape</h3></div>
-              <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
-              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/08-landscape.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/08-landscape.squinch</a>
+              <p>The Microservices example from the top: each system is one card, with the customer who uses it and the calls between the services. A card carries a badge for what kind of thing it is and the icons of what is inside it.</p>
+              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/examples/microservices/shop.squinch"><span class="lb-source-badge">Source</span>examples/microservices/shop.squinch</a>
             </div>
-            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Landscape larger"><img src="/lookbook/08-landscape.landscape.dark.svg" width="1320" height="776" loading="lazy" alt="Landscape, rendered by Squinch" /></div>
+            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Landscape larger"><img src="/lookbook/examples/microservices.landscape.dark.svg" width="1104" height="592" loading="lazy" alt="Landscape, the landscape view, rendered by Squinch" /></div>
             <template class="lb-notes">
-              <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
+              <p>The Microservices example from the top: each system is one card, with the customer who uses it and the calls between the services. A card carries a badge for what kind of thing it is and the icons of what is inside it.</p>
+              <p>It is the same model as the Sequence card above and the Microservices slide in the carousel. In the playground, clicking a card zooms into that system.</p>
             </template>
           </article>
           <article class="sc panel sc-half" id="17-zones" data-case="17-zones" data-title="Zones" data-file="lookbook/cases/17-zones.squinch">
@@ -215,7 +215,7 @@
               <p><code>flow</code> numbers a path through the diagram, so you can show how one request actually travels. In the playground you can step through it a hop at a time.</p>
             </template>
           </article>
-          <article class="sc panel sc-half" id="44-relationships" data-case="44-relationships" data-title="Relationships" data-file="lookbook/cases/44-relationships.squinch">
+          <article class="sc panel sc-wide" id="44-relationships" data-case="44-relationships" data-title="Relationships" data-file="lookbook/cases/44-relationships.squinch">
             <div class="sc-text">
               <div class="sc-head"><h3>Relationships</h3></div>
               <p>Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at.</p>
@@ -224,17 +224,6 @@
             <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Relationships larger"><img src="/lookbook/44-relationships.schema.dark.svg" width="1008" height="630" loading="lazy" alt="Relationships, rendered by Squinch" /></div>
             <template class="lb-notes">
               <p>Relationship marks. An edge between two tables may say how many rows take part at each end: <code>from:</code> counts the rows of the table the edge starts at, <code>to:</code> those of the table it ends at. They draw as crow's-foot marks in place of the arrowhead, read from the table outward — a bar is one, a foot is many, and a second bar or a ring says whether there must be one. <code>one</code> and <code>many</code> leave optionality unstated; write the other four only when the schema or the request states it (the nullable <code>coupon_id</code> is why coupons gets <code>zero-or-one</code>; order_items states both of its ends only so that all six marks are on one page). Many-to-many is a direct <code>--</code> edge. The marks belong to the altitude where both tables are drawn: opened inside the system, the tables keep them, and the service's edge into <code>orders</code> is an ordinary arrow.</p>
-            </template>
-          </article>
-          <article class="sc panel sc-half" id="31-full-detail" data-case="31-full-detail" data-title="Full Detail" data-file="lookbook/cases/31-full-detail.squinch">
-            <div class="sc-text">
-              <div class="sc-head"><h3>Full Detail</h3></div>
-              <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
-              <a class="lb-src" href="https://github.com/jquatier/squinch/blob/main/lookbook/cases/31-full-detail.squinch"><span class="lb-source-badge">Source</span>lookbook/cases/31-full-detail.squinch</a>
-            </div>
-            <div class="sc-well lb-open" role="button" tabindex="0" aria-label="Open Full Detail larger"><img src="/lookbook/31-full-detail.full.dark.svg" width="288" height="1072" loading="lazy" alt="Full Detail, rendered by Squinch" /></div>
-            <template class="lb-notes">
-              <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
             </template>
           </article>
           </div>
@@ -356,7 +345,7 @@
             </div>
           </div>
           <div class="ft-topic" id="t-views">
-            <h3>Views and zoom <span class="c">5</span></h3>
+            <h3>Views and zoom <span class="c">7</span></h3>
             <div class="md-grid">
             <button class="md panel lb-open" type="button" id="34-view-axes" data-case="34-view-axes" data-title="View Axes" data-file="lookbook/cases/34-view-axes.squinch">
               <span class="md-well"><img src="/lookbook/34-view-axes.audit.dark.svg" width="352" height="510" loading="lazy" alt="" /></span>
@@ -384,6 +373,22 @@
             </button>
             </div>
             <div class="ft-grid">
+            <button class="tile ft lb-open" type="button" id="08-landscape" data-case="08-landscape" data-title="Landscape" data-file="lookbook/cases/08-landscape.squinch">
+              <span class="tile-well"><img src="/lookbook/08-landscape.landscape.dark.svg" width="1320" height="776" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Landscape</span>
+              <span class="tile-hint">The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</span>
+              <template class="lb-notes">
+                <p>The top-level view of an estate: each system is a card, with the people and outside parties that touch it. A card carries a badge for what kind of thing it is and a preview of what is inside.</p>
+              </template>
+            </button>
+            <button class="tile ft lb-open" type="button" id="31-full-detail" data-case="31-full-detail" data-title="Full Detail" data-file="lookbook/cases/31-full-detail.squinch">
+              <span class="tile-well"><img src="/lookbook/31-full-detail.full.dark.svg" width="288" height="1072" loading="lazy" alt="" /></span>
+              <span class="tile-cap">Full Detail</span>
+              <span class="tile-hint"><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</span>
+              <template class="lb-notes">
+                <p><code>expand *</code> opens every container to leaf depth in one view. Frames nest; only the outermost carries the recessed fill.</p>
+              </template>
+            </button>
             <button class="tile ft lb-open" type="button" id="12-lifted-aggregate" data-case="12-lifted-aggregate" data-title="Lifted Aggregate" data-file="lookbook/cases/12-lifted-aggregate.squinch">
               <span class="tile-well"><img src="/lookbook/12-lifted-aggregate.landscape.dark.svg" width="352" height="330" loading="lazy" alt="" /></span>
               <span class="tile-cap">Lifted Aggregate</span>
