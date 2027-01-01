@@ -47,27 +47,27 @@
     "bench": "npm run grammar && tsx scripts/bench.ts"
   },
   "dependencies": {
-    "@lezer/common": "^1.5.6",
-    "@lezer/lr": "^1.4.12",
+    "@lezer/common": "^1.5.7",
+    "@lezer/lr": "^1.4.14",
     "@squinch/pack-aws": "workspace:*",
     "@squinch/pack-azure": "workspace:*",
     "@squinch/pack-gcp": "workspace:*",
     "@squinch/pack-k8s": "workspace:*",
     "@squinch/pack-logos": "workspace:*",
     "@squinch/pack-sys": "workspace:*",
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.2"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
     "@lezer/generator": "^1.8.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "esbuild": "^0.28.2",
-    "fontkit": "^3.0.0",
-    "subset-font": "^2.9.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "fontkit": "^3.1.1",
+    "subset-font": "^2.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
