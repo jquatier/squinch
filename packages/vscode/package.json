@@ -217,8 +217,8 @@
     "@squinch/pack-k8s": "workspace:*",
     "@types/vscode": "^1.91.0",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "publisher": "squinch",
   "license": "Apache-2.0",
